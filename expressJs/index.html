@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a small REST API with routes, ordered middleware, validation, reusable routers, and predictable error responses.">
+  <meta name="color-scheme" content="light">
+  <title>Express tutorial · Learning Fieldnotes</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/tutorial.js" defer></script>
+</head>
+<body data-course="expressJs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html" aria-label="Learning Fieldnotes home"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span><span>learning<span class="brand-detail"> / fieldnotes</span></span></a>
+  <nav aria-label="Main navigation"><a href="../index.html#courses">All tutorials</a><a href="../index.html#learning-path">Learning paths</a><span class="offline-label">Built for practice</span></nav>
+</div></header>
+<div class="course-layout">
+  <aside class="sidebar" aria-label="Course index">
+    <a class="back-link" href="../index.html#courses">All tutorials</a>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true">Ex</span><div><strong>Express</strong><span>Framework · 8 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <details class="toc" open><summary>Lesson index</summary>
+      <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
+      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Create an Express application</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Route parameters and query strings</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Middleware and execution order</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Create resources with validation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Routers and application modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Errors, async routes, and unknown paths</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Update and delete semantics</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a modular CRUD API</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+    </details>
+    <a class="sidebar-resource" href="#project-files">Project source files</a>
+    <a class="sidebar-resource" href="#references">Official documentation</a>
+  </aside>
+  <main id="main" class="course-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>Express</span></nav>
+    <header class="course-hero"><p class="eyebrow">Framework / step-by-step tutorial</p><h1>Express<span class="title-dot">.</span></h1><p class="lead">Build a small REST API with routes, ordered middleware, validation, reusable routers, and predictable error responses.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete the Node.js ES modules and HTTP lessons.</li><li>Understand JSON, HTTP methods, and status codes.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use Node.js 22+ and Express 5. Work in a scratch project with type: module. Run npm init -y, npm pkg set type=module, and npm install express@5 before lessons 01–07.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Create an Express application</strong><small>Start a server and return a JSON resource.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Route parameters and query strings</strong><small>Turn request strings into validated inputs.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Middleware and execution order</strong><small>Apply shared behavior before a route runs.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Create resources with validation</strong><small>Accept a JSON body and respond with HTTP 201.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Routers and application modules</strong><small>Group related endpoints behind a reusable boundary.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Errors, async routes, and unknown paths</strong><small>Provide consistent JSON failures.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Update and delete semantics</strong><small>Distinguish invalid input from a missing resource.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a modular CRUD API</strong><small>Compose a full in-memory API with JSON error responses.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-api/
+  package.json         # dependency and scripts
+  src/app.js           # middleware and route composition
+  src/lessons.js       # Router and in-memory lesson data
+  src/server.js        # process entry point</code></pre></div></section>
+    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Create an Express application</h2></div></div>
+  <p class="lesson-goal">Start a server and return a JSON resource.</p>
+  <p>Express wraps Node HTTP handling in an application object. Register a handler for a method and path, then listen on a port. req describes the request and res builds the response. res.json serializes an object and sends a JSON content type.</p>
+  <div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">import express from &quot;express&quot;;
+
+const app = express();
+app.get(&quot;/health&quot;, (req, res) =&gt; {
+  res.json({ status: &quot;ok&quot; });
+});
+app.listen(3000, &quot;127.0.0.1&quot;, () =&gt; console.log(&quot;http://127.0.0.1:3000&quot;));</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>express() creates the application.</li><li>app.get matches GET requests to /health.</li><li>res.json completes the response, so no separate res.end call is needed.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node app.js
+# In another terminal:
+curl -i http://127.0.0.1:3000/health</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>HTTP 200 with {&quot;status&quot;:&quot;ok&quot;}.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>The earlier setup commands belong in a new scratch directory, not the repository root. Stop each server before the next lesson.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add GET /about returning the name of the API.</p><details class="solution"><summary>Check your approach</summary><p>Before listen, add app.get(&quot;/about&quot;, (req, res) =&gt; res.json({ name: &quot;Study API&quot; }));</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Route parameters and query strings</a></nav></div>
+</section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Route parameters and query strings</h2></div></div>
+  <p class="lesson-goal">Turn request strings into validated inputs.</p>
+  <p>A route parameter is part of the URL path, such as /lessons/2. A query string supplies optional modifiers, such as ?search=module. Treat both as untrusted input. Validate their shape before using them in application logic.</p>
+  <div class="code-block"><div class="code-label"><span>app.js — replace the previous file</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js — replace the previous file">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js — replace the previous file code"><code class="language-javascript">import express from &quot;express&quot;;
+const app = express();
+app.get(&quot;/lessons/:id&quot;, (req, res) =&gt; {
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id &lt; 1) {
+    return res.status(400).json({ error: &quot;id must be a positive integer&quot; });
+  }
+  const search = typeof req.query.search === &quot;string&quot; ? req.query.search : &quot;&quot;;
+  res.json({ id, search });
+});
+app.listen(3000, &quot;127.0.0.1&quot;);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>req.params.id is text even when it looks like a number.</li><li>Number.isSafeInteger rejects NaN, fractions, and integers outside the safe numeric range.</li><li>return stops the function after sending a validation error.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node app.js
+# Another terminal:
+curl &quot;http://127.0.0.1:3000/lessons/2?search=module&quot;</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>{&quot;id&quot;:2,&quot;search&quot;:&quot;module&quot;}; /lessons/nope returns HTTP 400.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not assume req.query.search is always a string; repeated or structured query values can have another shape.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Reject repeated search parameters instead of accepting a nonstring value.</p><details class="solution"><summary>Check your approach</summary><p>If req.query.search !== undefined &amp;&amp; typeof req.query.search !== &quot;string&quot;, return a 400 response.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Middleware and execution order</a></nav></div>
+</section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Middleware and execution order</h2></div></div>
+  <p class="lesson-goal">Apply shared behavior before a route runs.</p>
+  <p>Middleware can inspect a request, change it, end a response, or pass control with next(). Registration order matters. A JSON parser must run before routes reading req.body. A middleware that neither responds nor calls next leaves the request waiting.</p>
+  <div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">import express from &quot;express&quot;;
+const app = express();
+app.use(express.json({ limit: &quot;10kb&quot; }));
+app.use((req, res, next) =&gt; {
+  res.setHeader(&quot;X-Tutorial&quot;, &quot;express&quot;);
+  console.log(req.method, req.path);
+  next();
+});
+app.post(&quot;/echo&quot;, (req, res) =&gt; res.json({ received: req.body }));
+app.listen(3000, &quot;127.0.0.1&quot;);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>express.json parses bodies with the JSON content type and limits their size.</li><li>The custom middleware sets a header and logs the request before next().</li><li>The route sees the parsed body because the parser was registered earlier.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node app.js
+# Another terminal:
+curl -i -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;title&quot;:&quot;Middleware&quot;}&#x27; http://127.0.0.1:3000/echo</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The response includes X-Tutorial: express and {&quot;received&quot;:{&quot;title&quot;:&quot;Middleware&quot;}}.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Calling next() after sending a response can run another handler and cause a headers-already-sent error.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add middleware that measures the response duration using the finish event.</p><details class="solution"><summary>Check your approach</summary><p>Record const start = Date.now(); then res.on(&quot;finish&quot;, () =&gt; console.log(Date.now() - start)); and call next().</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Create resources with validation</a></nav></div>
+</section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Create resources with validation</h2></div></div>
+  <p class="lesson-goal">Accept a JSON body and respond with HTTP 201.</p>
+  <p>POST commonly creates a resource. Validate the request before changing state. Select the properties you accept rather than spreading an arbitrary body into your model. For this learning example, an array acts as temporary storage and resets when the process restarts.</p>
+  <div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">import express from &quot;express&quot;;
+const app = express();
+const lessons = [];
+let nextId = 1;
+app.use(express.json({ limit: &quot;10kb&quot; }));
+app.post(&quot;/lessons&quot;, (req, res) =&gt; {
+  const title = req.body?.title;
+  if (typeof title !== &quot;string&quot; || !title.trim() || title.trim().length &gt; 100) {
+    return res.status(400).json({ error: &quot;title must contain 1–100 characters&quot; });
+  }
+  const lesson = { id: nextId++, title: title.trim(), done: false };
+  lessons.push(lesson);
+  res.status(201).location(`/lessons/${lesson.id}`).json(lesson);
+});
+app.get(&quot;/lessons&quot;, (req, res) =&gt; res.json(lessons));
+app.listen(3000, &quot;127.0.0.1&quot;);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Optional chaining handles a missing body without dereferencing undefined.</li><li>Only the validated title becomes client-supplied data; id and done are controlled by the server.</li><li>201 signals creation, and Location identifies the new resource.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node app.js
+# Another terminal:
+curl -i -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;title&quot;:&quot;Validation&quot;}&#x27; http://127.0.0.1:3000/lessons</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>HTTP 201, Location: /lessons/1, and {&quot;id&quot;:1,&quot;title&quot;:&quot;Validation&quot;,&quot;done&quot;:false}.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Client-side checks do not replace server validation; clients can send requests without your frontend.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Send a blank title and confirm the list remains unchanged.</p><details class="solution"><summary>Check your approach</summary><p>POST {&quot;title&quot;:&quot;   &quot;} returns 400. A following GET /lessons still contains only the valid item.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Routers and application modules</a></nav></div>
+</section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Routers and application modules</h2></div></div>
+  <p class="lesson-goal">Group related endpoints behind a reusable boundary.</p>
+  <p>An Express Router behaves like a small route collection. Export it from a module, then mount it at a prefix. Router paths are relative to that prefix. Keeping the listener in a separate module allows the app to be imported without binding a port.</p>
+  <div class="code-block"><div class="code-label"><span>lessons.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy lessons.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="lessons.js code"><code class="language-javascript">import { Router } from &quot;express&quot;;
+const router = Router();
+router.get(&quot;/&quot;, (req, res) =&gt; res.json([{ id: 1, title: &quot;Routers&quot; }]));
+export default router;</code></pre></div><div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">import express from &quot;express&quot;;
+import lessons from &quot;./lessons.js&quot;;
+export const app = express();
+app.use(express.json());
+app.use(&quot;/lessons&quot;, lessons);</code></pre></div><div class="code-block"><div class="code-label"><span>server.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy server.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="server.js code"><code class="language-javascript">import { app } from &quot;./app.js&quot;;
+app.listen(3000, &quot;127.0.0.1&quot;);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Router() creates the lesson-specific route collection.</li><li>The / router path combines with the /lessons mount prefix.</li><li>Importing app.js creates the application without starting the process listener.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node server.js
+# Another terminal:
+curl http://127.0.0.1:3000/lessons</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>[{&quot;id&quot;:1,&quot;title&quot;:&quot;Routers&quot;}]</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Writing /lessons again inside the router would produce /lessons/lessons.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a second router for /health and mount it in app.js.</p><details class="solution"><summary>Check your approach</summary><p>Use router.get(&quot;/&quot;, ...) in health.js, export it, then app.use(&quot;/health&quot;, health) in app.js.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Errors, async routes, and unknown paths</a></nav></div>
+</section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Errors, async routes, and unknown paths</h2></div></div>
+  <p class="lesson-goal">Provide consistent JSON failures.</p>
+  <p>Express 5 forwards rejected promises returned by async handlers to error middleware. A route that did not match is a separate case and needs a normal 404 handler. Register error middleware last and keep all four parameters so Express recognizes it.</p>
+  <div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">import express from &quot;express&quot;;
+const app = express();
+app.get(&quot;/failure&quot;, async () =&gt; {
+  throw new Error(&quot;Simulated database failure&quot;);
+});
+app.use((req, res) =&gt; res.status(404).json({ error: &quot;Not found&quot; }));
+app.use((error, req, res, next) =&gt; {
+  if (res.headersSent) return next(error);
+  console.error(error.message);
+  res.status(500).json({ error: &quot;Internal server error&quot; });
+});
+app.listen(3000, &quot;127.0.0.1&quot;);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The returned async promise rejects when the handler throws.</li><li>The normal middleware handles unmatched routes with 404.</li><li>Internal error details are logged on the server; the response supplies a stable public message.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node app.js
+# Another terminal:
+curl -i http://127.0.0.1:3000/failure
+curl -i http://127.0.0.1:3000/missing</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>/failure returns 500 with Internal server error; /missing returns 404 with Not found.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Errors thrown later in a detached timer are not automatically part of the returned route promise. Forward those explicitly or await the operation.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a failing awaited async helper and confirm the same handler runs.</p><details class="solution"><summary>Check your approach</summary><p>Create async function load() { throw new Error(&quot;Failed&quot;); } and await load() inside the /failure handler.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Update and delete semantics</a></nav></div>
+</section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Update and delete semantics</h2></div></div>
+  <p class="lesson-goal">Distinguish invalid input from a missing resource.</p>
+  <p>PATCH changes selected fields. DELETE removes a resource. Validate an identifier before searching, return 404 when it is valid but absent, and return 204 with no response body after a successful deletion. These endpoints form part of the complete project in the next lesson.</p>
+  <div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">import express from &quot;express&quot;;
+const app = express();
+app.use(express.json());
+let lessons = [{ id: 1, title: &quot;REST&quot;, done: false }];
+app.patch(&quot;/lessons/:id&quot;, (req, res) =&gt; {
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id &lt; 1) return res.sendStatus(400);
+  const lesson = lessons.find((item) =&gt; item.id === id);
+  if (!lesson) return res.sendStatus(404);
+  if (typeof req.body?.done !== &quot;boolean&quot;) return res.sendStatus(400);
+  lesson.done = req.body.done;
+  res.json(lesson);
+});
+app.delete(&quot;/lessons/:id&quot;, (req, res) =&gt; {
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id &lt; 1) return res.sendStatus(400);
+  if (!lessons.some((item) =&gt; item.id === id)) return res.sendStatus(404);
+  lessons = lessons.filter((item) =&gt; item.id !== id);
+  res.status(204).end();
+});
+app.listen(3000, &quot;127.0.0.1&quot;);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>find retrieves the existing object for an update.</li><li>A boolean type check rejects the string &quot;true&quot;.</li><li>The DELETE handler checks existence before removing the item and sends an empty response.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node app.js
+# Another terminal:
+curl -X PATCH -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;done&quot;:true}&#x27; http://127.0.0.1:3000/lessons/1
+curl -i -X DELETE http://127.0.0.1:3000/lessons/1</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>PATCH returns the completed lesson. DELETE returns HTTP 204 with no body.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not send JSON after a 204 response: that status means there is no content.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Repeat DELETE for id 1 and compare the result.</p><details class="solution"><summary>Check your approach</summary><p>The second DELETE returns 404 because the resource has already been removed.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a modular CRUD API</a></nav></div>
+</section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a modular CRUD API</h2></div></div>
+  <p class="lesson-goal">Compose a full in-memory API with JSON error responses.</p>
+  <p>Use a dedicated router for lesson CRUD and an app module for cross-cutting middleware. The server file starts the process. Follow the smoke-check sequence after installation. This learning project has no authentication and no persistent database.</p>
+  <div class="code-block"><div class="code-label"><span>package.json</span>
+    <div><a href="examples/package.json">View source file</a><span class="code-language">json</span><button class="copy-button js-only" type="button" aria-label="Copy package.json">Copy</button></div></div>
+    <pre tabindex="0" aria-label="package.json code"><code class="language-json">{
+  &quot;name&quot;: &quot;study-express-api&quot;,
+  &quot;private&quot;: true,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: { &quot;start&quot;: &quot;node src/server.js&quot; },
+  &quot;dependencies&quot;: { &quot;express&quot;: &quot;^5.1.0&quot; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/lessons.js</span>
+    <div><a href="examples/src/lessons.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy src/lessons.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/lessons.js code"><code class="language-javascript">import { Router } from &quot;express&quot;;
+const router = Router();
+let lessons = [];
+let nextId = 1;
+router.param(&quot;id&quot;, (req, res, next, value) =&gt; {
+  const id = Number(value);
+  if (!Number.isSafeInteger(id) || id &lt; 1) {
+    return res.status(400).json({ error: &quot;Invalid id&quot; });
+  }
+  req.lesson = lessons.find((item) =&gt; item.id === id);
+  if (!req.lesson) return res.status(404).json({ error: &quot;Lesson not found&quot; });
+  next();
+});
+router.get(&quot;/&quot;, (req, res) =&gt; res.json(lessons));
+router.get(&quot;/:id&quot;, (req, res) =&gt; res.json(req.lesson));
+router.post(&quot;/&quot;, (req, res) =&gt; {
+  const title = req.body?.title;
+  if (typeof title !== &quot;string&quot; || !title.trim() || title.trim().length &gt; 100) {
+    return res.status(400).json({ error: &quot;title must contain 1–100 characters&quot; });
+  }
+  const lesson = { id: nextId++, title: title.trim(), done: false };
+  lessons.push(lesson);
+  res.status(201).location(`/lessons/${lesson.id}`).json(lesson);
+});
+router.patch(&quot;/:id&quot;, (req, res) =&gt; {
+  if (typeof req.body?.done !== &quot;boolean&quot;) {
+    return res.status(400).json({ error: &quot;done must be boolean&quot; });
+  }
+  req.lesson.done = req.body.done;
+  res.json(req.lesson);
+});
+router.delete(&quot;/:id&quot;, (req, res) =&gt; {
+  lessons = lessons.filter((item) =&gt; item.id !== req.lesson.id);
+  res.status(204).end();
+});
+export default router;</code></pre></div><div class="code-block"><div class="code-label"><span>src/app.js</span>
+    <div><a href="examples/src/app.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy src/app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/app.js code"><code class="language-javascript">import express from &quot;express&quot;;
+import lessons from &quot;./lessons.js&quot;;
+export const app = express();
+app.use(express.json({ limit: &quot;10kb&quot; }));
+app.use(&quot;/lessons&quot;, lessons);
+app.use((req, res) =&gt; res.status(404).json({ error: &quot;Not found&quot; }));
+app.use((error, req, res, next) =&gt; {
+  if (res.headersSent) return next(error);
+  const status = error.status === 400 ? 400 : error.status === 413 ? 413 : 500;
+  console.error(error.message);
+  res.status(status).json({ error: status === 400 ? &quot;Invalid JSON&quot; : status === 413 ? &quot;Body too large&quot; : &quot;Internal server error&quot; });
+});</code></pre></div><div class="code-block"><div class="code-label"><span>src/server.js</span>
+    <div><a href="examples/src/server.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy src/server.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/server.js code"><code class="language-javascript">import { app } from &quot;./app.js&quot;;
+app.listen(3000, &quot;127.0.0.1&quot;, () =&gt; console.log(&quot;http://127.0.0.1:3000/lessons&quot;));</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>router.param validates and loads a lesson once for endpoints using :id.</li><li>Middleware order is parser, router, unmatched-route response, then error response.</li><li>Validation failures leave the in-memory data unchanged.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">cd expressJs/examples
+npm install
+npm start
+# In another terminal:
+curl -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;title&quot;:&quot;Routers&quot;}&#x27; http://127.0.0.1:3000/lessons
+curl http://127.0.0.1:3000/lessons
+curl -X PATCH -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;done&quot;:true}&#x27; http://127.0.0.1:3000/lessons/1
+curl -i -X DELETE http://127.0.0.1:3000/lessons/1</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>POST creates id 1, GET lists it, PATCH marks it complete, DELETE responds with 204.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Data disappears on restart. Adding a database requires asynchronous error handling and tests for failed writes, not just replacing the array.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Extract storage functions into a separate repository module before connecting a database.</p><details class="solution"><summary>Check your approach</summary><p>Move list/create/find/update/remove into a store.js module. Keep HTTP status codes and req/res handling in the router.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+</section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/src/lessons.js">src/lessons.js</a></li><li><a href="examples/src/app.js">src/app.js</a></li><li><a href="examples/src/server.js">src/server.js</a></li></ul></section>
+    <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://expressjs.com/en/guide/routing.html" rel="noreferrer">Express routing</a></li><li><a href="https://expressjs.com/en/guide/using-middleware.html" rel="noreferrer">Middleware</a></li><li><a href="https://expressjs.com/en/guide/error-handling.html" rel="noreferrer">Error handling</a></li><li><a href="https://expressjs.com/en/guide/migrating-5.html" rel="noreferrer">Express 5 migration</a></li></ul></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Add request-level tests and persistent storage.</li><li>Study authentication, authorization, and deployment before exposing an API publicly.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</div>
+</body></html>

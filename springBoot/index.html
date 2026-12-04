@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a Java REST service with controllers, constructor injection, validation, configuration, error handling, and tests.">
+  <meta name="color-scheme" content="light">
+  <title>Spring Boot tutorial · Learning Fieldnotes</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/tutorial.js" defer></script>
+</head>
+<body data-course="springBoot">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html" aria-label="Learning Fieldnotes home"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span><span>learning<span class="brand-detail"> / fieldnotes</span></span></a>
+  <nav aria-label="Main navigation"><a href="../index.html#courses">All tutorials</a><a href="../index.html#learning-path">Learning paths</a><span class="offline-label">Built for practice</span></nav>
+</div></header>
+<div class="course-layout">
+  <aside class="sidebar" aria-label="Course index">
+    <a class="back-link" href="../index.html#courses">All tutorials</a>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true">Sp</span><div><strong>Spring Boot</strong><span>Framework · 8 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <details class="toc" open><summary>Lesson index</summary>
+      <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
+      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Create and run an application</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Controllers and JSON responses</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Services and constructor injection</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Data models and application modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Request bodies and validation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Configuration and environment values</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Error mapping and isolated tests</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a layered study service</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+    </details>
+    <a class="sidebar-resource" href="#project-files">Project source files</a>
+    <a class="sidebar-resource" href="#references">Official documentation</a>
+  </aside>
+  <main id="main" class="course-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>Spring Boot</span></nav>
+    <header class="course-hero"><p class="eyebrow">Framework / step-by-step tutorial</p><h1>Spring Boot<span class="title-dot">.</span></h1><p class="lead">Create a Java REST service with controllers, constructor injection, validation, configuration, error handling, and tests.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete Java classes, records, packages, collections, and exceptions.</li><li>Understand JSON and HTTP methods/status codes.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use JDK 21+ and Maven 3.9+. The supplied project pins Spring Boot 4.0.3 and uses the webmvc and validation starters. For lessons 01–07 use a separate practice project, or inspect the corresponding final-project files. Java files belong under src/main/java/learning/demo/.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Create and run an application</strong><small>Understand the starter, entry point, and embedded server.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Controllers and JSON responses</strong><small>Map an HTTP path to a Java method.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Services and constructor injection</strong><small>Move reusable behavior outside the web layer.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Data models and application modules</strong><small>Separate the resource model from storage operations.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Request bodies and validation</strong><small>Validate a create request before it reaches storage.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Configuration and environment values</strong><small>Separate runtime settings from Java code.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Error mapping and isolated tests</strong><small>Translate an application failure into an HTTP response.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a layered study service</strong><small>Create, list, complete, and validate lessons.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-service/
+  pom.xml                          # Maven dependencies and plugins
+  src/main/java/learning/demo/
+    StudyApplication.java          # entry point and component scan root
+    Lesson.java                    # data model
+    LessonService.java             # operations and in-memory data
+    LessonController.java          # HTTP endpoints
+    ApiErrors.java                 # HTTP error mapping
+  src/main/resources/application.properties
+  src/test/java/learning/demo/LessonServiceTest.java</code></pre></div></section>
+    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Create and run an application</h2></div></div>
+  <p class="lesson-goal">Understand the starter, entry point, and embedded server.</p>
+  <p>Spring Boot configures a Spring application based on the dependencies and configuration you provide. A web starter supplies the web stack and an embedded server. Use Spring Initializr for a scratch Maven / Java project with group learning, artifact demo, Java 21, Spring Web, and Validation. The final example also includes a complete pom.xml.</p>
+  <div class="code-block"><div class="code-label"><span>StudyApplication.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy StudyApplication.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="StudyApplication.java code"><code class="language-java">package learning.demo;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class StudyApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(StudyApplication.class, args);
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>SpringApplication.run creates the application context and starts configured infrastructure.</li><li>@SpringBootApplication enables configuration and component scanning from this package downward.</li><li>A Maven starter brings a coordinated set of dependencies rather than one isolated JAR.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">From the Initializr project root, after replacing its generated application class:
+mvn spring-boot:run</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The application starts an embedded HTTP server, normally on port 8080. Until a controller is added, /hello is not a defined endpoint.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Keep the application class in the parent package learning.demo; sibling packages outside its scan tree are not automatically discovered.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Locate the web starter and Spring Boot Maven plugin in pom.xml.</p><details class="solution"><summary>Check your approach</summary><p>The starter is under dependencies; spring-boot-maven-plugin is under build/plugins. Stop the server with Ctrl+C.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Controllers and JSON responses</a></nav></div>
+</section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Controllers and JSON responses</h2></div></div>
+  <p class="lesson-goal">Map an HTTP path to a Java method.</p>
+  <p>@RestController marks a web component whose return values become response bodies. @GetMapping maps a GET path to a method. A Java record makes a compact response model with named fields. The web stack serializes it as JSON.</p>
+  <div class="code-block"><div class="code-label"><span>HelloController.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy HelloController.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="HelloController.java code"><code class="language-java">package learning.demo;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+    public record Greeting(String message) {}
+    @GetMapping(&quot;/hello&quot;)
+    public Greeting hello() {
+        return new Greeting(&quot;Ready to learn Spring Boot&quot;);
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The controller lives below the application scan root.</li><li>@GetMapping(&quot;/hello&quot;) connects the URL to hello().</li><li>The Greeting record exposes a message property for JSON serialization.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save alongside StudyApplication.java and run mvn spring-boot:run. In another terminal:
+curl http://localhost:8080/hello</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>{&quot;message&quot;:&quot;Ready to learn Spring Boot&quot;}</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Returning a preformatted JSON string bypasses the benefits of a typed response model. Return the object instead.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Accept an optional name query parameter and include it in the greeting.</p><details class="solution"><summary>Check your approach</summary><p>Add @RequestParam(defaultValue = &quot;Learner&quot;) String name to the method and return new Greeting(&quot;Hello, &quot; + name). Import RequestParam.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Services and constructor injection</a></nav></div>
+</section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Services and constructor injection</h2></div></div>
+  <p class="lesson-goal">Move reusable behavior outside the web layer.</p>
+  <p>A service owns application behavior. Spring creates objects marked as components and can supply their dependencies through a constructor. With one constructor, an explicit @Autowired is unnecessary. Constructor injection makes required dependencies visible and allows ordinary Java construction in tests.</p>
+  <div class="code-block"><div class="code-label"><span>GreetingService.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy GreetingService.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="GreetingService.java code"><code class="language-java">package learning.demo;
+import org.springframework.stereotype.Service;
+@Service
+public class GreetingService {
+    public String greet(String name) {
+        return &quot;Hello, &quot; + name;
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>HelloController.java — replace lesson 02 controller</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy HelloController.java — replace lesson 02 controller">Copy</button></div></div>
+    <pre tabindex="0" aria-label="HelloController.java — replace lesson 02 controller code"><code class="language-java">package learning.demo;
+import java.util.Map;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+@RestController
+public class HelloController {
+    private final GreetingService service;
+    public HelloController(GreetingService service) {
+        this.service = service;
+    }
+    @GetMapping(&quot;/hello&quot;)
+    public Map&lt;String, String&gt; hello() {
+        return Map.of(&quot;message&quot;, service.greet(&quot;Learner&quot;));
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>@Service lets component scanning discover GreetingService.</li><li>The final field is assigned once through the controller constructor.</li><li>The controller handles HTTP; the service can be called without any HTTP objects.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save both classes, restart mvn spring-boot:run, and request /hello.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>{&quot;message&quot;:&quot;Hello, Learner&quot;}</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Using new GreetingService() throughout controllers bypasses Spring-managed dependency composition.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Instantiate GreetingService directly in a Java test and call greet.</p><details class="solution"><summary>Check your approach</summary><p>A plain test can call new GreetingService().greet(&quot;Ada&quot;) and expect Hello, Ada.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Data models and application modules</a></nav></div>
+</section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Data models and application modules</h2></div></div>
+  <p class="lesson-goal">Separate the resource model from storage operations.</p>
+  <p>A record can model a read-only resource value. A service can create replacement records when state changes. This practice service starts with fixed data; the project later adds thread-safe mutable storage. Packages group related classes, while Maven dependencies declare external modules used by the application.</p>
+  <div class="code-block"><div class="code-label"><span>Lesson.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Lesson.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Lesson.java code"><code class="language-java">package learning.demo;
+public record Lesson(long id, String title, boolean done) {}</code></pre></div><div class="code-block"><div class="code-label"><span>LessonService.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy LessonService.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="LessonService.java code"><code class="language-java">package learning.demo;
+import java.util.List;
+import org.springframework.stereotype.Service;
+@Service
+public class LessonService {
+    public List&lt;Lesson&gt; list() {
+        return List.of(new Lesson(1, &quot;Dependency injection&quot;, false));
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>LessonController.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy LessonController.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="LessonController.java code"><code class="language-java">package learning.demo;
+import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+@RestController
+public class LessonController {
+    private final LessonService service;
+    public LessonController(LessonService service) { this.service = service; }
+    @GetMapping(&quot;/lessons&quot;)
+    public List&lt;Lesson&gt; list() { return service.list(); }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Lesson contains data, independent of web annotations.</li><li>The service owns how a lesson list is obtained.</li><li>The controller depends on the service contract rather than building the response data inline.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Add the three classes to the practice app, start it, and request /lessons.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>[{&quot;id&quot;:1,&quot;title&quot;:&quot;Dependency injection&quot;,&quot;done&quot;:false}]</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A record is shallowly immutable. A record field containing a mutable list would still need defensive handling.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add another fixed lesson to the service response.</p><details class="solution"><summary>Check your approach</summary><p>Return List.of(new Lesson(1, &quot;Dependency injection&quot;, false), new Lesson(2, &quot;Validation&quot;, false)).</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Request bodies and validation</a></nav></div>
+</section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Request bodies and validation</h2></div></div>
+  <p class="lesson-goal">Validate a create request before it reaches storage.</p>
+  <p>@RequestBody reads JSON into a request model. @Valid asks the validation layer to enforce its constraints. Use a dedicated request record so clients cannot set server-owned fields such as id. This focused endpoint echoes a validated creation response; persistent creation is in the project.</p>
+  <div class="code-block"><div class="code-label"><span>CreateController.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy CreateController.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="CreateController.java code"><code class="language-java">package learning.demo;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class CreateController {
+    public record CreateLesson(@NotBlank @Size(max = 100) String title) {}
+    @PostMapping(&quot;/practice-lessons&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public Lesson create(@Valid @RequestBody CreateLesson request) {
+        return new Lesson(1, request.title().trim(), false);
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The Validation starter provides implementations of the Jakarta validation constraints.</li><li>@NotBlank rejects null, empty, and whitespace-only titles.</li><li>The controller returns 201 after successful validation. This lesson’s fixed ID is only a demonstration.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the practice app. In another terminal:
+curl -i -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;title&quot;:&quot;Validation&quot;}&#x27; http://localhost:8080/practice-lessons</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>A valid request returns HTTP 201 with the lesson. A blank title returns HTTP 400.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Using javax.validation imports in this project is incorrect; use jakarta.validation with the supplied Spring Boot setup.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Send a title over 100 characters and verify it is rejected.</p><details class="solution"><summary>Check your approach</summary><p>@Size(max = 100) rejects the longer title before the controller body executes.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Configuration and environment values</a></nav></div>
+</section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Configuration and environment values</h2></div></div>
+  <p class="lesson-goal">Separate runtime settings from Java code.</p>
+  <p>Spring Boot reads application.properties and other configuration sources. Environment variables can supply deployment-specific values. Keep credentials outside source files. A property placeholder can provide a harmless default for a display value.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/resources/application.properties</span>
+    <div><span class="code-language">properties</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/resources/application.properties">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/resources/application.properties code"><code class="language-properties">server.port=8080
+spring.application.name=study-service
+study.message=${STUDY_MESSAGE:Keep learning}</code></pre></div><div class="code-block"><div class="code-label"><span>ConfigController.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy ConfigController.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="ConfigController.java code"><code class="language-java">package learning.demo;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+@RestController
+public class ConfigController {
+    private final String message;
+    public ConfigController(@Value(&quot;${study.message}&quot;) String message) {
+        this.message = message;
+    }
+    @GetMapping(&quot;/message&quot;)
+    public Map&lt;String, String&gt; message() { return Map.of(&quot;message&quot;, message); }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>server.port configures the embedded HTTP port.</li><li>The STUDY_MESSAGE placeholder has a default after the colon.</li><li>Constructor injection works for configured values as well as service objects.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save the properties file and controller, then run mvn spring-boot:run and request /message.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>{&quot;message&quot;:&quot;Keep learning&quot;} unless STUDY_MESSAGE is set in the process environment.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Changing an environment variable in another terminal does not change the environment of a running JVM. Restart the application.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Start the app with STUDY_MESSAGE set to One lesson today.</p><details class="solution"><summary>Check your approach</summary><p>On macOS/Linux run STUDY_MESSAGE=&quot;One lesson today&quot; mvn spring-boot:run, then request /message.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Error mapping and isolated tests</a></nav></div>
+</section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Error mapping and isolated tests</h2></div></div>
+  <p class="lesson-goal">Translate an application failure into an HTTP response.</p>
+  <p>An application exception describes a domain failure. A controller advice maps it to an HTTP status and JSON body. Service tests can instantiate the service directly and assert behavior without starting Spring or a web server. The final project includes both error mapping and JUnit Jupiter tests.</p>
+  <div class="code-block"><div class="code-label"><span>LessonNotFound.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy LessonNotFound.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="LessonNotFound.java code"><code class="language-java">package learning.demo;
+public class LessonNotFound extends RuntimeException {
+    public LessonNotFound(long id) { super(&quot;Lesson &quot; + id + &quot; not found&quot;); }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>ApiErrors.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy ApiErrors.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="ApiErrors.java code"><code class="language-java">package learning.demo;
+import java.util.Map;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+@RestControllerAdvice
+public class ApiErrors {
+    @ExceptionHandler(LessonNotFound.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; missing(LessonNotFound error) {
+        return ResponseEntity.status(404).body(Map.of(&quot;error&quot;, error.getMessage()));
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/test/java/learning/demo/LessonNotFoundTest.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/test/java/learning/demo/LessonNotFoundTest.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/test/java/learning/demo/LessonNotFoundTest.java code"><code class="language-java">package learning.demo;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+class LessonNotFoundTest {
+    @Test
+    void includesTheMissingIdentifier() {
+        assertEquals(&quot;Lesson 7 not found&quot;, new LessonNotFound(7).getMessage());
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>@RestControllerAdvice discovers exception mappings for web controllers.</li><li>ResponseEntity sets the HTTP status and response body together.</li><li>A Jupiter @Test method runs through the Maven test phase when the test starter is present.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Add the classes and ensure pom.xml has spring-boot-starter-test with test scope. Run:
+mvn test</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The test passes. To exercise the HTTP mapping, throw new LessonNotFound(7) from a temporary controller endpoint.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A controller advice is not a reason to catch all exceptions as 404. Map only the failures that actually mean a missing resource.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a second assertion for another missing identifier, then inspect the final project’s service tests.</p><details class="solution"><summary>Check your approach</summary><p>new LessonNotFound(12).getMessage() should be Lesson 12 not found. Leave unrelated exceptions out of this handler.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a layered study service</a></nav></div>
+</section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a layered study service</h2></div></div>
+  <p class="lesson-goal">Create, list, complete, and validate lessons.</p>
+  <p>The final project includes a Maven build, thread-safe in-memory service, REST controller, error advice, and focused service tests. The service validates its own input as well as relying on HTTP validation. Data resets when the process restarts. Use the supplied project rather than merging the scratch controllers.</p>
+  <div class="code-block"><div class="code-label"><span>pom.xml</span>
+    <div><a href="examples/pom.xml">View source file</a><span class="code-language">xml</span><button class="copy-button js-only" type="button" aria-label="Copy pom.xml">Copy</button></div></div>
+    <pre tabindex="0" aria-label="pom.xml code"><code class="language-xml">&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;parent&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;4.0.3&lt;/version&gt;
+    &lt;relativePath/&gt;
+  &lt;/parent&gt;
+  &lt;groupId&gt;learning&lt;/groupId&gt;&lt;artifactId&gt;study-service&lt;/artifactId&gt;&lt;version&gt;1.0.0&lt;/version&gt;
+  &lt;properties&gt;&lt;java.version&gt;21&lt;/java.version&gt;&lt;/properties&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-webmvc&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;&lt;scope&gt;test&lt;/scope&gt;&lt;/dependency&gt;
+  &lt;/dependencies&gt;
+  &lt;build&gt;&lt;plugins&gt;&lt;plugin&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;&lt;/plugin&gt;&lt;/plugins&gt;&lt;/build&gt;
+&lt;/project&gt;</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/demo/StudyApplication.java</span>
+    <div><a href="examples/src/main/java/learning/demo/StudyApplication.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/demo/StudyApplication.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/demo/StudyApplication.java code"><code class="language-java">package learning.demo;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+@SpringBootApplication
+public class StudyApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(StudyApplication.class, args);
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/demo/Lesson.java</span>
+    <div><a href="examples/src/main/java/learning/demo/Lesson.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/demo/Lesson.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/demo/Lesson.java code"><code class="language-java">package learning.demo;
+public record Lesson(long id, String title, boolean done) {}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/demo/LessonNotFound.java</span>
+    <div><a href="examples/src/main/java/learning/demo/LessonNotFound.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/demo/LessonNotFound.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/demo/LessonNotFound.java code"><code class="language-java">package learning.demo;
+public class LessonNotFound extends RuntimeException {
+    public LessonNotFound(long id) { super(&quot;Lesson &quot; + id + &quot; not found&quot;); }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/demo/LessonService.java</span>
+    <div><a href="examples/src/main/java/learning/demo/LessonService.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/demo/LessonService.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/demo/LessonService.java code"><code class="language-java">package learning.demo;
+import java.util.Comparator;
+import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import org.springframework.stereotype.Service;
+@Service
+public class LessonService {
+    private final ConcurrentHashMap&lt;Long, Lesson&gt; lessons = new ConcurrentHashMap&lt;&gt;();
+    private final AtomicLong sequence = new AtomicLong();
+    public List&lt;Lesson&gt; list() {
+        return lessons.values().stream().sorted(Comparator.comparingLong(Lesson::id)).toList();
+    }
+    public Lesson create(String title) {
+        if (title == null || title.isBlank() || title.length() &gt; 100) {
+            throw new IllegalArgumentException(&quot;Title must contain 1–100 characters&quot;);
+        }
+        long id = sequence.incrementAndGet();
+        Lesson lesson = new Lesson(id, title.trim(), false);
+        lessons.put(id, lesson);
+        return lesson;
+    }
+    public Lesson complete(long id) {
+        return lessons.compute(id, (key, existing) -&gt; {
+            if (existing == null) throw new LessonNotFound(id);
+            return new Lesson(existing.id(), existing.title(), true);
+        });
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/demo/LessonController.java</span>
+    <div><a href="examples/src/main/java/learning/demo/LessonController.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/demo/LessonController.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/demo/LessonController.java code"><code class="language-java">package learning.demo;
+import java.util.List;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+@RestController
+@RequestMapping(&quot;/lessons&quot;)
+public class LessonController {
+    public record CreateLesson(@NotBlank @Size(max = 100) String title) {}
+    private final LessonService service;
+    public LessonController(LessonService service) { this.service = service; }
+    @GetMapping
+    public List&lt;Lesson&gt; list() { return service.list(); }
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Lesson create(@Valid @RequestBody CreateLesson request) {
+        return service.create(request.title());
+    }
+    @PatchMapping(&quot;/{id}/complete&quot;)
+    public Lesson complete(@PathVariable(&quot;id&quot;) long id) { return service.complete(id); }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/demo/ApiErrors.java</span>
+    <div><a href="examples/src/main/java/learning/demo/ApiErrors.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/demo/ApiErrors.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/demo/ApiErrors.java code"><code class="language-java">package learning.demo;
+import java.util.Map;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+@RestControllerAdvice
+public class ApiErrors {
+    @ExceptionHandler(LessonNotFound.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; missing(LessonNotFound error) {
+        return ResponseEntity.status(404).body(Map.of(&quot;error&quot;, error.getMessage()));
+    }
+    @ExceptionHandler({MethodArgumentNotValidException.class, IllegalArgumentException.class})
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; invalid(Exception error) {
+        return ResponseEntity.badRequest().body(Map.of(&quot;error&quot;, &quot;Title must contain 1–100 characters&quot;));
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/resources/application.properties</span>
+    <div><a href="examples/src/main/resources/application.properties">View source file</a><span class="code-language">properties</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/resources/application.properties">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/resources/application.properties code"><code class="language-properties">spring.application.name=study-service
+server.port=8080</code></pre></div><div class="code-block"><div class="code-label"><span>src/test/java/learning/demo/LessonServiceTest.java</span>
+    <div><a href="examples/src/test/java/learning/demo/LessonServiceTest.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/test/java/learning/demo/LessonServiceTest.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/test/java/learning/demo/LessonServiceTest.java code"><code class="language-java">package learning.demo;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+class LessonServiceTest {
+    @Test
+    void createsAndCompletesALesson() {
+        LessonService service = new LessonService();
+        Lesson created = service.create(&quot; Modules &quot;);
+        assertEquals(&quot;Modules&quot;, created.title());
+        assertFalse(created.done());
+        assertTrue(service.complete(created.id()).done());
+        assertEquals(1, service.list().size());
+    }
+    @Test
+    void rejectsBlankTitlesWithoutAddingData() {
+        LessonService service = new LessonService();
+        assertThrows(IllegalArgumentException.class, () -&gt; service.create(&quot;  &quot;));
+        assertTrue(service.list().isEmpty());
+    }
+    @Test
+    void completingAMissingLessonFails() {
+        assertThrows(LessonNotFound.class, () -&gt; new LessonService().complete(99));
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The service owns storage and replaces immutable record values atomically when completing a lesson.</li><li>The controller maps HTTP inputs to service operations and exposes only the creation title.</li><li>The advice maps missing lessons to 404 and invalid titles to 400; service tests check successful and failing paths.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">cd springBoot/examples
+mvn test
+mvn spring-boot:run
+# In another terminal:
+curl -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;title&quot;:&quot;Modules&quot;}&#x27; http://localhost:8080/lessons
+curl -X PATCH http://localhost:8080/lessons/1/complete
+curl http://localhost:8080/lessons</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Tests pass when dependencies are installed. POST creates an unfinished lesson; PATCH marks it complete; GET returns the completed lesson. A blank title returns 400 and completing id 99 returns 404.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>ConcurrentHashMap supports concurrent access but does not persist data. A real database requires a repository boundary and transaction decisions.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a service method and endpoint to return a single lesson, with tests for an unknown ID.</p><details class="solution"><summary>Check your approach</summary><p>Implement get(long id), throw LessonNotFound when absent, expose GET /lessons/{id}, and assert both the success and missing cases in service tests.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+</section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/pom.xml">pom.xml</a></li><li><a href="examples/src/main/java/learning/demo/StudyApplication.java">src/main/java/learning/demo/StudyApplication.java</a></li><li><a href="examples/src/main/java/learning/demo/Lesson.java">src/main/java/learning/demo/Lesson.java</a></li><li><a href="examples/src/main/java/learning/demo/LessonNotFound.java">src/main/java/learning/demo/LessonNotFound.java</a></li><li><a href="examples/src/main/java/learning/demo/LessonService.java">src/main/java/learning/demo/LessonService.java</a></li><li><a href="examples/src/main/java/learning/demo/LessonController.java">src/main/java/learning/demo/LessonController.java</a></li><li><a href="examples/src/main/java/learning/demo/ApiErrors.java">src/main/java/learning/demo/ApiErrors.java</a></li><li><a href="examples/src/main/resources/application.properties">src/main/resources/application.properties</a></li><li><a href="examples/src/test/java/learning/demo/LessonServiceTest.java">src/test/java/learning/demo/LessonServiceTest.java</a></li></ul></section>
+    <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/" rel="noreferrer">Spring Boot tutorial</a></li><li><a href="https://docs.spring.io/spring-boot/reference/using/spring-beans-and-dependency-injection.html" rel="noreferrer">Dependency injection</a></li><li><a href="https://spring.io/guides/gs/rest-service" rel="noreferrer">REST guide</a></li><li><a href="https://spring.io/guides/gs/validating-form-input" rel="noreferrer">Validation guide</a></li><li><a href="https://docs.junit.org/current/user-guide/" rel="noreferrer">JUnit guide</a></li></ul></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Add a repository backed by a practice database and test persistence boundaries.</li><li>Learn request integration tests, authorization, and configuration profiles before deploying.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</div>
+</body></html>

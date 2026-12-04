@@ -1,0 +1,264 @@
+{
+  "folder": "reactJs",
+  "title": "React",
+  "category": "UI library",
+  "mark": "Re",
+  "color": "#087a98",
+  "description": "Build interfaces from components, pass data through props, manage state, and organize a small React application.",
+  "prerequisites": [
+    "Complete JavaScript arrays, functions, modules, and DOM concepts.",
+    "Know basic HTML and CSS."
+  ],
+  "environment": "Use Node.js 22.12+ and npm. Lessons 02–07 run inside the Vite React scaffold from lesson 01; replace src/App.jsx for each standalone example. The final project is supplied separately in examples/.",
+  "structure": "study-tracker/\n  index.html                 # browser entry document\n  src/main.jsx               # mounts React\n  src/App.jsx                # state and composition\n  src/components/Lesson.jsx  # reusable child component\n  src/styles.css             # presentation\n",
+  "modules": [
+    {
+      "title": "Set up React with Vite",
+      "goal": "Understand the root document, entry module, and component.",
+      "explanation": "React describes the interface as a tree of components. JSX is a JavaScript syntax extension transformed by tooling. Vite provides the development server and build process for these examples. A component is a function whose name starts with an uppercase letter and returns renderable content.",
+      "blocks": [
+        {
+          "label": "Terminal",
+          "code": "npm create vite@latest react-practice -- --template react\ncd react-practice\nnpm install\nnpm run dev\n",
+          "language": "shell",
+          "file": null
+        },
+        {
+          "label": "src/App.jsx",
+          "code": "export default function App() {\n  return <h1>Ready to learn React</h1>;\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Choose the JavaScript React template; the generated src/main.jsx mounts App into the root DOM element.",
+        "Replace src/App.jsx with the example while retaining the scaffold entry file.",
+        "npm run dev starts the development server; use the Local URL printed in the terminal."
+      ],
+      "run": "Run the setup commands in a scratch directory, update src/App.jsx, and open the printed Local URL.",
+      "output": "The page displays Ready to learn React.",
+      "exercise": "Add a paragraph below the heading inside a fragment.",
+      "pitfall": "Do not open src/App.jsx directly in a browser. Vite transforms JSX and resolves package imports.",
+      "solution": "Return <><h1>Ready to learn React</h1><p>One component at a time.</p></>."
+    },
+    {
+      "title": "Components, JSX, and props",
+      "goal": "Reuse a component with different input data.",
+      "explanation": "Props are read-only inputs from a parent. Use curly braces inside JSX to evaluate a JavaScript expression. A component can return a tree wrapped in one parent or a fragment. JSX uses className for CSS classes and requires closed tags.",
+      "blocks": [
+        {
+          "label": "src/App.jsx",
+          "code": "function CourseCard({ title, lessons }) {\n  return (\n    <article>\n      <h2>{title}</h2>\n      <p>{lessons} lessons</p>\n    </article>\n  );\n}\nexport default function App() {\n  return (\n    <main>\n      <h1>Learning library</h1>\n      <CourseCard title=\"React\" lessons={8} />\n      <CourseCard title=\"JavaScript\" lessons={8} />\n    </main>\n  );\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Destructuring extracts title and lessons from the props object.",
+        "lessons={8} passes a number; lessons=\"8\" would pass a string.",
+        "Each CourseCard call creates an independently rendered instance with its own inputs."
+      ],
+      "run": "Replace src/App.jsx in the scaffold and keep npm run dev running.",
+      "output": "Two cards show React / 8 lessons and JavaScript / 8 lessons.",
+      "exercise": "Add a level prop and render it below the lesson count.",
+      "pitfall": "Do not assign to a prop inside a child. Ask the parent to pass a different value.",
+      "solution": "Destructure level, render <p>{level}</p>, and pass level=\"Beginner\" from App."
+    },
+    {
+      "title": "Events and state",
+      "goal": "Make user interaction trigger a render.",
+      "explanation": "A local variable does not persist as component state between renders. useState stores a value and provides a setter that schedules another render. When the next value depends on the previous one, pass an updater function. Call Hooks at the top level of a component or custom Hook.",
+      "blocks": [
+        {
+          "label": "src/App.jsx",
+          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [completed, setCompleted] = useState(0);\n  return (\n    <main>\n      <h1>{completed} completed</h1>\n      <button onClick={() => setCompleted((count) => count + 1)}>\n        Complete a lesson\n      </button>\n    </main>\n  );\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "useState(0) initializes the state once for this mounted component.",
+        "The event prop receives a function that runs when the button is activated.",
+        "The updater receives the pending count, making repeated updates predictable."
+      ],
+      "run": "Replace src/App.jsx and click the button twice.",
+      "output": "The heading changes from 0 completed to 2 completed.",
+      "exercise": "Add a reset button and prevent incrementing beyond 8.",
+      "pitfall": "onClick={setCompleted(1)} calls the setter while rendering. Pass a function instead.",
+      "solution": "Use onClick={() => setCompleted(0)} for reset and Math.min(count + 1, 8) in the updater."
+    },
+    {
+      "title": "Lists, keys, and conditional rendering",
+      "goal": "Render an array and handle its empty state.",
+      "explanation": "Use map to turn data into elements. A key tells React which sibling represents the same item across renders. Choose a stable identifier from your data. Conditional rendering can return a fallback message when the list is empty.",
+      "blocks": [
+        {
+          "label": "src/App.jsx",
+          "code": "const lessons = [\n  { id: \"jsx\", title: \"JSX\", done: true },\n  { id: \"state\", title: \"State\", done: false }\n];\nexport default function App() {\n  if (lessons.length === 0) return <p>No lessons yet.</p>;\n  return (\n    <ul>\n      {lessons.map((lesson) => (\n        <li key={lesson.id}>\n          {lesson.title} — {lesson.done ? \"Complete\" : \"In progress\"}\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "map returns an array of list item elements.",
+        "The data ID is stable even when items are reordered.",
+        "The conditional expression chooses a label based on each done value."
+      ],
+      "run": "Replace src/App.jsx, then temporarily change lessons to an empty array.",
+      "output": "The original array displays two items; an empty array displays No lessons yet.",
+      "exercise": "Render only incomplete lessons without changing the original array.",
+      "pitfall": "Array index keys can attach state to the wrong item when the list changes order. Generate IDs when creating data, not during rendering.",
+      "solution": "Use lessons.filter((lesson) => !lesson.done).map(...) for the list."
+    },
+    {
+      "title": "Controlled forms and immutable updates",
+      "goal": "Add data through a form while keeping state consistent.",
+      "explanation": "A controlled input receives its value from state and writes changes through onChange. Prevent the form’s default navigation. Create a new array for state updates rather than mutating the current one. Reset the draft only after validating it.",
+      "blocks": [
+        {
+          "label": "src/App.jsx",
+          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [title, setTitle] = useState(\"\");\n  const [lessons, setLessons] = useState([]);\n  function add(event) {\n    event.preventDefault();\n    const text = title.trim();\n    if (!text) return;\n    const lesson = { id: crypto.randomUUID(), title: text };\n    setLessons((current) => [...current, lesson]);\n    setTitle(\"\");\n  }\n  return (\n    <main>\n      <form onSubmit={add}>\n        <label htmlFor=\"title\">Title</label>\n        <input id=\"title\" value={title} onChange={(e) => setTitle(e.target.value)} required />\n        <button>Add</button>\n      </form>\n      <ul>{lessons.map((lesson) => <li key={lesson.id}>{lesson.title}</li>)}</ul>\n    </main>\n  );\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The input value always reflects title state.",
+        "The new ID is generated once when submitting, then retained with the data.",
+        "The spread operator creates a new array, allowing React to see a new state value."
+      ],
+      "run": "Replace src/App.jsx. Type Modules, then submit the form.",
+      "output": "Modules appears in the list and the input clears.",
+      "exercise": "Add a maximum title length of 100 characters.",
+      "pitfall": "lessons.push(...) mutates the old array. Do not pass the same mutated reference back to the setter.",
+      "solution": "Add maxLength={100} to the input and validate text.length <= 100 in add."
+    },
+    {
+      "title": "Lift state and extract modules",
+      "goal": "Keep one source of truth in the closest shared parent.",
+      "explanation": "When siblings need the same data, their parent should own it and pass values and event callbacks downward. A child can ask for a change without knowing how the parent stores the data. Exporting a component from its own file makes the dependency explicit.",
+      "blocks": [
+        {
+          "label": "src/Lesson.jsx",
+          "code": "export default function Lesson({ lesson, onToggle }) {\n  return (\n    <label>\n      <input type=\"checkbox\" checked={lesson.done} onChange={() => onToggle(lesson.id)} />\n      {lesson.title}\n    </label>\n  );\n}\n",
+          "language": "jsx",
+          "file": null
+        },
+        {
+          "label": "src/App.jsx",
+          "code": "import { useState } from \"react\";\nimport Lesson from \"./Lesson.jsx\";\nexport default function App() {\n  const [lessons, setLessons] = useState([{ id: 1, title: \"Modules\", done: false }]);\n  function toggle(id) {\n    setLessons((current) => current.map((lesson) =>\n      lesson.id === id ? { ...lesson, done: !lesson.done } : lesson\n    ));\n  }\n  return (\n    <main>\n      <p>{lessons.filter((lesson) => lesson.done).length} completed</p>\n      {lessons.map((lesson) => <Lesson key={lesson.id} lesson={lesson} onToggle={toggle} />)}\n    </main>\n  );\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "App owns the array because both the summary and lesson controls use it.",
+        "Lesson receives one object and an onToggle callback.",
+        "map replaces the changed object and leaves other objects intact."
+      ],
+      "run": "Save both files inside the scaffold src folder and open the app.",
+      "output": "Checking Modules changes the summary from 0 completed to 1 completed.",
+      "exercise": "Add a second lesson and verify the controls work independently.",
+      "pitfall": "Copying props into separate child state can create two sources of truth that drift apart.",
+      "solution": "Add { id: 2, title: \"Forms\", done: false } to initial state. Toggle either checkbox; only its corresponding object changes."
+    },
+    {
+      "title": "Effects, cleanup, and refs",
+      "goal": "Synchronize with a timer and access a DOM element.",
+      "explanation": "An Effect synchronizes with something outside rendering, such as a timer or subscription. Return a cleanup function to undo setup. A ref stores a mutable value without causing a render and can hold a DOM node. Derived values such as completed counts usually belong directly in rendering, not in an Effect.",
+      "blocks": [
+        {
+          "label": "src/App.jsx",
+          "code": "import { useEffect, useRef, useState } from \"react\";\nexport default function App() {\n  const [seconds, setSeconds] = useState(0);\n  const inputRef = useRef(null);\n  useEffect(() => {\n    const timer = setInterval(() => setSeconds((value) => value + 1), 1000);\n    return () => clearInterval(timer);\n  }, []);\n  return (\n    <main>\n      <p>Study time: {seconds}s</p>\n      <label htmlFor=\"note\">Study note</label>\n      <input id=\"note\" ref={inputRef} />\n      <button onClick={() => inputRef.current?.focus()}>Focus note</button>\n    </main>\n  );\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The empty dependency list means the setup has no reactive dependencies in this example.",
+        "The functional updater avoids capturing a stale seconds value.",
+        "Cleanup clears the interval; development Strict Mode can run setup and cleanup again to check correctness."
+      ],
+      "run": "Replace src/App.jsx, wait a few seconds, and activate Focus note.",
+      "output": "The timer increases once per second and the button moves focus to the input.",
+      "exercise": "Show or hide this timer from a parent and verify it resets when remounted.",
+      "pitfall": "Omitting cleanup can leave duplicate timers and work running after a component unmounts.",
+      "solution": "Move this component to Timer.jsx. In App, conditionally render <Timer /> using a boolean useState and a toggle button."
+    },
+    {
+      "title": "Project: a component-based study tracker",
+      "goal": "Combine form state, list state, and reusable controls.",
+      "explanation": "The parent owns the collection and draft input. A child renders one lesson and reports toggle events. A derived summary avoids duplicated state. This complete Vite project is in examples/ and keeps its data in memory.",
+      "blocks": [
+        {
+          "label": "package.json",
+          "code": "{\n  \"name\": \"study-react-tracker\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": { \"dev\": \"vite\", \"build\": \"vite build\", \"preview\": \"vite preview\" },\n  \"dependencies\": { \"react\": \"^19.0.0\", \"react-dom\": \"^19.0.0\" },\n  \"devDependencies\": { \"vite\": \"^7.0.0\" }\n}\n",
+          "language": "json",
+          "file": "package.json"
+        },
+        {
+          "label": "index.html",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>React study tracker</title></head>\n<body><div id=\"root\"></div><script type=\"module\" src=\"/src/main.jsx\"></script></body>\n</html>\n",
+          "language": "html",
+          "file": "index.html"
+        },
+        {
+          "label": "src/main.jsx",
+          "code": "import React, { StrictMode } from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App.jsx\";\nimport \"./styles.css\";\ncreateRoot(document.getElementById(\"root\")).render(<StrictMode><App /></StrictMode>);\n",
+          "language": "jsx",
+          "file": "src/main.jsx"
+        },
+        {
+          "label": "src/components/Lesson.jsx",
+          "code": "import React from \"react\";\nexport default function Lesson({ lesson, onToggle }) {\n  return (\n    <li><label>\n      <input type=\"checkbox\" checked={lesson.done} onChange={() => onToggle(lesson.id)} />\n      {lesson.title}\n    </label></li>\n  );\n}\n",
+          "language": "jsx",
+          "file": "src/components/Lesson.jsx"
+        },
+        {
+          "label": "src/App.jsx",
+          "code": "import React, { useState } from \"react\";\nimport Lesson from \"./components/Lesson.jsx\";\nexport default function App() {\n  const [lessons, setLessons] = useState([]);\n  const [title, setTitle] = useState(\"\");\n  function add(event) {\n    event.preventDefault();\n    const text = title.trim();\n    if (!text || text.length > 100) return;\n    const lesson = { id: crypto.randomUUID(), title: text, done: false };\n    setLessons((current) => [...current, lesson]);\n    setTitle(\"\");\n  }\n  function toggle(id) {\n    setLessons((current) => current.map((lesson) =>\n      lesson.id === id ? { ...lesson, done: !lesson.done } : lesson\n    ));\n  }\n  const completed = lessons.filter((lesson) => lesson.done).length;\n  return (\n    <main>\n      <h1>Study tracker</h1>\n      <form onSubmit={add}>\n        <label htmlFor=\"title\">Lesson title</label>\n        <input id=\"title\" value={title} onChange={(event) => setTitle(event.target.value)} required maxLength={100} />\n        <button>Add lesson</button>\n      </form>\n      <p aria-live=\"polite\">{completed}/{lessons.length} completed</p>\n      {lessons.length === 0 ? <p>Add your first lesson.</p> : (\n        <ul>{lessons.map((lesson) => <Lesson key={lesson.id} lesson={lesson} onToggle={toggle} />)}</ul>\n      )}\n    </main>\n  );\n}\n",
+          "language": "jsx",
+          "file": "src/App.jsx"
+        },
+        {
+          "label": "src/styles.css",
+          "code": "body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #172333; background: #f1f5f9; }\nmain { max-width: 40rem; margin: 3rem auto; padding: 2rem; background: white; border-radius: 1rem; }\nform { display: flex; flex-wrap: wrap; gap: .6rem; }\nlabel { display: block; }\ninput, button { font: inherit; padding: .5rem; }\nli { margin-block: .5rem; }\ninput[type=\"checkbox\"] { margin-right: .7rem; }\n@media (max-width: 45rem) { main { margin: 1rem; padding: 1rem; } }\n",
+          "language": "css",
+          "file": "src/styles.css"
+        }
+      ],
+      "walkthrough": [
+        "main.jsx mounts the application once, while App composes state and child elements.",
+        "Each list entry retains a generated ID across renders.",
+        "Completed count is recalculated from lessons, keeping a single source of truth."
+      ],
+      "run": "cd reactJs/examples\nnpm install\nnpm run dev\n# To check the production build after stopping the server:\nnpm run build",
+      "output": "Add Props and State, then check Props. The summary shows 1/2 completed.",
+      "exercise": "Add a filter for all, active, and completed lessons without changing the source array.",
+      "pitfall": "A reload resets the sample state. Persisting data requires a separate storage decision and error handling.",
+      "solution": "Store a filter value in state, derive visibleLessons with filter(...), and map that derived list. Compute the summary from the full array."
+    }
+  ],
+  "sources": [
+    [
+      "React learning",
+      "https://react.dev/learn"
+    ],
+    [
+      "State updates",
+      "https://react.dev/reference/react/useState"
+    ],
+    [
+      "Effects",
+      "https://react.dev/reference/react/useEffect"
+    ],
+    [
+      "Vite setup",
+      "https://vite.dev/guide/"
+    ]
+  ],
+  "next_steps": [
+    "Learn context and reducers when component data flow becomes more complex.",
+    "Continue to Next.js for routing and server-rendered React."
+  ]
+}

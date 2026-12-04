@@ -1,0 +1,3 @@
+/* Shared layout, with the Node.js accent. */
+@import url("../assets/tutorial.css");
+:root { --accent: #307444; }

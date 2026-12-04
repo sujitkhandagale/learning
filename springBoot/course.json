@@ -1,0 +1,310 @@
+{
+  "folder": "springBoot",
+  "title": "Spring Boot",
+  "category": "Framework",
+  "mark": "Sp",
+  "color": "#397a35",
+  "description": "Create a Java REST service with controllers, constructor injection, validation, configuration, error handling, and tests.",
+  "prerequisites": [
+    "Complete Java classes, records, packages, collections, and exceptions.",
+    "Understand JSON and HTTP methods/status codes."
+  ],
+  "environment": "Use JDK 21+ and Maven 3.9+. The supplied project pins Spring Boot 4.0.3 and uses the webmvc and validation starters. For lessons 01–07 use a separate practice project, or inspect the corresponding final-project files. Java files belong under src/main/java/learning/demo/.",
+  "structure": "study-service/\n  pom.xml                          # Maven dependencies and plugins\n  src/main/java/learning/demo/\n    StudyApplication.java          # entry point and component scan root\n    Lesson.java                    # data model\n    LessonService.java             # operations and in-memory data\n    LessonController.java          # HTTP endpoints\n    ApiErrors.java                 # HTTP error mapping\n  src/main/resources/application.properties\n  src/test/java/learning/demo/LessonServiceTest.java\n",
+  "modules": [
+    {
+      "title": "Create and run an application",
+      "goal": "Understand the starter, entry point, and embedded server.",
+      "explanation": "Spring Boot configures a Spring application based on the dependencies and configuration you provide. A web starter supplies the web stack and an embedded server. Use Spring Initializr for a scratch Maven / Java project with group learning, artifact demo, Java 21, Spring Web, and Validation. The final example also includes a complete pom.xml.",
+      "blocks": [
+        {
+          "label": "StudyApplication.java",
+          "code": "package learning.demo;\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class StudyApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(StudyApplication.class, args);\n    }\n}\n",
+          "language": "java",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "SpringApplication.run creates the application context and starts configured infrastructure.",
+        "@SpringBootApplication enables configuration and component scanning from this package downward.",
+        "A Maven starter brings a coordinated set of dependencies rather than one isolated JAR."
+      ],
+      "run": "From the Initializr project root, after replacing its generated application class:\nmvn spring-boot:run",
+      "output": "The application starts an embedded HTTP server, normally on port 8080. Until a controller is added, /hello is not a defined endpoint.",
+      "exercise": "Locate the web starter and Spring Boot Maven plugin in pom.xml.",
+      "pitfall": "Keep the application class in the parent package learning.demo; sibling packages outside its scan tree are not automatically discovered.",
+      "solution": "The starter is under dependencies; spring-boot-maven-plugin is under build/plugins. Stop the server with Ctrl+C."
+    },
+    {
+      "title": "Controllers and JSON responses",
+      "goal": "Map an HTTP path to a Java method.",
+      "explanation": "@RestController marks a web component whose return values become response bodies. @GetMapping maps a GET path to a method. A Java record makes a compact response model with named fields. The web stack serializes it as JSON.",
+      "blocks": [
+        {
+          "label": "HelloController.java",
+          "code": "package learning.demo;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class HelloController {\n    public record Greeting(String message) {}\n    @GetMapping(\"/hello\")\n    public Greeting hello() {\n        return new Greeting(\"Ready to learn Spring Boot\");\n    }\n}\n",
+          "language": "java",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The controller lives below the application scan root.",
+        "@GetMapping(\"/hello\") connects the URL to hello().",
+        "The Greeting record exposes a message property for JSON serialization."
+      ],
+      "run": "Save alongside StudyApplication.java and run mvn spring-boot:run. In another terminal:\ncurl http://localhost:8080/hello",
+      "output": "{\"message\":\"Ready to learn Spring Boot\"}",
+      "exercise": "Accept an optional name query parameter and include it in the greeting.",
+      "pitfall": "Returning a preformatted JSON string bypasses the benefits of a typed response model. Return the object instead.",
+      "solution": "Add @RequestParam(defaultValue = \"Learner\") String name to the method and return new Greeting(\"Hello, \" + name). Import RequestParam."
+    },
+    {
+      "title": "Services and constructor injection",
+      "goal": "Move reusable behavior outside the web layer.",
+      "explanation": "A service owns application behavior. Spring creates objects marked as components and can supply their dependencies through a constructor. With one constructor, an explicit @Autowired is unnecessary. Constructor injection makes required dependencies visible and allows ordinary Java construction in tests.",
+      "blocks": [
+        {
+          "label": "GreetingService.java",
+          "code": "package learning.demo;\nimport org.springframework.stereotype.Service;\n@Service\npublic class GreetingService {\n    public String greet(String name) {\n        return \"Hello, \" + name;\n    }\n}\n",
+          "language": "java",
+          "file": null
+        },
+        {
+          "label": "HelloController.java — replace lesson 02 controller",
+          "code": "package learning.demo;\nimport java.util.Map;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n@RestController\npublic class HelloController {\n    private final GreetingService service;\n    public HelloController(GreetingService service) {\n        this.service = service;\n    }\n    @GetMapping(\"/hello\")\n    public Map<String, String> hello() {\n        return Map.of(\"message\", service.greet(\"Learner\"));\n    }\n}\n",
+          "language": "java",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "@Service lets component scanning discover GreetingService.",
+        "The final field is assigned once through the controller constructor.",
+        "The controller handles HTTP; the service can be called without any HTTP objects."
+      ],
+      "run": "Save both classes, restart mvn spring-boot:run, and request /hello.",
+      "output": "{\"message\":\"Hello, Learner\"}",
+      "exercise": "Instantiate GreetingService directly in a Java test and call greet.",
+      "pitfall": "Using new GreetingService() throughout controllers bypasses Spring-managed dependency composition.",
+      "solution": "A plain test can call new GreetingService().greet(\"Ada\") and expect Hello, Ada."
+    },
+    {
+      "title": "Data models and application modules",
+      "goal": "Separate the resource model from storage operations.",
+      "explanation": "A record can model a read-only resource value. A service can create replacement records when state changes. This practice service starts with fixed data; the project later adds thread-safe mutable storage. Packages group related classes, while Maven dependencies declare external modules used by the application.",
+      "blocks": [
+        {
+          "label": "Lesson.java",
+          "code": "package learning.demo;\npublic record Lesson(long id, String title, boolean done) {}\n",
+          "language": "java",
+          "file": null
+        },
+        {
+          "label": "LessonService.java",
+          "code": "package learning.demo;\nimport java.util.List;\nimport org.springframework.stereotype.Service;\n@Service\npublic class LessonService {\n    public List<Lesson> list() {\n        return List.of(new Lesson(1, \"Dependency injection\", false));\n    }\n}\n",
+          "language": "java",
+          "file": null
+        },
+        {
+          "label": "LessonController.java",
+          "code": "package learning.demo;\nimport java.util.List;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n@RestController\npublic class LessonController {\n    private final LessonService service;\n    public LessonController(LessonService service) { this.service = service; }\n    @GetMapping(\"/lessons\")\n    public List<Lesson> list() { return service.list(); }\n}\n",
+          "language": "java",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Lesson contains data, independent of web annotations.",
+        "The service owns how a lesson list is obtained.",
+        "The controller depends on the service contract rather than building the response data inline."
+      ],
+      "run": "Add the three classes to the practice app, start it, and request /lessons.",
+      "output": "[{\"id\":1,\"title\":\"Dependency injection\",\"done\":false}]",
+      "exercise": "Add another fixed lesson to the service response.",
+      "pitfall": "A record is shallowly immutable. A record field containing a mutable list would still need defensive handling.",
+      "solution": "Return List.of(new Lesson(1, \"Dependency injection\", false), new Lesson(2, \"Validation\", false))."
+    },
+    {
+      "title": "Request bodies and validation",
+      "goal": "Validate a create request before it reaches storage.",
+      "explanation": "@RequestBody reads JSON into a request model. @Valid asks the validation layer to enforce its constraints. Use a dedicated request record so clients cannot set server-owned fields such as id. This focused endpoint echoes a validated creation response; persistent creation is in the project.",
+      "blocks": [
+        {
+          "label": "CreateController.java",
+          "code": "package learning.demo;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.Size;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class CreateController {\n    public record CreateLesson(@NotBlank @Size(max = 100) String title) {}\n    @PostMapping(\"/practice-lessons\")\n    @ResponseStatus(HttpStatus.CREATED)\n    public Lesson create(@Valid @RequestBody CreateLesson request) {\n        return new Lesson(1, request.title().trim(), false);\n    }\n}\n",
+          "language": "java",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The Validation starter provides implementations of the Jakarta validation constraints.",
+        "@NotBlank rejects null, empty, and whitespace-only titles.",
+        "The controller returns 201 after successful validation. This lesson’s fixed ID is only a demonstration."
+      ],
+      "run": "Run the practice app. In another terminal:\ncurl -i -H \"Content-Type: application/json\" -d '{\"title\":\"Validation\"}' http://localhost:8080/practice-lessons",
+      "output": "A valid request returns HTTP 201 with the lesson. A blank title returns HTTP 400.",
+      "exercise": "Send a title over 100 characters and verify it is rejected.",
+      "pitfall": "Using javax.validation imports in this project is incorrect; use jakarta.validation with the supplied Spring Boot setup.",
+      "solution": "@Size(max = 100) rejects the longer title before the controller body executes."
+    },
+    {
+      "title": "Configuration and environment values",
+      "goal": "Separate runtime settings from Java code.",
+      "explanation": "Spring Boot reads application.properties and other configuration sources. Environment variables can supply deployment-specific values. Keep credentials outside source files. A property placeholder can provide a harmless default for a display value.",
+      "blocks": [
+        {
+          "label": "src/main/resources/application.properties",
+          "code": "server.port=8080\nspring.application.name=study-service\nstudy.message=${STUDY_MESSAGE:Keep learning}\n",
+          "language": "properties",
+          "file": null
+        },
+        {
+          "label": "ConfigController.java",
+          "code": "package learning.demo;\nimport java.util.Map;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n@RestController\npublic class ConfigController {\n    private final String message;\n    public ConfigController(@Value(\"${study.message}\") String message) {\n        this.message = message;\n    }\n    @GetMapping(\"/message\")\n    public Map<String, String> message() { return Map.of(\"message\", message); }\n}\n",
+          "language": "java",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "server.port configures the embedded HTTP port.",
+        "The STUDY_MESSAGE placeholder has a default after the colon.",
+        "Constructor injection works for configured values as well as service objects."
+      ],
+      "run": "Save the properties file and controller, then run mvn spring-boot:run and request /message.",
+      "output": "{\"message\":\"Keep learning\"} unless STUDY_MESSAGE is set in the process environment.",
+      "exercise": "Start the app with STUDY_MESSAGE set to One lesson today.",
+      "pitfall": "Changing an environment variable in another terminal does not change the environment of a running JVM. Restart the application.",
+      "solution": "On macOS/Linux run STUDY_MESSAGE=\"One lesson today\" mvn spring-boot:run, then request /message."
+    },
+    {
+      "title": "Error mapping and isolated tests",
+      "goal": "Translate an application failure into an HTTP response.",
+      "explanation": "An application exception describes a domain failure. A controller advice maps it to an HTTP status and JSON body. Service tests can instantiate the service directly and assert behavior without starting Spring or a web server. The final project includes both error mapping and JUnit Jupiter tests.",
+      "blocks": [
+        {
+          "label": "LessonNotFound.java",
+          "code": "package learning.demo;\npublic class LessonNotFound extends RuntimeException {\n    public LessonNotFound(long id) { super(\"Lesson \" + id + \" not found\"); }\n}\n",
+          "language": "java",
+          "file": null
+        },
+        {
+          "label": "ApiErrors.java",
+          "code": "package learning.demo;\nimport java.util.Map;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n@RestControllerAdvice\npublic class ApiErrors {\n    @ExceptionHandler(LessonNotFound.class)\n    public ResponseEntity<Map<String, String>> missing(LessonNotFound error) {\n        return ResponseEntity.status(404).body(Map.of(\"error\", error.getMessage()));\n    }\n}\n",
+          "language": "java",
+          "file": null
+        },
+        {
+          "label": "src/test/java/learning/demo/LessonNotFoundTest.java",
+          "code": "package learning.demo;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nclass LessonNotFoundTest {\n    @Test\n    void includesTheMissingIdentifier() {\n        assertEquals(\"Lesson 7 not found\", new LessonNotFound(7).getMessage());\n    }\n}\n",
+          "language": "java",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "@RestControllerAdvice discovers exception mappings for web controllers.",
+        "ResponseEntity sets the HTTP status and response body together.",
+        "A Jupiter @Test method runs through the Maven test phase when the test starter is present."
+      ],
+      "run": "Add the classes and ensure pom.xml has spring-boot-starter-test with test scope. Run:\nmvn test",
+      "output": "The test passes. To exercise the HTTP mapping, throw new LessonNotFound(7) from a temporary controller endpoint.",
+      "exercise": "Add a second assertion for another missing identifier, then inspect the final project’s service tests.",
+      "pitfall": "A controller advice is not a reason to catch all exceptions as 404. Map only the failures that actually mean a missing resource.",
+      "solution": "new LessonNotFound(12).getMessage() should be Lesson 12 not found. Leave unrelated exceptions out of this handler."
+    },
+    {
+      "title": "Project: a layered study service",
+      "goal": "Create, list, complete, and validate lessons.",
+      "explanation": "The final project includes a Maven build, thread-safe in-memory service, REST controller, error advice, and focused service tests. The service validates its own input as well as relying on HTTP validation. Data resets when the process restarts. Use the supplied project rather than merging the scratch controllers.",
+      "blocks": [
+        {
+          "label": "pom.xml",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.0.3</version>\n    <relativePath/>\n  </parent>\n  <groupId>learning</groupId><artifactId>study-service</artifactId><version>1.0.0</version>\n  <properties><java.version>21</java.version></properties>\n  <dependencies>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-validation</artifactId></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>\n  </dependencies>\n  <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins></build>\n</project>\n",
+          "language": "xml",
+          "file": "pom.xml"
+        },
+        {
+          "label": "src/main/java/learning/demo/StudyApplication.java",
+          "code": "package learning.demo;\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n@SpringBootApplication\npublic class StudyApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(StudyApplication.class, args);\n    }\n}\n",
+          "language": "java",
+          "file": "src/main/java/learning/demo/StudyApplication.java"
+        },
+        {
+          "label": "src/main/java/learning/demo/Lesson.java",
+          "code": "package learning.demo;\npublic record Lesson(long id, String title, boolean done) {}\n",
+          "language": "java",
+          "file": "src/main/java/learning/demo/Lesson.java"
+        },
+        {
+          "label": "src/main/java/learning/demo/LessonNotFound.java",
+          "code": "package learning.demo;\npublic class LessonNotFound extends RuntimeException {\n    public LessonNotFound(long id) { super(\"Lesson \" + id + \" not found\"); }\n}\n",
+          "language": "java",
+          "file": "src/main/java/learning/demo/LessonNotFound.java"
+        },
+        {
+          "label": "src/main/java/learning/demo/LessonService.java",
+          "code": "package learning.demo;\nimport java.util.Comparator;\nimport java.util.List;\nimport java.util.concurrent.ConcurrentHashMap;\nimport java.util.concurrent.atomic.AtomicLong;\nimport org.springframework.stereotype.Service;\n@Service\npublic class LessonService {\n    private final ConcurrentHashMap<Long, Lesson> lessons = new ConcurrentHashMap<>();\n    private final AtomicLong sequence = new AtomicLong();\n    public List<Lesson> list() {\n        return lessons.values().stream().sorted(Comparator.comparingLong(Lesson::id)).toList();\n    }\n    public Lesson create(String title) {\n        if (title == null || title.isBlank() || title.length() > 100) {\n            throw new IllegalArgumentException(\"Title must contain 1–100 characters\");\n        }\n        long id = sequence.incrementAndGet();\n        Lesson lesson = new Lesson(id, title.trim(), false);\n        lessons.put(id, lesson);\n        return lesson;\n    }\n    public Lesson complete(long id) {\n        return lessons.compute(id, (key, existing) -> {\n            if (existing == null) throw new LessonNotFound(id);\n            return new Lesson(existing.id(), existing.title(), true);\n        });\n    }\n}\n",
+          "language": "java",
+          "file": "src/main/java/learning/demo/LessonService.java"
+        },
+        {
+          "label": "src/main/java/learning/demo/LessonController.java",
+          "code": "package learning.demo;\nimport java.util.List;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.Size;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.*;\n@RestController\n@RequestMapping(\"/lessons\")\npublic class LessonController {\n    public record CreateLesson(@NotBlank @Size(max = 100) String title) {}\n    private final LessonService service;\n    public LessonController(LessonService service) { this.service = service; }\n    @GetMapping\n    public List<Lesson> list() { return service.list(); }\n    @PostMapping\n    @ResponseStatus(HttpStatus.CREATED)\n    public Lesson create(@Valid @RequestBody CreateLesson request) {\n        return service.create(request.title());\n    }\n    @PatchMapping(\"/{id}/complete\")\n    public Lesson complete(@PathVariable(\"id\") long id) { return service.complete(id); }\n}\n",
+          "language": "java",
+          "file": "src/main/java/learning/demo/LessonController.java"
+        },
+        {
+          "label": "src/main/java/learning/demo/ApiErrors.java",
+          "code": "package learning.demo;\nimport java.util.Map;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n@RestControllerAdvice\npublic class ApiErrors {\n    @ExceptionHandler(LessonNotFound.class)\n    public ResponseEntity<Map<String, String>> missing(LessonNotFound error) {\n        return ResponseEntity.status(404).body(Map.of(\"error\", error.getMessage()));\n    }\n    @ExceptionHandler({MethodArgumentNotValidException.class, IllegalArgumentException.class})\n    public ResponseEntity<Map<String, String>> invalid(Exception error) {\n        return ResponseEntity.badRequest().body(Map.of(\"error\", \"Title must contain 1–100 characters\"));\n    }\n}\n",
+          "language": "java",
+          "file": "src/main/java/learning/demo/ApiErrors.java"
+        },
+        {
+          "label": "src/main/resources/application.properties",
+          "code": "spring.application.name=study-service\nserver.port=8080\n",
+          "language": "properties",
+          "file": "src/main/resources/application.properties"
+        },
+        {
+          "label": "src/test/java/learning/demo/LessonServiceTest.java",
+          "code": "package learning.demo;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nclass LessonServiceTest {\n    @Test\n    void createsAndCompletesALesson() {\n        LessonService service = new LessonService();\n        Lesson created = service.create(\" Modules \");\n        assertEquals(\"Modules\", created.title());\n        assertFalse(created.done());\n        assertTrue(service.complete(created.id()).done());\n        assertEquals(1, service.list().size());\n    }\n    @Test\n    void rejectsBlankTitlesWithoutAddingData() {\n        LessonService service = new LessonService();\n        assertThrows(IllegalArgumentException.class, () -> service.create(\"  \"));\n        assertTrue(service.list().isEmpty());\n    }\n    @Test\n    void completingAMissingLessonFails() {\n        assertThrows(LessonNotFound.class, () -> new LessonService().complete(99));\n    }\n}\n",
+          "language": "java",
+          "file": "src/test/java/learning/demo/LessonServiceTest.java"
+        }
+      ],
+      "walkthrough": [
+        "The service owns storage and replaces immutable record values atomically when completing a lesson.",
+        "The controller maps HTTP inputs to service operations and exposes only the creation title.",
+        "The advice maps missing lessons to 404 and invalid titles to 400; service tests check successful and failing paths."
+      ],
+      "run": "cd springBoot/examples\nmvn test\nmvn spring-boot:run\n# In another terminal:\ncurl -H \"Content-Type: application/json\" -d '{\"title\":\"Modules\"}' http://localhost:8080/lessons\ncurl -X PATCH http://localhost:8080/lessons/1/complete\ncurl http://localhost:8080/lessons",
+      "output": "Tests pass when dependencies are installed. POST creates an unfinished lesson; PATCH marks it complete; GET returns the completed lesson. A blank title returns 400 and completing id 99 returns 404.",
+      "exercise": "Add a service method and endpoint to return a single lesson, with tests for an unknown ID.",
+      "pitfall": "ConcurrentHashMap supports concurrent access but does not persist data. A real database requires a repository boundary and transaction decisions.",
+      "solution": "Implement get(long id), throw LessonNotFound when absent, expose GET /lessons/{id}, and assert both the success and missing cases in service tests."
+    }
+  ],
+  "sources": [
+    [
+      "Spring Boot tutorial",
+      "https://docs.spring.io/spring-boot/tutorial/first-application/"
+    ],
+    [
+      "Dependency injection",
+      "https://docs.spring.io/spring-boot/reference/using/spring-beans-and-dependency-injection.html"
+    ],
+    [
+      "REST guide",
+      "https://spring.io/guides/gs/rest-service"
+    ],
+    [
+      "Validation guide",
+      "https://spring.io/guides/gs/validating-form-input"
+    ],
+    [
+      "JUnit guide",
+      "https://docs.junit.org/current/user-guide/"
+    ]
+  ],
+  "next_steps": [
+    "Add a repository backed by a practice database and test persistence boundaries.",
+    "Learn request integration tests, authorization, and configuration profiles before deploying."
+  ]
+}

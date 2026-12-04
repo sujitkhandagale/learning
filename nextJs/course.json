@@ -1,0 +1,312 @@
+{
+  "folder": "nextJs",
+  "title": "Next.js",
+  "category": "Framework",
+  "mark": "Nx",
+  "color": "#343b4a",
+  "description": "Learn the App Router, layouts, dynamic routes, server and client boundaries, and JSON endpoints.",
+  "prerequisites": [
+    "Complete React components, props, state, and ES modules.",
+    "Understand HTTP and basic asynchronous JavaScript."
+  ],
+  "environment": "Use Node.js 22.12+ and Next.js 16 App Router with JavaScript. Keep the app directory at the project root. Examples use ordinary rendering without enabling Cache Components. The final project includes its own package.json.",
+  "structure": "study-library/\n  app/layout.jsx          # shared document shell\n  app/page.jsx            # home route\n  app/lessons/[id]/page.jsx # dynamic detail route\n  app/api/lessons/route.js # JSON endpoint\n  components/StudyList.jsx # client interaction\n  lib/lessons.js          # shared read-only sample data\n",
+  "modules": [
+    {
+      "title": "Create an App Router project",
+      "goal": "Locate the route entry point and root layout.",
+      "explanation": "Next.js builds a React application around filesystem route conventions. A page file makes a route available, and a layout wraps its child routes. The root layout provides html and body. Use a separate scratch folder for the scaffold; the supplied final project does not require scaffolding.",
+      "blocks": [
+        {
+          "label": "Terminal",
+          "code": "npx create-next-app@16 next-practice --js --app --no-tailwind --no-src-dir --use-npm\ncd next-practice\nnpm run dev\n",
+          "language": "shell",
+          "file": null
+        },
+        {
+          "label": "app/layout.jsx — replace generated app/layout.js, do not keep both",
+          "code": "export const metadata = { title: \"Study library\", description: \"Learn one topic at a time\" };\nexport default function RootLayout({ children }) {\n  return <html lang=\"en\"><body>{children}</body></html>;\n}\n",
+          "language": "jsx",
+          "file": null
+        },
+        {
+          "label": "app/page.jsx — replace generated app/page.js, do not keep both",
+          "code": "export default function Home() {\n  return <main><h1>Study library</h1><p>Start with one lesson.</p></main>;\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Customize remaining prompts: JavaScript, App Router, no src directory, and no Cache Components for these lessons.",
+        "The root layout is shared by routes nested underneath it.",
+        "Metadata exports describe the document without manually adding a head tag."
+      ],
+      "run": "Run the scaffold commands, replace the generated layout and page files, then open the Local URL printed by npm run dev.",
+      "output": "The home page displays Study library and the browser tab uses the same title.",
+      "exercise": "Change the metadata description and inspect the document head in browser developer tools.",
+      "pitfall": "Only keep one page and one layout per route segment. Duplicate .js and .jsx files for the same convention are ambiguous.",
+      "solution": "Set metadata.description to your own text. Next includes it in a generated meta description tag."
+    },
+    {
+      "title": "Routes, layouts, and links",
+      "goal": "Create another URL and navigate using Link.",
+      "explanation": "Folders below app form route segments. A page inside app/lessons creates /lessons. Link provides navigation between application routes. A shared layout stays around its child pages; the children prop receives the active route content.",
+      "blocks": [
+        {
+          "label": "app/lessons/page.jsx",
+          "code": "import Link from \"next/link\";\nexport default function LessonsPage() {\n  return <main><h1>Lessons</h1><Link href=\"/\">Back home</Link></main>;\n}\n",
+          "language": "jsx",
+          "file": null
+        },
+        {
+          "label": "app/page.jsx",
+          "code": "import Link from \"next/link\";\nexport default function Home() {\n  return <main><h1>Study library</h1><Link href=\"/lessons\">Browse lessons</Link></main>;\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The directory name lessons becomes the URL segment.",
+        "The page filename is a convention and does not appear in the URL.",
+        "Link receives href and renders a navigable link."
+      ],
+      "run": "Add app/lessons/page.jsx to the lesson 01 scaffold. Visit / and select Browse lessons.",
+      "output": "The URL becomes /lessons and the page displays Lessons.",
+      "exercise": "Add an /about route with a link back home.",
+      "pitfall": "A folder without a page or route handler does not by itself make a public endpoint.",
+      "solution": "Create app/about/page.jsx exporting a component with an About heading and <Link href=\"/\">Home</Link>."
+    },
+    {
+      "title": "Dynamic routes and missing data",
+      "goal": "Read an awaited route parameter and return a 404.",
+      "explanation": "Square-bracket folders represent dynamic segments. In this App Router version, params is asynchronous: await it before reading the id. Data may be absent even for a valid URL. notFound ends rendering with the route’s not-found behavior.",
+      "blocks": [
+        {
+          "label": "app/lessons/[id]/page.jsx",
+          "code": "import { notFound } from \"next/navigation\";\nconst lessons = [{ id: \"modules\", title: \"JavaScript modules\" }];\nexport default async function LessonPage({ params }) {\n  const { id } = await params;\n  const lesson = lessons.find((item) => item.id === id);\n  if (!lesson) notFound();\n  return <main><h1>{lesson.title}</h1></main>;\n}\n",
+          "language": "jsx",
+          "file": null
+        },
+        {
+          "label": "app/lessons/[id]/not-found.jsx",
+          "code": "export default function MissingLesson() {\n  return <main><h1>Lesson not found</h1><p>Choose another lesson.</p></main>;\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "[id] captures the final URL segment as text.",
+        "await params obtains the resolved object.",
+        "The absence check happens before rendering lesson.title."
+      ],
+      "run": "Add these files to the scaffold. Visit /lessons/modules and /lessons/missing.",
+      "output": "The first page shows JavaScript modules. The second shows Lesson not found.",
+      "exercise": "Add a second lesson and navigate directly to its slug.",
+      "pitfall": "Do not treat params as an ordinary synchronously available object in these examples.",
+      "solution": "Add { id: \"state\", title: \"React state\" } to lessons, then visit /lessons/state."
+    },
+    {
+      "title": "Server and Client Components",
+      "goal": "Place browser interaction at an explicit boundary.",
+      "explanation": "App Router components are Server Components by default. Interactive state and browser events belong in a Client Component marked with use client. A server parent can pass serializable data to that component. Keep secrets and server-only dependencies out of the client import graph.",
+      "blocks": [
+        {
+          "label": "components/Counter.jsx",
+          "code": "\"use client\";\nimport { useState } from \"react\";\nexport default function Counter({ initial = 0 }) {\n  const [count, setCount] = useState(initial);\n  return <button onClick={() => setCount((value) => value + 1)}>{count} completed</button>;\n}\n",
+          "language": "jsx",
+          "file": null
+        },
+        {
+          "label": "app/page.jsx",
+          "code": "import Counter from \"../components/Counter.jsx\";\nexport default function Home() {\n  return <main><h1>Study library</h1><Counter initial={2} /></main>;\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The directive must appear before imports to define the client boundary.",
+        "A number prop can be serialized from the server parent.",
+        "The state setter and click handler execute as browser interaction after hydration."
+      ],
+      "run": "Create components/Counter.jsx and replace app/page.jsx in the scaffold.",
+      "output": "The button starts at 2 completed and increments when clicked.",
+      "exercise": "Move a static descriptive paragraph into the server page while keeping the counter interactive.",
+      "pitfall": "Marking a component use client also brings its imported component dependencies into the client side of the boundary.",
+      "solution": "Add <p>Track your progress here.</p> in Home, before <Counter initial={2} />."
+    },
+    {
+      "title": "Data modules and asynchronous server rendering",
+      "goal": "Load data without a browser Effect.",
+      "explanation": "A Server Component can await a server data function directly. Keep data access in a separate module so multiple routes can share it. This example uses fixed sample data and a promise to teach the boundary without depending on an external service or database.",
+      "blocks": [
+        {
+          "label": "lib/lessons.js",
+          "code": "const lessons = [{ id: \"routing\", title: \"App Router\" }];\nexport async function getLessons() {\n  return lessons.map((lesson) => ({ ...lesson }));\n}\n",
+          "language": "javascript",
+          "file": null
+        },
+        {
+          "label": "app/lessons/page.jsx",
+          "code": "import Link from \"next/link\";\nimport { getLessons } from \"../../lib/lessons.js\";\nexport default async function LessonsPage() {\n  const lessons = await getLessons();\n  return <main><h1>Lessons</h1><ul>\n    {lessons.map((lesson) => <li key={lesson.id}><Link href={`/lessons/${lesson.id}`}>{lesson.title}</Link></li>)}\n  </ul></main>;\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The module owns retrieval, while the page owns markup.",
+        "await works because the page is a Server Component.",
+        "The dynamic lesson page must use the same data source; replace its local array with getLessons to resolve these links."
+      ],
+      "run": "Add lib/lessons.js and replace app/lessons/page.jsx. Update lesson 03 to await getLessons() instead of its local array.",
+      "output": "/lessons displays App Router; its link opens /lessons/routing after the shared-data update.",
+      "exercise": "Add another lesson to the data module and confirm both routes can find it.",
+      "pitfall": "A server-side fetch of your own HTTP API adds an unnecessary network hop when the page can call the shared data function directly.",
+      "solution": "Import getLessons from ../../../lib/lessons.js in [id]/page.jsx, await it, and find the lesson by id."
+    },
+    {
+      "title": "Loading and error boundaries",
+      "goal": "Create useful fallback UI around asynchronous routes.",
+      "explanation": "A loading file supplies a pending UI for its route segment. An error file supplies a client error boundary for uncaught render failures below that boundary. Keep expected absent data in the notFound path. An error boundary in a segment does not catch errors from that same segment’s layout.",
+      "blocks": [
+        {
+          "label": "app/lessons/loading.jsx",
+          "code": "export default function Loading() {\n  return <p role=\"status\">Loading lessons…</p>;\n}\n",
+          "language": "jsx",
+          "file": null
+        },
+        {
+          "label": "app/lessons/error.jsx",
+          "code": "\"use client\";\nexport default function LessonError() {\n  return <main><h1>Unable to load lessons</h1><p>Refresh the page to try again.</p></main>;\n}\n",
+          "language": "jsx",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The loading convention provides a Suspense fallback for the segment.",
+        "The error component uses the client directive because it is an error boundary UI.",
+        "The public message avoids exposing internal error details."
+      ],
+      "run": "Add both files. Temporarily throw new Error(\"Practice failure\") inside app/lessons/page.jsx, then visit /lessons. Remove the throw afterward.",
+      "output": "The boundary provides an error fallback; development may also display a debugging overlay. Fast static routes may not visibly show loading UI.",
+      "exercise": "Explain why a missing lesson should use notFound rather than throwing an unexpected error.",
+      "pitfall": "A loading indicator is not guaranteed to appear for fast or prefetched navigation.",
+      "solution": "A missing resource is an expected outcome with a 404 page. An unexpected exception describes a failure of rendering or data access."
+    },
+    {
+      "title": "Route handlers and JSON endpoints",
+      "goal": "Expose a read-only API alongside pages.",
+      "explanation": "A route.js file exports functions named for HTTP methods. GET receives a web Request and returns a Response. Share the data module with server pages so the API and interface use the same source. Route handlers and page files must not compete for the same exact URL segment.",
+      "blocks": [
+        {
+          "label": "app/api/lessons/route.js",
+          "code": "import { getLessons } from \"../../../lib/lessons.js\";\nexport async function GET() {\n  return Response.json(await getLessons());\n}\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "app/api/lessons maps to /api/lessons.",
+        "The named GET export handles GET requests.",
+        "Response.json serializes the retrieved data into a JSON response."
+      ],
+      "run": "Add the route handler and keep npm run dev running. In another terminal:\ncurl http://localhost:3000/api/lessons",
+      "output": "[{\"id\":\"routing\",\"title\":\"App Router\"}] if lesson 05 sample data is unchanged.",
+      "exercise": "Add an API detail route at /api/lessons/[id] that returns 404 for a missing ID.",
+      "pitfall": "Relative imports are resolved from the file location. From app/api/lessons/route.js, three parent steps reach the project root.",
+      "solution": "In app/api/lessons/[id]/route.js, await context.params, find the lesson using getLessons, and return Response.json({ error: \"Not found\" }, { status: 404 }) when absent."
+    },
+    {
+      "title": "Project: a full-stack study library",
+      "goal": "Combine server data, detail pages, and client filtering.",
+      "explanation": "This project has a server-rendered home page, a client search component, dynamic lesson pages, and a read-only JSON API. The data module supplies all routes. Client filtering changes only the visible view; it does not mutate server data.",
+      "blocks": [
+        {
+          "label": "package.json",
+          "code": "{\n  \"name\": \"study-next-library\",\n  \"private\": true,\n  \"scripts\": { \"dev\": \"next dev\", \"build\": \"next build\", \"start\": \"next start\" },\n  \"dependencies\": { \"next\": \"^16.0.0\", \"react\": \"^19.0.0\", \"react-dom\": \"^19.0.0\" }\n}\n",
+          "language": "json",
+          "file": "package.json"
+        },
+        {
+          "label": "lib/lessons.js",
+          "code": "const lessons = [\n  { id: \"routing\", title: \"App Router\", summary: \"Folders and page files define application routes.\" },\n  { id: \"components\", title: \"Server and Client Components\", summary: \"Place interaction behind a client boundary.\" }\n];\nexport async function getLessons() {\n  return lessons.map((lesson) => ({ ...lesson }));\n}\n",
+          "language": "javascript",
+          "file": "lib/lessons.js"
+        },
+        {
+          "label": "app/layout.jsx",
+          "code": "import \"./globals.css\";\nexport const metadata = { title: \"Study library\", description: \"A small Next.js learning project\" };\nexport default function RootLayout({ children }) {\n  return <html lang=\"en\"><body>{children}</body></html>;\n}\n",
+          "language": "jsx",
+          "file": "app/layout.jsx"
+        },
+        {
+          "label": "app/page.jsx",
+          "code": "import StudyList from \"../components/StudyList.jsx\";\nimport { getLessons } from \"../lib/lessons.js\";\nexport default async function Home() {\n  return <main><h1>Study library</h1><StudyList lessons={await getLessons()} /></main>;\n}\n",
+          "language": "jsx",
+          "file": "app/page.jsx"
+        },
+        {
+          "label": "components/StudyList.jsx",
+          "code": "\"use client\";\nimport { useState } from \"react\";\nimport Link from \"next/link\";\nexport default function StudyList({ lessons }) {\n  const [query, setQuery] = useState(\"\");\n  const visible = lessons.filter((lesson) => lesson.title.toLowerCase().includes(query.toLowerCase()));\n  return <>\n    <label htmlFor=\"search\">Find a lesson</label>\n    <input id=\"search\" value={query} onChange={(event) => setQuery(event.target.value)} />\n    <p aria-live=\"polite\">{visible.length} lessons found</p>\n    <ul>{visible.map((lesson) => <li key={lesson.id}><Link href={`/lessons/${lesson.id}`}>{lesson.title}</Link></li>)}</ul>\n  </>;\n}\n",
+          "language": "jsx",
+          "file": "components/StudyList.jsx"
+        },
+        {
+          "label": "app/lessons/[id]/page.jsx",
+          "code": "import Link from \"next/link\";\nimport { notFound } from \"next/navigation\";\nimport { getLessons } from \"../../../lib/lessons.js\";\nexport default async function LessonPage({ params }) {\n  const { id } = await params;\n  const lesson = (await getLessons()).find((item) => item.id === id);\n  if (!lesson) notFound();\n  return <main><Link href=\"/\">All lessons</Link><h1>{lesson.title}</h1><p>{lesson.summary}</p></main>;\n}\n",
+          "language": "jsx",
+          "file": "app/lessons/[id]/page.jsx"
+        },
+        {
+          "label": "app/lessons/[id]/not-found.jsx",
+          "code": "import Link from \"next/link\";\nexport default function NotFound() {\n  return <main><h1>Lesson not found</h1><Link href=\"/\">Browse lessons</Link></main>;\n}\n",
+          "language": "jsx",
+          "file": "app/lessons/[id]/not-found.jsx"
+        },
+        {
+          "label": "app/api/lessons/route.js",
+          "code": "import { getLessons } from \"../../../lib/lessons.js\";\nexport async function GET() {\n  return Response.json(await getLessons());\n}\n",
+          "language": "javascript",
+          "file": "app/api/lessons/route.js"
+        },
+        {
+          "label": "app/globals.css",
+          "code": "body { margin: 0; color: #172333; background: #edf2f7; font: 1rem/1.7 system-ui, sans-serif; }\nmain { max-width: 42rem; margin: 3rem auto; padding: 2rem; background: white; border-radius: 1rem; }\nlabel { display: block; }\ninput { padding: .6rem; max-width: 100%; box-sizing: border-box; font: inherit; }\na { color: #254dab; }\nli { margin-block: .7rem; }\n@media (max-width: 48rem) { main { margin: 1rem; padding: 1rem; } }\n",
+          "language": "css",
+          "file": "app/globals.css"
+        }
+      ],
+      "walkthrough": [
+        "Home retrieves serializable lesson data and passes it to StudyList.",
+        "StudyList stores only the query; its visible array is derived from props.",
+        "The dynamic page and JSON route call the same shared module."
+      ],
+      "run": "cd nextJs/examples\nnpm install\nnpm run dev\n# Stop the dev server, then check the production build:\nnpm run build\nnpm start",
+      "output": "The home page lists two lessons. Searching routing shows one. Detail links work, and /api/lessons returns both sample objects.",
+      "exercise": "Add a third lesson and check the search, detail page, and API all reflect it.",
+      "pitfall": "This fixed-data example does not implement persistence or user accounts. A database connection belongs in server-only data access, not the client component.",
+      "solution": "Add a uniquely identified object to lib/lessons.js. Verify its title in search, visit /lessons/<id>, and request /api/lessons."
+    }
+  ],
+  "sources": [
+    [
+      "Next.js installation",
+      "https://nextjs.org/docs/app/getting-started/installation"
+    ],
+    [
+      "Server and Client Components",
+      "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+    ],
+    [
+      "Dynamic segments",
+      "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes"
+    ],
+    [
+      "Route handlers",
+      "https://nextjs.org/docs/app/api-reference/file-conventions/route"
+    ]
+  ],
+  "next_steps": [
+    "Study server-only data access and explicit caching policies before using live services.",
+    "Add request validation and persistence when extending the JSON API."
+  ]
+}

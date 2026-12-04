@@ -1,0 +1,228 @@
+{
+  "folder": "mongodb",
+  "title": "MongoDB",
+  "category": "Database",
+  "mark": "Mg",
+  "color": "#307a49",
+  "description": "Model documents, query and change data, build aggregation pipelines, and choose indexes for real query patterns.",
+  "prerequisites": [
+    "Basic JavaScript object and array syntax.",
+    "A local MongoDB server or a separate Atlas practice database."
+  ],
+  "environment": "Install MongoDB Community Server and mongosh separately, or use an Atlas practice cluster. Examples use mongosh and the dedicated learning_tutorial_mongo database. Never paste practice writes into an existing application database. Lessons 02–07 build on the seeded lessons collection.",
+  "structure": "database: learning_tutorial_mongo\n  lessons                  # lesson 02–07 practice collection\n  validated_lessons        # schema validation exercise\n  project_lessons          # independent final project\nexamples/study.js           # repeatable project seed and report\n",
+  "modules": [
+    {
+      "title": "Connect and understand the data model",
+      "goal": "Distinguish a server, database, collection, and document.",
+      "explanation": "A MongoDB server hosts databases. A database contains collections, and a collection stores BSON documents with named fields. A document has a unique _id within its collection. The shell is a client; installing mongosh alone does not start a database server.",
+      "blocks": [
+        {
+          "label": "Terminal",
+          "code": "mongosh \"mongodb://127.0.0.1:27017\"\n",
+          "language": "shell",
+          "file": null
+        },
+        {
+          "label": "Inside mongosh",
+          "code": "use learning_tutorial_mongo\ndb.runCommand({ ping: 1 })\ndb.getName()\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The connection URI targets a local server on the usual MongoDB port.",
+        "use selects the practice database; it is materialized when data is written.",
+        "ping checks connectivity and getName confirms the selected database."
+      ],
+      "run": "Start your separately installed local server, connect with mongosh, then run the shell commands.",
+      "output": "The ping result includes ok: 1 and db.getName() returns learning_tutorial_mongo.",
+      "exercise": "Inspect db.getCollectionNames() before and after lesson 02.",
+      "pitfall": "For Atlas, use its supplied connection URI and authentication flow. Keep credentials out of scripts and source control.",
+      "solution": "Before any writes the collection list may be empty; after lesson 02 it includes lessons."
+    },
+    {
+      "title": "Insert documents and choose a schema",
+      "goal": "Seed a consistent practice dataset.",
+      "explanation": "Documents can include nested objects and arrays. Flexible storage still benefits from consistent field names and types. Choose embedding when related data is naturally read and updated together; use references for data with independent lifecycles. These small lesson documents embed a metadata object.",
+      "blocks": [
+        {
+          "label": "mongosh — run once in the selected practice database",
+          "code": "db.lessons.insertMany([\n  { _id: \"js\", title: \"JavaScript\", category: \"language\", minutes: 30, done: true, tags: [\"web\"], meta: { level: \"beginner\" } },\n  { _id: \"java\", title: \"Java\", category: \"language\", minutes: 45, done: true, tags: [\"backend\"], meta: { level: \"beginner\" } },\n  { _id: \"react\", title: \"React\", category: \"ui\", minutes: 25, done: false, tags: [\"web\", \"components\"], meta: { level: \"beginner\" } }\n])\ndb.lessons.countDocuments({})\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Explicit string IDs make this practice dataset easy to reference.",
+        "insertMany accepts an array of documents and reports inserted IDs.",
+        "The nested meta object groups related metadata without creating another collection."
+      ],
+      "run": "Run in mongosh after lesson 01. Seed once; repeated insertion of the same _id values produces duplicate-key errors.",
+      "output": "The collection contains 3 documents.",
+      "exercise": "Add a new lesson with a unique _id and a tags array, then query it by _id.",
+      "pitfall": "MongoDB documents are BSON, not plain JSON text; additional types such as dates and ObjectIds need deliberate handling.",
+      "solution": "Use db.lessons.insertOne({ _id: \"css\", title: \"CSS\", category: \"ui\", minutes: 20, done: false, tags: [\"web\"] }); Query with db.lessons.findOne({ _id: \"css\" }). Remove this extra practice document before comparing later expected outputs."
+    },
+    {
+      "title": "Find, project, sort, and limit",
+      "goal": "Retrieve only the fields and documents a screen needs.",
+      "explanation": "The first argument to find is a filter. The second is a projection. Comparison operators such as $gte select ranges; dot notation addresses nested fields. Sort the result explicitly when order matters. Inclusion and exclusion projections cannot generally be mixed, apart from excluding _id.",
+      "blocks": [
+        {
+          "label": "mongosh",
+          "code": "db.lessons.find(\n  { minutes: { $gte: 30 }, \"meta.level\": \"beginner\" },\n  { _id: 0, title: 1, minutes: 1 }\n).sort({ minutes: -1, title: 1 }).limit(2).toArray()\n\ndb.lessons.find({ tags: \"web\" }, { _id: 0, title: 1 }).sort({ title: 1 }).toArray()\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The filter combines conditions with an implicit logical AND.",
+        "The projection includes title and minutes while hiding _id.",
+        "Matching tags: \"web\" finds arrays containing that value."
+      ],
+      "run": "Run in mongosh after lesson 02 with the original three documents.",
+      "output": "The first query returns Java (45), then JavaScript (30). The second returns JavaScript and React.",
+      "exercise": "Find lessons between 25 and 40 minutes inclusive.",
+      "pitfall": "find returns a cursor. Use toArray for a small result set; avoid loading an unbounded collection into memory.",
+      "solution": "db.lessons.find({ minutes: { $gte: 25, $lte: 40 } }, { _id: 0, title: 1 }).sort({ title: 1 }).toArray() returns JavaScript and React."
+    },
+    {
+      "title": "Update and delete precisely",
+      "goal": "Change selected fields without replacing a whole document.",
+      "explanation": "Use update operators to change a portion of a document. $set assigns fields and $inc changes a numeric value by a delta. A narrow filter makes the intended target clear. deleteOne removes one matching document. Read the match and modification counts rather than assuming a write changed something.",
+      "blocks": [
+        {
+          "label": "mongosh",
+          "code": "db.lessons.updateOne({ _id: \"react\" }, { $set: { done: true } })\ndb.lessons.findOne({ _id: \"react\" }, { _id: 0, title: 1, done: 1 })\ndb.lessons.insertOne({ _id: \"scratch\", title: \"Temporary\" })\ndb.lessons.deleteOne({ _id: \"scratch\" })\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The _id filter selects one known lesson.",
+        "$set updates done while preserving title and other fields.",
+        "The temporary document is inserted and then removed without touching the seeded lessons."
+      ],
+      "run": "Run after lesson 03. If React is already complete, modifiedCount may be 0 while matchedCount is 1.",
+      "output": "React has done: true. The delete result includes deletedCount: 1. Three seed documents remain.",
+      "exercise": "Increase JavaScript minutes by 5, inspect it, then subtract 5 to restore the seed value.",
+      "pitfall": "replaceOne replaces an entire document except its identity; it is different from a partial update with $set.",
+      "solution": "db.lessons.updateOne({ _id: \"js\" }, { $inc: { minutes: 5 } }); restores with $inc: { minutes: -5 } after inspection."
+    },
+    {
+      "title": "Aggregation pipelines",
+      "goal": "Summarize documents in a sequence of stages.",
+      "explanation": "An aggregation pipeline transforms a stream of documents one stage at a time. $match filters, $group combines documents by a key, and $sort orders the grouped result. Each stage receives the previous stage’s output, so field names can change after grouping.",
+      "blocks": [
+        {
+          "label": "mongosh",
+          "code": "db.lessons.aggregate([\n  { $group: {\n    _id: \"$category\",\n    lessons: { $sum: 1 },\n    totalMinutes: { $sum: \"$minutes\" }\n  } },\n  { $sort: { _id: 1 } }\n]).toArray()\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "\"$category\" reads the category field; it is not the literal word category.",
+        "$sum: 1 counts documents in each group.",
+        "$sum: \"$minutes\" adds the minutes values within each group."
+      ],
+      "run": "Run with the original three seeded lessons and their original minute values.",
+      "output": "language: 2 lessons, 75 totalMinutes; ui: 1 lesson, 25 totalMinutes.",
+      "exercise": "Add a $match stage to include only the web tag before grouping.",
+      "pitfall": "After $group, fields not explicitly grouped or accumulated are unavailable to later stages.",
+      "solution": "Insert { $match: { tags: \"web\" } } first. The groups become language: 1/30 minutes and ui: 1/25 minutes."
+    },
+    {
+      "title": "Indexes and query plans",
+      "goal": "Connect an index to the query it should support.",
+      "explanation": "An index stores an ordered view of selected fields and can reduce work for matching queries. It also takes space and adds write overhead. A compound index field order should reflect the query’s filter and sort pattern. explain reports how the query was executed; a tiny dataset may still be scanned.",
+      "blocks": [
+        {
+          "label": "mongosh",
+          "code": "db.lessons.createIndex({ category: 1, minutes: -1 })\ndb.lessons.find({ category: \"language\" }).sort({ minutes: -1 }).explain(\"executionStats\")\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The index begins with the equality-filter field category.",
+        "minutes follows in the requested descending sort order.",
+        "Inspect the winning plan and documents/keys examined; do not expect an index to make a three-document dataset measurably faster."
+      ],
+      "run": "Run in mongosh and inspect queryPlanner and executionStats in the response.",
+      "output": "The index is created. A query plan and execution statistics are returned; the exact winning plan depends on the server and data.",
+      "exercise": "Compare explain output with an explicit hint({ category: 1, minutes: -1 }) for practice.",
+      "pitfall": "Creating an index for every field wastes resources. Choose indexes from observed query patterns.",
+      "solution": "Append .hint({ category: 1, minutes: -1 }) before .explain(\"executionStats\") to request the practice index; avoid forcing plans in production without evidence."
+    },
+    {
+      "title": "Validation and database boundaries",
+      "goal": "Enforce a minimum document shape at the database.",
+      "explanation": "Schema validation can reject writes with missing fields or incorrect types. It complements application validation. Use a separate collection to experiment so previous practice documents remain untouched. Organize application code into connection, data-access, and service modules; a collection itself is not a JavaScript module.",
+      "blocks": [
+        {
+          "label": "mongosh — create this collection once",
+          "code": "db.createCollection(\"validated_lessons\", {\n  validator: { $jsonSchema: {\n    bsonType: \"object\",\n    required: [\"title\", \"done\"],\n    properties: {\n      title: { bsonType: \"string\", minLength: 1 },\n      done: { bsonType: \"bool\" }\n    }\n  } }\n})\ndb.validated_lessons.insertOne({ title: \"Validation\", done: false })\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "required demands that both named properties are present.",
+        "bsonType checks the stored BSON type; a string \"false\" is not a boolean.",
+        "The rules do not forbid other properties or reject whitespace-only titles; application checks may be stricter."
+      ],
+      "run": "Run once in the practice database, then try inserting { title: \"Wrong\", done: \"false\" }.",
+      "output": "The valid document is accepted. The string-valued done document is rejected by validation.",
+      "exercise": "Add a minimum-length rule of 3 to a new collection and try a two-character title.",
+      "pitfall": "A second createCollection with different options is not a validation migration. Existing collection changes need an explicit collMod workflow.",
+      "solution": "Create a separately named collection using minLength: 3. Inserting { title: \"Hi\", done: false } fails."
+    },
+    {
+      "title": "Project: seed and summarize a learning catalog",
+      "goal": "Use one repeatable shell script for a small dataset and report.",
+      "explanation": "The final project targets project_lessons, separate from earlier exercises. replaceOne with upsert produces a known set of tutorial documents when rerun. It replaces matching project documents, so keep this collection dedicated to the tutorial. The report groups the three known IDs, even if unrelated practice documents are present.",
+      "blocks": [
+        {
+          "label": "study.js",
+          "code": "const practice = db.getSiblingDB(\"learning_tutorial_mongo\");\nconst lessons = [\n  { _id: \"module\", title: \"Modules\", category: \"javascript\", minutes: 30, done: true },\n  { _id: \"async\", title: \"Async work\", category: \"javascript\", minutes: 40, done: false },\n  { _id: \"index\", title: \"Indexes\", category: \"database\", minutes: 25, done: true }\n];\nfor (const lesson of lessons) {\n  practice.project_lessons.replaceOne({ _id: lesson._id }, lesson, { upsert: true });\n}\npractice.project_lessons.createIndex({ category: 1, done: 1 });\nconst report = practice.project_lessons.aggregate([\n  { $match: { _id: { $in: lessons.map((lesson) => lesson._id) } } },\n  { $group: {\n    _id: \"$category\",\n    total: { $sum: 1 },\n    completed: { $sum: { $cond: [\"$done\", 1, 0] } },\n    minutes: { $sum: \"$minutes\" }\n  } },\n  { $sort: { _id: 1 } }\n]).toArray();\nprintjson(report);\n",
+          "language": "javascript",
+          "file": "study.js"
+        }
+      ],
+      "walkthrough": [
+        "getSiblingDB selects the dedicated database without relying on shell session state.",
+        "Each upsert matches a stable _id and replaces only that project record.",
+        "$cond contributes 1 for completed documents and 0 otherwise."
+      ],
+      "run": "From the repository root, with the local server running:\nmongosh \"mongodb://127.0.0.1:27017\" --file mongodb/examples/study.js",
+      "output": "database: total 1, completed 1, minutes 25; javascript: total 2, completed 1, minutes 70.",
+      "exercise": "Add a third category to the source array and verify a new report group appears.",
+      "pitfall": "Removing an item from the script does not delete an old stored document. The report limits itself to IDs currently listed in the script.",
+      "solution": "Add a unique _id with category: \"java\". Rerun the script; the output includes a java group."
+    }
+  ],
+  "sources": [
+    [
+      "MongoDB shell",
+      "https://www.mongodb.com/docs/mongodb-shell/"
+    ],
+    [
+      "CRUD",
+      "https://www.mongodb.com/docs/manual/crud/"
+    ],
+    [
+      "Aggregation",
+      "https://www.mongodb.com/docs/manual/aggregation/"
+    ],
+    [
+      "Schema validation",
+      "https://www.mongodb.com/docs/manual/core/schema-validation/"
+    ]
+  ],
+  "next_steps": [
+    "Learn the official driver for your application language and reuse a managed connection pool.",
+    "Study transactions and data modeling before splitting related writes across documents."
+  ]
+}

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design related tables, query with joins, summarize data, use transactions, and inspect indexes with SQL.">
+  <meta name="color-scheme" content="light">
+  <title>MySQL tutorial · Learning Fieldnotes</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/tutorial.js" defer></script>
+</head>
+<body data-course="mysql">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html" aria-label="Learning Fieldnotes home"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span><span>learning<span class="brand-detail"> / fieldnotes</span></span></a>
+  <nav aria-label="Main navigation"><a href="../index.html#courses">All tutorials</a><a href="../index.html#learning-path">Learning paths</a><span class="offline-label">Built for practice</span></nav>
+</div></header>
+<div class="course-layout">
+  <aside class="sidebar" aria-label="Course index">
+    <a class="back-link" href="../index.html#courses">All tutorials</a>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true">My</span><div><strong>MySQL</strong><span>Database · 8 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <details class="toc" open><summary>Lesson index</summary>
+      <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
+      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Connect and understand relational storage</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Define tables and insert seed data</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Select, filter, sort, and paginate</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Update and delete with narrow predicates</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Inner and left joins</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Aggregation and grouping</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Transactions, indexes, and query plans</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a course progress report</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+    </details>
+    <a class="sidebar-resource" href="#project-files">Project source files</a>
+    <a class="sidebar-resource" href="#references">Official documentation</a>
+  </aside>
+  <main id="main" class="course-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>MySQL</span></nav>
+    <header class="course-hero"><p class="eyebrow">Database / step-by-step tutorial</p><h1>MySQL<span class="title-dot">.</span></h1><p class="lead">Design related tables, query with joins, summarize data, use transactions, and inspect indexes with SQL.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Basic terminal skills. No SQL experience required.</li><li>A dedicated local MySQL server and a practice account with database creation rights.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use MySQL 8.4+ and the mysql command-line client or an IDE SQL console. Lessons 02–07 build on the learning_tutorial_mysql database. The independent final project uses learning_project_mysql. SQL statements run in a database client, not a JavaScript console.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Connect and understand relational storage</strong><small>Distinguish tables, rows, columns, and keys.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Define tables and insert seed data</strong><small>Model courses and lessons with a foreign key.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Select, filter, sort, and paginate</strong><small>Ask for a precise ordered result.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Update and delete with narrow predicates</strong><small>Change data while preserving unrelated rows.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Inner and left joins</strong><small>Combine parent and child tables without losing empty parents.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Aggregation and grouping</strong><small>Build one summary row per course.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Transactions, indexes, and query plans</strong><small>Group writes and inspect query access paths.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a course progress report</strong><small>Build a separate schema and generate a joined summary.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">learning_tutorial_mysql/
+  courses           # one row per course
+  lessons           # child rows referencing courses.id
+examples/study.sql   # independent project schema, seed, report</code></pre></div></section>
+    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Connect and understand relational storage</h2></div></div>
+  <p class="lesson-goal">Distinguish tables, rows, columns, and keys.</p>
+  <p>A relational database stores rows in tables with declared column types. A primary key identifies one row. A foreign key relates a row to another table and can enforce that the referenced parent exists. SQL statements end with a semicolon in the interactive client.</p>
+  <div class="code-block"><div class="code-label"><span>Terminal — substitute your local account name</span>
+    <div><span class="code-language">shell</span><button class="copy-button js-only" type="button" aria-label="Copy Terminal — substitute your local account name">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Terminal — substitute your local account name code"><code class="language-shell">mysql -u YOUR_USER -p</code></pre></div><div class="code-block"><div class="code-label"><span>SQL console</span>
+    <div><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy SQL console">Copy</button></div></div>
+    <pre tabindex="0" aria-label="SQL console code"><code class="language-sql">SELECT VERSION();
+CREATE DATABASE IF NOT EXISTS learning_tutorial_mysql CHARACTER SET utf8mb4;
+USE learning_tutorial_mysql;
+SELECT DATABASE();</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>-p prompts for a password rather than putting it into the command.</li><li>CREATE DATABASE makes a separate practice namespace.</li><li>USE selects the database for later unqualified table names.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Connect to your local server with a permitted account, then run the SQL statements.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>VERSION reports the installed server version. DATABASE returns learning_tutorial_mysql.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>The mysql client and the MySQL server are separate programs. A connection error can mean the server is not running.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Run SHOW TABLES before creating any tables.</p><details class="solution"><summary>Check your approach</summary><p>SHOW TABLES; returns an empty set for a new practice database.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Define tables and insert seed data</a></nav></div>
+</section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Define tables and insert seed data</h2></div></div>
+  <p class="lesson-goal">Model courses and lessons with a foreign key.</p>
+  <p>Choose column types based on meaning. NOT NULL requires a value and a primary key enforces uniqueness. InnoDB supports the transactional behavior used later. The foreign key means every lesson course_id must refer to a row in courses.</p>
+  <div class="code-block"><div class="code-label"><span>SQL — run once after lesson 01</span>
+    <div><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy SQL — run once after lesson 01">Copy</button></div></div>
+    <pre tabindex="0" aria-label="SQL — run once after lesson 01 code"><code class="language-sql">CREATE TABLE courses (
+  id INT PRIMARY KEY,
+  title VARCHAR(100) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+CREATE TABLE lessons (
+  id INT PRIMARY KEY,
+  course_id INT NOT NULL,
+  title VARCHAR(100) NOT NULL,
+  minutes INT NOT NULL,
+  done BOOLEAN NOT NULL DEFAULT FALSE,
+  CONSTRAINT fk_lesson_course FOREIGN KEY (course_id) REFERENCES courses(id),
+  CONSTRAINT positive_minutes CHECK (minutes &gt; 0)
+) ENGINE=InnoDB;
+INSERT INTO courses (id, title) VALUES (1, &#x27;JavaScript&#x27;), (2, &#x27;Java&#x27;), (3, &#x27;SCSS&#x27;);
+INSERT INTO lessons (id, course_id, title, minutes, done) VALUES
+  (1, 1, &#x27;Modules&#x27;, 30, TRUE),
+  (2, 1, &#x27;Promises&#x27;, 40, FALSE),
+  (3, 2, &#x27;Collections&#x27;, 45, FALSE);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The parent courses table must exist before the foreign key can refer to it.</li><li>The CHECK constraint rejects zero or negative minutes.</li><li>Column lists make the mapping from inserted values to fields explicit.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run once in learning_tutorial_mysql. Repeating the CREATE TABLE or seed statements without a fresh database produces errors.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>There are 3 courses and 3 lessons. SCSS has no lessons yet.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>MySQL BOOLEAN is an alias for a small integer type; application validation or an extra CHECK is needed to restrict it strictly to 0 and 1.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Attempt to insert a lesson referencing course_id 999.</p><details class="solution"><summary>Check your approach</summary><p>An INSERT with course_id 999 fails because no matching courses.id exists.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Select, filter, sort, and paginate</a></nav></div>
+</section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Select, filter, sort, and paginate</h2></div></div>
+  <p class="lesson-goal">Ask for a precise ordered result.</p>
+  <p>SELECT chooses columns, WHERE filters rows, ORDER BY controls result order, and LIMIT bounds the result. SQL text literals use single quotes. Use IS NULL for missing values rather than = NULL. A deterministic tie-breaker makes paginated results more predictable.</p>
+  <div class="code-block"><div class="code-label"><span>SQL</span>
+    <div><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy SQL">Copy</button></div></div>
+    <pre tabindex="0" aria-label="SQL code"><code class="language-sql">SELECT id, title, minutes
+FROM lessons
+WHERE done = FALSE AND minutes &gt;= 40
+ORDER BY minutes DESC, id ASC
+LIMIT 10;
+
+SELECT id, title FROM lessons WHERE title LIKE &#x27;M%&#x27; ORDER BY id;</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The first filter combines both conditions with AND.</li><li>The sort returns the largest minute value first.</li><li>LIKE uses % for any sequence of characters; case sensitivity depends on the selected collation.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run after lesson 02.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>First query: Collections (45), Promises (40). Second query: Modules (id 1).</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>SQL does not guarantee row order without ORDER BY. Natural storage order is not an API contract.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Select lessons whose minutes lie between 30 and 40 inclusive.</p><details class="solution"><summary>Check your approach</summary><p>SELECT title FROM lessons WHERE minutes BETWEEN 30 AND 40 ORDER BY id; returns Modules then Promises.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Update and delete with narrow predicates</a></nav></div>
+</section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Update and delete with narrow predicates</h2></div></div>
+  <p class="lesson-goal">Change data while preserving unrelated rows.</p>
+  <p>UPDATE modifies matching rows and DELETE removes them. Inspect the target with SELECT first. A transaction lets you undo this practice change. These statements operate on data; schema statements such as CREATE TABLE have different commit behavior.</p>
+  <div class="code-block"><div class="code-label"><span>SQL</span>
+    <div><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy SQL">Copy</button></div></div>
+    <pre tabindex="0" aria-label="SQL code"><code class="language-sql">START TRANSACTION;
+SELECT id, title, done FROM lessons WHERE id = 2;
+UPDATE lessons SET done = TRUE WHERE id = 2;
+SELECT id, title, done FROM lessons WHERE id = 2;
+ROLLBACK;
+
+START TRANSACTION;
+DELETE FROM lessons WHERE id = 3;
+SELECT COUNT(*) AS remaining FROM lessons;
+ROLLBACK;</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Both mutations use a primary-key filter, so the target is explicit.</li><li>The second SELECT sees the update within the current transaction.</li><li>ROLLBACK restores the initial data for later lessons.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run all statements in the same SQL connection after lesson 03.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Promises temporarily has done = 1, then is restored. The temporary delete leaves 2 rows before rollback restores all 3.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Leaving out WHERE can update or delete every row. A transaction does not make an unintended COMMIT harmless.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Update minutes for id 1 to 35 inside a transaction, inspect it, and roll back.</p><details class="solution"><summary>Check your approach</summary><p>START TRANSACTION; UPDATE lessons SET minutes = 35 WHERE id = 1; SELECT minutes FROM lessons WHERE id = 1; ROLLBACK;</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Inner and left joins</a></nav></div>
+</section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Inner and left joins</h2></div></div>
+  <p class="lesson-goal">Combine parent and child tables without losing empty parents.</p>
+  <p>A JOIN combines rows using a relationship. INNER JOIN returns matching pairs. LEFT JOIN also keeps rows from the left table when no child matches, filling child columns with NULL. Table aliases shorten qualified column names and remove ambiguity.</p>
+  <div class="code-block"><div class="code-label"><span>SQL</span>
+    <div><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy SQL">Copy</button></div></div>
+    <pre tabindex="0" aria-label="SQL code"><code class="language-sql">SELECT c.title AS course, l.title AS lesson
+FROM courses AS c
+INNER JOIN lessons AS l ON l.course_id = c.id
+ORDER BY c.id, l.id;
+
+SELECT c.title AS course, l.title AS lesson
+FROM courses AS c
+LEFT JOIN lessons AS l ON l.course_id = c.id
+ORDER BY c.id, l.id;</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The ON clause follows the foreign-key relationship.</li><li>The inner join produces one row for each lesson with its course.</li><li>The left join adds SCSS with a NULL lesson because it has no child rows.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run after lesson 04, making sure both transactions were rolled back.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>INNER JOIN returns 3 rows. LEFT JOIN returns 4 rows, including SCSS / NULL.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Filtering a child field in WHERE after a LEFT JOIN can remove the NULL rows and change the intended result.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Return only courses that have no lessons.</p><details class="solution"><summary>Check your approach</summary><p>Use the LEFT JOIN and add WHERE l.id IS NULL before ORDER BY. Only SCSS is returned.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Aggregation and grouping</a></nav></div>
+</section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Aggregation and grouping</h2></div></div>
+  <p class="lesson-goal">Build one summary row per course.</p>
+  <p>Aggregate functions combine multiple rows. GROUP BY defines the groups, while HAVING filters after aggregation. With a LEFT JOIN, COUNT(child.id) counts actual child rows while COUNT(*) also counts the placeholder row for an empty parent.</p>
+  <div class="code-block"><div class="code-label"><span>SQL</span>
+    <div><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy SQL">Copy</button></div></div>
+    <pre tabindex="0" aria-label="SQL code"><code class="language-sql">SELECT c.id, c.title,
+       COUNT(l.id) AS lesson_count,
+       COALESCE(SUM(l.minutes), 0) AS total_minutes
+FROM courses AS c
+LEFT JOIN lessons AS l ON l.course_id = c.id
+GROUP BY c.id, c.title
+ORDER BY c.id;</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Grouping by both selected course columns makes the grouping explicit.</li><li>COUNT(l.id) produces zero for SCSS because the unmatched child ID is NULL.</li><li>COALESCE turns a NULL sum for an empty course into zero.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run against the unchanged seed data.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>JavaScript: 2 lessons / 70 minutes; Java: 1 / 45; SCSS: 0 / 0.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>WHERE filters input rows; HAVING filters grouped results. An aggregate condition belongs in HAVING.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Show only courses with at least two lessons.</p><details class="solution"><summary>Check your approach</summary><p>Add HAVING COUNT(l.id) &gt;= 2 between GROUP BY and ORDER BY. Only JavaScript remains.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Transactions, indexes, and query plans</a></nav></div>
+</section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Transactions, indexes, and query plans</h2></div></div>
+  <p class="lesson-goal">Group writes and inspect query access paths.</p>
+  <p>A transaction groups supported data changes into a unit that can be committed or rolled back. An index may speed selected lookups and sorts but costs storage and write work. Keep DDL separate: many MySQL schema statements implicitly commit. Parameterize application SQL rather than concatenating user input.</p>
+  <div class="code-block"><div class="code-label"><span>SQL</span>
+    <div><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy SQL">Copy</button></div></div>
+    <pre tabindex="0" aria-label="SQL code"><code class="language-sql">START TRANSACTION;
+UPDATE lessons SET done = TRUE WHERE id = 1;
+UPDATE lessons SET done = TRUE WHERE id = 2;
+SELECT COUNT(*) AS completed FROM lessons WHERE done = TRUE;
+ROLLBACK;
+
+CREATE INDEX idx_course_done ON lessons(course_id, done);
+EXPLAIN SELECT id, title FROM lessons WHERE course_id = 1 AND done = FALSE;</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The grouped updates are visible to the current transaction and undone by ROLLBACK.</li><li>The index follows the course and completion filter pattern.</li><li>EXPLAIN shows the optimizer plan; it may still choose a table scan for only three rows.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run once after the earlier lessons. Repeating CREATE INDEX with the same name produces an error.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The transaction sees 2 completed lessons before rollback. EXPLAIN returns plan rows; exact values vary.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not place CREATE TABLE or CREATE INDEX inside a practice transaction expecting ROLLBACK to undo it.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Use SHOW INDEX FROM lessons to inspect the created index.</p><details class="solution"><summary>Check your approach</summary><p>SHOW INDEX FROM lessons; includes idx_course_done with sequence positions for course_id and done.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a course progress report</a></nav></div>
+</section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a course progress report</h2></div></div>
+  <p class="lesson-goal">Build a separate schema and generate a joined summary.</p>
+  <p>The final script uses its own practice database and prefixed tables. It creates missing tables and inserts seed rows only when each known ID is absent. Rerunning preserves existing project progress. The final query reports all courses, including those with no lessons.</p>
+  <div class="code-block"><div class="code-label"><span>study.sql</span>
+    <div><a href="examples/study.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy study.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="study.sql code"><code class="language-sql">CREATE DATABASE IF NOT EXISTS learning_project_mysql CHARACTER SET utf8mb4;
+USE learning_project_mysql;
+CREATE TABLE IF NOT EXISTS study_courses (
+  id INT PRIMARY KEY,
+  title VARCHAR(100) NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS study_lessons (
+  id INT PRIMARY KEY,
+  course_id INT NOT NULL,
+  title VARCHAR(100) NOT NULL,
+  done BOOLEAN NOT NULL DEFAULT FALSE,
+  CONSTRAINT study_lesson_course FOREIGN KEY (course_id) REFERENCES study_courses(id),
+  CONSTRAINT study_done_boolean CHECK (done IN (0, 1))
+) ENGINE=InnoDB;
+START TRANSACTION;
+INSERT INTO study_courses (id, title)
+  SELECT 1, &#x27;JavaScript&#x27; WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 1);
+INSERT INTO study_courses (id, title)
+  SELECT 2, &#x27;Java&#x27; WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 2);
+INSERT INTO study_courses (id, title)
+  SELECT 3, &#x27;SCSS&#x27; WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 3);
+INSERT INTO study_lessons (id, course_id, title, done)
+  SELECT 1, 1, &#x27;Modules&#x27;, TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 1);
+INSERT INTO study_lessons (id, course_id, title, done)
+  SELECT 2, 1, &#x27;Promises&#x27;, FALSE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 2);
+INSERT INTO study_lessons (id, course_id, title, done)
+  SELECT 3, 2, &#x27;Collections&#x27;, TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 3);
+COMMIT;
+SELECT c.id, c.title,
+       COUNT(l.id) AS total,
+       COALESCE(SUM(l.done), 0) AS completed,
+       COALESCE(ROUND(SUM(l.done) * 100.0 / NULLIF(COUNT(l.id), 0), 1), 0) AS percent_complete
+FROM study_courses AS c
+LEFT JOIN study_lessons AS l ON l.course_id = c.id
+GROUP BY c.id, c.title
+ORDER BY c.id;</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The schema is created before the data transaction.</li><li>INSERT ... SELECT ... WHERE NOT EXISTS avoids duplicate practice IDs in sequential reruns; it is not a concurrent upsert design.</li><li>NULLIF prevents division by zero for an empty course, and COALESCE displays zero percent.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">From the repository root, substituting your account name:
+mysql -u YOUR_USER -p &lt; mysql/examples/study.sql</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>On a fresh practice database: JavaScript total 2 / completed 1 / 50.0%; Java 1 / 1 / 100.0%; SCSS 0 / 0 / 0.0%.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>CREATE TABLE IF NOT EXISTS does not update an existing table definition. Schema changes require a separate migration.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Mark lesson id 2 complete in learning_project_mysql, then rerun the report.</p><details class="solution"><summary>Check your approach</summary><p>UPDATE study_lessons SET done = TRUE WHERE id = 2; changes JavaScript to 2 completed and 100.0%. Rerunning the script preserves it.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+</section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/study.sql">study.sql</a></li></ul></section>
+    <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html" rel="noreferrer">MySQL tutorial</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/select.html" rel="noreferrer">SELECT syntax</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-model.html" rel="noreferrer">InnoDB transactions</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/explain.html" rel="noreferrer">EXPLAIN</a></li></ul></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Learn prepared statements in the driver used by your application.</li><li>Study isolation levels, normalization, and schema migrations with realistic data.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</div>
+</body></html>

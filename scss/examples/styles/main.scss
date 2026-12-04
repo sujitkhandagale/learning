@@ -1,0 +1,11 @@
+@use "tokens";
+@use "mixins";
+@use "components/card";
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.7 system-ui, sans-serif; color: tokens.$text; background: #edf2f8; }
+main { max-width: 64rem; margin: auto; padding: tokens.$space * 2; }
+.grid {
+  display: grid;
+  gap: tokens.$space;
+  @include mixins.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

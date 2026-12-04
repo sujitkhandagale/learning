@@ -1,0 +1,228 @@
+{
+  "folder": "mysql",
+  "title": "MySQL",
+  "category": "Database",
+  "mark": "My",
+  "color": "#1c6c91",
+  "description": "Design related tables, query with joins, summarize data, use transactions, and inspect indexes with SQL.",
+  "prerequisites": [
+    "Basic terminal skills. No SQL experience required.",
+    "A dedicated local MySQL server and a practice account with database creation rights."
+  ],
+  "environment": "Use MySQL 8.4+ and the mysql command-line client or an IDE SQL console. Lessons 02–07 build on the learning_tutorial_mysql database. The independent final project uses learning_project_mysql. SQL statements run in a database client, not a JavaScript console.",
+  "structure": "learning_tutorial_mysql/\n  courses           # one row per course\n  lessons           # child rows referencing courses.id\nexamples/study.sql   # independent project schema, seed, report\n",
+  "modules": [
+    {
+      "title": "Connect and understand relational storage",
+      "goal": "Distinguish tables, rows, columns, and keys.",
+      "explanation": "A relational database stores rows in tables with declared column types. A primary key identifies one row. A foreign key relates a row to another table and can enforce that the referenced parent exists. SQL statements end with a semicolon in the interactive client.",
+      "blocks": [
+        {
+          "label": "Terminal — substitute your local account name",
+          "code": "mysql -u YOUR_USER -p\n",
+          "language": "shell",
+          "file": null
+        },
+        {
+          "label": "SQL console",
+          "code": "SELECT VERSION();\nCREATE DATABASE IF NOT EXISTS learning_tutorial_mysql CHARACTER SET utf8mb4;\nUSE learning_tutorial_mysql;\nSELECT DATABASE();\n",
+          "language": "sql",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "-p prompts for a password rather than putting it into the command.",
+        "CREATE DATABASE makes a separate practice namespace.",
+        "USE selects the database for later unqualified table names."
+      ],
+      "run": "Connect to your local server with a permitted account, then run the SQL statements.",
+      "output": "VERSION reports the installed server version. DATABASE returns learning_tutorial_mysql.",
+      "exercise": "Run SHOW TABLES before creating any tables.",
+      "pitfall": "The mysql client and the MySQL server are separate programs. A connection error can mean the server is not running.",
+      "solution": "SHOW TABLES; returns an empty set for a new practice database."
+    },
+    {
+      "title": "Define tables and insert seed data",
+      "goal": "Model courses and lessons with a foreign key.",
+      "explanation": "Choose column types based on meaning. NOT NULL requires a value and a primary key enforces uniqueness. InnoDB supports the transactional behavior used later. The foreign key means every lesson course_id must refer to a row in courses.",
+      "blocks": [
+        {
+          "label": "SQL — run once after lesson 01",
+          "code": "CREATE TABLE courses (\n  id INT PRIMARY KEY,\n  title VARCHAR(100) NOT NULL UNIQUE\n) ENGINE=InnoDB;\nCREATE TABLE lessons (\n  id INT PRIMARY KEY,\n  course_id INT NOT NULL,\n  title VARCHAR(100) NOT NULL,\n  minutes INT NOT NULL,\n  done BOOLEAN NOT NULL DEFAULT FALSE,\n  CONSTRAINT fk_lesson_course FOREIGN KEY (course_id) REFERENCES courses(id),\n  CONSTRAINT positive_minutes CHECK (minutes > 0)\n) ENGINE=InnoDB;\nINSERT INTO courses (id, title) VALUES (1, 'JavaScript'), (2, 'Java'), (3, 'SCSS');\nINSERT INTO lessons (id, course_id, title, minutes, done) VALUES\n  (1, 1, 'Modules', 30, TRUE),\n  (2, 1, 'Promises', 40, FALSE),\n  (3, 2, 'Collections', 45, FALSE);\n",
+          "language": "sql",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The parent courses table must exist before the foreign key can refer to it.",
+        "The CHECK constraint rejects zero or negative minutes.",
+        "Column lists make the mapping from inserted values to fields explicit."
+      ],
+      "run": "Run once in learning_tutorial_mysql. Repeating the CREATE TABLE or seed statements without a fresh database produces errors.",
+      "output": "There are 3 courses and 3 lessons. SCSS has no lessons yet.",
+      "exercise": "Attempt to insert a lesson referencing course_id 999.",
+      "pitfall": "MySQL BOOLEAN is an alias for a small integer type; application validation or an extra CHECK is needed to restrict it strictly to 0 and 1.",
+      "solution": "An INSERT with course_id 999 fails because no matching courses.id exists."
+    },
+    {
+      "title": "Select, filter, sort, and paginate",
+      "goal": "Ask for a precise ordered result.",
+      "explanation": "SELECT chooses columns, WHERE filters rows, ORDER BY controls result order, and LIMIT bounds the result. SQL text literals use single quotes. Use IS NULL for missing values rather than = NULL. A deterministic tie-breaker makes paginated results more predictable.",
+      "blocks": [
+        {
+          "label": "SQL",
+          "code": "SELECT id, title, minutes\nFROM lessons\nWHERE done = FALSE AND minutes >= 40\nORDER BY minutes DESC, id ASC\nLIMIT 10;\n\nSELECT id, title FROM lessons WHERE title LIKE 'M%' ORDER BY id;\n",
+          "language": "sql",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The first filter combines both conditions with AND.",
+        "The sort returns the largest minute value first.",
+        "LIKE uses % for any sequence of characters; case sensitivity depends on the selected collation."
+      ],
+      "run": "Run after lesson 02.",
+      "output": "First query: Collections (45), Promises (40). Second query: Modules (id 1).",
+      "exercise": "Select lessons whose minutes lie between 30 and 40 inclusive.",
+      "pitfall": "SQL does not guarantee row order without ORDER BY. Natural storage order is not an API contract.",
+      "solution": "SELECT title FROM lessons WHERE minutes BETWEEN 30 AND 40 ORDER BY id; returns Modules then Promises."
+    },
+    {
+      "title": "Update and delete with narrow predicates",
+      "goal": "Change data while preserving unrelated rows.",
+      "explanation": "UPDATE modifies matching rows and DELETE removes them. Inspect the target with SELECT first. A transaction lets you undo this practice change. These statements operate on data; schema statements such as CREATE TABLE have different commit behavior.",
+      "blocks": [
+        {
+          "label": "SQL",
+          "code": "START TRANSACTION;\nSELECT id, title, done FROM lessons WHERE id = 2;\nUPDATE lessons SET done = TRUE WHERE id = 2;\nSELECT id, title, done FROM lessons WHERE id = 2;\nROLLBACK;\n\nSTART TRANSACTION;\nDELETE FROM lessons WHERE id = 3;\nSELECT COUNT(*) AS remaining FROM lessons;\nROLLBACK;\n",
+          "language": "sql",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Both mutations use a primary-key filter, so the target is explicit.",
+        "The second SELECT sees the update within the current transaction.",
+        "ROLLBACK restores the initial data for later lessons."
+      ],
+      "run": "Run all statements in the same SQL connection after lesson 03.",
+      "output": "Promises temporarily has done = 1, then is restored. The temporary delete leaves 2 rows before rollback restores all 3.",
+      "exercise": "Update minutes for id 1 to 35 inside a transaction, inspect it, and roll back.",
+      "pitfall": "Leaving out WHERE can update or delete every row. A transaction does not make an unintended COMMIT harmless.",
+      "solution": "START TRANSACTION; UPDATE lessons SET minutes = 35 WHERE id = 1; SELECT minutes FROM lessons WHERE id = 1; ROLLBACK;"
+    },
+    {
+      "title": "Inner and left joins",
+      "goal": "Combine parent and child tables without losing empty parents.",
+      "explanation": "A JOIN combines rows using a relationship. INNER JOIN returns matching pairs. LEFT JOIN also keeps rows from the left table when no child matches, filling child columns with NULL. Table aliases shorten qualified column names and remove ambiguity.",
+      "blocks": [
+        {
+          "label": "SQL",
+          "code": "SELECT c.title AS course, l.title AS lesson\nFROM courses AS c\nINNER JOIN lessons AS l ON l.course_id = c.id\nORDER BY c.id, l.id;\n\nSELECT c.title AS course, l.title AS lesson\nFROM courses AS c\nLEFT JOIN lessons AS l ON l.course_id = c.id\nORDER BY c.id, l.id;\n",
+          "language": "sql",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The ON clause follows the foreign-key relationship.",
+        "The inner join produces one row for each lesson with its course.",
+        "The left join adds SCSS with a NULL lesson because it has no child rows."
+      ],
+      "run": "Run after lesson 04, making sure both transactions were rolled back.",
+      "output": "INNER JOIN returns 3 rows. LEFT JOIN returns 4 rows, including SCSS / NULL.",
+      "exercise": "Return only courses that have no lessons.",
+      "pitfall": "Filtering a child field in WHERE after a LEFT JOIN can remove the NULL rows and change the intended result.",
+      "solution": "Use the LEFT JOIN and add WHERE l.id IS NULL before ORDER BY. Only SCSS is returned."
+    },
+    {
+      "title": "Aggregation and grouping",
+      "goal": "Build one summary row per course.",
+      "explanation": "Aggregate functions combine multiple rows. GROUP BY defines the groups, while HAVING filters after aggregation. With a LEFT JOIN, COUNT(child.id) counts actual child rows while COUNT(*) also counts the placeholder row for an empty parent.",
+      "blocks": [
+        {
+          "label": "SQL",
+          "code": "SELECT c.id, c.title,\n       COUNT(l.id) AS lesson_count,\n       COALESCE(SUM(l.minutes), 0) AS total_minutes\nFROM courses AS c\nLEFT JOIN lessons AS l ON l.course_id = c.id\nGROUP BY c.id, c.title\nORDER BY c.id;\n",
+          "language": "sql",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Grouping by both selected course columns makes the grouping explicit.",
+        "COUNT(l.id) produces zero for SCSS because the unmatched child ID is NULL.",
+        "COALESCE turns a NULL sum for an empty course into zero."
+      ],
+      "run": "Run against the unchanged seed data.",
+      "output": "JavaScript: 2 lessons / 70 minutes; Java: 1 / 45; SCSS: 0 / 0.",
+      "exercise": "Show only courses with at least two lessons.",
+      "pitfall": "WHERE filters input rows; HAVING filters grouped results. An aggregate condition belongs in HAVING.",
+      "solution": "Add HAVING COUNT(l.id) >= 2 between GROUP BY and ORDER BY. Only JavaScript remains."
+    },
+    {
+      "title": "Transactions, indexes, and query plans",
+      "goal": "Group writes and inspect query access paths.",
+      "explanation": "A transaction groups supported data changes into a unit that can be committed or rolled back. An index may speed selected lookups and sorts but costs storage and write work. Keep DDL separate: many MySQL schema statements implicitly commit. Parameterize application SQL rather than concatenating user input.",
+      "blocks": [
+        {
+          "label": "SQL",
+          "code": "START TRANSACTION;\nUPDATE lessons SET done = TRUE WHERE id = 1;\nUPDATE lessons SET done = TRUE WHERE id = 2;\nSELECT COUNT(*) AS completed FROM lessons WHERE done = TRUE;\nROLLBACK;\n\nCREATE INDEX idx_course_done ON lessons(course_id, done);\nEXPLAIN SELECT id, title FROM lessons WHERE course_id = 1 AND done = FALSE;\n",
+          "language": "sql",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The grouped updates are visible to the current transaction and undone by ROLLBACK.",
+        "The index follows the course and completion filter pattern.",
+        "EXPLAIN shows the optimizer plan; it may still choose a table scan for only three rows."
+      ],
+      "run": "Run once after the earlier lessons. Repeating CREATE INDEX with the same name produces an error.",
+      "output": "The transaction sees 2 completed lessons before rollback. EXPLAIN returns plan rows; exact values vary.",
+      "exercise": "Use SHOW INDEX FROM lessons to inspect the created index.",
+      "pitfall": "Do not place CREATE TABLE or CREATE INDEX inside a practice transaction expecting ROLLBACK to undo it.",
+      "solution": "SHOW INDEX FROM lessons; includes idx_course_done with sequence positions for course_id and done."
+    },
+    {
+      "title": "Project: a course progress report",
+      "goal": "Build a separate schema and generate a joined summary.",
+      "explanation": "The final script uses its own practice database and prefixed tables. It creates missing tables and inserts seed rows only when each known ID is absent. Rerunning preserves existing project progress. The final query reports all courses, including those with no lessons.",
+      "blocks": [
+        {
+          "label": "study.sql",
+          "code": "CREATE DATABASE IF NOT EXISTS learning_project_mysql CHARACTER SET utf8mb4;\nUSE learning_project_mysql;\nCREATE TABLE IF NOT EXISTS study_courses (\n  id INT PRIMARY KEY,\n  title VARCHAR(100) NOT NULL\n) ENGINE=InnoDB;\nCREATE TABLE IF NOT EXISTS study_lessons (\n  id INT PRIMARY KEY,\n  course_id INT NOT NULL,\n  title VARCHAR(100) NOT NULL,\n  done BOOLEAN NOT NULL DEFAULT FALSE,\n  CONSTRAINT study_lesson_course FOREIGN KEY (course_id) REFERENCES study_courses(id),\n  CONSTRAINT study_done_boolean CHECK (done IN (0, 1))\n) ENGINE=InnoDB;\nSTART TRANSACTION;\nINSERT INTO study_courses (id, title)\n  SELECT 1, 'JavaScript' WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 1);\nINSERT INTO study_courses (id, title)\n  SELECT 2, 'Java' WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 2);\nINSERT INTO study_courses (id, title)\n  SELECT 3, 'SCSS' WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 3);\nINSERT INTO study_lessons (id, course_id, title, done)\n  SELECT 1, 1, 'Modules', TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 1);\nINSERT INTO study_lessons (id, course_id, title, done)\n  SELECT 2, 1, 'Promises', FALSE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 2);\nINSERT INTO study_lessons (id, course_id, title, done)\n  SELECT 3, 2, 'Collections', TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 3);\nCOMMIT;\nSELECT c.id, c.title,\n       COUNT(l.id) AS total,\n       COALESCE(SUM(l.done), 0) AS completed,\n       COALESCE(ROUND(SUM(l.done) * 100.0 / NULLIF(COUNT(l.id), 0), 1), 0) AS percent_complete\nFROM study_courses AS c\nLEFT JOIN study_lessons AS l ON l.course_id = c.id\nGROUP BY c.id, c.title\nORDER BY c.id;\n",
+          "language": "sql",
+          "file": "study.sql"
+        }
+      ],
+      "walkthrough": [
+        "The schema is created before the data transaction.",
+        "INSERT ... SELECT ... WHERE NOT EXISTS avoids duplicate practice IDs in sequential reruns; it is not a concurrent upsert design.",
+        "NULLIF prevents division by zero for an empty course, and COALESCE displays zero percent."
+      ],
+      "run": "From the repository root, substituting your account name:\nmysql -u YOUR_USER -p < mysql/examples/study.sql",
+      "output": "On a fresh practice database: JavaScript total 2 / completed 1 / 50.0%; Java 1 / 1 / 100.0%; SCSS 0 / 0 / 0.0%.",
+      "exercise": "Mark lesson id 2 complete in learning_project_mysql, then rerun the report.",
+      "pitfall": "CREATE TABLE IF NOT EXISTS does not update an existing table definition. Schema changes require a separate migration.",
+      "solution": "UPDATE study_lessons SET done = TRUE WHERE id = 2; changes JavaScript to 2 completed and 100.0%. Rerunning the script preserves it."
+    }
+  ],
+  "sources": [
+    [
+      "MySQL tutorial",
+      "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+    ],
+    [
+      "SELECT syntax",
+      "https://dev.mysql.com/doc/refman/8.4/en/select.html"
+    ],
+    [
+      "InnoDB transactions",
+      "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-model.html"
+    ],
+    [
+      "EXPLAIN",
+      "https://dev.mysql.com/doc/refman/8.4/en/explain.html"
+    ]
+  ],
+  "next_steps": [
+    "Learn prepared statements in the driver used by your application.",
+    "Study isolation levels, normalization, and schema migrations with realistic data."
+  ]
+}

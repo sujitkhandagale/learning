@@ -1,0 +1,10 @@
+.DS_Store
+**/node_modules/
+**/dist/
+**/.next/
+**/out/
+**/target/
+**/__pycache__/
+*.pyc
+scss/examples/styles.css
+scss/examples/styles.css.map

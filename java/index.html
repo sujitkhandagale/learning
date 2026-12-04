@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a strong foundation in typed programming, classes, collections, packages, and reusable Java code.">
+  <meta name="color-scheme" content="light">
+  <title>Java tutorial · Learning Fieldnotes</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/tutorial.js" defer></script>
+</head>
+<body data-course="java">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html" aria-label="Learning Fieldnotes home"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span><span>learning<span class="brand-detail"> / fieldnotes</span></span></a>
+  <nav aria-label="Main navigation"><a href="../index.html#courses">All tutorials</a><a href="../index.html#learning-path">Learning paths</a><span class="offline-label">Built for practice</span></nav>
+</div></header>
+<div class="course-layout">
+  <aside class="sidebar" aria-label="Course index">
+    <a class="back-link" href="../index.html#courses">All tutorials</a>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true">Ja</span><div><strong>Java</strong><span>Language · 8 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <details class="toc" open><summary>Lesson index</summary>
+      <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
+      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Install the JDK and run a program</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Variables, types, and expressions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Conditions and loops</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Methods and exceptions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Classes, objects, and encapsulation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Interfaces, generics, and collections</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Packages and named modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a study summary</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+    </details>
+    <a class="sidebar-resource" href="#project-files">Project source files</a>
+    <a class="sidebar-resource" href="#references">Official documentation</a>
+  </aside>
+  <main id="main" class="course-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>Java</span></nav>
+    <header class="course-hero"><p class="eyebrow">Language / step-by-step tutorial</p><h1>Java<span class="title-dot">.</span></h1><p class="lead">Build a strong foundation in typed programming, classes, collections, packages, and reusable Java code.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Basic computer and terminal skills. No Java experience needed.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use JDK 21 or newer. The examples use ordinary classes and Java 17-compatible syntax. Save each standalone lesson in its own scratch directory.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Install the JDK and run a program</strong><small>Understand source code, compilation, and the JVM.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Variables, types, and expressions</strong><small>Store values and calculate a result.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Conditions and loops</strong><small>Choose a branch and repeat work over data.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Methods and exceptions</strong><small>Extract reusable behavior and reject invalid input.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Classes, objects, and encapsulation</strong><small>Give related state and behavior a single owner.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Interfaces, generics, and collections</strong><small>Program to a contract and work with typed lists.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Packages and named modules</strong><small>Separate files and understand dependency boundaries.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a study summary</strong><small>Combine packages, records, validation, and collections.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-tracker/
+  src/learning/Topic.java       # reusable record
+  src/learning/Main.java        # program entry point
+  out/                         # compiled .class files</code></pre></div></section>
+    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Install the JDK and run a program</h2></div></div>
+  <p class="lesson-goal">Understand source code, compilation, and the JVM.</p>
+  <p>The JDK provides javac, which turns .java source into bytecode, and java, which runs bytecode on the JVM. A public class normally lives in a file with the same name. The main method is the entry point for these examples.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        System.out.println(&quot;Ready to learn Java&quot;);
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>public makes the class accessible to other code; Main must match Main.java.</li><li>static allows the JVM to call main without creating a Main object.</li><li>String[] args holds command-line arguments; println writes one line.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">java --version
+javac --version
+javac Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Ready to learn Java</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Use java Main after compilation. Main.class is a filename, not the class name passed to the launcher.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Print your name on a second line, then compile and run again.</p><details class="solution"><summary>Check your approach</summary><p>Add System.out.println(&quot;Your name&quot;); inside main and run javac Main.java again.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Variables, types, and expressions</a></nav></div>
+</section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Variables, types, and expressions</h2></div></div>
+  <p class="lesson-goal">Store values and calculate a result.</p>
+  <p>Java checks variable types before execution. Use int for whole numbers, double for approximate fractional values, boolean for true/false, and String for text. final prevents reassignment of a variable. Integer arithmetic discards a fractional remainder when both operands are integers.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        final String language = &quot;Java&quot;;
+        int completed = 3;
+        int total = 8;
+        double percent = completed * 100.0 / total;
+        boolean finished = completed == total;
+        System.out.println(language + &quot;: &quot; + percent + &quot;%&quot;);
+        System.out.println(&quot;Finished: &quot; + finished);
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>100.0 makes the arithmetic floating point, preserving the fractional percentage.</li><li>== compares the numeric values; = assigns a value.</li><li>Text concatenation starts when the left operand is a String. For text equality, use .equals instead of ==.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Java: 37.5%
+Finished: false</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Using completed / total * 100 evaluates the integer division first and can produce zero.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Set completed to 5 and predict the percentage before running.</p><details class="solution"><summary>Check your approach</summary><p>5 * 100.0 / 8 is 62.5; finished remains false.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Conditions and loops</a></nav></div>
+</section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Conditions and loops</h2></div></div>
+  <p class="lesson-goal">Choose a branch and repeat work over data.</p>
+  <p>An if statement executes a branch only when its condition is true. A for-each loop visits each value in an array. Keep the loop responsible for one clear job; here it counts passing scores.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        int[] scores = {45, 72, 91};
+        int passed = 0;
+        for (int score : scores) {
+            if (score &gt;= 60) {
+                passed++;
+            }
+        }
+        System.out.println(&quot;Passed: &quot; + passed);
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>int[] declares an array whose elements are integers.</li><li>Each iteration assigns the next array element to score.</li><li>passed++ increases the counter only for values meeting the threshold.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Passed: 2</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A semicolon directly after if (...) creates an empty statement and changes control flow.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Count scores below 60 in a second counter.</p><details class="solution"><summary>Check your approach</summary><p>Add int failed = 0; before the loop, an else { failed++; } branch, and print failed. The result is 1.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Methods and exceptions</a></nav></div>
+</section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Methods and exceptions</h2></div></div>
+  <p class="lesson-goal">Extract reusable behavior and reject invalid input.</p>
+  <p>A method declares parameter types and a return type. Callers provide arguments and receive the returned value. Throw an exception when an input makes the operation invalid; catch a specific exception where you can turn it into a useful response.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">public class Main {
+    static double progress(int done, int total) {
+        if (total &lt;= 0 || done &lt; 0 || done &gt; total) {
+            throw new IllegalArgumentException(&quot;Invalid lesson counts&quot;);
+        }
+        return done * 100.0 / total;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(progress(2, 8));
+        try {
+            progress(2, 0);
+        } catch (IllegalArgumentException error) {
+            System.out.println(error.getMessage());
+        }
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>progress is static so main can call it directly.</li><li>The guard clause exits the invalid path before performing division.</li><li>The catch block handles the expected validation failure, while the valid call returns a double.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>25.0
+Invalid lesson counts</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Catching Exception everywhere hides unrelated failures; handle the exception you actually expect.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Call progress(9, 8) inside the try block and explain why it fails.</p><details class="solution"><summary>Check your approach</summary><p>done is greater than total, so the same IllegalArgumentException is thrown before arithmetic occurs.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Classes, objects, and encapsulation</a></nav></div>
+</section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Classes, objects, and encapsulation</h2></div></div>
+  <p class="lesson-goal">Give related state and behavior a single owner.</p>
+  <p>A class describes objects; new constructs an instance. Private fields keep callers from changing internal state directly. Constructors initialize each object. Instance methods operate on the particular object on which they are called.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">class Topic {
+    private final String title;
+    private boolean complete;
+
+    Topic(String title) {
+        this.title = title;
+    }
+    void finish() {
+        complete = true;
+    }
+    String summary() {
+        return title + &quot;: &quot; + complete;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Topic topic = new Topic(&quot;Classes&quot;);
+        topic.finish();
+        System.out.println(topic.summary());
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>this.title refers to the field; title alone refers to the constructor parameter.</li><li>Each Topic has its own complete field, initially false.</li><li>finish changes state through a method rather than exposing a writable public field.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Classes: true</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>final on title prevents reassignment of that field; it does not make the entire Topic object immutable.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create a second Topic and print its summary without calling finish.</p><details class="solution"><summary>Check your approach</summary><p>new Topic(&quot;Collections&quot;).summary() returns Collections: false.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Interfaces, generics, and collections</a></nav></div>
+</section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Interfaces, generics, and collections</h2></div></div>
+  <p class="lesson-goal">Program to a contract and work with typed lists.</p>
+  <p>An interface describes behavior a class must supply. A generic type such as List&lt;Topic&gt; restricts the kind of objects held in the collection. List is a contract; ArrayList is a resizable implementation. A stream can transform values without rewriting the original list.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+interface Named {
+    String title();
+}
+record Topic(String title) implements Named {}
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Topic&gt; topics = new ArrayList&lt;&gt;();
+        topics.add(new Topic(&quot;Modules&quot;));
+        topics.add(new Topic(&quot;Collections&quot;));
+        List&lt;String&gt; titles = topics.stream()
+            .map(Topic::title)
+            .sorted()
+            .toList();
+        System.out.println(titles);
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The record generates a constructor and title() accessor, satisfying Named.</li><li>List&lt;Topic&gt; catches attempts to add unrelated types at compile time.</li><li>map extracts each title, sorted orders strings, and toList collects an unmodifiable result list.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>[Collections, Modules]</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>List.of(...) and stream.toList() return unmodifiable lists. Use a mutable ArrayList when you need add/remove.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Filter out titles shorter than 8 characters before sorting.</p><details class="solution"><summary>Check your approach</summary><p>Insert .filter(title -&gt; title.length() &gt;= 8) after map. Only Collections remains.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Packages and named modules</a></nav></div>
+</section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Packages and named modules</h2></div></div>
+  <p class="lesson-goal">Separate files and understand dependency boundaries.</p>
+  <p>A package gives classes a namespace and normally matches a directory path. An import refers to a type from another package. A named Java module adds a larger boundary using module-info.java; exports exposes a package to other modules. Packages and Java modules solve different levels of organization.</p>
+  <div class="code-block"><div class="code-label"><span>src/learning/Greeter.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/learning/Greeter.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/learning/Greeter.java code"><code class="language-java">package learning;
+
+public class Greeter {
+    public static String message(String name) {
+        return &quot;Hello, &quot; + name;
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/learning/Main.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/learning/Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/learning/Main.java code"><code class="language-java">package learning;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Greeter.message(&quot;Learner&quot;));
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/module-info.java</span>
+    <div><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/module-info.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/module-info.java code"><code class="language-java">module study.app {
+    exports learning;
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Both classes share the learning package, so no import is needed between them.</li><li>module-info.java belongs at the source root, outside the package directory.</li><li>The -d option places compiled output in out; --module selects module name and main class.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac -d out src/module-info.java src/learning/Greeter.java src/learning/Main.java
+java --module-path out --module study.app/learning.Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Hello, Learner</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Module names and package names are separate. The launcher needs tutorial.app/learning.Main, not a filesystem path.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Rename the module to tutorial.app and update the launcher command.</p><details class="solution"><summary>Check your approach</summary><p>Change module study.app to module tutorial.app, compile again, then launch with --module tutorial.app/learning.Main.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a study summary</a></nav></div>
+</section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a study summary</h2></div></div>
+  <p class="lesson-goal">Combine packages, records, validation, and collections.</p>
+  <p>Build a small command-line report from two source files. Topic owns the data and rejects blank titles. Main owns the application flow. This project uses the classpath, so it does not need module-info.java. The supplied files are in examples/.</p>
+  <div class="code-block"><div class="code-label"><span>src/learning/Topic.java</span>
+    <div><a href="examples/src/learning/Topic.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/learning/Topic.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/learning/Topic.java code"><code class="language-java">package learning;
+
+public record Topic(String title, boolean complete) {
+    public Topic {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException(&quot;Title is required&quot;);
+        }
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/learning/Main.java</span>
+    <div><a href="examples/src/learning/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/learning/Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/learning/Main.java code"><code class="language-java">package learning;
+
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Topic&gt; topics = List.of(
+            new Topic(&quot;Variables&quot;, true),
+            new Topic(&quot;Modules&quot;, false),
+            new Topic(&quot;Collections&quot;, true)
+        );
+        long done = topics.stream().filter(Topic::complete).count();
+        for (Topic topic : topics) {
+            System.out.println((topic.complete() ? &quot;[x] &quot; : &quot;[ ] &quot;) + topic.title());
+        }
+        System.out.println(done + &quot;/&quot; + topics.size() + &quot; complete&quot;);
+    }
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The compact record constructor validates data before an instance is created.</li><li>filter(Topic::complete) keeps completed topics; count returns a long.</li><li>Main prints each topic and a summary without changing the source list.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">cd java/examples
+javac -d out src/learning/Topic.java src/learning/Main.java
+java -cp out learning.Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>[x] Variables
+[ ] Modules
+[x] Collections
+2/3 complete</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Run these commands from java/examples in a terminal starting at the repository root; do not mix this classpath project with lesson 07 output.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add one unfinished topic. Then create a Topic with a blank title and observe validation.</p><details class="solution"><summary>Check your approach</summary><p>A fourth unfinished topic changes the summary to 2/4 complete. A blank title throws IllegalArgumentException.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+</section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/src/learning/Topic.java">src/learning/Topic.java</a></li><li><a href="examples/src/learning/Main.java">src/learning/Main.java</a></li></ul></section>
+    <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://dev.java/learn/" rel="noreferrer">Java learning guides</a></li><li><a href="https://dev.java/learn/modules/" rel="noreferrer">Java modules</a></li></ul></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Practice file I/O with try-with-resources.</li><li>Learn inheritance, composition, and unit testing before Spring Boot.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</div>
+</body></html>

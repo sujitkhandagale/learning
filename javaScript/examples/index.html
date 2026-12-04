@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Study tracker</title></head>
+<body>
+  <h1>Study tracker</h1>
+  <form id="add-form">
+    <label for="title">Lesson title</label>
+    <input id="title" required maxlength="100">
+    <button>Add lesson</button>
+  </form>
+  <p id="summary" aria-live="polite"></p>
+  <ul id="lessons"></ul>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

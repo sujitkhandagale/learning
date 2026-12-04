@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build interfaces from components, pass data through props, manage state, and organize a small React application.">
+  <meta name="color-scheme" content="light">
+  <title>React tutorial · Learning Fieldnotes</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/tutorial.js" defer></script>
+</head>
+<body data-course="reactJs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html" aria-label="Learning Fieldnotes home"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span><span>learning<span class="brand-detail"> / fieldnotes</span></span></a>
+  <nav aria-label="Main navigation"><a href="../index.html#courses">All tutorials</a><a href="../index.html#learning-path">Learning paths</a><span class="offline-label">Built for practice</span></nav>
+</div></header>
+<div class="course-layout">
+  <aside class="sidebar" aria-label="Course index">
+    <a class="back-link" href="../index.html#courses">All tutorials</a>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true">Re</span><div><strong>React</strong><span>UI library · 8 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <details class="toc" open><summary>Lesson index</summary>
+      <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
+      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Set up React with Vite</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Components, JSX, and props</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Events and state</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Lists, keys, and conditional rendering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Controlled forms and immutable updates</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Lift state and extract modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Effects, cleanup, and refs</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a component-based study tracker</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+    </details>
+    <a class="sidebar-resource" href="#project-files">Project source files</a>
+    <a class="sidebar-resource" href="#references">Official documentation</a>
+  </aside>
+  <main id="main" class="course-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>React</span></nav>
+    <header class="course-hero"><p class="eyebrow">UI library / step-by-step tutorial</p><h1>React<span class="title-dot">.</span></h1><p class="lead">Build interfaces from components, pass data through props, manage state, and organize a small React application.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete JavaScript arrays, functions, modules, and DOM concepts.</li><li>Know basic HTML and CSS.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use Node.js 22.12+ and npm. Lessons 02–07 run inside the Vite React scaffold from lesson 01; replace src/App.jsx for each standalone example. The final project is supplied separately in examples/.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Set up React with Vite</strong><small>Understand the root document, entry module, and component.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Components, JSX, and props</strong><small>Reuse a component with different input data.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Events and state</strong><small>Make user interaction trigger a render.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Lists, keys, and conditional rendering</strong><small>Render an array and handle its empty state.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Controlled forms and immutable updates</strong><small>Add data through a form while keeping state consistent.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Lift state and extract modules</strong><small>Keep one source of truth in the closest shared parent.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Effects, cleanup, and refs</strong><small>Synchronize with a timer and access a DOM element.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a component-based study tracker</strong><small>Combine form state, list state, and reusable controls.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-tracker/
+  index.html                 # browser entry document
+  src/main.jsx               # mounts React
+  src/App.jsx                # state and composition
+  src/components/Lesson.jsx  # reusable child component
+  src/styles.css             # presentation</code></pre></div></section>
+    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Set up React with Vite</h2></div></div>
+  <p class="lesson-goal">Understand the root document, entry module, and component.</p>
+  <p>React describes the interface as a tree of components. JSX is a JavaScript syntax extension transformed by tooling. Vite provides the development server and build process for these examples. A component is a function whose name starts with an uppercase letter and returns renderable content.</p>
+  <div class="code-block"><div class="code-label"><span>Terminal</span>
+    <div><span class="code-language">shell</span><button class="copy-button js-only" type="button" aria-label="Copy Terminal">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Terminal code"><code class="language-shell">npm create vite@latest react-practice -- --template react
+cd react-practice
+npm install
+npm run dev</code></pre></div><div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">export default function App() {
+  return &lt;h1&gt;Ready to learn React&lt;/h1&gt;;
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Choose the JavaScript React template; the generated src/main.jsx mounts App into the root DOM element.</li><li>Replace src/App.jsx with the example while retaining the scaffold entry file.</li><li>npm run dev starts the development server; use the Local URL printed in the terminal.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the setup commands in a scratch directory, update src/App.jsx, and open the printed Local URL.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The page displays Ready to learn React.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not open src/App.jsx directly in a browser. Vite transforms JSX and resolves package imports.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a paragraph below the heading inside a fragment.</p><details class="solution"><summary>Check your approach</summary><p>Return &lt;&gt;&lt;h1&gt;Ready to learn React&lt;/h1&gt;&lt;p&gt;One component at a time.&lt;/p&gt;&lt;/&gt;.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Components, JSX, and props</a></nav></div>
+</section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Components, JSX, and props</h2></div></div>
+  <p class="lesson-goal">Reuse a component with different input data.</p>
+  <p>Props are read-only inputs from a parent. Use curly braces inside JSX to evaluate a JavaScript expression. A component can return a tree wrapped in one parent or a fragment. JSX uses className for CSS classes and requires closed tags.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">function CourseCard({ title, lessons }) {
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      &lt;p&gt;{lessons} lessons&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+export default function App() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Learning library&lt;/h1&gt;
+      &lt;CourseCard title=&quot;React&quot; lessons={8} /&gt;
+      &lt;CourseCard title=&quot;JavaScript&quot; lessons={8} /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Destructuring extracts title and lessons from the props object.</li><li>lessons={8} passes a number; lessons=&quot;8&quot; would pass a string.</li><li>Each CourseCard call creates an independently rendered instance with its own inputs.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx in the scaffold and keep npm run dev running.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Two cards show React / 8 lessons and JavaScript / 8 lessons.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not assign to a prop inside a child. Ask the parent to pass a different value.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a level prop and render it below the lesson count.</p><details class="solution"><summary>Check your approach</summary><p>Destructure level, render &lt;p&gt;{level}&lt;/p&gt;, and pass level=&quot;Beginner&quot; from App.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Events and state</a></nav></div>
+</section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Events and state</h2></div></div>
+  <p class="lesson-goal">Make user interaction trigger a render.</p>
+  <p>A local variable does not persist as component state between renders. useState stores a value and provides a setter that schedules another render. When the next value depends on the previous one, pass an updater function. Call Hooks at the top level of a component or custom Hook.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import { useState } from &quot;react&quot;;
+export default function App() {
+  const [completed, setCompleted] = useState(0);
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;{completed} completed&lt;/h1&gt;
+      &lt;button onClick={() =&gt; setCompleted((count) =&gt; count + 1)}&gt;
+        Complete a lesson
+      &lt;/button&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>useState(0) initializes the state once for this mounted component.</li><li>The event prop receives a function that runs when the button is activated.</li><li>The updater receives the pending count, making repeated updates predictable.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx and click the button twice.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The heading changes from 0 completed to 2 completed.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>onClick={setCompleted(1)} calls the setter while rendering. Pass a function instead.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a reset button and prevent incrementing beyond 8.</p><details class="solution"><summary>Check your approach</summary><p>Use onClick={() =&gt; setCompleted(0)} for reset and Math.min(count + 1, 8) in the updater.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Lists, keys, and conditional rendering</a></nav></div>
+</section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Lists, keys, and conditional rendering</h2></div></div>
+  <p class="lesson-goal">Render an array and handle its empty state.</p>
+  <p>Use map to turn data into elements. A key tells React which sibling represents the same item across renders. Choose a stable identifier from your data. Conditional rendering can return a fallback message when the list is empty.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">const lessons = [
+  { id: &quot;jsx&quot;, title: &quot;JSX&quot;, done: true },
+  { id: &quot;state&quot;, title: &quot;State&quot;, done: false }
+];
+export default function App() {
+  if (lessons.length === 0) return &lt;p&gt;No lessons yet.&lt;/p&gt;;
+  return (
+    &lt;ul&gt;
+      {lessons.map((lesson) =&gt; (
+        &lt;li key={lesson.id}&gt;
+          {lesson.title} — {lesson.done ? &quot;Complete&quot; : &quot;In progress&quot;}
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>map returns an array of list item elements.</li><li>The data ID is stable even when items are reordered.</li><li>The conditional expression chooses a label based on each done value.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx, then temporarily change lessons to an empty array.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The original array displays two items; an empty array displays No lessons yet.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Array index keys can attach state to the wrong item when the list changes order. Generate IDs when creating data, not during rendering.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Render only incomplete lessons without changing the original array.</p><details class="solution"><summary>Check your approach</summary><p>Use lessons.filter((lesson) =&gt; !lesson.done).map(...) for the list.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Controlled forms and immutable updates</a></nav></div>
+</section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Controlled forms and immutable updates</h2></div></div>
+  <p class="lesson-goal">Add data through a form while keeping state consistent.</p>
+  <p>A controlled input receives its value from state and writes changes through onChange. Prevent the form’s default navigation. Create a new array for state updates rather than mutating the current one. Reset the draft only after validating it.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import { useState } from &quot;react&quot;;
+export default function App() {
+  const [title, setTitle] = useState(&quot;&quot;);
+  const [lessons, setLessons] = useState([]);
+  function add(event) {
+    event.preventDefault();
+    const text = title.trim();
+    if (!text) return;
+    const lesson = { id: crypto.randomUUID(), title: text };
+    setLessons((current) =&gt; [...current, lesson]);
+    setTitle(&quot;&quot;);
+  }
+  return (
+    &lt;main&gt;
+      &lt;form onSubmit={add}&gt;
+        &lt;label htmlFor=&quot;title&quot;&gt;Title&lt;/label&gt;
+        &lt;input id=&quot;title&quot; value={title} onChange={(e) =&gt; setTitle(e.target.value)} required /&gt;
+        &lt;button&gt;Add&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;ul&gt;{lessons.map((lesson) =&gt; &lt;li key={lesson.id}&gt;{lesson.title}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The input value always reflects title state.</li><li>The new ID is generated once when submitting, then retained with the data.</li><li>The spread operator creates a new array, allowing React to see a new state value.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx. Type Modules, then submit the form.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Modules appears in the list and the input clears.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>lessons.push(...) mutates the old array. Do not pass the same mutated reference back to the setter.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a maximum title length of 100 characters.</p><details class="solution"><summary>Check your approach</summary><p>Add maxLength={100} to the input and validate text.length &lt;= 100 in add.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Lift state and extract modules</a></nav></div>
+</section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Lift state and extract modules</h2></div></div>
+  <p class="lesson-goal">Keep one source of truth in the closest shared parent.</p>
+  <p>When siblings need the same data, their parent should own it and pass values and event callbacks downward. A child can ask for a change without knowing how the parent stores the data. Exporting a component from its own file makes the dependency explicit.</p>
+  <div class="code-block"><div class="code-label"><span>src/Lesson.jsx</span>
+    <div><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/Lesson.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/Lesson.jsx code"><code class="language-jsx">export default function Lesson({ lesson, onToggle }) {
+  return (
+    &lt;label&gt;
+      &lt;input type=&quot;checkbox&quot; checked={lesson.done} onChange={() =&gt; onToggle(lesson.id)} /&gt;
+      {lesson.title}
+    &lt;/label&gt;
+  );
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import { useState } from &quot;react&quot;;
+import Lesson from &quot;./Lesson.jsx&quot;;
+export default function App() {
+  const [lessons, setLessons] = useState([{ id: 1, title: &quot;Modules&quot;, done: false }]);
+  function toggle(id) {
+    setLessons((current) =&gt; current.map((lesson) =&gt;
+      lesson.id === id ? { ...lesson, done: !lesson.done } : lesson
+    ));
+  }
+  return (
+    &lt;main&gt;
+      &lt;p&gt;{lessons.filter((lesson) =&gt; lesson.done).length} completed&lt;/p&gt;
+      {lessons.map((lesson) =&gt; &lt;Lesson key={lesson.id} lesson={lesson} onToggle={toggle} /&gt;)}
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>App owns the array because both the summary and lesson controls use it.</li><li>Lesson receives one object and an onToggle callback.</li><li>map replaces the changed object and leaves other objects intact.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save both files inside the scaffold src folder and open the app.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Checking Modules changes the summary from 0 completed to 1 completed.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Copying props into separate child state can create two sources of truth that drift apart.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a second lesson and verify the controls work independently.</p><details class="solution"><summary>Check your approach</summary><p>Add { id: 2, title: &quot;Forms&quot;, done: false } to initial state. Toggle either checkbox; only its corresponding object changes.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Effects, cleanup, and refs</a></nav></div>
+</section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Effects, cleanup, and refs</h2></div></div>
+  <p class="lesson-goal">Synchronize with a timer and access a DOM element.</p>
+  <p>An Effect synchronizes with something outside rendering, such as a timer or subscription. Return a cleanup function to undo setup. A ref stores a mutable value without causing a render and can hold a DOM node. Derived values such as completed counts usually belong directly in rendering, not in an Effect.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import { useEffect, useRef, useState } from &quot;react&quot;;
+export default function App() {
+  const [seconds, setSeconds] = useState(0);
+  const inputRef = useRef(null);
+  useEffect(() =&gt; {
+    const timer = setInterval(() =&gt; setSeconds((value) =&gt; value + 1), 1000);
+    return () =&gt; clearInterval(timer);
+  }, []);
+  return (
+    &lt;main&gt;
+      &lt;p&gt;Study time: {seconds}s&lt;/p&gt;
+      &lt;label htmlFor=&quot;note&quot;&gt;Study note&lt;/label&gt;
+      &lt;input id=&quot;note&quot; ref={inputRef} /&gt;
+      &lt;button onClick={() =&gt; inputRef.current?.focus()}&gt;Focus note&lt;/button&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The empty dependency list means the setup has no reactive dependencies in this example.</li><li>The functional updater avoids capturing a stale seconds value.</li><li>Cleanup clears the interval; development Strict Mode can run setup and cleanup again to check correctness.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx, wait a few seconds, and activate Focus note.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The timer increases once per second and the button moves focus to the input.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Omitting cleanup can leave duplicate timers and work running after a component unmounts.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Show or hide this timer from a parent and verify it resets when remounted.</p><details class="solution"><summary>Check your approach</summary><p>Move this component to Timer.jsx. In App, conditionally render &lt;Timer /&gt; using a boolean useState and a toggle button.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a component-based study tracker</a></nav></div>
+</section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a component-based study tracker</h2></div></div>
+  <p class="lesson-goal">Combine form state, list state, and reusable controls.</p>
+  <p>The parent owns the collection and draft input. A child renders one lesson and reports toggle events. A derived summary avoids duplicated state. This complete Vite project is in examples/ and keeps its data in memory.</p>
+  <div class="code-block"><div class="code-label"><span>package.json</span>
+    <div><a href="examples/package.json">View source file</a><span class="code-language">json</span><button class="copy-button js-only" type="button" aria-label="Copy package.json">Copy</button></div></div>
+    <pre tabindex="0" aria-label="package.json code"><code class="language-json">{
+  &quot;name&quot;: &quot;study-react-tracker&quot;,
+  &quot;private&quot;: true,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: { &quot;dev&quot;: &quot;vite&quot;, &quot;build&quot;: &quot;vite build&quot;, &quot;preview&quot;: &quot;vite preview&quot; },
+  &quot;dependencies&quot;: { &quot;react&quot;: &quot;^19.0.0&quot;, &quot;react-dom&quot;: &quot;^19.0.0&quot; },
+  &quot;devDependencies&quot;: { &quot;vite&quot;: &quot;^7.0.0&quot; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>index.html</span>
+    <div><a href="examples/index.html">View source file</a><span class="code-language">html</span><button class="copy-button js-only" type="button" aria-label="Copy index.html">Copy</button></div></div>
+    <pre tabindex="0" aria-label="index.html code"><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;React study tracker&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;&lt;script type=&quot;module&quot; src=&quot;/src/main.jsx&quot;&gt;&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-block"><div class="code-label"><span>src/main.jsx</span>
+    <div><a href="examples/src/main.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/main.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main.jsx code"><code class="language-jsx">import React, { StrictMode } from &quot;react&quot;;
+import { createRoot } from &quot;react-dom/client&quot;;
+import App from &quot;./App.jsx&quot;;
+import &quot;./styles.css&quot;;
+createRoot(document.getElementById(&quot;root&quot;)).render(&lt;StrictMode&gt;&lt;App /&gt;&lt;/StrictMode&gt;);</code></pre></div><div class="code-block"><div class="code-label"><span>src/components/Lesson.jsx</span>
+    <div><a href="examples/src/components/Lesson.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/components/Lesson.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/components/Lesson.jsx code"><code class="language-jsx">import React from &quot;react&quot;;
+export default function Lesson({ lesson, onToggle }) {
+  return (
+    &lt;li&gt;&lt;label&gt;
+      &lt;input type=&quot;checkbox&quot; checked={lesson.done} onChange={() =&gt; onToggle(lesson.id)} /&gt;
+      {lesson.title}
+    &lt;/label&gt;&lt;/li&gt;
+  );
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="examples/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { useState } from &quot;react&quot;;
+import Lesson from &quot;./components/Lesson.jsx&quot;;
+export default function App() {
+  const [lessons, setLessons] = useState([]);
+  const [title, setTitle] = useState(&quot;&quot;);
+  function add(event) {
+    event.preventDefault();
+    const text = title.trim();
+    if (!text || text.length &gt; 100) return;
+    const lesson = { id: crypto.randomUUID(), title: text, done: false };
+    setLessons((current) =&gt; [...current, lesson]);
+    setTitle(&quot;&quot;);
+  }
+  function toggle(id) {
+    setLessons((current) =&gt; current.map((lesson) =&gt;
+      lesson.id === id ? { ...lesson, done: !lesson.done } : lesson
+    ));
+  }
+  const completed = lessons.filter((lesson) =&gt; lesson.done).length;
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Study tracker&lt;/h1&gt;
+      &lt;form onSubmit={add}&gt;
+        &lt;label htmlFor=&quot;title&quot;&gt;Lesson title&lt;/label&gt;
+        &lt;input id=&quot;title&quot; value={title} onChange={(event) =&gt; setTitle(event.target.value)} required maxLength={100} /&gt;
+        &lt;button&gt;Add lesson&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;p aria-live=&quot;polite&quot;&gt;{completed}/{lessons.length} completed&lt;/p&gt;
+      {lessons.length === 0 ? &lt;p&gt;Add your first lesson.&lt;/p&gt; : (
+        &lt;ul&gt;{lessons.map((lesson) =&gt; &lt;Lesson key={lesson.id} lesson={lesson} onToggle={toggle} /&gt;)}&lt;/ul&gt;
+      )}
+    &lt;/main&gt;
+  );
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/styles.css</span>
+    <div><a href="examples/src/styles.css">View source file</a><span class="code-language">css</span><button class="copy-button js-only" type="button" aria-label="Copy src/styles.css">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/styles.css code"><code class="language-css">body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #172333; background: #f1f5f9; }
+main { max-width: 40rem; margin: 3rem auto; padding: 2rem; background: white; border-radius: 1rem; }
+form { display: flex; flex-wrap: wrap; gap: .6rem; }
+label { display: block; }
+input, button { font: inherit; padding: .5rem; }
+li { margin-block: .5rem; }
+input[type=&quot;checkbox&quot;] { margin-right: .7rem; }
+@media (max-width: 45rem) { main { margin: 1rem; padding: 1rem; } }</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>main.jsx mounts the application once, while App composes state and child elements.</li><li>Each list entry retains a generated ID across renders.</li><li>Completed count is recalculated from lessons, keeping a single source of truth.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">cd reactJs/examples
+npm install
+npm run dev
+# To check the production build after stopping the server:
+npm run build</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Add Props and State, then check Props. The summary shows 1/2 completed.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A reload resets the sample state. Persisting data requires a separate storage decision and error handling.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a filter for all, active, and completed lessons without changing the source array.</p><details class="solution"><summary>Check your approach</summary><p>Store a filter value in state, derive visibleLessons with filter(...), and map that derived list. Compute the summary from the full array.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+</section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/index.html">index.html</a></li><li><a href="examples/src/main.jsx">src/main.jsx</a></li><li><a href="examples/src/components/Lesson.jsx">src/components/Lesson.jsx</a></li><li><a href="examples/src/App.jsx">src/App.jsx</a></li><li><a href="examples/src/styles.css">src/styles.css</a></li></ul></section>
+    <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://react.dev/learn" rel="noreferrer">React learning</a></li><li><a href="https://react.dev/reference/react/useState" rel="noreferrer">State updates</a></li><li><a href="https://react.dev/reference/react/useEffect" rel="noreferrer">Effects</a></li><li><a href="https://vite.dev/guide/" rel="noreferrer">Vite setup</a></li></ul></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Learn context and reducers when component data flow becomes more complex.</li><li>Continue to Next.js for routing and server-rendered React.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</div>
+</body></html>

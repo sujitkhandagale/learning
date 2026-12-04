@@ -1,0 +1,287 @@
+{
+  "folder": "scss",
+  "title": "SCSS / Sass",
+  "category": "Styling",
+  "mark": "Sc",
+  "color": "#a3437d",
+  "description": "Extend CSS with variables, nesting, mixins, functions, and a modern module system, then compile a reusable card layout.",
+  "prerequisites": [
+    "Know basic HTML, CSS selectors, the box model, and responsive layout."
+  ],
+  "environment": "SCSS is a Sass syntax that compiles to CSS; browsers load the generated CSS. Use Node.js 22.12+ and Dart Sass through the sass npm package. Run npm init -y and npm install --save-dev sass in a scratch folder before the lessons.",
+  "structure": "study-cards/\n  index.html                    # loads generated CSS\n  styles/main.scss              # compilation entry point\n  styles/_tokens.scss           # design values\n  styles/_mixins.scss            # shared patterns\n  styles/components/_card.scss  # component module\n  styles.css                    # generated browser stylesheet\n",
+  "modules": [
+    {
+      "title": "Compile SCSS into CSS",
+      "goal": "Understand the source file and generated stylesheet.",
+      "explanation": "SCSS adds language features to CSS, but browsers do not execute it directly. A compiler evaluates Sass features and outputs ordinary CSS. Keep source and output paths different. Load only the generated CSS from the HTML document.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "$accent: #315dba;\nbody {\n  font: 1rem/1.6 system-ui, sans-serif;\n  color: #172333;\n}\nh1 { color: $accent; }\n",
+          "language": "scss",
+          "file": null
+        },
+        {
+          "label": "index.html",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>SCSS practice</title><link rel=\"stylesheet\" href=\"style.css\"></head>\n<body><h1>One lesson at a time</h1></body>\n</html>\n",
+          "language": "html",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The $accent variable is evaluated at build time.",
+        "The compiler replaces the variable reference with a CSS color.",
+        "The HTML link points to style.css, not style.scss."
+      ],
+      "run": "npx sass style.scss style.css\n# Recompile automatically while editing:\nnpx sass --watch style.scss:style.css",
+      "output": "style.css is generated and the page heading is blue. Ctrl+C stops watch mode.",
+      "exercise": "Change the accent value, recompile, and refresh the page.",
+      "pitfall": "Editing the generated CSS directly loses changes on the next compilation. Edit SCSS source instead.",
+      "solution": "Set $accent: #8a3274; then compile again; the heading becomes purple."
+    },
+    {
+      "title": "Variables and design tokens",
+      "goal": "Centralize values while distinguishing Sass from CSS variables.",
+      "explanation": "A Sass variable exists during compilation; a CSS custom property exists in the browser and participates in the cascade. Use tokens for repeated design decisions. !default allows a module consumer to configure a Sass variable before the module is loaded.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "$space: 1rem;\n$brand: #315dba;\n:root { --surface: #ffffff; }\nbody { background: #eaf0f8; }\n.card {\n  padding: $space * 2;\n  color: $brand;\n  background: var(--surface);\n}\n.dark { --surface: #142132; }\n",
+          "language": "scss",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The padding is compiled to 2rem.",
+        "The brand color is fixed into the output CSS.",
+        "The --surface value can change at runtime under a .dark ancestor."
+      ],
+      "run": "Compile with npx sass style.scss style.css. Add <article class=\"card\">Token example</article> to the practice HTML.",
+      "output": "The card has 2rem padding, a white background, and blue text.",
+      "exercise": "Add a Sass radius token and apply it to the card.",
+      "pitfall": "Sass variable reassignment does not create a runtime theme switch. Use CSS custom properties when values need to change in the browser.",
+      "solution": "Declare $radius: .75rem; then add border-radius: $radius; inside .card."
+    },
+    {
+      "title": "Nesting and selector specificity",
+      "goal": "Keep component selectors readable and shallow.",
+      "explanation": "SCSS nesting combines selectors. The parent selector & refers to the current outer selector and is useful for states and modifiers. Excessive nesting creates overly specific CSS that becomes hard to override. Prefer a shallow component structure.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": ".card {\n  padding: 1rem;\n  border: 1px solid #aab9cc;\n  &__title { margin-top: 0; }\n  &--featured { border-width: 3px; }\n  &:hover { border-color: #315dba; }\n  a {\n    color: #254dab;\n    &:focus-visible { outline: 3px solid #254dab; outline-offset: 3px; }\n  }\n}\n",
+          "language": "scss",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "&__title compiles to .card__title, not a descendant selector.",
+        "&:hover compiles to the card hover state.",
+        "The nested a rule becomes .card a, and its focus state preserves a visible keyboard indicator."
+      ],
+      "run": "Compile and inspect the output. Use <article class=\"card card--featured\"><h2 class=\"card__title\">Modules</h2><a href=\"#\">Start</a></article> in HTML.",
+      "output": "The output includes .card__title, .card--featured, .card:hover, and .card a:focus-visible.",
+      "exercise": "Add a card modifier called compact with half the padding.",
+      "pitfall": "Writing .card__title inside .card without & produces a descendant selector, which has a different meaning.",
+      "solution": "Inside .card add &--compact { padding: .5rem; }. It compiles to .card--compact."
+    },
+    {
+      "title": "Modules, partials, and namespaces",
+      "goal": "Share values through @use instead of global imports.",
+      "explanation": "A partial is an SCSS file whose name begins with an underscore. @use loads a module and gives its members a namespace. Place @use rules before ordinary style rules. The module system makes dependencies explicit and avoids relying on global names from legacy @import.",
+      "blocks": [
+        {
+          "label": "_tokens.scss",
+          "code": "$brand: #315dba !default;\n$radius: .75rem !default;\n",
+          "language": "scss",
+          "file": null
+        },
+        {
+          "label": "style.scss",
+          "code": "@use \"tokens\" with ($brand: #7040a0);\n.card {\n  color: tokens.$brand;\n  border: 1px solid currentColor;\n  border-radius: tokens.$radius;\n  padding: 1rem;\n}\n",
+          "language": "scss",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The underscore and extension can be omitted when loading the local partial.",
+        "with configures only variables declared with !default.",
+        "tokens.$brand names the module that owns the value."
+      ],
+      "run": "Save both files together and run npx sass style.scss style.css.",
+      "output": "The card uses the configured purple brand color and a .75rem radius.",
+      "exercise": "Add $space to the tokens module and use it for padding.",
+      "pitfall": "A module is configured when it is first loaded. A later @use cannot reconfigure a module already loaded elsewhere.",
+      "solution": "Add $space: 1rem !default; to _tokens.scss, then use padding: tokens.$space;."
+    },
+    {
+      "title": "Mixins and responsive patterns",
+      "goal": "Reuse a group of declarations with parameters.",
+      "explanation": "A mixin emits CSS declarations at the include site. Parameters allow callers to customize the result. A content block lets a mixin wrap caller-provided rules, such as declarations inside a media query. Keep abstractions tied to repeated patterns you actually need.",
+      "blocks": [
+        {
+          "label": "_mixins.scss",
+          "code": "@mixin panel($padding: 1rem) {\n  padding: $padding;\n  background: white;\n  border: 1px solid #bdcada;\n}\n@mixin wide {\n  @media (min-width: 48rem) { @content; }\n}\n",
+          "language": "scss",
+          "file": null
+        },
+        {
+          "label": "style.scss",
+          "code": "@use \"mixins\";\n.card { @include mixins.panel(1.5rem); }\n.grid {\n  display: grid;\n  gap: 1rem;\n  @include mixins.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n",
+          "language": "scss",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "panel emits the same group of declarations wherever it is included.",
+        "The optional padding parameter defaults to 1rem.",
+        "wide places the caller’s grid-template-columns declaration inside the media query."
+      ],
+      "run": "Compile style.scss and use a .grid element containing two .card elements.",
+      "output": "The grid has one column on narrow screens and two columns at viewport widths of at least 48rem.",
+      "exercise": "Add an optional border-color parameter to panel.",
+      "pitfall": "Mixins duplicate emitted declarations at each include. Avoid large abstractions used only once.",
+      "solution": "Declare @mixin panel($padding: 1rem, $border: #bdcada) and use border: 1px solid $border;."
+    },
+    {
+      "title": "Functions, maps, and loops",
+      "goal": "Generate a small, deliberate set of utility classes.",
+      "explanation": "A Sass function returns a value; a mixin emits rules. Built-in modules provide namespaced operations such as math.div and map.get. @each iterates through a map. Interpolation inserts a value into a selector name. Keep generated utility sets small enough to understand.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@use \"sass:math\";\n@use \"sass:map\";\n$spaces: (small: .5rem, medium: 1rem, large: 2rem);\n@function half($value) {\n  @return math.div($value, 2);\n}\n@each $name, $space in $spaces {\n  .pad-#{$name} { padding: $space; }\n}\n.card { gap: half(map.get($spaces, large)); }\n",
+          "language": "scss",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "math.div performs division explicitly rather than using an ambiguous slash.",
+        "map.get reads a token by key.",
+        "Interpolation turns small, medium, and large into selector suffixes."
+      ],
+      "run": "Compile and inspect style.css.",
+      "output": "The output includes .pad-small, .pad-medium, .pad-large, and .card { gap: 1rem; }.",
+      "exercise": "Add an extra-large spacing token to the map.",
+      "pitfall": "Use namespaced built-in functions in modern Sass rather than relying on deprecated global aliases.",
+      "solution": "Add xlarge: 3rem to $spaces. The loop emits .pad-xlarge { padding: 3rem; }."
+    },
+    {
+      "title": "Forward a public stylesheet API",
+      "goal": "Expose a small set of tokens and mixins through one entry point.",
+      "explanation": "@forward re-exports members for consumers. It does not place those members in the forwarding file’s own local namespace; use @use as well if that file needs them. A small index module can offer a stable import path while internal files remain organized.",
+      "blocks": [
+        {
+          "label": "design/_tokens.scss",
+          "code": "$brand: #315dba !default;\n$space: 1rem !default;\n",
+          "language": "scss",
+          "file": null
+        },
+        {
+          "label": "design/_mixins.scss",
+          "code": "@mixin focus-ring {\n  &:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }\n}\n",
+          "language": "scss",
+          "file": null
+        },
+        {
+          "label": "design/_index.scss",
+          "code": "@forward \"tokens\";\n@forward \"mixins\";\n",
+          "language": "scss",
+          "file": null
+        },
+        {
+          "label": "style.scss",
+          "code": "@use \"design\";\n.button {\n  color: design.$brand;\n  padding: design.$space;\n  @include design.focus-ring;\n}\n",
+          "language": "scss",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The _index.scss file is the directory entry point for @use \"design\".",
+        "@forward makes both token values and the mixin available to a consumer.",
+        "Consumers use one namespace instead of depending on every internal file."
+      ],
+      "run": "Create the design folder and its three partials, then compile style.scss.",
+      "output": "The button rule has blue text and 1rem padding; a .button:focus-visible rule supplies the outline.",
+      "exercise": "Use show on a forward rule to expose only selected tokens.",
+      "pitfall": "@forward and @use have distinct roles: exporting an API does not automatically import it for the forwarding file’s own use.",
+      "solution": "Change @forward \"tokens\"; to @forward \"tokens\" show $brand; and update the consumer to use an explicit padding value."
+    },
+    {
+      "title": "Project: a modular responsive card layout",
+      "goal": "Compile tokens, mixins, and a component into one CSS file.",
+      "explanation": "Build a responsive learning-card page. main.scss composes modules; the card partial owns component rules; shared tokens and mixins stay small. The browser loads styles.css generated by Sass. The example includes a build script and a watch script.",
+      "blocks": [
+        {
+          "label": "package.json",
+          "code": "{\n  \"name\": \"study-scss-cards\",\n  \"private\": true,\n  \"scripts\": { \"build\": \"sass styles/main.scss styles.css --no-source-map\", \"watch\": \"sass --watch styles/main.scss:styles.css\" },\n  \"devDependencies\": { \"sass\": \"^1.80.0\" }\n}\n",
+          "language": "json",
+          "file": "package.json"
+        },
+        {
+          "label": "styles/_tokens.scss",
+          "code": "$brand: #315dba;\n$text: #172333;\n$radius: .8rem;\n$space: 1rem;\n",
+          "language": "scss",
+          "file": "styles/_tokens.scss"
+        },
+        {
+          "label": "styles/_mixins.scss",
+          "code": "@mixin wide {\n  @media (min-width: 48rem) { @content; }\n}\n",
+          "language": "scss",
+          "file": "styles/_mixins.scss"
+        },
+        {
+          "label": "styles/components/_card.scss",
+          "code": "@use \"../tokens\";\n.card {\n  padding: tokens.$space * 1.5;\n  border: 1px solid #aebed1;\n  border-radius: tokens.$radius;\n  background: white;\n  &__title { margin-top: 0; }\n  &__link {\n    color: tokens.$brand;\n    &:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }\n  }\n}\n",
+          "language": "scss",
+          "file": "styles/components/_card.scss"
+        },
+        {
+          "label": "styles/main.scss",
+          "code": "@use \"tokens\";\n@use \"mixins\";\n@use \"components/card\";\n* { box-sizing: border-box; }\nbody { margin: 0; font: 1rem/1.7 system-ui, sans-serif; color: tokens.$text; background: #edf2f8; }\nmain { max-width: 64rem; margin: auto; padding: tokens.$space * 2; }\n.grid {\n  display: grid;\n  gap: tokens.$space;\n  @include mixins.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n",
+          "language": "scss",
+          "file": "styles/main.scss"
+        },
+        {
+          "label": "index.html",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Learning cards</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body><main>\n  <h1>Choose your next lesson</h1>\n  <div class=\"grid\">\n    <article class=\"card\"><h2 class=\"card__title\">JavaScript</h2><p>Functions, modules, and browser events.</p><a class=\"card__link\" href=\"../../javaScript/index.html\">Read the tutorial</a></article>\n    <article class=\"card\"><h2 class=\"card__title\">Java</h2><p>Types, classes, and collections.</p><a class=\"card__link\" href=\"../../java/index.html\">Read the tutorial</a></article>\n  </div>\n</main></body>\n</html>\n",
+          "language": "html",
+          "file": "index.html"
+        }
+      ],
+      "walkthrough": [
+        "@use \"components/card\" emits the component stylesheet once.",
+        "The shared wide mixin changes the grid at the breakpoint.",
+        "The HTML uses component classes, and its links open the actual repository tutorials."
+      ],
+      "run": "cd scss/examples\nnpm install\nnpm run build\n# Open index.html in a browser; use npm run watch while editing.",
+      "output": "Two learning cards stack on narrow screens and appear side by side above 48rem.",
+      "exercise": "Add a third card and change the wide layout to three columns.",
+      "pitfall": "Compile before opening the example. Without styles.css, the HTML still renders but has no project styling.",
+      "solution": "Add another article with card classes and use repeat(3, minmax(0, 1fr)) in the wide grid declaration."
+    }
+  ],
+  "sources": [
+    [
+      "Sass guide",
+      "https://sass-lang.com/guide/"
+    ],
+    [
+      "Module system",
+      "https://sass-lang.com/documentation/at-rules/use/"
+    ],
+    [
+      "Forwarding",
+      "https://sass-lang.com/documentation/at-rules/forward/"
+    ],
+    [
+      "Dart Sass CLI",
+      "https://sass-lang.com/documentation/cli/dart-sass/"
+    ]
+  ],
+  "next_steps": [
+    "Practice accessible focus styles and reduced-motion preferences.",
+    "Study CSS custom properties alongside Sass for runtime theming."
+  ]
+}

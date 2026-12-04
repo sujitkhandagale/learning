@@ -1,0 +1,252 @@
+{
+  "folder": "expressJs",
+  "title": "Express",
+  "category": "Framework",
+  "mark": "Ex",
+  "color": "#4354aa",
+  "description": "Build a small REST API with routes, ordered middleware, validation, reusable routers, and predictable error responses.",
+  "prerequisites": [
+    "Complete the Node.js ES modules and HTTP lessons.",
+    "Understand JSON, HTTP methods, and status codes."
+  ],
+  "environment": "Use Node.js 22+ and Express 5. Work in a scratch project with type: module. Run npm init -y, npm pkg set type=module, and npm install express@5 before lessons 01–07.",
+  "structure": "study-api/\n  package.json         # dependency and scripts\n  src/app.js           # middleware and route composition\n  src/lessons.js       # Router and in-memory lesson data\n  src/server.js        # process entry point\n",
+  "modules": [
+    {
+      "title": "Create an Express application",
+      "goal": "Start a server and return a JSON resource.",
+      "explanation": "Express wraps Node HTTP handling in an application object. Register a handler for a method and path, then listen on a port. req describes the request and res builds the response. res.json serializes an object and sends a JSON content type.",
+      "blocks": [
+        {
+          "label": "app.js",
+          "code": "import express from \"express\";\n\nconst app = express();\napp.get(\"/health\", (req, res) => {\n  res.json({ status: \"ok\" });\n});\napp.listen(3000, \"127.0.0.1\", () => console.log(\"http://127.0.0.1:3000\"));\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "express() creates the application.",
+        "app.get matches GET requests to /health.",
+        "res.json completes the response, so no separate res.end call is needed."
+      ],
+      "run": "node app.js\n# In another terminal:\ncurl -i http://127.0.0.1:3000/health",
+      "output": "HTTP 200 with {\"status\":\"ok\"}.",
+      "exercise": "Add GET /about returning the name of the API.",
+      "pitfall": "The earlier setup commands belong in a new scratch directory, not the repository root. Stop each server before the next lesson.",
+      "solution": "Before listen, add app.get(\"/about\", (req, res) => res.json({ name: \"Study API\" }));"
+    },
+    {
+      "title": "Route parameters and query strings",
+      "goal": "Turn request strings into validated inputs.",
+      "explanation": "A route parameter is part of the URL path, such as /lessons/2. A query string supplies optional modifiers, such as ?search=module. Treat both as untrusted input. Validate their shape before using them in application logic.",
+      "blocks": [
+        {
+          "label": "app.js — replace the previous file",
+          "code": "import express from \"express\";\nconst app = express();\napp.get(\"/lessons/:id\", (req, res) => {\n  const id = Number(req.params.id);\n  if (!Number.isSafeInteger(id) || id < 1) {\n    return res.status(400).json({ error: \"id must be a positive integer\" });\n  }\n  const search = typeof req.query.search === \"string\" ? req.query.search : \"\";\n  res.json({ id, search });\n});\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "req.params.id is text even when it looks like a number.",
+        "Number.isSafeInteger rejects NaN, fractions, and integers outside the safe numeric range.",
+        "return stops the function after sending a validation error."
+      ],
+      "run": "node app.js\n# Another terminal:\ncurl \"http://127.0.0.1:3000/lessons/2?search=module\"",
+      "output": "{\"id\":2,\"search\":\"module\"}; /lessons/nope returns HTTP 400.",
+      "exercise": "Reject repeated search parameters instead of accepting a nonstring value.",
+      "pitfall": "Do not assume req.query.search is always a string; repeated or structured query values can have another shape.",
+      "solution": "If req.query.search !== undefined && typeof req.query.search !== \"string\", return a 400 response."
+    },
+    {
+      "title": "Middleware and execution order",
+      "goal": "Apply shared behavior before a route runs.",
+      "explanation": "Middleware can inspect a request, change it, end a response, or pass control with next(). Registration order matters. A JSON parser must run before routes reading req.body. A middleware that neither responds nor calls next leaves the request waiting.",
+      "blocks": [
+        {
+          "label": "app.js",
+          "code": "import express from \"express\";\nconst app = express();\napp.use(express.json({ limit: \"10kb\" }));\napp.use((req, res, next) => {\n  res.setHeader(\"X-Tutorial\", \"express\");\n  console.log(req.method, req.path);\n  next();\n});\napp.post(\"/echo\", (req, res) => res.json({ received: req.body }));\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "express.json parses bodies with the JSON content type and limits their size.",
+        "The custom middleware sets a header and logs the request before next().",
+        "The route sees the parsed body because the parser was registered earlier."
+      ],
+      "run": "node app.js\n# Another terminal:\ncurl -i -H \"Content-Type: application/json\" -d '{\"title\":\"Middleware\"}' http://127.0.0.1:3000/echo",
+      "output": "The response includes X-Tutorial: express and {\"received\":{\"title\":\"Middleware\"}}.",
+      "exercise": "Add middleware that measures the response duration using the finish event.",
+      "pitfall": "Calling next() after sending a response can run another handler and cause a headers-already-sent error.",
+      "solution": "Record const start = Date.now(); then res.on(\"finish\", () => console.log(Date.now() - start)); and call next()."
+    },
+    {
+      "title": "Create resources with validation",
+      "goal": "Accept a JSON body and respond with HTTP 201.",
+      "explanation": "POST commonly creates a resource. Validate the request before changing state. Select the properties you accept rather than spreading an arbitrary body into your model. For this learning example, an array acts as temporary storage and resets when the process restarts.",
+      "blocks": [
+        {
+          "label": "app.js",
+          "code": "import express from \"express\";\nconst app = express();\nconst lessons = [];\nlet nextId = 1;\napp.use(express.json({ limit: \"10kb\" }));\napp.post(\"/lessons\", (req, res) => {\n  const title = req.body?.title;\n  if (typeof title !== \"string\" || !title.trim() || title.trim().length > 100) {\n    return res.status(400).json({ error: \"title must contain 1–100 characters\" });\n  }\n  const lesson = { id: nextId++, title: title.trim(), done: false };\n  lessons.push(lesson);\n  res.status(201).location(`/lessons/${lesson.id}`).json(lesson);\n});\napp.get(\"/lessons\", (req, res) => res.json(lessons));\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Optional chaining handles a missing body without dereferencing undefined.",
+        "Only the validated title becomes client-supplied data; id and done are controlled by the server.",
+        "201 signals creation, and Location identifies the new resource."
+      ],
+      "run": "node app.js\n# Another terminal:\ncurl -i -H \"Content-Type: application/json\" -d '{\"title\":\"Validation\"}' http://127.0.0.1:3000/lessons",
+      "output": "HTTP 201, Location: /lessons/1, and {\"id\":1,\"title\":\"Validation\",\"done\":false}.",
+      "exercise": "Send a blank title and confirm the list remains unchanged.",
+      "pitfall": "Client-side checks do not replace server validation; clients can send requests without your frontend.",
+      "solution": "POST {\"title\":\"   \"} returns 400. A following GET /lessons still contains only the valid item."
+    },
+    {
+      "title": "Routers and application modules",
+      "goal": "Group related endpoints behind a reusable boundary.",
+      "explanation": "An Express Router behaves like a small route collection. Export it from a module, then mount it at a prefix. Router paths are relative to that prefix. Keeping the listener in a separate module allows the app to be imported without binding a port.",
+      "blocks": [
+        {
+          "label": "lessons.js",
+          "code": "import { Router } from \"express\";\nconst router = Router();\nrouter.get(\"/\", (req, res) => res.json([{ id: 1, title: \"Routers\" }]));\nexport default router;\n",
+          "language": "javascript",
+          "file": null
+        },
+        {
+          "label": "app.js",
+          "code": "import express from \"express\";\nimport lessons from \"./lessons.js\";\nexport const app = express();\napp.use(express.json());\napp.use(\"/lessons\", lessons);\n",
+          "language": "javascript",
+          "file": null
+        },
+        {
+          "label": "server.js",
+          "code": "import { app } from \"./app.js\";\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Router() creates the lesson-specific route collection.",
+        "The / router path combines with the /lessons mount prefix.",
+        "Importing app.js creates the application without starting the process listener."
+      ],
+      "run": "node server.js\n# Another terminal:\ncurl http://127.0.0.1:3000/lessons",
+      "output": "[{\"id\":1,\"title\":\"Routers\"}]",
+      "exercise": "Add a second router for /health and mount it in app.js.",
+      "pitfall": "Writing /lessons again inside the router would produce /lessons/lessons.",
+      "solution": "Use router.get(\"/\", ...) in health.js, export it, then app.use(\"/health\", health) in app.js."
+    },
+    {
+      "title": "Errors, async routes, and unknown paths",
+      "goal": "Provide consistent JSON failures.",
+      "explanation": "Express 5 forwards rejected promises returned by async handlers to error middleware. A route that did not match is a separate case and needs a normal 404 handler. Register error middleware last and keep all four parameters so Express recognizes it.",
+      "blocks": [
+        {
+          "label": "app.js",
+          "code": "import express from \"express\";\nconst app = express();\napp.get(\"/failure\", async () => {\n  throw new Error(\"Simulated database failure\");\n});\napp.use((req, res) => res.status(404).json({ error: \"Not found\" }));\napp.use((error, req, res, next) => {\n  if (res.headersSent) return next(error);\n  console.error(error.message);\n  res.status(500).json({ error: \"Internal server error\" });\n});\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The returned async promise rejects when the handler throws.",
+        "The normal middleware handles unmatched routes with 404.",
+        "Internal error details are logged on the server; the response supplies a stable public message."
+      ],
+      "run": "node app.js\n# Another terminal:\ncurl -i http://127.0.0.1:3000/failure\ncurl -i http://127.0.0.1:3000/missing",
+      "output": "/failure returns 500 with Internal server error; /missing returns 404 with Not found.",
+      "exercise": "Add a failing awaited async helper and confirm the same handler runs.",
+      "pitfall": "Errors thrown later in a detached timer are not automatically part of the returned route promise. Forward those explicitly or await the operation.",
+      "solution": "Create async function load() { throw new Error(\"Failed\"); } and await load() inside the /failure handler."
+    },
+    {
+      "title": "Update and delete semantics",
+      "goal": "Distinguish invalid input from a missing resource.",
+      "explanation": "PATCH changes selected fields. DELETE removes a resource. Validate an identifier before searching, return 404 when it is valid but absent, and return 204 with no response body after a successful deletion. These endpoints form part of the complete project in the next lesson.",
+      "blocks": [
+        {
+          "label": "app.js",
+          "code": "import express from \"express\";\nconst app = express();\napp.use(express.json());\nlet lessons = [{ id: 1, title: \"REST\", done: false }];\napp.patch(\"/lessons/:id\", (req, res) => {\n  const id = Number(req.params.id);\n  if (!Number.isSafeInteger(id) || id < 1) return res.sendStatus(400);\n  const lesson = lessons.find((item) => item.id === id);\n  if (!lesson) return res.sendStatus(404);\n  if (typeof req.body?.done !== \"boolean\") return res.sendStatus(400);\n  lesson.done = req.body.done;\n  res.json(lesson);\n});\napp.delete(\"/lessons/:id\", (req, res) => {\n  const id = Number(req.params.id);\n  if (!Number.isSafeInteger(id) || id < 1) return res.sendStatus(400);\n  if (!lessons.some((item) => item.id === id)) return res.sendStatus(404);\n  lessons = lessons.filter((item) => item.id !== id);\n  res.status(204).end();\n});\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "find retrieves the existing object for an update.",
+        "A boolean type check rejects the string \"true\".",
+        "The DELETE handler checks existence before removing the item and sends an empty response."
+      ],
+      "run": "node app.js\n# Another terminal:\ncurl -X PATCH -H \"Content-Type: application/json\" -d '{\"done\":true}' http://127.0.0.1:3000/lessons/1\ncurl -i -X DELETE http://127.0.0.1:3000/lessons/1",
+      "output": "PATCH returns the completed lesson. DELETE returns HTTP 204 with no body.",
+      "exercise": "Repeat DELETE for id 1 and compare the result.",
+      "pitfall": "Do not send JSON after a 204 response: that status means there is no content.",
+      "solution": "The second DELETE returns 404 because the resource has already been removed."
+    },
+    {
+      "title": "Project: a modular CRUD API",
+      "goal": "Compose a full in-memory API with JSON error responses.",
+      "explanation": "Use a dedicated router for lesson CRUD and an app module for cross-cutting middleware. The server file starts the process. Follow the smoke-check sequence after installation. This learning project has no authentication and no persistent database.",
+      "blocks": [
+        {
+          "label": "package.json",
+          "code": "{\n  \"name\": \"study-express-api\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": { \"start\": \"node src/server.js\" },\n  \"dependencies\": { \"express\": \"^5.1.0\" }\n}\n",
+          "language": "json",
+          "file": "package.json"
+        },
+        {
+          "label": "src/lessons.js",
+          "code": "import { Router } from \"express\";\nconst router = Router();\nlet lessons = [];\nlet nextId = 1;\nrouter.param(\"id\", (req, res, next, value) => {\n  const id = Number(value);\n  if (!Number.isSafeInteger(id) || id < 1) {\n    return res.status(400).json({ error: \"Invalid id\" });\n  }\n  req.lesson = lessons.find((item) => item.id === id);\n  if (!req.lesson) return res.status(404).json({ error: \"Lesson not found\" });\n  next();\n});\nrouter.get(\"/\", (req, res) => res.json(lessons));\nrouter.get(\"/:id\", (req, res) => res.json(req.lesson));\nrouter.post(\"/\", (req, res) => {\n  const title = req.body?.title;\n  if (typeof title !== \"string\" || !title.trim() || title.trim().length > 100) {\n    return res.status(400).json({ error: \"title must contain 1–100 characters\" });\n  }\n  const lesson = { id: nextId++, title: title.trim(), done: false };\n  lessons.push(lesson);\n  res.status(201).location(`/lessons/${lesson.id}`).json(lesson);\n});\nrouter.patch(\"/:id\", (req, res) => {\n  if (typeof req.body?.done !== \"boolean\") {\n    return res.status(400).json({ error: \"done must be boolean\" });\n  }\n  req.lesson.done = req.body.done;\n  res.json(req.lesson);\n});\nrouter.delete(\"/:id\", (req, res) => {\n  lessons = lessons.filter((item) => item.id !== req.lesson.id);\n  res.status(204).end();\n});\nexport default router;\n",
+          "language": "javascript",
+          "file": "src/lessons.js"
+        },
+        {
+          "label": "src/app.js",
+          "code": "import express from \"express\";\nimport lessons from \"./lessons.js\";\nexport const app = express();\napp.use(express.json({ limit: \"10kb\" }));\napp.use(\"/lessons\", lessons);\napp.use((req, res) => res.status(404).json({ error: \"Not found\" }));\napp.use((error, req, res, next) => {\n  if (res.headersSent) return next(error);\n  const status = error.status === 400 ? 400 : error.status === 413 ? 413 : 500;\n  console.error(error.message);\n  res.status(status).json({ error: status === 400 ? \"Invalid JSON\" : status === 413 ? \"Body too large\" : \"Internal server error\" });\n});\n",
+          "language": "javascript",
+          "file": "src/app.js"
+        },
+        {
+          "label": "src/server.js",
+          "code": "import { app } from \"./app.js\";\napp.listen(3000, \"127.0.0.1\", () => console.log(\"http://127.0.0.1:3000/lessons\"));\n",
+          "language": "javascript",
+          "file": "src/server.js"
+        }
+      ],
+      "walkthrough": [
+        "router.param validates and loads a lesson once for endpoints using :id.",
+        "Middleware order is parser, router, unmatched-route response, then error response.",
+        "Validation failures leave the in-memory data unchanged."
+      ],
+      "run": "cd expressJs/examples\nnpm install\nnpm start\n# In another terminal:\ncurl -H \"Content-Type: application/json\" -d '{\"title\":\"Routers\"}' http://127.0.0.1:3000/lessons\ncurl http://127.0.0.1:3000/lessons\ncurl -X PATCH -H \"Content-Type: application/json\" -d '{\"done\":true}' http://127.0.0.1:3000/lessons/1\ncurl -i -X DELETE http://127.0.0.1:3000/lessons/1",
+      "output": "POST creates id 1, GET lists it, PATCH marks it complete, DELETE responds with 204.",
+      "exercise": "Extract storage functions into a separate repository module before connecting a database.",
+      "pitfall": "Data disappears on restart. Adding a database requires asynchronous error handling and tests for failed writes, not just replacing the array.",
+      "solution": "Move list/create/find/update/remove into a store.js module. Keep HTTP status codes and req/res handling in the router."
+    }
+  ],
+  "sources": [
+    [
+      "Express routing",
+      "https://expressjs.com/en/guide/routing.html"
+    ],
+    [
+      "Middleware",
+      "https://expressjs.com/en/guide/using-middleware.html"
+    ],
+    [
+      "Error handling",
+      "https://expressjs.com/en/guide/error-handling.html"
+    ],
+    [
+      "Express 5 migration",
+      "https://expressjs.com/en/guide/migrating-5.html"
+    ]
+  ],
+  "next_steps": [
+    "Add request-level tests and persistent storage.",
+    "Study authentication, authorization, and deployment before exposing an API publicly."
+  ]
+}

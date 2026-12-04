@@ -1,0 +1,12 @@
+@use "../tokens";
+.card {
+  padding: tokens.$space * 1.5;
+  border: 1px solid #aebed1;
+  border-radius: tokens.$radius;
+  background: white;
+  &__title { margin-top: 0; }
+  &__link {
+    color: tokens.$brand;
+    &:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  }
+}

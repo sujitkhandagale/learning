@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Move JavaScript beyond the browser: organize modules, read files, handle asynchronous work, and serve an HTTP API.">
+  <meta name="color-scheme" content="light">
+  <title>Node.js tutorial · Learning Fieldnotes</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/tutorial.js" defer></script>
+</head>
+<body data-course="nodeJs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html" aria-label="Learning Fieldnotes home"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span><span>learning<span class="brand-detail"> / fieldnotes</span></span></a>
+  <nav aria-label="Main navigation"><a href="../index.html#courses">All tutorials</a><a href="../index.html#learning-path">Learning paths</a><span class="offline-label">Built for practice</span></nav>
+</div></header>
+<div class="course-layout">
+  <aside class="sidebar" aria-label="Course index">
+    <a class="back-link" href="../index.html#courses">All tutorials</a>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true">N</span><div><strong>Node.js</strong><span>Runtime · 8 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <details class="toc" open><summary>Lesson index</summary>
+      <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
+      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Runtime, process, and the CLI</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Packages, scripts, and ES modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>The event loop and asynchronous work</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Filesystem promises and paths</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Handle errors at useful boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>HTTP requests and responses</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Built-in tests and assertions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a modular lessons API</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+    </details>
+    <a class="sidebar-resource" href="#project-files">Project source files</a>
+    <a class="sidebar-resource" href="#references">Official documentation</a>
+  </aside>
+  <main id="main" class="course-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>Node.js</span></nav>
+    <header class="course-hero"><p class="eyebrow">Runtime / step-by-step tutorial</p><h1>Node.js<span class="title-dot">.</span></h1><p class="lead">Move JavaScript beyond the browser: organize modules, read files, handle asynchronous work, and serve an HTTP API.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete JavaScript functions, arrays, ES modules, and promises first.</li><li>Know how to use a terminal and change directories.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Install a currently supported Node.js LTS release with npm. These examples target Node.js 22 or newer. Use .mjs for scratch lessons; the final project declares type: module.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Runtime, process, and the CLI</strong><small>Run a script and read command-line input.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Packages, scripts, and ES modules</strong><small>Define a repeatable entry point and import a local module.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>The event loop and asynchronous work</strong><small>Predict the order of synchronous and asynchronous code.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Filesystem promises and paths</strong><small>Write and read structured data relative to a module.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Handle errors at useful boundaries</strong><small>Distinguish a missing file from an unexpected failure.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>HTTP requests and responses</strong><small>Serve a JSON resource with explicit routing and status codes.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Built-in tests and assertions</strong><small>Prove pure behavior independently of the HTTP server.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a modular lessons API</strong><small>Connect a data module, an HTTP boundary, and a test.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-api/
+  package.json           # scripts and module format
+  src/catalog.js         # data access
+  src/server.js          # HTTP boundary
+  test/catalog.test.js   # focused behavior checks</code></pre></div></section>
+    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Runtime, process, and the CLI</h2></div></div>
+  <p class="lesson-goal">Run a script and read command-line input.</p>
+  <p>Node.js runs JavaScript with server and operating-system APIs. There is no browser document object. The process object provides arguments and environment variables. The first two process.argv values are the executable and script path, so user arguments begin at index 2.</p>
+  <div class="code-block"><div class="code-label"><span>hello.mjs</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy hello.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="hello.mjs code"><code class="language-javascript">const name = process.argv[2] ?? &quot;Learner&quot;;
+console.log(`Hello, ${name}`);
+console.log(`Mode: ${process.env.NODE_ENV ?? &quot;development&quot;}`);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>?? supplies a default only for null or undefined.</li><li>process.argv[2] is the first argument after the script filename.</li><li>Environment variables are strings; convert and validate numeric settings before using them.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node --version
+npm --version
+node hello.mjs Ada</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Hello, Ada
+Mode: development (unless NODE_ENV is already set)</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Browser globals such as window and document are unavailable in Node.js.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Run the program without Ada and compare the output.</p><details class="solution"><summary>Check your approach</summary><p>node hello.mjs prints Hello, Learner because the missing argument is undefined.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Packages, scripts, and ES modules</a></nav></div>
+</section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Packages, scripts, and ES modules</h2></div></div>
+  <p class="lesson-goal">Define a repeatable entry point and import a local module.</p>
+  <p>package.json describes a package and its scripts. type: module makes .js files in that package ES modules. Built-in modules use the node: prefix; local imports use relative paths including extensions. npm install records dependencies and a lockfile when a project needs packages.</p>
+  <div class="code-block"><div class="code-label"><span>package.json</span>
+    <div><span class="code-language">json</span><button class="copy-button js-only" type="button" aria-label="Copy package.json">Copy</button></div></div>
+    <pre tabindex="0" aria-label="package.json code"><code class="language-json">{
+  &quot;name&quot;: &quot;node-lessons&quot;,
+  &quot;private&quot;: true,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: { &quot;start&quot;: &quot;node app.js&quot; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>math.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy math.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="math.js code"><code class="language-javascript">export const remaining = (done, total) =&gt; total - done;</code></pre></div><div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">import { remaining } from &quot;./math.js&quot;;
+console.log(`${remaining(3, 8)} lessons remaining`);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>private: true prevents accidental npm publication.</li><li>npm start invokes the start script from the package directory.</li><li>This example needs no dependencies because it only uses local JavaScript.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save the three files together, then run:
+npm start</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>5 lessons remaining</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>require and module.exports belong to CommonJS. Keep one module format consistent unless you deliberately use an interoperability boundary.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a check script that runs node --check app.js.</p><details class="solution"><summary>Check your approach</summary><p>Add &quot;check&quot;: &quot;node --check app.js&quot; to scripts and run npm run check.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: The event loop and asynchronous work</a></nav></div>
+</section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">The event loop and asynchronous work</h2></div></div>
+  <p class="lesson-goal">Predict the order of synchronous and asynchronous code.</p>
+  <p>Node can continue running JavaScript while many I/O operations are waiting. Promise callbacks run after the current synchronous work completes. CPU-heavy synchronous loops still block that thread; using async by itself does not move calculations to another thread.</p>
+  <div class="code-block"><div class="code-label"><span>order.mjs</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy order.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="order.mjs code"><code class="language-javascript">import { setTimeout as delay } from &quot;node:timers/promises&quot;;
+
+console.log(&quot;A: start&quot;);
+const task = delay(10).then(() =&gt; console.log(&quot;C: timer&quot;));
+console.log(&quot;B: scheduled&quot;);
+await task;
+console.log(&quot;D: finished&quot;);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>delay returns a promise without blocking the following log statement.</li><li>The .then callback executes after the timer promise resolves.</li><li>Top-level await works in this ES module and waits for task before the last log.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node order.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>A: start
+B: scheduled
+C: timer
+D: finished</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A timer delay is a minimum scheduling delay, not a guarantee of exact execution time.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create two delay promises and wait for both with Promise.all.</p><details class="solution"><summary>Check your approach</summary><p>await Promise.all([delay(10), delay(20)]); waits until both settle successfully.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Filesystem promises and paths</a></nav></div>
+</section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Filesystem promises and paths</h2></div></div>
+  <p class="lesson-goal">Write and read structured data relative to a module.</p>
+  <p>The filesystem promise API supports await. Pass utf8 when you want text rather than a Buffer. A URL resolved against import.meta.url points to a file beside the current module, independent of the directory from which you launch Node.</p>
+  <div class="code-block"><div class="code-label"><span>files.mjs</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy files.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="files.mjs code"><code class="language-javascript">import { readFile, writeFile } from &quot;node:fs/promises&quot;;
+
+const file = new URL(&quot;./practice-lessons.json&quot;, import.meta.url);
+const lessons = [{ id: 1, title: &quot;Files&quot;, done: false }];
+await writeFile(file, JSON.stringify(lessons, null, 2), &quot;utf8&quot;);
+const text = await readFile(file, &quot;utf8&quot;);
+const saved = JSON.parse(text);
+console.log(saved[0].title);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>new URL keeps the data path relative to files.mjs.</li><li>JSON.stringify serializes data; null, 2 adds readable indentation.</li><li>JSON.parse reconstructs data and throws if the text is not valid JSON.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node files.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Files; a practice-lessons.json file is created beside the script.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>writeFile replaces an existing file. Use a dedicated scratch file; concurrent read-modify-write operations need coordination.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a second lesson and print the saved array length.</p><details class="solution"><summary>Check your approach</summary><p>Push another object before writeFile, then console.log(saved.length) prints 2.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Handle errors at useful boundaries</a></nav></div>
+</section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Handle errors at useful boundaries</h2></div></div>
+  <p class="lesson-goal">Distinguish a missing file from an unexpected failure.</p>
+  <p>A rejected filesystem promise throws at await. Handle the errors that have a meaningful fallback and let other failures reach the caller. Error codes are more reliable for branching than matching human-readable messages.</p>
+  <div class="code-block"><div class="code-label"><span>load.mjs</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy load.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="load.mjs code"><code class="language-javascript">import { readFile } from &quot;node:fs/promises&quot;;
+
+async function loadLessons(file) {
+  try {
+    return JSON.parse(await readFile(file, &quot;utf8&quot;));
+  } catch (error) {
+    if (error.code === &quot;ENOENT&quot;) return [];
+    throw error;
+  }
+}
+try {
+  const lessons = await loadLessons(new URL(&quot;./not-created.json&quot;, import.meta.url));
+  console.log(`Loaded ${lessons.length} lessons`);
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>ENOENT means the requested file path does not exist.</li><li>Invalid JSON is not treated as an empty file; it is rethrown.</li><li>Setting process.exitCode allows normal cleanup before the process ends.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Ensure not-created.json does not exist beside the script, then run:
+node load.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Loaded 0 lessons</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A catch block that always returns [] can hide corrupted data and permission failures.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create not-created.json containing invalid JSON and run again.</p><details class="solution"><summary>Check your approach</summary><p>Write the text broken into the file. JSON.parse throws, the outer catch logs the parse error, and the exit code becomes 1.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: HTTP requests and responses</a></nav></div>
+</section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">HTTP requests and responses</h2></div></div>
+  <p class="lesson-goal">Serve a JSON resource with explicit routing and status codes.</p>
+  <p>An HTTP server receives a request and writes one response. The method describes the action, the URL identifies a resource, and a status code describes the result. Always end the response. Parse paths instead of comparing the raw URL, which may contain a query string.</p>
+  <div class="code-block"><div class="code-label"><span>server.mjs</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy server.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="server.mjs code"><code class="language-javascript">import { createServer } from &quot;node:http&quot;;
+
+const server = createServer((req, res) =&gt; {
+  const path = new URL(req.url, &quot;http://localhost&quot;).pathname;
+  res.setHeader(&quot;Content-Type&quot;, &quot;application/json; charset=utf-8&quot;);
+  if (req.method === &quot;GET&quot; &amp;&amp; path === &quot;/health&quot;) {
+    res.writeHead(200);
+    res.end(JSON.stringify({ status: &quot;ok&quot; }));
+    return;
+  }
+  res.writeHead(404);
+  res.end(JSON.stringify({ error: &quot;Not found&quot; }));
+});
+server.listen(3000, &quot;127.0.0.1&quot;, () =&gt; console.log(&quot;http://127.0.0.1:3000&quot;));</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>createServer registers a callback for incoming requests.</li><li>The content type tells clients to interpret the body as JSON.</li><li>The early return prevents the handler from writing a second response.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node server.mjs
+# In another terminal:
+curl -i http://127.0.0.1:3000/health</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>HTTP 200 with {&quot;status&quot;:&quot;ok&quot;}. An unknown path returns HTTP 404.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>If port 3000 is already in use, stop your earlier practice server or select another port. Ctrl+C stops this server.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a GET /lessons route returning an array.</p><details class="solution"><summary>Check your approach</summary><p>Before the 404 branch, check for GET and /lessons, end with JSON.stringify([{ id: 1, title: &quot;HTTP&quot; }]), then return.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Built-in tests and assertions</a></nav></div>
+</section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Built-in tests and assertions</h2></div></div>
+  <p class="lesson-goal">Prove pure behavior independently of the HTTP server.</p>
+  <p>Tests compare actual results with expected behavior. node:test supplies a test runner and node:assert/strict supplies assertions. Keep reusable code separate from the process entry point so importing it does not start a server.</p>
+  <div class="code-block"><div class="code-label"><span>progress.mjs</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy progress.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="progress.mjs code"><code class="language-javascript">export function completed(lessons) {
+  return lessons.filter((lesson) =&gt; lesson.done).length;
+}</code></pre></div><div class="code-block"><div class="code-label"><span>progress.test.mjs</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy progress.test.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="progress.test.mjs code"><code class="language-javascript">import test from &quot;node:test&quot;;
+import assert from &quot;node:assert/strict&quot;;
+import { completed } from &quot;./progress.mjs&quot;;
+
+test(&quot;counts completed lessons&quot;, () =&gt; {
+  assert.equal(completed([{ done: true }, { done: false }]), 1);
+});
+test(&quot;an empty list has zero completed lessons&quot;, () =&gt; {
+  assert.equal(completed([]), 0);
+});</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>test registers a named behavior check.</li><li>assert.equal uses strict equality and fails when the result is unexpected.</li><li>The empty-input case establishes behavior for a common boundary.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node --test progress.test.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Both tests pass; timing and test-runner formatting vary by Node version.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Testing only that a function exists does not establish what it does. Assert useful observable results.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a case where every lesson is complete.</p><details class="solution"><summary>Check your approach</summary><p>Add a test asserting completed([{ done: true }, { done: true }]) equals 2.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a modular lessons API</a></nav></div>
+</section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a modular lessons API</h2></div></div>
+  <p class="lesson-goal">Connect a data module, an HTTP boundary, and a test.</p>
+  <p>Build a read-only API with a completed filter. The catalog module owns the data operation, the server owns HTTP parsing, and a test checks filtering without opening a port. The API uses in-memory sample data and intentionally does not persist changes.</p>
+  <div class="code-block"><div class="code-label"><span>package.json</span>
+    <div><a href="examples/package.json">View source file</a><span class="code-language">json</span><button class="copy-button js-only" type="button" aria-label="Copy package.json">Copy</button></div></div>
+    <pre tabindex="0" aria-label="package.json code"><code class="language-json">{
+  &quot;name&quot;: &quot;study-node-api&quot;,
+  &quot;private&quot;: true,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: { &quot;start&quot;: &quot;node src/server.js&quot;, &quot;test&quot;: &quot;node --test&quot; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/catalog.js</span>
+    <div><a href="examples/src/catalog.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy src/catalog.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/catalog.js code"><code class="language-javascript">const lessons = [
+  { id: 1, title: &quot;Modules&quot;, done: true },
+  { id: 2, title: &quot;HTTP&quot;, done: false }
+];
+export function listLessons(doneOnly = false) {
+  return lessons.filter((lesson) =&gt; !doneOnly || lesson.done)
+    .map((lesson) =&gt; ({ ...lesson }));
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/server.js</span>
+    <div><a href="examples/src/server.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy src/server.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/server.js code"><code class="language-javascript">import { createServer } from &quot;node:http&quot;;
+import { listLessons } from &quot;./catalog.js&quot;;
+
+const server = createServer((req, res) =&gt; {
+  const url = new URL(req.url, &quot;http://localhost&quot;);
+  res.setHeader(&quot;Content-Type&quot;, &quot;application/json; charset=utf-8&quot;);
+  if (req.method === &quot;GET&quot; &amp;&amp; url.pathname === &quot;/lessons&quot;) {
+    res.writeHead(200);
+    res.end(JSON.stringify(listLessons(url.searchParams.get(&quot;done&quot;) === &quot;true&quot;)));
+    return;
+  }
+  res.writeHead(404);
+  res.end(JSON.stringify({ error: &quot;Not found&quot; }));
+});
+server.listen(3000, &quot;127.0.0.1&quot;, () =&gt; console.log(&quot;http://127.0.0.1:3000/lessons&quot;));</code></pre></div><div class="code-block"><div class="code-label"><span>test/catalog.test.js</span>
+    <div><a href="examples/test/catalog.test.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy test/catalog.test.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="test/catalog.test.js code"><code class="language-javascript">import test from &quot;node:test&quot;;
+import assert from &quot;node:assert/strict&quot;;
+import { listLessons } from &quot;../src/catalog.js&quot;;
+
+test(&quot;done filter returns only completed lessons&quot;, () =&gt; {
+  assert.deepEqual(listLessons(true).map((lesson) =&gt; lesson.title), [&quot;Modules&quot;]);
+});
+test(&quot;returned data does not expose internal objects&quot;, () =&gt; {
+  const copy = listLessons();
+  copy[0].title = &quot;Changed&quot;;
+  assert.equal(listLessons()[0].title, &quot;Modules&quot;);
+});</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>listLessons returns shallow copies so a caller cannot modify the internal lesson objects.</li><li>URLSearchParams reads the done query value, which is a string.</li><li>The server module is not imported by the tests, so tests terminate without a listening server.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">cd nodeJs/examples
+npm test
+npm start
+# In another terminal:
+curl &quot;http://127.0.0.1:3000/lessons?done=true&quot;</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>[{&quot;id&quot;:1,&quot;title&quot;:&quot;Modules&quot;,&quot;done&quot;:true}]</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>This project does not require npm install: it uses only built-in modules. Stop earlier servers before npm start.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an optional title search parameter and a test for matching titles.</p><details class="solution"><summary>Check your approach</summary><p>Accept a search argument in listLessons, filter with title.toLowerCase().includes(search.toLowerCase()), then pass url.searchParams.get(&quot;search&quot;) ?? &quot;&quot;.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+</section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/src/catalog.js">src/catalog.js</a></li><li><a href="examples/src/server.js">src/server.js</a></li><li><a href="examples/test/catalog.test.js">test/catalog.test.js</a></li></ul></section>
+    <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://nodejs.org/en/learn" rel="noreferrer">Node.js learning</a></li><li><a href="https://nodejs.org/api/esm.html" rel="noreferrer">ES modules</a></li><li><a href="https://nodejs.org/api/http.html" rel="noreferrer">HTTP API</a></li><li><a href="https://nodejs.org/api/test.html" rel="noreferrer">Test runner</a></li></ul></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Learn streams, backpressure, and worker threads when handling larger workloads.</li><li>Continue to Express for reusable routing and middleware.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</div>
+</body></html>

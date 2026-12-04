@@ -1,0 +1,237 @@
+{
+  "folder": "javaScript",
+  "title": "JavaScript",
+  "category": "Language",
+  "mark": "JS",
+  "color": "#a56b00",
+  "description": "Learn values, functions, objects, modules, browser events, and asynchronous code by building a small study tracker.",
+  "prerequisites": [
+    "Basic HTML helps for the browser lessons."
+  ],
+  "environment": "Use a modern browser. Run lessons 01–04 and 06 in its developer console. Browser module and project lessons should use the local HTTP server described in the root README.",
+  "structure": "study-tracker/\n  index.html             # document and module entry point\n  tracker.js             # pure data transformations\n  app.js                 # DOM events and rendering\n",
+  "modules": [
+    {
+      "title": "Values, variables, and types",
+      "goal": "Read values and distinguish reassignment from mutation.",
+      "explanation": "JavaScript values include numbers, strings, booleans, null, undefined, objects, and symbols. const prevents a binding from being reassigned; let allows reassignment. Objects referenced by a const can still be changed. Use strict equality (===) when you do not want implicit type conversion.",
+      "blocks": [
+        {
+          "label": "Browser console",
+          "code": "const course = \"JavaScript\";\nlet completed = 2;\ncompleted += 1;\nconst total = 8;\nconsole.log(`${course}: ${completed}/${total}`);\nconsole.log(typeof completed);\nconsole.log(3 === \"3\");\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "Template literals use backticks and ${...} to insert values into text.",
+        "+= updates the completed binding by adding one.",
+        "typeof reports number; strict equality considers a number and string different."
+      ],
+      "run": "Paste the code into the browser developer console.",
+      "output": "JavaScript: 3/8\nnumber\nfalse",
+      "exercise": "Calculate the percentage complete and print it with one decimal place.",
+      "pitfall": "A missing property produces undefined; it is different from null, which often represents an intentional empty value.",
+      "solution": "console.log((completed / total * 100).toFixed(1)); prints 37.5 as a string."
+    },
+    {
+      "title": "Control flow and functions",
+      "goal": "Write a reusable calculation with a clear contract.",
+      "explanation": "Functions take inputs and return a result. A guard clause can reject an invalid input early. const with an arrow function is another way to name a function. Keep calculations independent of the document so they are easy to reuse and check.",
+      "blocks": [
+        {
+          "label": "Browser console",
+          "code": "function progress(done, total) {\n  if (!Number.isInteger(done) || !Number.isInteger(total)\n      || total <= 0 || done < 0 || done > total) {\n    throw new RangeError(\"Invalid lesson counts\");\n  }\n  return Math.round(done / total * 100);\n}\nconst describe = (percent) => `${percent}% complete`;\nconsole.log(describe(progress(3, 8)));\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The condition rejects nonintegers and counts outside the allowed range.",
+        "return passes a value to the caller; console.log only displays it.",
+        "describe receives the result of progress and turns it into a label."
+      ],
+      "run": "Paste into the browser console.",
+      "output": "38% complete",
+      "exercise": "Use try/catch around progress(10, 8) and display the error message.",
+      "pitfall": "An arrow function with braces needs an explicit return to return a calculated value.",
+      "solution": "try { progress(10, 8); } catch (error) { console.log(error.message); } prints Invalid lesson counts."
+    },
+    {
+      "title": "Arrays, objects, and transformations",
+      "goal": "Model a collection and derive a new view.",
+      "explanation": "An object groups named properties. An array stores an ordered collection. filter selects items, map transforms each item, and reduce combines values into one result. These methods let you express a data pipeline. Object spread makes a shallow copy.",
+      "blocks": [
+        {
+          "label": "Browser console",
+          "code": "const lessons = [\n  { id: 1, title: \"Values\", done: true },\n  { id: 2, title: \"Modules\", done: false }\n];\nconst pending = lessons.filter((lesson) => !lesson.done);\nconsole.log(pending.map((lesson) => lesson.title).join(\", \"));\nconst updated = lessons.map((lesson) =>\n  lesson.id === 2 ? { ...lesson, done: true } : lesson\n);\nconsole.log(updated.filter((lesson) => lesson.done).length);\nconsole.log(lessons[1].done);\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "pending contains only objects whose done value is false.",
+        "map replaces the selected object while retaining other objects.",
+        "The original second object still has done: false because it was not mutated."
+      ],
+      "run": "Paste into the browser console.",
+      "output": "Modules\n2\nfalse",
+      "exercise": "Use reduce to count completed items in the original array.",
+      "pitfall": "Spread copies only one level; nested objects are still shared unless you copy them too.",
+      "solution": "lessons.reduce((count, lesson) => count + Number(lesson.done), 0) evaluates to 1."
+    },
+    {
+      "title": "Scope, closures, and destructuring",
+      "goal": "Keep private state inside a function.",
+      "explanation": "Variables declared inside a function are scoped to that function or block. A closure retains access to the surrounding lexical scope even after the outer function returns. Destructuring extracts properties into local variables, with optional defaults.",
+      "blocks": [
+        {
+          "label": "Browser console",
+          "code": "function createCounter(start = 0) {\n  let value = start;\n  return {\n    increment() {\n      value += 1;\n      return value;\n    }\n  };\n}\nconst counter = createCounter(4);\nconst { increment } = counter;\nconsole.log(increment());\nconsole.log(increment());\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "value belongs to one invocation of createCounter.",
+        "The returned increment function closes over that value.",
+        "Destructuring gets the increment property; this example does not depend on this."
+      ],
+      "run": "Paste into the browser console.",
+      "output": "5\n6",
+      "exercise": "Create another counter and show that its state is independent.",
+      "pitfall": "Destructuring an instance method that uses this can lose its receiver; this closure avoids that issue.",
+      "solution": "const second = createCounter(); console.log(second.increment()); prints 1 while the first counter remains at 6."
+    },
+    {
+      "title": "ES modules and file organization",
+      "goal": "Export reusable behavior and import it explicitly.",
+      "explanation": "A module is a file with its own scope. Named exports expose selected bindings, and imports declare dependencies. Browsers load ES modules using a script with type=\"module\". Serve the folder over HTTP; local file URLs can block module loading.",
+      "blocks": [
+        {
+          "label": "math.js",
+          "code": "export function percent(done, total) {\n  if (total <= 0) throw new RangeError(\"Total must be positive\");\n  return Math.round(done / total * 100);\n}\n",
+          "language": "javascript",
+          "file": null
+        },
+        {
+          "label": "app.js",
+          "code": "import { percent } from \"./math.js\";\nconsole.log(percent(2, 8));\n",
+          "language": "javascript",
+          "file": null
+        },
+        {
+          "label": "index.html",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Modules</title></head>\n<body>\n  <h1>Open the developer console</h1>\n  <script type=\"module\" src=\"./app.js\"></script>\n</body>\n</html>\n",
+          "language": "html",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "percent is available to other files because it is exported.",
+        "The relative path includes ./ and the .js extension for browser resolution.",
+        "type=\"module\" enables import syntax and defers execution until the document has been parsed."
+      ],
+      "run": "Save all three files together in a scratch folder, serve that folder over HTTP, and open index.html.",
+      "output": "The page displays a heading. The developer console prints 25.",
+      "exercise": "Export a second function called remaining(done, total) and import it.",
+      "pitfall": "Named imports must match the exported name unless you use an explicit as alias.",
+      "solution": "Add export const remaining = (done, total) => total - done; and import { percent, remaining } from \"./math.js\"."
+    },
+    {
+      "title": "Promises, async/await, and failures",
+      "goal": "Wait for asynchronous work and handle rejection.",
+      "explanation": "A Promise represents a result that may arrive later. async functions return promises, and await pauses that function until a promise settles. It does not block the whole browser. A try/catch around an awaited promise handles rejection.",
+      "blocks": [
+        {
+          "label": "Browser console",
+          "code": "function loadLesson(id) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (id < 1) return reject(new Error(\"Lesson not found\"));\n      resolve({ id, title: \"Async JavaScript\" });\n    }, 50);\n  });\n}\nasync function main() {\n  try {\n    const lesson = await loadLesson(1);\n    console.log(lesson.title);\n    await loadLesson(0);\n  } catch (error) {\n    console.log(error.message);\n  }\n}\nmain();\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "The executor schedules work; resolve provides a success value and reject provides a failure.",
+        "await unwraps the result or throws the rejection inside main.",
+        "Only the main function pauses while the timer is pending."
+      ],
+      "run": "Paste into the browser console and wait briefly.",
+      "output": "Async JavaScript\nLesson not found",
+      "exercise": "Load lessons 1 and 2 together using Promise.all.",
+      "pitfall": "An async callback passed to forEach is not awaited by forEach. Use for...of for sequential work or Promise.all with map for concurrent work.",
+      "solution": "const lessons = await Promise.all([loadLesson(1), loadLesson(2)]); inside main returns both lesson objects."
+    },
+    {
+      "title": "DOM events and safe rendering",
+      "goal": "Connect a button to visible page state.",
+      "explanation": "The DOM represents the HTML document as objects. Query an element, subscribe to an event, then update the relevant property. textContent treats values as text, making it suitable for displaying user input. Use a real button so keyboard interaction works automatically.",
+      "blocks": [
+        {
+          "label": "index.html",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Counter</title></head>\n<body>\n  <button id=\"complete\" type=\"button\">Complete a lesson</button>\n  <p id=\"status\" aria-live=\"polite\">0 completed</p>\n  <script type=\"module\">\n    let count = 0;\n    const status = document.querySelector(\"#status\");\n    document.querySelector(\"#complete\").addEventListener(\"click\", () => {\n      count += 1;\n      status.textContent = `${count} completed`;\n    });\n  </script>\n</body>\n</html>\n",
+          "language": "html",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "querySelector finds the element matching a CSS selector.",
+        "The event callback runs for each button activation.",
+        "aria-live=\"polite\" lets assistive technology announce status changes."
+      ],
+      "run": "Save as index.html and open it in the browser.",
+      "output": "After two button clicks, the paragraph reads 2 completed.",
+      "exercise": "Add a reset button that sets the count and message back to zero.",
+      "pitfall": "Setting innerHTML from user text can interpret markup. Use textContent for plain text.",
+      "solution": "Create another button and attach a click handler that assigns count = 0 and status.textContent = \"0 completed\"."
+    },
+    {
+      "title": "Project: a modular study tracker",
+      "goal": "Separate state transformations from DOM rendering.",
+      "explanation": "Build a tracker with an input form and checkboxes. tracker.js contains a pure update function; app.js manages browser state and events. The state is intentionally kept in memory, so reloading resets it. Open the provided project through the repository HTTP server.",
+      "blocks": [
+        {
+          "label": "index.html",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Study tracker</title></head>\n<body>\n  <h1>Study tracker</h1>\n  <form id=\"add-form\">\n    <label for=\"title\">Lesson title</label>\n    <input id=\"title\" required maxlength=\"100\">\n    <button>Add lesson</button>\n  </form>\n  <p id=\"summary\" aria-live=\"polite\"></p>\n  <ul id=\"lessons\"></ul>\n  <script type=\"module\" src=\"./app.js\"></script>\n</body>\n</html>\n",
+          "language": "html",
+          "file": "index.html"
+        },
+        {
+          "label": "tracker.js",
+          "code": "export function toggleLesson(lessons, id) {\n  return lessons.map((lesson) =>\n    lesson.id === id ? { ...lesson, done: !lesson.done } : lesson\n  );\n}\n",
+          "language": "javascript",
+          "file": "tracker.js"
+        },
+        {
+          "label": "app.js",
+          "code": "import { toggleLesson } from \"./tracker.js\";\n\nlet lessons = [];\nlet nextId = 1;\nconst form = document.querySelector(\"#add-form\");\nconst input = document.querySelector(\"#title\");\nconst list = document.querySelector(\"#lessons\");\nconst summary = document.querySelector(\"#summary\");\n\nfunction render() {\n  list.replaceChildren();\n  for (const lesson of lessons) {\n    const item = document.createElement(\"li\");\n    const label = document.createElement(\"label\");\n    const checkbox = document.createElement(\"input\");\n    checkbox.type = \"checkbox\";\n    checkbox.checked = lesson.done;\n    checkbox.addEventListener(\"change\", () => {\n      lessons = toggleLesson(lessons, lesson.id);\n      render();\n    });\n    label.append(checkbox, document.createTextNode(lesson.title));\n    item.append(label);\n    list.append(item);\n  }\n  summary.textContent = `${lessons.filter((l) => l.done).length}/${lessons.length} completed`;\n}\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const title = input.value.trim();\n  if (!title) return;\n  lessons = [...lessons, { id: nextId++, title, done: false }];\n  input.value = \"\";\n  render();\n  input.focus();\n});\nrender();\n",
+          "language": "javascript",
+          "file": "app.js"
+        }
+      ],
+      "walkthrough": [
+        "The exported toggleLesson function returns a new array without touching the DOM.",
+        "render rebuilds the list from the current state and attaches checkbox handlers.",
+        "The form prevents navigation, trims input, adds a lesson, and redraws the screen."
+      ],
+      "run": "Serve the repository root, then visit http://localhost:8000/javaScript/examples/.",
+      "output": "Add Modules and Functions. Check Modules. The summary reads 1/2 completed.",
+      "exercise": "Add a button to remove completed lessons.",
+      "pitfall": "This compact renderer rebuilds controls, which can move keyboard focus. A larger interface should update existing keyed nodes or restore focus.",
+      "solution": "In the button handler assign lessons = lessons.filter((lesson) => !lesson.done); then call render()."
+    }
+  ],
+  "sources": [
+    [
+      "JavaScript guide",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    ],
+    [
+      "JavaScript modules",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+    ]
+  ],
+  "next_steps": [
+    "Learn fetch and HTTP response handling.",
+    "Continue to Node.js for server code or React for component-based interfaces."
+  ]
+}

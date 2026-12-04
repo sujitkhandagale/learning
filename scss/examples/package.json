@@ -1,0 +1,6 @@
+{
+  "name": "study-scss-cards",
+  "private": true,
+  "scripts": { "build": "sass styles/main.scss styles.css --no-source-map", "watch": "sass --watch styles/main.scss:styles.css" },
+  "devDependencies": { "sass": "^1.80.0" }
+}

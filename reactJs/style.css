@@ -1,0 +1,3 @@
+/* Shared layout, with the React accent. */
+@import url("../assets/tutorial.css");
+:root { --accent: #087a98; }

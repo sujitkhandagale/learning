@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Model documents, query and change data, build aggregation pipelines, and choose indexes for real query patterns.">
+  <meta name="color-scheme" content="light">
+  <title>MongoDB tutorial · Learning Fieldnotes</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/tutorial.js" defer></script>
+</head>
+<body data-course="mongodb">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html" aria-label="Learning Fieldnotes home"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span><span>learning<span class="brand-detail"> / fieldnotes</span></span></a>
+  <nav aria-label="Main navigation"><a href="../index.html#courses">All tutorials</a><a href="../index.html#learning-path">Learning paths</a><span class="offline-label">Built for practice</span></nav>
+</div></header>
+<div class="course-layout">
+  <aside class="sidebar" aria-label="Course index">
+    <a class="back-link" href="../index.html#courses">All tutorials</a>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true">Mg</span><div><strong>MongoDB</strong><span>Database · 8 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <details class="toc" open><summary>Lesson index</summary>
+      <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
+      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Connect and understand the data model</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Insert documents and choose a schema</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Find, project, sort, and limit</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Update and delete precisely</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Aggregation pipelines</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Indexes and query plans</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Validation and database boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: seed and summarize a learning catalog</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+    </details>
+    <a class="sidebar-resource" href="#project-files">Project source files</a>
+    <a class="sidebar-resource" href="#references">Official documentation</a>
+  </aside>
+  <main id="main" class="course-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>MongoDB</span></nav>
+    <header class="course-hero"><p class="eyebrow">Database / step-by-step tutorial</p><h1>MongoDB<span class="title-dot">.</span></h1><p class="lead">Model documents, query and change data, build aggregation pipelines, and choose indexes for real query patterns.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Basic JavaScript object and array syntax.</li><li>A local MongoDB server or a separate Atlas practice database.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Install MongoDB Community Server and mongosh separately, or use an Atlas practice cluster. Examples use mongosh and the dedicated learning_tutorial_mongo database. Never paste practice writes into an existing application database. Lessons 02–07 build on the seeded lessons collection.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Connect and understand the data model</strong><small>Distinguish a server, database, collection, and document.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Insert documents and choose a schema</strong><small>Seed a consistent practice dataset.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Find, project, sort, and limit</strong><small>Retrieve only the fields and documents a screen needs.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Update and delete precisely</strong><small>Change selected fields without replacing a whole document.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Aggregation pipelines</strong><small>Summarize documents in a sequence of stages.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Indexes and query plans</strong><small>Connect an index to the query it should support.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Validation and database boundaries</strong><small>Enforce a minimum document shape at the database.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: seed and summarize a learning catalog</strong><small>Use one repeatable shell script for a small dataset and report.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">database: learning_tutorial_mongo
+  lessons                  # lesson 02–07 practice collection
+  validated_lessons        # schema validation exercise
+  project_lessons          # independent final project
+examples/study.js           # repeatable project seed and report</code></pre></div></section>
+    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Connect and understand the data model</h2></div></div>
+  <p class="lesson-goal">Distinguish a server, database, collection, and document.</p>
+  <p>A MongoDB server hosts databases. A database contains collections, and a collection stores BSON documents with named fields. A document has a unique _id within its collection. The shell is a client; installing mongosh alone does not start a database server.</p>
+  <div class="code-block"><div class="code-label"><span>Terminal</span>
+    <div><span class="code-language">shell</span><button class="copy-button js-only" type="button" aria-label="Copy Terminal">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Terminal code"><code class="language-shell">mongosh &quot;mongodb://127.0.0.1:27017&quot;</code></pre></div><div class="code-block"><div class="code-label"><span>Inside mongosh</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy Inside mongosh">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Inside mongosh code"><code class="language-javascript">use learning_tutorial_mongo
+db.runCommand({ ping: 1 })
+db.getName()</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The connection URI targets a local server on the usual MongoDB port.</li><li>use selects the practice database; it is materialized when data is written.</li><li>ping checks connectivity and getName confirms the selected database.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Start your separately installed local server, connect with mongosh, then run the shell commands.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The ping result includes ok: 1 and db.getName() returns learning_tutorial_mongo.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>For Atlas, use its supplied connection URI and authentication flow. Keep credentials out of scripts and source control.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Inspect db.getCollectionNames() before and after lesson 02.</p><details class="solution"><summary>Check your approach</summary><p>Before any writes the collection list may be empty; after lesson 02 it includes lessons.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Insert documents and choose a schema</a></nav></div>
+</section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Insert documents and choose a schema</h2></div></div>
+  <p class="lesson-goal">Seed a consistent practice dataset.</p>
+  <p>Documents can include nested objects and arrays. Flexible storage still benefits from consistent field names and types. Choose embedding when related data is naturally read and updated together; use references for data with independent lifecycles. These small lesson documents embed a metadata object.</p>
+  <div class="code-block"><div class="code-label"><span>mongosh — run once in the selected practice database</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy mongosh — run once in the selected practice database">Copy</button></div></div>
+    <pre tabindex="0" aria-label="mongosh — run once in the selected practice database code"><code class="language-javascript">db.lessons.insertMany([
+  { _id: &quot;js&quot;, title: &quot;JavaScript&quot;, category: &quot;language&quot;, minutes: 30, done: true, tags: [&quot;web&quot;], meta: { level: &quot;beginner&quot; } },
+  { _id: &quot;java&quot;, title: &quot;Java&quot;, category: &quot;language&quot;, minutes: 45, done: true, tags: [&quot;backend&quot;], meta: { level: &quot;beginner&quot; } },
+  { _id: &quot;react&quot;, title: &quot;React&quot;, category: &quot;ui&quot;, minutes: 25, done: false, tags: [&quot;web&quot;, &quot;components&quot;], meta: { level: &quot;beginner&quot; } }
+])
+db.lessons.countDocuments({})</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Explicit string IDs make this practice dataset easy to reference.</li><li>insertMany accepts an array of documents and reports inserted IDs.</li><li>The nested meta object groups related metadata without creating another collection.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run in mongosh after lesson 01. Seed once; repeated insertion of the same _id values produces duplicate-key errors.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The collection contains 3 documents.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>MongoDB documents are BSON, not plain JSON text; additional types such as dates and ObjectIds need deliberate handling.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a new lesson with a unique _id and a tags array, then query it by _id.</p><details class="solution"><summary>Check your approach</summary><p>Use db.lessons.insertOne({ _id: &quot;css&quot;, title: &quot;CSS&quot;, category: &quot;ui&quot;, minutes: 20, done: false, tags: [&quot;web&quot;] }); Query with db.lessons.findOne({ _id: &quot;css&quot; }). Remove this extra practice document before comparing later expected outputs.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Find, project, sort, and limit</a></nav></div>
+</section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Find, project, sort, and limit</h2></div></div>
+  <p class="lesson-goal">Retrieve only the fields and documents a screen needs.</p>
+  <p>The first argument to find is a filter. The second is a projection. Comparison operators such as $gte select ranges; dot notation addresses nested fields. Sort the result explicitly when order matters. Inclusion and exclusion projections cannot generally be mixed, apart from excluding _id.</p>
+  <div class="code-block"><div class="code-label"><span>mongosh</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy mongosh">Copy</button></div></div>
+    <pre tabindex="0" aria-label="mongosh code"><code class="language-javascript">db.lessons.find(
+  { minutes: { $gte: 30 }, &quot;meta.level&quot;: &quot;beginner&quot; },
+  { _id: 0, title: 1, minutes: 1 }
+).sort({ minutes: -1, title: 1 }).limit(2).toArray()
+
+db.lessons.find({ tags: &quot;web&quot; }, { _id: 0, title: 1 }).sort({ title: 1 }).toArray()</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The filter combines conditions with an implicit logical AND.</li><li>The projection includes title and minutes while hiding _id.</li><li>Matching tags: &quot;web&quot; finds arrays containing that value.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run in mongosh after lesson 02 with the original three documents.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The first query returns Java (45), then JavaScript (30). The second returns JavaScript and React.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>find returns a cursor. Use toArray for a small result set; avoid loading an unbounded collection into memory.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Find lessons between 25 and 40 minutes inclusive.</p><details class="solution"><summary>Check your approach</summary><p>db.lessons.find({ minutes: { $gte: 25, $lte: 40 } }, { _id: 0, title: 1 }).sort({ title: 1 }).toArray() returns JavaScript and React.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Update and delete precisely</a></nav></div>
+</section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Update and delete precisely</h2></div></div>
+  <p class="lesson-goal">Change selected fields without replacing a whole document.</p>
+  <p>Use update operators to change a portion of a document. $set assigns fields and $inc changes a numeric value by a delta. A narrow filter makes the intended target clear. deleteOne removes one matching document. Read the match and modification counts rather than assuming a write changed something.</p>
+  <div class="code-block"><div class="code-label"><span>mongosh</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy mongosh">Copy</button></div></div>
+    <pre tabindex="0" aria-label="mongosh code"><code class="language-javascript">db.lessons.updateOne({ _id: &quot;react&quot; }, { $set: { done: true } })
+db.lessons.findOne({ _id: &quot;react&quot; }, { _id: 0, title: 1, done: 1 })
+db.lessons.insertOne({ _id: &quot;scratch&quot;, title: &quot;Temporary&quot; })
+db.lessons.deleteOne({ _id: &quot;scratch&quot; })</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The _id filter selects one known lesson.</li><li>$set updates done while preserving title and other fields.</li><li>The temporary document is inserted and then removed without touching the seeded lessons.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run after lesson 03. If React is already complete, modifiedCount may be 0 while matchedCount is 1.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>React has done: true. The delete result includes deletedCount: 1. Three seed documents remain.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>replaceOne replaces an entire document except its identity; it is different from a partial update with $set.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Increase JavaScript minutes by 5, inspect it, then subtract 5 to restore the seed value.</p><details class="solution"><summary>Check your approach</summary><p>db.lessons.updateOne({ _id: &quot;js&quot; }, { $inc: { minutes: 5 } }); restores with $inc: { minutes: -5 } after inspection.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Aggregation pipelines</a></nav></div>
+</section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Aggregation pipelines</h2></div></div>
+  <p class="lesson-goal">Summarize documents in a sequence of stages.</p>
+  <p>An aggregation pipeline transforms a stream of documents one stage at a time. $match filters, $group combines documents by a key, and $sort orders the grouped result. Each stage receives the previous stage’s output, so field names can change after grouping.</p>
+  <div class="code-block"><div class="code-label"><span>mongosh</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy mongosh">Copy</button></div></div>
+    <pre tabindex="0" aria-label="mongosh code"><code class="language-javascript">db.lessons.aggregate([
+  { $group: {
+    _id: &quot;$category&quot;,
+    lessons: { $sum: 1 },
+    totalMinutes: { $sum: &quot;$minutes&quot; }
+  } },
+  { $sort: { _id: 1 } }
+]).toArray()</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>&quot;$category&quot; reads the category field; it is not the literal word category.</li><li>$sum: 1 counts documents in each group.</li><li>$sum: &quot;$minutes&quot; adds the minutes values within each group.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run with the original three seeded lessons and their original minute values.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>language: 2 lessons, 75 totalMinutes; ui: 1 lesson, 25 totalMinutes.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>After $group, fields not explicitly grouped or accumulated are unavailable to later stages.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a $match stage to include only the web tag before grouping.</p><details class="solution"><summary>Check your approach</summary><p>Insert { $match: { tags: &quot;web&quot; } } first. The groups become language: 1/30 minutes and ui: 1/25 minutes.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Indexes and query plans</a></nav></div>
+</section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Indexes and query plans</h2></div></div>
+  <p class="lesson-goal">Connect an index to the query it should support.</p>
+  <p>An index stores an ordered view of selected fields and can reduce work for matching queries. It also takes space and adds write overhead. A compound index field order should reflect the query’s filter and sort pattern. explain reports how the query was executed; a tiny dataset may still be scanned.</p>
+  <div class="code-block"><div class="code-label"><span>mongosh</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy mongosh">Copy</button></div></div>
+    <pre tabindex="0" aria-label="mongosh code"><code class="language-javascript">db.lessons.createIndex({ category: 1, minutes: -1 })
+db.lessons.find({ category: &quot;language&quot; }).sort({ minutes: -1 }).explain(&quot;executionStats&quot;)</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The index begins with the equality-filter field category.</li><li>minutes follows in the requested descending sort order.</li><li>Inspect the winning plan and documents/keys examined; do not expect an index to make a three-document dataset measurably faster.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run in mongosh and inspect queryPlanner and executionStats in the response.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The index is created. A query plan and execution statistics are returned; the exact winning plan depends on the server and data.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Creating an index for every field wastes resources. Choose indexes from observed query patterns.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Compare explain output with an explicit hint({ category: 1, minutes: -1 }) for practice.</p><details class="solution"><summary>Check your approach</summary><p>Append .hint({ category: 1, minutes: -1 }) before .explain(&quot;executionStats&quot;) to request the practice index; avoid forcing plans in production without evidence.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Validation and database boundaries</a></nav></div>
+</section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Validation and database boundaries</h2></div></div>
+  <p class="lesson-goal">Enforce a minimum document shape at the database.</p>
+  <p>Schema validation can reject writes with missing fields or incorrect types. It complements application validation. Use a separate collection to experiment so previous practice documents remain untouched. Organize application code into connection, data-access, and service modules; a collection itself is not a JavaScript module.</p>
+  <div class="code-block"><div class="code-label"><span>mongosh — create this collection once</span>
+    <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy mongosh — create this collection once">Copy</button></div></div>
+    <pre tabindex="0" aria-label="mongosh — create this collection once code"><code class="language-javascript">db.createCollection(&quot;validated_lessons&quot;, {
+  validator: { $jsonSchema: {
+    bsonType: &quot;object&quot;,
+    required: [&quot;title&quot;, &quot;done&quot;],
+    properties: {
+      title: { bsonType: &quot;string&quot;, minLength: 1 },
+      done: { bsonType: &quot;bool&quot; }
+    }
+  } }
+})
+db.validated_lessons.insertOne({ title: &quot;Validation&quot;, done: false })</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>required demands that both named properties are present.</li><li>bsonType checks the stored BSON type; a string &quot;false&quot; is not a boolean.</li><li>The rules do not forbid other properties or reject whitespace-only titles; application checks may be stricter.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run once in the practice database, then try inserting { title: &quot;Wrong&quot;, done: &quot;false&quot; }.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The valid document is accepted. The string-valued done document is rejected by validation.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A second createCollection with different options is not a validation migration. Existing collection changes need an explicit collMod workflow.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a minimum-length rule of 3 to a new collection and try a two-character title.</p><details class="solution"><summary>Check your approach</summary><p>Create a separately named collection using minLength: 3. Inserting { title: &quot;Hi&quot;, done: false } fails.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: seed and summarize a learning catalog</a></nav></div>
+</section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: seed and summarize a learning catalog</h2></div></div>
+  <p class="lesson-goal">Use one repeatable shell script for a small dataset and report.</p>
+  <p>The final project targets project_lessons, separate from earlier exercises. replaceOne with upsert produces a known set of tutorial documents when rerun. It replaces matching project documents, so keep this collection dedicated to the tutorial. The report groups the three known IDs, even if unrelated practice documents are present.</p>
+  <div class="code-block"><div class="code-label"><span>study.js</span>
+    <div><a href="examples/study.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy study.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="study.js code"><code class="language-javascript">const practice = db.getSiblingDB(&quot;learning_tutorial_mongo&quot;);
+const lessons = [
+  { _id: &quot;module&quot;, title: &quot;Modules&quot;, category: &quot;javascript&quot;, minutes: 30, done: true },
+  { _id: &quot;async&quot;, title: &quot;Async work&quot;, category: &quot;javascript&quot;, minutes: 40, done: false },
+  { _id: &quot;index&quot;, title: &quot;Indexes&quot;, category: &quot;database&quot;, minutes: 25, done: true }
+];
+for (const lesson of lessons) {
+  practice.project_lessons.replaceOne({ _id: lesson._id }, lesson, { upsert: true });
+}
+practice.project_lessons.createIndex({ category: 1, done: 1 });
+const report = practice.project_lessons.aggregate([
+  { $match: { _id: { $in: lessons.map((lesson) =&gt; lesson._id) } } },
+  { $group: {
+    _id: &quot;$category&quot;,
+    total: { $sum: 1 },
+    completed: { $sum: { $cond: [&quot;$done&quot;, 1, 0] } },
+    minutes: { $sum: &quot;$minutes&quot; }
+  } },
+  { $sort: { _id: 1 } }
+]).toArray();
+printjson(report);</code></pre></div>
+  <h3>How the code works</h3><ol class="walkthrough"><li>getSiblingDB selects the dedicated database without relying on shell session state.</li><li>Each upsert matches a stable _id and replaces only that project record.</li><li>$cond contributes 1 for completed documents and 0 otherwise.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">From the repository root, with the local server running:
+mongosh &quot;mongodb://127.0.0.1:27017&quot; --file mongodb/examples/study.js</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>database: total 1, completed 1, minutes 25; javascript: total 2, completed 1, minutes 70.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Removing an item from the script does not delete an old stored document. The report limits itself to IDs currently listed in the script.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a third category to the source array and verify a new report group appears.</p><details class="solution"><summary>Check your approach</summary><p>Add a unique _id with category: &quot;java&quot;. Rerun the script; the output includes a java group.</p></details></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+</section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/study.js">study.js</a></li></ul></section>
+    <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://www.mongodb.com/docs/mongodb-shell/" rel="noreferrer">MongoDB shell</a></li><li><a href="https://www.mongodb.com/docs/manual/crud/" rel="noreferrer">CRUD</a></li><li><a href="https://www.mongodb.com/docs/manual/aggregation/" rel="noreferrer">Aggregation</a></li><li><a href="https://www.mongodb.com/docs/manual/core/schema-validation/" rel="noreferrer">Schema validation</a></li></ul></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Learn the official driver for your application language and reuse a managed connection pool.</li><li>Study transactions and data modeling before splitting related writes across documents.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</div>
+</body></html>

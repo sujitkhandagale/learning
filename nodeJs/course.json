@@ -1,0 +1,258 @@
+{
+  "folder": "nodeJs",
+  "title": "Node.js",
+  "category": "Runtime",
+  "mark": "N",
+  "color": "#307444",
+  "description": "Move JavaScript beyond the browser: organize modules, read files, handle asynchronous work, and serve an HTTP API.",
+  "prerequisites": [
+    "Complete JavaScript functions, arrays, ES modules, and promises first.",
+    "Know how to use a terminal and change directories."
+  ],
+  "environment": "Install a currently supported Node.js LTS release with npm. These examples target Node.js 22 or newer. Use .mjs for scratch lessons; the final project declares type: module.",
+  "structure": "study-api/\n  package.json           # scripts and module format\n  src/catalog.js         # data access\n  src/server.js          # HTTP boundary\n  test/catalog.test.js   # focused behavior checks\n",
+  "modules": [
+    {
+      "title": "Runtime, process, and the CLI",
+      "goal": "Run a script and read command-line input.",
+      "explanation": "Node.js runs JavaScript with server and operating-system APIs. There is no browser document object. The process object provides arguments and environment variables. The first two process.argv values are the executable and script path, so user arguments begin at index 2.",
+      "blocks": [
+        {
+          "label": "hello.mjs",
+          "code": "const name = process.argv[2] ?? \"Learner\";\nconsole.log(`Hello, ${name}`);\nconsole.log(`Mode: ${process.env.NODE_ENV ?? \"development\"}`);\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "?? supplies a default only for null or undefined.",
+        "process.argv[2] is the first argument after the script filename.",
+        "Environment variables are strings; convert and validate numeric settings before using them."
+      ],
+      "run": "node --version\nnpm --version\nnode hello.mjs Ada",
+      "output": "Hello, Ada\nMode: development (unless NODE_ENV is already set)",
+      "exercise": "Run the program without Ada and compare the output.",
+      "pitfall": "Browser globals such as window and document are unavailable in Node.js.",
+      "solution": "node hello.mjs prints Hello, Learner because the missing argument is undefined."
+    },
+    {
+      "title": "Packages, scripts, and ES modules",
+      "goal": "Define a repeatable entry point and import a local module.",
+      "explanation": "package.json describes a package and its scripts. type: module makes .js files in that package ES modules. Built-in modules use the node: prefix; local imports use relative paths including extensions. npm install records dependencies and a lockfile when a project needs packages.",
+      "blocks": [
+        {
+          "label": "package.json",
+          "code": "{\n  \"name\": \"node-lessons\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": { \"start\": \"node app.js\" }\n}\n",
+          "language": "json",
+          "file": null
+        },
+        {
+          "label": "math.js",
+          "code": "export const remaining = (done, total) => total - done;\n",
+          "language": "javascript",
+          "file": null
+        },
+        {
+          "label": "app.js",
+          "code": "import { remaining } from \"./math.js\";\nconsole.log(`${remaining(3, 8)} lessons remaining`);\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "private: true prevents accidental npm publication.",
+        "npm start invokes the start script from the package directory.",
+        "This example needs no dependencies because it only uses local JavaScript."
+      ],
+      "run": "Save the three files together, then run:\nnpm start",
+      "output": "5 lessons remaining",
+      "exercise": "Add a check script that runs node --check app.js.",
+      "pitfall": "require and module.exports belong to CommonJS. Keep one module format consistent unless you deliberately use an interoperability boundary.",
+      "solution": "Add \"check\": \"node --check app.js\" to scripts and run npm run check."
+    },
+    {
+      "title": "The event loop and asynchronous work",
+      "goal": "Predict the order of synchronous and asynchronous code.",
+      "explanation": "Node can continue running JavaScript while many I/O operations are waiting. Promise callbacks run after the current synchronous work completes. CPU-heavy synchronous loops still block that thread; using async by itself does not move calculations to another thread.",
+      "blocks": [
+        {
+          "label": "order.mjs",
+          "code": "import { setTimeout as delay } from \"node:timers/promises\";\n\nconsole.log(\"A: start\");\nconst task = delay(10).then(() => console.log(\"C: timer\"));\nconsole.log(\"B: scheduled\");\nawait task;\nconsole.log(\"D: finished\");\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "delay returns a promise without blocking the following log statement.",
+        "The .then callback executes after the timer promise resolves.",
+        "Top-level await works in this ES module and waits for task before the last log."
+      ],
+      "run": "node order.mjs",
+      "output": "A: start\nB: scheduled\nC: timer\nD: finished",
+      "exercise": "Create two delay promises and wait for both with Promise.all.",
+      "pitfall": "A timer delay is a minimum scheduling delay, not a guarantee of exact execution time.",
+      "solution": "await Promise.all([delay(10), delay(20)]); waits until both settle successfully."
+    },
+    {
+      "title": "Filesystem promises and paths",
+      "goal": "Write and read structured data relative to a module.",
+      "explanation": "The filesystem promise API supports await. Pass utf8 when you want text rather than a Buffer. A URL resolved against import.meta.url points to a file beside the current module, independent of the directory from which you launch Node.",
+      "blocks": [
+        {
+          "label": "files.mjs",
+          "code": "import { readFile, writeFile } from \"node:fs/promises\";\n\nconst file = new URL(\"./practice-lessons.json\", import.meta.url);\nconst lessons = [{ id: 1, title: \"Files\", done: false }];\nawait writeFile(file, JSON.stringify(lessons, null, 2), \"utf8\");\nconst text = await readFile(file, \"utf8\");\nconst saved = JSON.parse(text);\nconsole.log(saved[0].title);\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "new URL keeps the data path relative to files.mjs.",
+        "JSON.stringify serializes data; null, 2 adds readable indentation.",
+        "JSON.parse reconstructs data and throws if the text is not valid JSON."
+      ],
+      "run": "node files.mjs",
+      "output": "Files; a practice-lessons.json file is created beside the script.",
+      "exercise": "Add a second lesson and print the saved array length.",
+      "pitfall": "writeFile replaces an existing file. Use a dedicated scratch file; concurrent read-modify-write operations need coordination.",
+      "solution": "Push another object before writeFile, then console.log(saved.length) prints 2."
+    },
+    {
+      "title": "Handle errors at useful boundaries",
+      "goal": "Distinguish a missing file from an unexpected failure.",
+      "explanation": "A rejected filesystem promise throws at await. Handle the errors that have a meaningful fallback and let other failures reach the caller. Error codes are more reliable for branching than matching human-readable messages.",
+      "blocks": [
+        {
+          "label": "load.mjs",
+          "code": "import { readFile } from \"node:fs/promises\";\n\nasync function loadLessons(file) {\n  try {\n    return JSON.parse(await readFile(file, \"utf8\"));\n  } catch (error) {\n    if (error.code === \"ENOENT\") return [];\n    throw error;\n  }\n}\ntry {\n  const lessons = await loadLessons(new URL(\"./not-created.json\", import.meta.url));\n  console.log(`Loaded ${lessons.length} lessons`);\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 1;\n}\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "ENOENT means the requested file path does not exist.",
+        "Invalid JSON is not treated as an empty file; it is rethrown.",
+        "Setting process.exitCode allows normal cleanup before the process ends."
+      ],
+      "run": "Ensure not-created.json does not exist beside the script, then run:\nnode load.mjs",
+      "output": "Loaded 0 lessons",
+      "exercise": "Create not-created.json containing invalid JSON and run again.",
+      "pitfall": "A catch block that always returns [] can hide corrupted data and permission failures.",
+      "solution": "Write the text broken into the file. JSON.parse throws, the outer catch logs the parse error, and the exit code becomes 1."
+    },
+    {
+      "title": "HTTP requests and responses",
+      "goal": "Serve a JSON resource with explicit routing and status codes.",
+      "explanation": "An HTTP server receives a request and writes one response. The method describes the action, the URL identifies a resource, and a status code describes the result. Always end the response. Parse paths instead of comparing the raw URL, which may contain a query string.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import { createServer } from \"node:http\";\n\nconst server = createServer((req, res) => {\n  const path = new URL(req.url, \"http://localhost\").pathname;\n  res.setHeader(\"Content-Type\", \"application/json; charset=utf-8\");\n  if (req.method === \"GET\" && path === \"/health\") {\n    res.writeHead(200);\n    res.end(JSON.stringify({ status: \"ok\" }));\n    return;\n  }\n  res.writeHead(404);\n  res.end(JSON.stringify({ error: \"Not found\" }));\n});\nserver.listen(3000, \"127.0.0.1\", () => console.log(\"http://127.0.0.1:3000\"));\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "createServer registers a callback for incoming requests.",
+        "The content type tells clients to interpret the body as JSON.",
+        "The early return prevents the handler from writing a second response."
+      ],
+      "run": "node server.mjs\n# In another terminal:\ncurl -i http://127.0.0.1:3000/health",
+      "output": "HTTP 200 with {\"status\":\"ok\"}. An unknown path returns HTTP 404.",
+      "exercise": "Add a GET /lessons route returning an array.",
+      "pitfall": "If port 3000 is already in use, stop your earlier practice server or select another port. Ctrl+C stops this server.",
+      "solution": "Before the 404 branch, check for GET and /lessons, end with JSON.stringify([{ id: 1, title: \"HTTP\" }]), then return."
+    },
+    {
+      "title": "Built-in tests and assertions",
+      "goal": "Prove pure behavior independently of the HTTP server.",
+      "explanation": "Tests compare actual results with expected behavior. node:test supplies a test runner and node:assert/strict supplies assertions. Keep reusable code separate from the process entry point so importing it does not start a server.",
+      "blocks": [
+        {
+          "label": "progress.mjs",
+          "code": "export function completed(lessons) {\n  return lessons.filter((lesson) => lesson.done).length;\n}\n",
+          "language": "javascript",
+          "file": null
+        },
+        {
+          "label": "progress.test.mjs",
+          "code": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { completed } from \"./progress.mjs\";\n\ntest(\"counts completed lessons\", () => {\n  assert.equal(completed([{ done: true }, { done: false }]), 1);\n});\ntest(\"an empty list has zero completed lessons\", () => {\n  assert.equal(completed([]), 0);\n});\n",
+          "language": "javascript",
+          "file": null
+        }
+      ],
+      "walkthrough": [
+        "test registers a named behavior check.",
+        "assert.equal uses strict equality and fails when the result is unexpected.",
+        "The empty-input case establishes behavior for a common boundary."
+      ],
+      "run": "node --test progress.test.mjs",
+      "output": "Both tests pass; timing and test-runner formatting vary by Node version.",
+      "exercise": "Add a case where every lesson is complete.",
+      "pitfall": "Testing only that a function exists does not establish what it does. Assert useful observable results.",
+      "solution": "Add a test asserting completed([{ done: true }, { done: true }]) equals 2."
+    },
+    {
+      "title": "Project: a modular lessons API",
+      "goal": "Connect a data module, an HTTP boundary, and a test.",
+      "explanation": "Build a read-only API with a completed filter. The catalog module owns the data operation, the server owns HTTP parsing, and a test checks filtering without opening a port. The API uses in-memory sample data and intentionally does not persist changes.",
+      "blocks": [
+        {
+          "label": "package.json",
+          "code": "{\n  \"name\": \"study-node-api\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": { \"start\": \"node src/server.js\", \"test\": \"node --test\" }\n}\n",
+          "language": "json",
+          "file": "package.json"
+        },
+        {
+          "label": "src/catalog.js",
+          "code": "const lessons = [\n  { id: 1, title: \"Modules\", done: true },\n  { id: 2, title: \"HTTP\", done: false }\n];\nexport function listLessons(doneOnly = false) {\n  return lessons.filter((lesson) => !doneOnly || lesson.done)\n    .map((lesson) => ({ ...lesson }));\n}\n",
+          "language": "javascript",
+          "file": "src/catalog.js"
+        },
+        {
+          "label": "src/server.js",
+          "code": "import { createServer } from \"node:http\";\nimport { listLessons } from \"./catalog.js\";\n\nconst server = createServer((req, res) => {\n  const url = new URL(req.url, \"http://localhost\");\n  res.setHeader(\"Content-Type\", \"application/json; charset=utf-8\");\n  if (req.method === \"GET\" && url.pathname === \"/lessons\") {\n    res.writeHead(200);\n    res.end(JSON.stringify(listLessons(url.searchParams.get(\"done\") === \"true\")));\n    return;\n  }\n  res.writeHead(404);\n  res.end(JSON.stringify({ error: \"Not found\" }));\n});\nserver.listen(3000, \"127.0.0.1\", () => console.log(\"http://127.0.0.1:3000/lessons\"));\n",
+          "language": "javascript",
+          "file": "src/server.js"
+        },
+        {
+          "label": "test/catalog.test.js",
+          "code": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { listLessons } from \"../src/catalog.js\";\n\ntest(\"done filter returns only completed lessons\", () => {\n  assert.deepEqual(listLessons(true).map((lesson) => lesson.title), [\"Modules\"]);\n});\ntest(\"returned data does not expose internal objects\", () => {\n  const copy = listLessons();\n  copy[0].title = \"Changed\";\n  assert.equal(listLessons()[0].title, \"Modules\");\n});\n",
+          "language": "javascript",
+          "file": "test/catalog.test.js"
+        }
+      ],
+      "walkthrough": [
+        "listLessons returns shallow copies so a caller cannot modify the internal lesson objects.",
+        "URLSearchParams reads the done query value, which is a string.",
+        "The server module is not imported by the tests, so tests terminate without a listening server."
+      ],
+      "run": "cd nodeJs/examples\nnpm test\nnpm start\n# In another terminal:\ncurl \"http://127.0.0.1:3000/lessons?done=true\"",
+      "output": "[{\"id\":1,\"title\":\"Modules\",\"done\":true}]",
+      "exercise": "Add an optional title search parameter and a test for matching titles.",
+      "pitfall": "This project does not require npm install: it uses only built-in modules. Stop earlier servers before npm start.",
+      "solution": "Accept a search argument in listLessons, filter with title.toLowerCase().includes(search.toLowerCase()), then pass url.searchParams.get(\"search\") ?? \"\"."
+    }
+  ],
+  "sources": [
+    [
+      "Node.js learning",
+      "https://nodejs.org/en/learn"
+    ],
+    [
+      "ES modules",
+      "https://nodejs.org/api/esm.html"
+    ],
+    [
+      "HTTP API",
+      "https://nodejs.org/api/http.html"
+    ],
+    [
+      "Test runner",
+      "https://nodejs.org/api/test.html"
+    ]
+  ],
+  "next_steps": [
+    "Learn streams, backpressure, and worker threads when handling larger workloads.",
+    "Continue to Express for reusable routing and middleware."
+  ]
+}

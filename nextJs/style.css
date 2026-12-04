@@ -1,0 +1,3 @@
+/* Shared layout, with the Next.js accent. */
+@import url("../assets/tutorial.css");
+:root { --accent: #343b4a; }
