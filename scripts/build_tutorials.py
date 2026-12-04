@@ -12,6 +12,11 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+def course_icon(course, root=False, size=''):
+    prefix = 'assets' if root else '../assets'
+    return f'<span class="course-mark {esc(size)}" aria-hidden="true"><img src="{prefix}/icons/{esc(course["folder"])}.svg" alt="" width="32" height="32"></span>'
+
+
 def code_block(label, code, language='text', file_link=None):
     source = f'<a href="{esc(file_link)}">View source file</a>' if file_link else ''
     return f'''<div class="code-block"><div class="code-label"><span>{esc(label)}</span>
@@ -100,7 +105,7 @@ def build_course(course):
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true">{esc(course['mark'])}</span><div><strong>{esc(course['title'])}</strong><span>{esc(course['category'])} · {total} lessons</span></div></div>
+    <div class="sidebar-title">{course_icon(course, size='small')}<div><strong>{esc(course['title'])}</strong><span>{esc(course['category'])} · {total} lessons</span></div></div>
     <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/{total}</span></label><progress id="course-progress" value="0" max="{total}">0 of {total}</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
@@ -131,7 +136,7 @@ def build_course(course):
 
 def build_home(courses):
     total = sum(len(c['modules']) for c in courses)
-    cards = ''.join(f'''<a class="course-card" href="{esc(c['folder'])}/index.html" data-category="{esc(c['category'])}" data-search="{esc((c['title']+' '+c['description']+' '+c['category']).lower())}" style="--accent:{c['color']}"><div class="card-top"><span class="course-mark" aria-hidden="true">{esc(c['mark'])}</span><span class="category">{esc(c['category'])}</span></div><h3>{esc(c['title'])}</h3><p>{esc(c['description'])}</p><div class="card-bottom"><span>{len(c['modules'])} lessons · 1 project</span><span class="card-cta">Open tutorial</span></div></a>''' for c in courses)
+    cards = ''.join(f'''<a class="course-card" href="{esc(c['folder'])}/index.html" data-category="{esc(c['category'])}" data-search="{esc((c['title']+' '+c['description']+' '+c['category']).lower())}" style="--accent:{c['color']}"><div class="card-top">{course_icon(c, root=True)}<span class="category">{esc(c['category'])}</span></div><h3>{esc(c['title'])}</h3><p>{esc(c['description'])}</p><div class="card-bottom"><span>{len(c['modules'])} lessons · 1 project</span><span class="card-cta">Open tutorial</span></div></a>''' for c in courses)
     paths = [
         ('01', 'Build interactive websites', [('javaScript','JavaScript'),('scss','SCSS'),('reactJs','React'),('nextJs','Next.js')], 'Start with the language, add styling, then compose interfaces and routes.'),
         ('02', 'Build JavaScript APIs', [('javaScript','JavaScript'),('nodeJs','Node.js'),('expressJs','Express'),('mongodb','MongoDB')], 'Move from language basics to server modules, HTTP endpoints, and documents.'),

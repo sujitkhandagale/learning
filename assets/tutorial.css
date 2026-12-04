@@ -88,8 +88,10 @@ select { appearance: none; padding-right: 2.5rem; background-image: url("data:im
 .course-card { min-width: 0; display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: white; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s, box-shadow .15s; }
 .course-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px #223b6710; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.3rem; }
-.course-mark { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .65rem; background: color-mix(in srgb, var(--accent) 10%, white); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 20%, white); font: 650 1.2rem/1 monospace; letter-spacing: -.07em; flex-shrink: 0; }
-.course-mark.small { width: 2.7rem; height: 2.7rem; font-size: 1rem; }
+.course-mark { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .65rem; background: #fff; border: 1px solid color-mix(in srgb, var(--accent) 20%, white); flex-shrink: 0; }
+.course-mark img { display: block; width: 2rem; height: 2rem; object-fit: contain; }
+.course-mark.small { width: 2.7rem; height: 2.7rem; }
+.course-mark.small img { width: 1.8rem; height: 1.8rem; }
 .category { color: var(--muted); font-size: .75rem; border: 1px solid var(--line); padding: .2rem .6rem; border-radius: 2rem; }
 .course-card h3 { margin: 0 0 .8rem; font-size: 1.4rem; }
 .course-card p { margin-bottom: 1.3rem; color: var(--muted); font-size: .9rem; line-height: 1.7; }

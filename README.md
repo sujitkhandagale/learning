@@ -73,3 +73,9 @@ python3 scripts/check_tutorials.py
 ```
 
 The generator rewrites tutorial pages, topic stylesheets, project run guides, and source files declared by the lessons. Make durable lesson/project changes in `course.json`. Shared presentation changes belong in `assets/`. Project build outputs and installed dependencies are ignored by Git.
+
+## Verification performed
+
+The generated lesson indexes, source files, local links, anchors, and offline asset references pass the repository checker. All Java lessons compile and match their expected output; all SCSS lessons and the card project compile. The Node.js project tests and HTTP checks pass. The Express CRUD and validation smoke checks pass. The React and Next.js production builds pass; Next.js home/detail/API/404 responses also pass HTTP checks. The Spring Boot project compiles and all three service tests pass.
+
+Browser visual checks remain unverified because the Chrome preview helper timed out. MongoDB and MySQL scripts were checked against documentation but were not executed against live database servers in this workspace. JavaScript browser interactions were not browser-tested.

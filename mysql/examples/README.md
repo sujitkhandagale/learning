@@ -1,6 +1,6 @@
 # MySQL: Project: a course progress report
 
-The final script uses its own practice database and prefixed tables. It creates missing tables and inserts seed rows only when each known ID is absent. Rerunning preserves existing project progress. The final query reports all courses, including those with no lessons.
+The final script uses its own practice database and prefixed tables. It creates missing tables and inserts known seed IDs, using a no-op update when an ID already exists. Rerunning preserves existing project progress. The final query reports all courses, including those with no lessons.
 
 ## Requirements
 

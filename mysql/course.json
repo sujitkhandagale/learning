@@ -182,18 +182,18 @@
     {
       "title": "Project: a course progress report",
       "goal": "Build a separate schema and generate a joined summary.",
-      "explanation": "The final script uses its own practice database and prefixed tables. It creates missing tables and inserts seed rows only when each known ID is absent. Rerunning preserves existing project progress. The final query reports all courses, including those with no lessons.",
+      "explanation": "The final script uses its own practice database and prefixed tables. It creates missing tables and inserts known seed IDs, using a no-op update when an ID already exists. Rerunning preserves existing project progress. The final query reports all courses, including those with no lessons.",
       "blocks": [
         {
           "label": "study.sql",
-          "code": "CREATE DATABASE IF NOT EXISTS learning_project_mysql CHARACTER SET utf8mb4;\nUSE learning_project_mysql;\nCREATE TABLE IF NOT EXISTS study_courses (\n  id INT PRIMARY KEY,\n  title VARCHAR(100) NOT NULL\n) ENGINE=InnoDB;\nCREATE TABLE IF NOT EXISTS study_lessons (\n  id INT PRIMARY KEY,\n  course_id INT NOT NULL,\n  title VARCHAR(100) NOT NULL,\n  done BOOLEAN NOT NULL DEFAULT FALSE,\n  CONSTRAINT study_lesson_course FOREIGN KEY (course_id) REFERENCES study_courses(id),\n  CONSTRAINT study_done_boolean CHECK (done IN (0, 1))\n) ENGINE=InnoDB;\nSTART TRANSACTION;\nINSERT INTO study_courses (id, title)\n  SELECT 1, 'JavaScript' WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 1);\nINSERT INTO study_courses (id, title)\n  SELECT 2, 'Java' WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 2);\nINSERT INTO study_courses (id, title)\n  SELECT 3, 'SCSS' WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 3);\nINSERT INTO study_lessons (id, course_id, title, done)\n  SELECT 1, 1, 'Modules', TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 1);\nINSERT INTO study_lessons (id, course_id, title, done)\n  SELECT 2, 1, 'Promises', FALSE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 2);\nINSERT INTO study_lessons (id, course_id, title, done)\n  SELECT 3, 2, 'Collections', TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 3);\nCOMMIT;\nSELECT c.id, c.title,\n       COUNT(l.id) AS total,\n       COALESCE(SUM(l.done), 0) AS completed,\n       COALESCE(ROUND(SUM(l.done) * 100.0 / NULLIF(COUNT(l.id), 0), 1), 0) AS percent_complete\nFROM study_courses AS c\nLEFT JOIN study_lessons AS l ON l.course_id = c.id\nGROUP BY c.id, c.title\nORDER BY c.id;\n",
+          "code": "CREATE DATABASE IF NOT EXISTS learning_project_mysql CHARACTER SET utf8mb4;\nUSE learning_project_mysql;\nCREATE TABLE IF NOT EXISTS study_courses (\n  id INT PRIMARY KEY,\n  title VARCHAR(100) NOT NULL\n) ENGINE=InnoDB;\nCREATE TABLE IF NOT EXISTS study_lessons (\n  id INT PRIMARY KEY,\n  course_id INT NOT NULL,\n  title VARCHAR(100) NOT NULL,\n  done BOOLEAN NOT NULL DEFAULT FALSE,\n  CONSTRAINT study_lesson_course FOREIGN KEY (course_id) REFERENCES study_courses(id),\n  CONSTRAINT study_done_boolean CHECK (done IN (0, 1))\n) ENGINE=InnoDB;\nSTART TRANSACTION;\nINSERT INTO study_courses (id, title) VALUES\n  (1, 'JavaScript'), (2, 'Java'), (3, 'SCSS')\nON DUPLICATE KEY UPDATE id = id;\nINSERT INTO study_lessons (id, course_id, title, done) VALUES\n  (1, 1, 'Modules', TRUE),\n  (2, 1, 'Promises', FALSE),\n  (3, 2, 'Collections', TRUE)\nON DUPLICATE KEY UPDATE id = id;\nCOMMIT;\nSELECT c.id, c.title,\n       COUNT(l.id) AS total,\n       COALESCE(SUM(l.done), 0) AS completed,\n       COALESCE(ROUND(SUM(l.done) * 100.0 / NULLIF(COUNT(l.id), 0), 1), 0) AS percent_complete\nFROM study_courses AS c\nLEFT JOIN study_lessons AS l ON l.course_id = c.id\nGROUP BY c.id, c.title\nORDER BY c.id;\n",
           "language": "sql",
           "file": "study.sql"
         }
       ],
       "walkthrough": [
         "The schema is created before the data transaction.",
-        "INSERT ... SELECT ... WHERE NOT EXISTS avoids duplicate practice IDs in sequential reruns; it is not a concurrent upsert design.",
+        "ON DUPLICATE KEY UPDATE id = id leaves stored values unchanged for an existing primary key, preserving project progress during reruns.",
         "NULLIF prevents division by zero for an empty course, and COALESCE displays zero percent."
       ],
       "run": "From the repository root, substituting your account name:\nmysql -u YOUR_USER -p < mysql/examples/study.sql",
@@ -219,6 +219,10 @@
     [
       "EXPLAIN",
       "https://dev.mysql.com/doc/refman/8.4/en/explain.html"
+    ],
+    [
+      "Repeatable inserts",
+      "https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html"
     ]
   ],
   "next_steps": [

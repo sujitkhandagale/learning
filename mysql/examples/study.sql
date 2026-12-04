@@ -13,18 +13,14 @@ CREATE TABLE IF NOT EXISTS study_lessons (
   CONSTRAINT study_done_boolean CHECK (done IN (0, 1))
 ) ENGINE=InnoDB;
 START TRANSACTION;
-INSERT INTO study_courses (id, title)
-  SELECT 1, 'JavaScript' WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 1);
-INSERT INTO study_courses (id, title)
-  SELECT 2, 'Java' WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 2);
-INSERT INTO study_courses (id, title)
-  SELECT 3, 'SCSS' WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 3);
-INSERT INTO study_lessons (id, course_id, title, done)
-  SELECT 1, 1, 'Modules', TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 1);
-INSERT INTO study_lessons (id, course_id, title, done)
-  SELECT 2, 1, 'Promises', FALSE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 2);
-INSERT INTO study_lessons (id, course_id, title, done)
-  SELECT 3, 2, 'Collections', TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 3);
+INSERT INTO study_courses (id, title) VALUES
+  (1, 'JavaScript'), (2, 'Java'), (3, 'SCSS')
+ON DUPLICATE KEY UPDATE id = id;
+INSERT INTO study_lessons (id, course_id, title, done) VALUES
+  (1, 1, 'Modules', TRUE),
+  (2, 1, 'Promises', FALSE),
+  (3, 2, 'Collections', TRUE)
+ON DUPLICATE KEY UPDATE id = id;
 COMMIT;
 SELECT c.id, c.title,
        COUNT(l.id) AS total,

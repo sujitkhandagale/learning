@@ -19,7 +19,7 @@
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true">My</span><div><strong>MySQL</strong><span>Database · 8 lessons</span></div></div>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/mysql.svg" alt="" width="32" height="32"></span><div><strong>MySQL</strong><span>Database · 8 lessons</span></div></div>
     <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
@@ -205,7 +205,7 @@ EXPLAIN SELECT id, title FROM lessons WHERE course_id = 1 AND done = FALSE;</cod
 </section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
   <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a course progress report</h2></div></div>
   <p class="lesson-goal">Build a separate schema and generate a joined summary.</p>
-  <p>The final script uses its own practice database and prefixed tables. It creates missing tables and inserts seed rows only when each known ID is absent. Rerunning preserves existing project progress. The final query reports all courses, including those with no lessons.</p>
+  <p>The final script uses its own practice database and prefixed tables. It creates missing tables and inserts known seed IDs, using a no-op update when an ID already exists. Rerunning preserves existing project progress. The final query reports all courses, including those with no lessons.</p>
   <div class="code-block"><div class="code-label"><span>study.sql</span>
     <div><a href="examples/study.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy study.sql">Copy</button></div></div>
     <pre tabindex="0" aria-label="study.sql code"><code class="language-sql">CREATE DATABASE IF NOT EXISTS learning_project_mysql CHARACTER SET utf8mb4;
@@ -223,18 +223,14 @@ CREATE TABLE IF NOT EXISTS study_lessons (
   CONSTRAINT study_done_boolean CHECK (done IN (0, 1))
 ) ENGINE=InnoDB;
 START TRANSACTION;
-INSERT INTO study_courses (id, title)
-  SELECT 1, &#x27;JavaScript&#x27; WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 1);
-INSERT INTO study_courses (id, title)
-  SELECT 2, &#x27;Java&#x27; WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 2);
-INSERT INTO study_courses (id, title)
-  SELECT 3, &#x27;SCSS&#x27; WHERE NOT EXISTS (SELECT 1 FROM study_courses WHERE id = 3);
-INSERT INTO study_lessons (id, course_id, title, done)
-  SELECT 1, 1, &#x27;Modules&#x27;, TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 1);
-INSERT INTO study_lessons (id, course_id, title, done)
-  SELECT 2, 1, &#x27;Promises&#x27;, FALSE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 2);
-INSERT INTO study_lessons (id, course_id, title, done)
-  SELECT 3, 2, &#x27;Collections&#x27;, TRUE WHERE NOT EXISTS (SELECT 1 FROM study_lessons WHERE id = 3);
+INSERT INTO study_courses (id, title) VALUES
+  (1, &#x27;JavaScript&#x27;), (2, &#x27;Java&#x27;), (3, &#x27;SCSS&#x27;)
+ON DUPLICATE KEY UPDATE id = id;
+INSERT INTO study_lessons (id, course_id, title, done) VALUES
+  (1, 1, &#x27;Modules&#x27;, TRUE),
+  (2, 1, &#x27;Promises&#x27;, FALSE),
+  (3, 2, &#x27;Collections&#x27;, TRUE)
+ON DUPLICATE KEY UPDATE id = id;
 COMMIT;
 SELECT c.id, c.title,
        COUNT(l.id) AS total,
@@ -244,7 +240,7 @@ FROM study_courses AS c
 LEFT JOIN study_lessons AS l ON l.course_id = c.id
 GROUP BY c.id, c.title
 ORDER BY c.id;</code></pre></div>
-  <h3>How the code works</h3><ol class="walkthrough"><li>The schema is created before the data transaction.</li><li>INSERT ... SELECT ... WHERE NOT EXISTS avoids duplicate practice IDs in sequential reruns; it is not a concurrent upsert design.</li><li>NULLIF prevents division by zero for an empty course, and COALESCE displays zero percent.</li></ol>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The schema is created before the data transaction.</li><li>ON DUPLICATE KEY UPDATE id = id leaves stored values unchanged for an existing primary key, preserving project progress during reruns.</li><li>NULLIF prevents division by zero for an empty course, and COALESCE displays zero percent.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
     <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">From the repository root, substituting your account name:
@@ -255,7 +251,7 @@ mysql -u YOUR_USER -p &lt; mysql/examples/study.sql</code></pre></div>
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
 </section>
     <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/study.sql">study.sql</a></li></ul></section>
-    <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html" rel="noreferrer">MySQL tutorial</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/select.html" rel="noreferrer">SELECT syntax</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-model.html" rel="noreferrer">InnoDB transactions</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/explain.html" rel="noreferrer">EXPLAIN</a></li></ul></section>
+    <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html" rel="noreferrer">MySQL tutorial</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/select.html" rel="noreferrer">SELECT syntax</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-model.html" rel="noreferrer">InnoDB transactions</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/explain.html" rel="noreferrer">EXPLAIN</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html" rel="noreferrer">Repeatable inserts</a></li></ul></section>
     <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Learn prepared statements in the driver used by your application.</li><li>Study isolation levels, normalization, and schema migrations with realistic data.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
     <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
