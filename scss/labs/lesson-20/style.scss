@@ -1,0 +1,12 @@
+@use "sass:map";
+$themes: (
+  light: (surface: #fff, text: #172333, accent: #315dba),
+  dark: (surface: #172333, text: #edf3ff, accent: #9dbbff)
+);
+@each $name, $tokens in $themes {
+  [data-theme="#{$name}"] {
+    @each $role, $value in $tokens { --#{$role}: #{$value}; }
+  }
+}
+.card { background: var(--surface); color: var(--text); }
+.card a { color: var(--accent); }

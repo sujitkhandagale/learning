@@ -4,12 +4,12 @@
   "category": "Framework",
   "mark": "Nx",
   "color": "#343b4a",
-  "description": "Learn the App Router, layouts, dynamic routes, server and client boundaries, and JSON endpoints.",
+  "description": "Learn the App Router, then cover form Actions, cache invalidation, signed sessions, Proxy, streaming, runtime boundaries, metadata, testing, and deployment.",
   "prerequisites": [
     "Complete React components, props, state, and ES modules.",
     "Understand HTTP and basic asynchronous JavaScript."
   ],
-  "environment": "Use Node.js 22.12+ and Next.js 16 App Router with JavaScript. Keep the app directory at the project root. Examples use ordinary rendering without enabling Cache Components. The final project includes its own package.json.",
+  "environment": "Use Node.js 22.12+ and Next.js 16 App Router with JavaScript. Keep the app directory at the project root. Examples use ordinary rendering without enabling Cache Components. The final project includes its own package.json. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.",
   "structure": "study-library/\n  app/layout.jsx          # shared document shell\n  app/page.jsx            # home route\n  app/lessons/[id]/page.jsx # dynamic detail route\n  app/api/lessons/route.js # JSON endpoint\n  components/StudyList.jsx # client interaction\n  lib/lessons.js          # shared read-only sample data\n",
   "modules": [
     {
@@ -45,7 +45,9 @@
       "output": "The home page displays Study library and the browser tab uses the same title.",
       "exercise": "Change the metadata description and inspect the document head in browser developer tools.",
       "pitfall": "Only keep one page and one layout per route segment. Duplicate .js and .jsx files for the same convention are ambiguous.",
-      "solution": "Set metadata.description to your own text. Next includes it in a generated meta description tag."
+      "solution": "Set metadata.description to your own text. Next includes it in a generated meta description tag.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Routes, layouts, and links",
@@ -74,7 +76,9 @@
       "output": "The URL becomes /lessons and the page displays Lessons.",
       "exercise": "Add an /about route with a link back home.",
       "pitfall": "A folder without a page or route handler does not by itself make a public endpoint.",
-      "solution": "Create app/about/page.jsx exporting a component with an About heading and <Link href=\"/\">Home</Link>."
+      "solution": "Create app/about/page.jsx exporting a component with an About heading and <Link href=\"/\">Home</Link>.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Dynamic routes and missing data",
@@ -103,7 +107,9 @@
       "output": "The first page shows JavaScript modules. The second shows Lesson not found.",
       "exercise": "Add a second lesson and navigate directly to its slug.",
       "pitfall": "Do not treat params as an ordinary synchronously available object in these examples.",
-      "solution": "Add { id: \"state\", title: \"React state\" } to lessons, then visit /lessons/state."
+      "solution": "Add { id: \"state\", title: \"React state\" } to lessons, then visit /lessons/state.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Server and Client Components",
@@ -132,7 +138,9 @@
       "output": "The button starts at 2 completed and increments when clicked.",
       "exercise": "Move a static descriptive paragraph into the server page while keeping the counter interactive.",
       "pitfall": "Marking a component use client also brings its imported component dependencies into the client side of the boundary.",
-      "solution": "Add <p>Track your progress here.</p> in Home, before <Counter initial={2} />."
+      "solution": "Add <p>Track your progress here.</p> in Home, before <Counter initial={2} />.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Data modules and asynchronous server rendering",
@@ -161,7 +169,9 @@
       "output": "/lessons displays App Router; its link opens /lessons/routing after the shared-data update.",
       "exercise": "Add another lesson to the data module and confirm both routes can find it.",
       "pitfall": "A server-side fetch of your own HTTP API adds an unnecessary network hop when the page can call the shared data function directly.",
-      "solution": "Import getLessons from ../../../lib/lessons.js in [id]/page.jsx, await it, and find the lesson by id."
+      "solution": "Import getLessons from ../../../lib/lessons.js in [id]/page.jsx, await it, and find the lesson by id.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Loading and error boundaries",
@@ -190,7 +200,9 @@
       "output": "The boundary provides an error fallback; development may also display a debugging overlay. Fast static routes may not visibly show loading UI.",
       "exercise": "Explain why a missing lesson should use notFound rather than throwing an unexpected error.",
       "pitfall": "A loading indicator is not guaranteed to appear for fast or prefetched navigation.",
-      "solution": "A missing resource is an expected outcome with a 404 page. An unexpected exception describes a failure of rendering or data access."
+      "solution": "A missing resource is an expected outcome with a 404 page. An unexpected exception describes a failure of rendering or data access.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Route handlers and JSON endpoints",
@@ -213,7 +225,9 @@
       "output": "[{\"id\":\"routing\",\"title\":\"App Router\"}] if lesson 05 sample data is unchanged.",
       "exercise": "Add an API detail route at /api/lessons/[id] that returns 404 for a missing ID.",
       "pitfall": "Relative imports are resolved from the file location. From app/api/lessons/route.js, three parent steps reach the project root.",
-      "solution": "In app/api/lessons/[id]/route.js, await context.params, find the lesson using getLessons, and return Response.json({ error: \"Not found\" }, { status: 404 }) when absent."
+      "solution": "In app/api/lessons/[id]/route.js, await context.params, find the lesson using getLessons, and return Response.json({ error: \"Not found\" }, { status: 404 }) when absent.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Project: a full-stack study library",
@@ -284,7 +298,577 @@
       "output": "The home page lists two lessons. Searching routing shows one. Detail links work, and /api/lessons returns both sample objects.",
       "exercise": "Add a third lesson and check the search, detail page, and API all reflect it.",
       "pitfall": "This fixed-data example does not implement persistence or user accounts. A database connection belongs in server-only data access, not the client component.",
-      "solution": "Add a uniquely identified object to lib/lessons.js. Verify its title in search, visit /lessons/<id>, and request /api/lessons."
+      "solution": "Add a uniquely identified object to lib/lessons.js. Verify its title in search, visit /lessons/<id>, and request /api/lessons.",
+      "level": "Foundation",
+      "project": true
+    },
+    {
+      "title": "Search parameters and URL-driven filters",
+      "goal": "Make a server-rendered filter linkable and reload-safe.",
+      "explanation": "Search parameters represent navigation state that can be shared in a URL. In the App Router version used here, await searchParams before reading its values. Validate each value because query parameters are untrusted input and may be repeated. A GET form naturally produces a navigable filter URL without a client state mirror.",
+      "blocks": [
+        {
+          "label": "app/page.jsx",
+          "code": "export default async function Home({ searchParams }) {\n  const params = await searchParams;\n  const query = typeof params.q === \"string\" ? params.q.slice(0, 100) : \"\";\n  const lessons = [\"Routing\", \"Caching\", \"Security\"];\n  const visible = lessons.filter((title) => title.toLowerCase().includes(query.toLowerCase()));\n  return <main><h1>Search lessons</h1>\n    <form action=\"/\" method=\"get\"><label>Search <input name=\"q\" defaultValue={query} maxLength={100} /></label><button>Find</button></form>\n    <ul>{visible.map((title) => <li key={title}>{title}</li>)}</ul>\n  </main>;\n}\n",
+          "language": "jsx",
+          "path": "app/page.jsx"
+        }
+      ],
+      "walkthrough": [
+        "The awaited object contains the current request’s search values.",
+        "The bounded string is safe as application input for this in-memory filter.",
+        "The URL itself retains the filter across a reload or copied link."
+      ],
+      "run": "Use a separate Next.js 16 JavaScript App Router scaffold with the root layout from lesson 01. Replace app/page.jsx and visit /?q=cache.",
+      "output": "The page displays Caching and the search input retains cache.",
+      "exercise": "Add a level parameter from a select control and validate it against three permitted values.",
+      "solution": "Read one string value, check an allowlist such as foundation/intermediate/advanced, and derive the filtered collection from both validated options.",
+      "pitfall": "Do not use raw search values as SQL identifiers, redirect destinations, or authorization decisions.",
+      "references": [
+        [
+          "Next.js installation",
+          "https://nextjs.org/docs/app/getting-started/installation"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Nested layouts, route groups, and parallel slots",
+      "goal": "Match persistent UI boundaries to route structure.",
+      "explanation": "A route group changes organization without adding a URL segment. A nested layout provides a shared shell. A parallel @slot passes an additional region to its parent layout; it is not an ordinary URL segment. default.jsx defines fallback slot content for unmatched state during a full reload. Intercepting routes build on these conventions for contextual detail overlays.",
+      "blocks": [
+        {
+          "label": "app/dashboard/layout.jsx",
+          "code": "export default function DashboardLayout({ children, activity }) {\n  return <main><h1>Study dashboard</h1><div>{children}</div><aside>{activity}</aside></main>;\n}\n",
+          "language": "jsx",
+          "path": "app/dashboard/layout.jsx"
+        },
+        {
+          "label": "app/dashboard/page.jsx",
+          "code": "export default function Dashboard() { return <p>Your lessons</p>; }\n",
+          "language": "jsx",
+          "path": "app/dashboard/page.jsx"
+        },
+        {
+          "label": "app/dashboard/@activity/page.jsx",
+          "code": "export default function Activity() { return <p>Recent study activity</p>; }\n",
+          "language": "jsx",
+          "path": "app/dashboard/@activity/page.jsx"
+        },
+        {
+          "label": "app/dashboard/@activity/default.jsx",
+          "code": "export default function DefaultActivity() { return null; }\n",
+          "language": "jsx",
+          "path": "app/dashboard/@activity/default.jsx"
+        }
+      ],
+      "walkthrough": [
+        "The activity prop name matches the @activity directory.",
+        "The primary route content still flows through children.",
+        "The slot default supplies an intentional fallback instead of relying on remembered navigation state."
+      ],
+      "run": "Add these files to a separate App Router scaffold and visit /dashboard. Keep the required root layout.",
+      "output": "The dashboard displays lessons and the activity region at the same URL.",
+      "exercise": "Place dashboard inside an organizational (study) group without changing its URL.",
+      "solution": "Move the directory to app/(study)/dashboard. The parenthesized group is omitted from the public path.",
+      "pitfall": "Interception depth counts route segments, not every filesystem directory. Test both soft navigation and a direct reload for modal-route designs.",
+      "references": [
+        [
+          "Parallel routes",
+          "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Validated form Actions and redirects",
+      "goal": "Treat a Server Action as a public input boundary.",
+      "explanation": "A Server Action can process form data on the server and redirect after validation. A server directive is not authorization; every mutation must verify the current user and permission. This lab previews a validated title in a URL and deliberately makes no persistent write, so the request lifecycle can be learned before connecting storage.",
+      "blocks": [
+        {
+          "label": "app/actions.js",
+          "code": "\"use server\";\nimport { redirect } from \"next/navigation\";\nexport async function preview(formData) {\n  const title = formData.get(\"title\");\n  if (typeof title !== \"string\" || !title.trim() || title.trim().length > 100) {\n    throw new Error(\"Use 1–100 title characters\");\n  }\n  redirect(`/preview?title=${encodeURIComponent(title.trim())}`);\n}\n",
+          "language": "javascript",
+          "path": "app/actions.js"
+        },
+        {
+          "label": "app/page.jsx",
+          "code": "import { preview } from \"./actions.js\";\nexport default function Home() {\n  return <main><form action={preview}><label>Title <input name=\"title\" required maxLength={100} /></label><button>Preview</button></form></main>;\n}\n",
+          "language": "jsx",
+          "path": "app/page.jsx"
+        },
+        {
+          "label": "app/preview/page.jsx",
+          "code": "export default async function Preview({ searchParams }) {\n  const params = await searchParams;\n  const title = typeof params.title === \"string\" ? params.title.slice(0, 100) : \"Untitled\";\n  return <main><h1>{title}</h1><p>This is a preview, not a saved lesson.</p></main>;\n}\n",
+          "language": "jsx",
+          "path": "app/preview/page.jsx"
+        }
+      ],
+      "walkthrough": [
+        "Only an exported async server function handles the submitted FormData.",
+        "Validation occurs again on the server even though the input has browser constraints.",
+        "redirect terminates action control flow and should not be swallowed by a broad catch."
+      ],
+      "run": "Add the files to a separate Next.js 16 scaffold and submit a title from /.",
+      "output": "The browser navigates to /preview with an encoded title, which is displayed as escaped text.",
+      "exercise": "Return expected validation failures through useActionState instead of throwing a generic error.",
+      "solution": "Define an action accepting previousState and formData, return a structured field error, and connect it to a Client Component form with pending state.",
+      "pitfall": "Use a real database and server-side ownership checks for saving. Process memory and URL state are not durable persistence.",
+      "references": [
+        [
+          "Next.js installation",
+          "https://nextjs.org/docs/app/getting-started/installation"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Cache Components, tags, and revalidation",
+      "goal": "Choose cache lifetime and invalidation explicitly.",
+      "explanation": "With Cache Components enabled, use cache can retain serializable server results. cacheLife sets a lifetime profile and cacheTag associates entries with an invalidation key. revalidateTag with max marks entries stale for stale-while-revalidate behavior; it does not mean every caller must immediately receive a newly computed value. Keep request-specific identity outside shared cached results.",
+      "blocks": [
+        {
+          "label": "next.config.mjs",
+          "code": "export default { cacheComponents: true };\n",
+          "language": "javascript",
+          "path": "next.config.mjs"
+        },
+        {
+          "label": "lib/snapshot.js",
+          "code": "import { cacheLife, cacheTag } from \"next/cache\";\nexport async function snapshot() {\n  \"use cache\";\n  cacheLife(\"minutes\");\n  cacheTag(\"study-snapshot\");\n  return { generatedAt: new Date().toISOString() };\n}\n",
+          "language": "javascript",
+          "path": "lib/snapshot.js"
+        },
+        {
+          "label": "app/actions.js",
+          "code": "\"use server\";\nimport { revalidateTag } from \"next/cache\";\nexport async function refreshSnapshot() { revalidateTag(\"study-snapshot\", \"max\"); }\n",
+          "language": "javascript",
+          "path": "app/actions.js"
+        },
+        {
+          "label": "app/page.jsx",
+          "code": "import { snapshot } from \"../lib/snapshot.js\";\nimport { refreshSnapshot } from \"./actions.js\";\nexport default async function Home() {\n  const value = await snapshot();\n  return <main><p>{value.generatedAt}</p><form action={refreshSnapshot}><button>Mark snapshot stale</button></form></main>;\n}\n",
+          "language": "jsx",
+          "path": "app/page.jsx"
+        }
+      ],
+      "walkthrough": [
+        "This lab explicitly enables Cache Components in its own configuration.",
+        "The data function owns both lifetime and tag metadata.",
+        "The read-only refresh action invalidates a benign teaching snapshot rather than an authenticated business resource."
+      ],
+      "run": "Use a fresh Next.js 16 App Router scaffold. Save these files, keep its root layout, run npm run build then npm start, and compare reloads before and after marking the snapshot stale.",
+      "output": "Reloads reuse the cached timestamp until its policy or tag invalidation triggers recomputation. A stale value can be served during background revalidation.",
+      "exercise": "Compare updateTag inside a Server Action when immediate read-your-own-writes behavior is required.",
+      "solution": "Use updateTag for entries that must expire immediately after an authorized mutation, and test the resulting post-mutation read rather than assuming all invalidators are interchangeable.",
+      "pitfall": "Do not cache per-user results under a shared key. Include the correct identity scope and avoid accessing request APIs inside a shared cache scope.",
+      "references": [
+        [
+          "Cache revalidation",
+          "https://nextjs.org/docs/app/getting-started/caching-and-revalidating"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Metadata, sitemaps, and canonical URLs",
+      "goal": "Describe content with the framework’s metadata conventions.",
+      "explanation": "Metadata should follow the same data and missing-resource decisions as the page. generateMetadata can await route parameters and return a title or canonical URL. A sitemap enumerates canonical public URLs for discovery; it is not an access-control list. Use your actual deployment origin from validated configuration rather than deriving canonical links from an untrusted Host header.",
+      "blocks": [
+        {
+          "label": "app/lessons/[id]/page.jsx",
+          "code": "import { notFound } from \"next/navigation\";\nconst lessons = { routing: { title: \"App Router\" } };\nexport async function generateMetadata({ params }) {\n  const { id } = await params;\n  const lesson = Object.hasOwn(lessons, id) ? lessons[id] : null;\n  return { title: lesson ? `${lesson.title} | Study library` : \"Lesson not found\" };\n}\nexport default async function Lesson({ params }) {\n  const { id } = await params;\n  const lesson = Object.hasOwn(lessons, id) ? lessons[id] : null;\n  if (!lesson) notFound();\n  return <h1>{lesson.title}</h1>;\n}\n",
+          "language": "jsx",
+          "path": "app/lessons/[id]/page.jsx"
+        },
+        {
+          "label": "app/sitemap.js",
+          "code": "export default function sitemap() {\n  const origin = process.env.SITE_ORIGIN;\n  if (!origin) throw new Error(\"Set SITE_ORIGIN to your canonical HTTPS origin\");\n  return [{ url: new URL(\"/lessons/routing\", origin).href, changeFrequency: \"weekly\", priority: 0.8 }];\n}\n",
+          "language": "javascript",
+          "path": "app/sitemap.js"
+        }
+      ],
+      "walkthrough": [
+        "The metadata function awaits the same dynamic id convention as the page.",
+        "The sitemap contains the actual public lesson path.",
+        "The canonical origin is supplied by deployment configuration."
+      ],
+      "run": "Use a separate scaffold and set SITE_ORIGIN to a valid practice origin. Visit /lessons/routing and /sitemap.xml.",
+      "output": "The document title includes App Router and the sitemap lists its canonical URL.",
+      "exercise": "Use one shared data loader in the page, metadata function, and sitemap.",
+      "solution": "Export the lookup from lib/lessons.js, preserve the same missing-data rule, and list only public published lessons in the sitemap.",
+      "pitfall": "A noindex directive or omitted sitemap URL does not secure private content. Enforce permission on the server.",
+      "references": [
+        [
+          "Next.js installation",
+          "https://nextjs.org/docs/app/getting-started/installation"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Images, fonts, and layout stability",
+      "goal": "Reserve visual space and keep asset origins intentional.",
+      "explanation": "The Image component uses intrinsic dimensions to reserve an aspect ratio and reduce layout shift. Local assets can avoid arbitrary remote image fetching. When remote assets are required, constrain remotePatterns to expected origins and paths. Local font files can be integrated with next/font/local when you have the files and appropriate usage rights.",
+      "blocks": [
+        {
+          "label": "app/page.jsx",
+          "code": "import Image from \"next/image\";\nexport default function Home() {\n  return <main><h1>Study library</h1>\n    <Image src=\"/course-cover.png\" width={640} height={360} alt=\"An overview of the course learning path\" style={{ maxWidth: \"100%\", height: \"auto\" }} />\n  </main>;\n}\n",
+          "language": "jsx",
+          "path": "app/page.jsx"
+        }
+      ],
+      "walkthrough": [
+        "The declared 640-by-360 dimensions reserve the image’s intrinsic ratio.",
+        "The CSS lets the rendered image shrink to its container.",
+        "Alternative text explains informative image content; decorative images should use an empty alt instead."
+      ],
+      "run": "Place an actual 640-by-360 practice image at public/course-cover.png in a separate scaffold. Replace app/page.jsx and run npm run dev.",
+      "output": "The image renders responsively without losing its reserved aspect ratio.",
+      "exercise": "Add a local font to a fresh scaffold using next/font/local.",
+      "solution": "Store a licensed .woff2 file, load it with localFont({ src: \"./font.woff2\", display: \"swap\" }), and apply its generated className in the layout.",
+      "pitfall": "The image file is a prerequisite asset, not included by this code block. Do not use a remote wildcard as a shortcut to allow arbitrary user URLs.",
+      "references": [
+        [
+          "Image component",
+          "https://nextjs.org/docs/app/api-reference/components/image"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Cookies, headers, and request-dependent rendering",
+      "goal": "Keep request data at the server boundary that needs it.",
+      "explanation": "cookies and headers are asynchronous request APIs in this version. Read cookies in server rendering, but write response cookies in a Server Action or Route Handler. A preference cookie is ordinary untrusted input, not proof of identity. Match caching behavior to whether a result depends on one request’s values.",
+      "blocks": [
+        {
+          "label": "app/actions.js",
+          "code": "\"use server\";\nimport { cookies } from \"next/headers\";\nexport async function chooseTheme(formData) {\n  const theme = formData.get(\"theme\");\n  if (theme !== \"light\" && theme !== \"dark\") throw new Error(\"Invalid theme\");\n  const jar = await cookies();\n  jar.set(\"study-theme\", theme, { httpOnly: true, sameSite: \"lax\", secure: process.env.NODE_ENV === \"production\", path: \"/\", maxAge: 86400 });\n}\n",
+          "language": "javascript",
+          "path": "app/actions.js"
+        },
+        {
+          "label": "app/page.jsx",
+          "code": "import { cookies } from \"next/headers\";\nimport { chooseTheme } from \"./actions.js\";\nexport default async function Home() {\n  const theme = (await cookies()).get(\"study-theme\")?.value === \"dark\" ? \"dark\" : \"light\";\n  return <main><p>Theme: {theme}</p><form action={chooseTheme}><select name=\"theme\" defaultValue={theme}><option>light</option><option>dark</option></select><button>Apply</button></form></main>;\n}\n",
+          "language": "jsx",
+          "path": "app/page.jsx"
+        }
+      ],
+      "walkthrough": [
+        "The action checks an allowlist before setting the cookie.",
+        "The page handles an absent or invalid cookie with a default.",
+        "The cookie path and lifetime are explicit."
+      ],
+      "run": "Use a separate ordinary App Router scaffold without Cache Components for this lab. Submit the preference form, then reload /.",
+      "output": "The chosen theme label persists across reloads in the same browser.",
+      "exercise": "Add a clear-preference action.",
+      "solution": "Call (await cookies()).delete(\"study-theme\") from a Server Action and ensure the next render uses the default.",
+      "pitfall": "secure cookies require HTTPS in production. Do not disable that setting to work around an incorrect proxy or deployment configuration.",
+      "references": [
+        [
+          "Next.js installation",
+          "https://nextjs.org/docs/app/getting-started/installation"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Signed sessions and server-side authorization",
+      "goal": "Verify session integrity before using an identity.",
+      "explanation": "A signed session token can prove that a trusted issuer created its claims, but it is not encrypted and needs expiry, issuer, audience, and algorithm validation. This module uses jose rather than implementing token cryptography. Issue a session only after a real authentication provider or password verifier has established identity, and check resource ownership independently before mutations.",
+      "blocks": [
+        {
+          "label": "lib/session.js",
+          "code": "import \"server-only\";\nimport { SignJWT, jwtVerify } from \"jose\";\nimport { cookies } from \"next/headers\";\nfunction key() {\n  const secret = process.env.SESSION_SECRET;\n  if (!secret || secret.length < 32) throw new Error(\"SESSION_SECRET must contain at least 32 characters\");\n  return new TextEncoder().encode(secret);\n}\nexport async function createSessionForVerifiedUser(userId) {\n  const token = await new SignJWT({}).setProtectedHeader({ alg: \"HS256\" }).setSubject(userId)\n    .setIssuer(\"study-library\").setAudience(\"study-library\").setIssuedAt().setExpirationTime(\"1h\").sign(key());\n  (await cookies()).set(\"study-session\", token, { httpOnly: true, sameSite: \"lax\", secure: process.env.NODE_ENV === \"production\", path: \"/\", maxAge: 3600 });\n}\nexport async function sessionUserId() {\n  const token = (await cookies()).get(\"study-session\")?.value;\n  if (!token) return null;\n  try {\n    const { payload } = await jwtVerify(token, key(), { algorithms: [\"HS256\"], issuer: \"study-library\", audience: \"study-library\" });\n    return typeof payload.sub === \"string\" ? payload.sub : null;\n  } catch { return null; }\n}\n",
+          "language": "javascript",
+          "path": "lib/session.js"
+        },
+        {
+          "label": "app/api/me/route.js",
+          "code": "import { sessionUserId } from \"../../../lib/session.js\";\nexport async function GET() {\n  const id = await sessionUserId();\n  return id ? Response.json({ id }, { headers: { \"Cache-Control\": \"no-store\" } }) : Response.json({ error: \"Unauthenticated\" }, { status: 401 });\n}\n",
+          "language": "javascript",
+          "path": "app/api/me/route.js"
+        }
+      ],
+      "walkthrough": [
+        "The secret remains in a server-only module and is required at runtime.",
+        "Verification checks the accepted algorithm, issuer, audience, and token expiry before reading the subject.",
+        "The read endpoint does not expose a token-issuing route or accept a client-supplied user ID as authentication."
+      ],
+      "run": "In a separate Next.js 16 scaffold run npm install jose server-only. Set a random SESSION_SECRET, save both files, and request /api/me without a session. Integrate creation only after a trusted authentication flow, from a Server Action or Route Handler.",
+      "output": "An anonymous request returns 401. A valid session issued for an authenticated user returns its verified subject with no-store.",
+      "exercise": "Add an ownership helper for a database lesson.",
+      "solution": "Load the lesson on the server, call sessionUserId, and require the verified subject to match the stored owner or an independently verified privileged role.",
+      "pitfall": "Signed tokens alone do not provide revocation, account lifecycle, CSRF policy, or permission freshness. Use a maintained authentication solution for a production account system.",
+      "references": [
+        [
+          "jose JWT verification",
+          "https://github.com/panva/jose"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Internationalization and locale routes",
+      "goal": "Validate supported locales before formatting or rendering content.",
+      "explanation": "A locale route makes a language or regional choice explicit in navigation. Validate the captured segment against supported values and use Intl for locale-specific number/date presentation. Translating messages, formatting data, and determining a user’s permitted content are separate concerns. This small lab uses fixed dictionaries and a fixed instant.",
+      "blocks": [
+        {
+          "label": "app/[locale]/page.jsx",
+          "code": "import { notFound } from \"next/navigation\";\nconst messages = new Map([\n  [\"en-IN\", { heading: \"Study library\" }],\n  [\"hi-IN\", { heading: \"अध्ययन पुस्तकालय\" }]\n]);\nexport default async function LocalizedPage({ params }) {\n  const { locale } = await params;\n  const dictionary = messages.get(locale);\n  if (!dictionary) notFound();\n  const date = new Intl.DateTimeFormat(locale, { dateStyle: \"long\", timeZone: \"Asia/Kolkata\" }).format(new Date(\"2026-01-01T00:00:00Z\"));\n  return <main lang={locale}><h1>{dictionary.heading}</h1><p>{date}</p></main>;\n}\n",
+          "language": "jsx",
+          "path": "app/[locale]/page.jsx"
+        }
+      ],
+      "walkthrough": [
+        "A Map avoids treating inherited object-property names as dictionary entries.",
+        "The locale allowlist rejects unsupported routes before formatting.",
+        "An explicit time zone keeps the server output predictable across hosts."
+      ],
+      "run": "Add the route to a separate scaffold with a root layout. Visit /en-IN and /hi-IN, then try /unsupported.",
+      "output": "Supported routes show their dictionary heading and formatted date; the unsupported locale produces 404.",
+      "exercise": "Add language-switch links that preserve the lesson path and set localized metadata.",
+      "solution": "Build each link from a known supported locale plus validated resource path. Generate language alternatives from the same supported-language registry.",
+      "pitfall": "Do not interpolate arbitrary locale/path values into redirects. A complete locale setup also considers root document language and direction.",
+      "references": [
+        [
+          "Internationalization",
+          "https://nextjs.org/docs/app/guides/internationalization"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Proxy routing and response headers",
+      "goal": "Use request interception for routing concerns, not the only authorization check.",
+      "explanation": "Next.js 16 uses the proxy file convention for request interception. A proxy can add response headers or make narrow routing decisions. Keep its matcher explicit and avoid broad expensive work on every static asset. Even if a proxy redirects unauthenticated navigation, protected data and Server Actions must enforce their own authorization.",
+      "blocks": [
+        {
+          "label": "proxy.js",
+          "code": "import { NextResponse } from \"next/server\";\nexport function proxy(request) {\n  if (request.nextUrl.pathname === \"/old-lessons\") {\n    return NextResponse.redirect(new URL(\"/lessons\", request.url));\n  }\n  const response = NextResponse.next();\n  response.headers.set(\"X-Study-Route\", \"library\");\n  return response;\n}\nexport const config = { matcher: [\"/lessons/:path*\", \"/old-lessons\"] };\n",
+          "language": "javascript",
+          "path": "proxy.js"
+        }
+      ],
+      "walkthrough": [
+        "The file belongs at the project root next to app.",
+        "The redirect constructs a same-origin destination.",
+        "The matcher restricts the interception surface to the listed routes."
+      ],
+      "run": "Add proxy.js to a Next.js 16 scaffold that has /lessons. Request /old-lessons and inspect /lessons response headers.",
+      "output": "/old-lessons redirects to /lessons, and matching requests receive X-Study-Route: library.",
+      "exercise": "Add a request identifier as an upstream request header instead of exposing all request headers back to the client.",
+      "solution": "Clone request.headers, set a server-generated identifier, and use NextResponse.next({ request: { headers } }); return only selected response headers.",
+      "pitfall": "Do not forward secrets or arbitrary internal headers to external services. Proxy behavior depends on the deployment runtime.",
+      "references": [
+        [
+          "Proxy convention",
+          "https://nextjs.org/docs/app/api-reference/file-conventions/proxy"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Parallel data loading and streaming boundaries",
+      "goal": "Avoid serial waits when independent regions can render separately.",
+      "explanation": "Independent asynchronous work can start together. Suspense places a pending boundary around a slower server region so another region can be delivered first. Avoid fetching a parent result only to block all children unnecessarily. These timers simulate server latency and should be replaced by real bounded data access in a feature.",
+      "blocks": [
+        {
+          "label": "app/page.jsx",
+          "code": "import { Suspense } from \"react\";\nasync function SlowReport() {\n  await new Promise((resolve) => setTimeout(resolve, 500));\n  return <section><h2>Report ready</h2><p>24 lessons</p></section>;\n}\nexport default function Home() {\n  return <main><h1>Study dashboard</h1>\n    <p>This section does not wait for the report.</p>\n    <Suspense fallback={<p role=\"status\">Loading report…</p>}><SlowReport /></Suspense>\n  </main>;\n}\n",
+          "language": "jsx",
+          "path": "app/page.jsx"
+        }
+      ],
+      "walkthrough": [
+        "The top-level content is outside the slow region’s boundary.",
+        "The async child suspends while its work is pending.",
+        "A local fallback describes the waiting region rather than replacing the full page."
+      ],
+      "run": "Use a separate Next.js scaffold without Cache Components, replace app/page.jsx, and request the page through the dev server.",
+      "output": "The page contains the immediate dashboard region and the completed report; the fallback may be visible while the report is pending.",
+      "exercise": "Start two independent real data calls before awaiting Promise.all.",
+      "solution": "Create both promises first and then await their combined result. Keep any true dependency sequential and define a timeout/error policy for each call.",
+      "pitfall": "Buffering by a browser, reverse proxy, or development tooling can hide streaming. Test production delivery rather than assuming visible timing proves the transport behavior.",
+      "references": [
+        [
+          "Next.js installation",
+          "https://nextjs.org/docs/app/getting-started/installation"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Cursor pagination and validated route handlers",
+      "goal": "Expose a bounded, deterministic API view.",
+      "explanation": "A cursor represents a position in an ordered collection rather than a numeric page offset. Validate it, use a stable tie-breaker, and return the next cursor from the last item in the result. This small in-memory example uses increasing integer IDs; a real database query needs an index matching the order and filter.",
+      "blocks": [
+        {
+          "label": "app/api/lessons/route.js",
+          "code": "const lessons = Array.from({ length: 30 }, (_, index) => ({ id: index + 1, title: `Lesson ${index + 1}` }));\nexport async function GET(request) {\n  const query = new URL(request.url).searchParams;\n  const after = Number(query.get(\"after\") ?? 0);\n  const size = Number(query.get(\"size\") ?? 5);\n  if (!Number.isSafeInteger(after) || after < 0 || !Number.isInteger(size) || size < 1 || size > 20) {\n    return Response.json({ error: \"Invalid cursor or size\" }, { status: 400 });\n  }\n  const candidates = lessons.filter((lesson) => lesson.id > after);\n  const items = candidates.slice(0, size);\n  return Response.json({ items, nextCursor: candidates.length > size ? items.at(-1).id : null });\n}\n",
+          "language": "javascript",
+          "path": "app/api/lessons/route.js"
+        }
+      ],
+      "walkthrough": [
+        "The cursor is validated separately from the bounded page size.",
+        "The stable ordering is implicit in this fixed sample array’s ascending IDs.",
+        "An extra candidate beyond the returned page tells the client another page exists."
+      ],
+      "run": "Save in a separate scaffold and request /api/lessons?after=5&size=5.",
+      "output": "Items have IDs 6–10 and nextCursor is 10.",
+      "exercise": "Use a database cursor ordered by created_at and id.",
+      "solution": "Filter lexicographically on both values, order by both in the same direction, and encode a validated cursor containing both fields.",
+      "pitfall": "A cursor is not a permission token. Apply owner and visibility filters before pagination, not after sending a shared page.",
+      "references": [
+        [
+          "Next.js installation",
+          "https://nextjs.org/docs/app/getting-started/installation"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Runtime boundaries and server-only dependencies",
+      "goal": "Choose execution capabilities before importing libraries.",
+      "explanation": "Server rendering does not imply every deployment runtime exposes the same APIs. Node-oriented code such as filesystem access needs a Node-compatible runtime. Keep server-only modules out of the client import graph and avoid assuming local disk is durable across serverless instances. Use explicit runtime configuration only where the feature needs it.",
+      "blocks": [
+        {
+          "label": "app/api/runtime/route.js",
+          "code": "export const runtime = \"nodejs\";\nexport async function GET() {\n  const { createHash } = await import(\"node:crypto\");\n  const digest = createHash(\"sha256\").update(\"study-library\").digest(\"hex\");\n  return Response.json({ runtime: \"nodejs\", digest });\n}\n",
+          "language": "javascript",
+          "path": "app/api/runtime/route.js"
+        }
+      ],
+      "walkthrough": [
+        "The route states that its implementation uses the Node runtime.",
+        "The built-in crypto import stays in server code.",
+        "The SHA-256 output is an ordinary digest, not an encrypted secret."
+      ],
+      "run": "Add the route to a separate Next.js scaffold and request /api/runtime.",
+      "output": "The response identifies nodejs and includes a 64-character hexadecimal digest.",
+      "exercise": "Explain how the feature would change in a runtime supporting only Web Crypto.",
+      "solution": "Use crypto.subtle.digest with encoded bytes and format the result, or keep the Node route. Verify library compatibility rather than assuming imports will be polyfilled.",
+      "pitfall": "Do not import this server module into a use client component. Public environment values and server secrets have different exposure rules.",
+      "references": [
+        [
+          "Next.js installation",
+          "https://nextjs.org/docs/app/getting-started/installation"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Unit and request tests for App Router code",
+      "goal": "Test pure policy independently from framework request state.",
+      "explanation": "Route handlers use web Request and Response objects, which makes pure request validation easy to test when the handler does not depend on request-scoped framework APIs. Separate data policies from rendering, then add real server checks for routing and serialization. Component tests alone cannot prove Server Action authorization or deployment behavior.",
+      "blocks": [
+        {
+          "label": "app/api/limit/route.js",
+          "code": "export async function GET(request) {\n  const value = Number(new URL(request.url).searchParams.get(\"size\") ?? 5);\n  if (!Number.isInteger(value) || value < 1 || value > 20) return Response.json({ error: \"Invalid size\" }, { status: 400 });\n  return Response.json({ size: value });\n}\n",
+          "language": "javascript",
+          "path": "app/api/limit/route.js"
+        },
+        {
+          "label": "tests/limit.test.js",
+          "code": "import { expect, test } from \"vitest\";\nimport { GET } from \"../app/api/limit/route.js\";\ntest(\"rejects an oversized request\", async () => {\n  const response = await GET(new Request(\"http://localhost/api/limit?size=1000\"));\n  expect(response.status).toBe(400);\n  expect(await response.json()).toEqual({ error: \"Invalid size\" });\n});\ntest(\"returns the bounded default\", async () => {\n  const response = await GET(new Request(\"http://localhost/api/limit\"));\n  expect(await response.json()).toEqual({ size: 5 });\n});\n",
+          "language": "javascript",
+          "path": "tests/limit.test.js"
+        }
+      ],
+      "walkthrough": [
+        "The test calls a handler that needs no Next request context.",
+        "The status assertion and body assertion verify different aspects of the contract.",
+        "A second case proves the documented default rather than only failure behavior."
+      ],
+      "run": "In a separate Next.js 16 scaffold run npm install -D vitest, save both files, and run npx vitest run tests/limit.test.js.",
+      "output": "Two tests pass.",
+      "exercise": "Add real HTTP checks against a production build for this route and a missing page.",
+      "solution": "Build and start the scaffold, request /api/limit?size=1000 and /missing, and assert 400 and 404 respectively.",
+      "pitfall": "cookies, headers, and many framework hooks require a real request context. Do not fake that context accidentally by testing only a helper.",
+      "references": [
+        [
+          "Next.js testing",
+          "https://nextjs.org/docs/app/guides/testing/vitest"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Error instrumentation and observability",
+      "goal": "Record server failures without leaking request secrets.",
+      "explanation": "Instrumentation hooks initialize monitoring at process startup and can observe server request errors. Keep public error UI separate from internal diagnostic data. Record selected context, redact sensitive values, and use a reporting backend with an operational retention policy. A logging hook should not throw a second error or perform unbounded work while handling the first.",
+      "blocks": [
+        {
+          "label": "instrumentation.js",
+          "code": "export async function register() {\n  if (process.env.NEXT_RUNTIME === \"nodejs\") console.log(JSON.stringify({ event: \"study.start\" }));\n}\nexport async function onRequestError(error, request, context) {\n  console.error(JSON.stringify({\n    event: \"study.request_error\",\n    name: error.name,\n    digest: error.digest ?? null,\n    method: request.method,\n    route: context.routePath,\n    routeType: context.routeType\n  }));\n}\n",
+          "language": "javascript",
+          "path": "instrumentation.js"
+        }
+      ],
+      "walkthrough": [
+        "The root instrumentation file owns initialization rather than a page render.",
+        "The error hook logs selected fields without dumping headers or request bodies.",
+        "The digest can connect a public error reference with internal diagnostics where the framework supplies it."
+      ],
+      "run": "Add instrumentation.js to a separate Next.js 16 scaffold. Start it and trigger a controlled server-render error in a practice route.",
+      "output": "A structured startup event and a structured request error are logged. Exact error context depends on where the failure occurred.",
+      "exercise": "Add a latency histogram through your chosen monitoring backend without making user IDs metric labels.",
+      "solution": "Use bounded route/status labels for metrics and retain request identifiers in logs or traces instead.",
+      "pitfall": "Monitoring initialization is runtime-specific. Keep Node-only telemetry imports out of incompatible execution environments.",
+      "references": [
+        [
+          "Instrumentation",
+          "https://nextjs.org/docs/app/guides/instrumentation"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Production builds, static export, and deployment checks",
+      "goal": "Select an output mode that supports the application features.",
+      "explanation": "A static export has no runtime server for request-dependent cookies, arbitrary dynamic routes, or mutations. A standalone build packages a server runtime with selected dependencies, but its static assets still need to be included. Choose the mode from actual feature requirements, then verify health, detail, API, and failure paths after deployment.",
+      "blocks": [
+        {
+          "label": "next.config.mjs",
+          "code": "export default { output: \"standalone\" };\n",
+          "language": "javascript",
+          "path": "next.config.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The configuration asks for a deployable standalone server output.",
+        "The standalone server still needs public assets and .next/static at the corresponding locations.",
+        "A runtime-based app should not be switched to static export just to avoid operating its server dependencies."
+      ],
+      "run": "In a separate runtime-based Next.js scaffold run npm run build. Copy public into .next/standalone/public when it exists, and copy .next/static into .next/standalone/.next/static. Start with node .next/standalone/server.js.",
+      "output": "The standalone server serves the built application when its static assets and runtime environment are present.",
+      "exercise": "Build a separate purely static scaffold with output: \"export\" and compare its capabilities.",
+      "solution": "Use only statically resolvable pages and supported export features, run next build, and serve out/. Keep this separate from the authenticated runtime labs.",
+      "pitfall": "Do not bake production secrets into client bundles or build artifacts. Validate runtime configuration, HTTPS behavior, asset paths, and shutdown in the actual hosting environment.",
+      "references": [
+        [
+          "Deployment outputs",
+          "https://nextjs.org/docs/app/api-reference/config/next-config-js/output"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
     }
   ],
   "sources": [
@@ -306,7 +890,9 @@
     ]
   ],
   "next_steps": [
-    "Study server-only data access and explicit caching policies before using live services.",
-    "Add request validation and persistence when extending the JSON API."
-  ]
+    "Extend the foundation project with two advanced modules and define observable acceptance checks before coding.",
+    "Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.",
+    "Use the linked official references to deepen specialized topics and check compatibility before applying a new version."
+  ],
+  "project_lesson": 8
 }

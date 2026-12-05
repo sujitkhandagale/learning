@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn values, functions, objects, modules, browser events, and asynchronous code by building a small study tracker.">
+  <meta name="description" content="Progress from language fundamentals to prototypes, generators, binary data, workers, storage, security, performance, and offline browser applications.">
   <meta name="color-scheme" content="light">
   <title>JavaScript tutorial · Learning Fieldnotes</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,28 +19,28 @@
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/javaScript.svg" alt="" width="32" height="32"></span><div><strong>JavaScript</strong><span>Language · 8 lessons</span></div></div>
-    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/javaScript.svg" alt="" width="32" height="32"></span><div><strong>JavaScript</strong><span>Language · 24 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/24</span></label><progress id="course-progress" value="0" max="24">0 of 24</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
-      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Values, variables, and types</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Control flow and functions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Arrays, objects, and transformations</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Scope, closures, and destructuring</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>ES modules and file organization</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Promises, async/await, and failures</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>DOM events and safe rendering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a modular study tracker</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+      <ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01" data-toc="1" data-level="Foundation"><span class="toc-number">01</span><span>Values, variables, and types</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2" data-level="Foundation"><span class="toc-number">02</span><span>Control flow and functions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3" data-level="Foundation"><span class="toc-number">03</span><span>Arrays, objects, and transformations</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4" data-level="Foundation"><span class="toc-number">04</span><span>Scope, closures, and destructuring</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5" data-level="Foundation"><span class="toc-number">05</span><span>ES modules and file organization</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6" data-level="Foundation"><span class="toc-number">06</span><span>Promises, async/await, and failures</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7" data-level="Foundation"><span class="toc-number">07</span><span>DOM events and safe rendering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8" data-level="Foundation"><span class="toc-number">08</span><span>Project: a modular study tracker</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09" data-toc="9" data-level="Intermediate"><span class="toc-number">09</span><span>Prototypes, classes, and this</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-10" data-toc="10" data-level="Intermediate"><span class="toc-number">10</span><span>Coercion, destructuring, and immutable boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-11" data-toc="11" data-level="Intermediate"><span class="toc-number">11</span><span>Map, Set, WeakMap, and identity</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-12" data-toc="12" data-level="Intermediate"><span class="toc-number">12</span><span>Iterators, generators, and lazy sequences</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-13" data-toc="13" data-level="Intermediate"><span class="toc-number">13</span><span>The event loop, tasks, and microtasks</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-14" data-toc="14" data-level="Intermediate"><span class="toc-number">14</span><span>Fetch, HTTP errors, and cancellation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-15" data-toc="15" data-level="Intermediate"><span class="toc-number">15</span><span>URLs, history, and browser storage</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-16" data-toc="16" data-level="Intermediate"><span class="toc-number">16</span><span>Testing modules and injecting dependencies</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17" data-toc="17" data-level="Advanced"><span class="toc-number">17</span><span>Errors, regular expressions, and internationalization</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-18" data-toc="18" data-level="Advanced"><span class="toc-number">18</span><span>Typed arrays, ArrayBuffer, and binary data</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-19" data-toc="19" data-level="Advanced"><span class="toc-number">19</span><span>Web Workers and transferable ownership</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-20" data-toc="20" data-level="Advanced"><span class="toc-number">20</span><span>Event delegation, custom events, and cleanup</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-21" data-toc="21" data-level="Advanced"><span class="toc-number">21</span><span>Memory ownership, weak references, and leak diagnosis</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-22" data-toc="22" data-level="Advanced"><span class="toc-number">22</span><span>Safe DOM updates, URL validation, and CSP</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-23" data-toc="23" data-level="Advanced"><span class="toc-number">23</span><span>Rendering performance and observers</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-24" data-toc="24" data-level="Advanced"><span class="toc-number">24</span><span>IndexedDB and offline service workers</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
     </details>
     <a class="sidebar-resource" href="#project-files">Project source files</a>
     <a class="sidebar-resource" href="#references">Official documentation</a>
   </aside>
   <main id="main" class="course-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>JavaScript</span></nav>
-    <header class="course-hero"><p class="eyebrow">Language / step-by-step tutorial</p><h1>JavaScript<span class="title-dot">.</span></h1><p class="lead">Learn values, functions, objects, modules, browser events, and asynchronous code by building a small study tracker.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
-    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Basic HTML helps for the browser lessons.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use a modern browser. Run lessons 01–04 and 06 in its developer console. Browser module and project lessons should use the local HTTP server described in the root README.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
-    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Values, variables, and types</strong><small>Read values and distinguish reassignment from mutation.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Control flow and functions</strong><small>Write a reusable calculation with a clear contract.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Arrays, objects, and transformations</strong><small>Model a collection and derive a new view.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Scope, closures, and destructuring</strong><small>Keep private state inside a function.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>ES modules and file organization</strong><small>Export reusable behavior and import it explicitly.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Promises, async/await, and failures</strong><small>Wait for asynchronous work and handle rejection.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>DOM events and safe rendering</strong><small>Connect a button to visible page state.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a modular study tracker</strong><small>Separate state transformations from DOM rendering.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
-    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <header class="course-hero"><p class="eyebrow">Language / step-by-step tutorial</p><h1>JavaScript<span class="title-dot">.</span></h1><p class="lead">Progress from language fundamentals to prototypes, generators, binary data, workers, storage, security, performance, and offline browser applications.</p><div class="course-meta"><span>Foundation to advanced</span><span>24 numbered lessons</span><span>1 practice project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a><nav class="stage-links" aria-label="Curriculum stages"><a href="#stage-foundation"><strong>Foundation</strong><span>01–08</span></a><a href="#stage-intermediate"><strong>Intermediate</strong><span>09–16</span></a><a href="#stage-advanced"><strong>Advanced</strong><span>17–24</span></a></nav></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Basic HTML helps for the browser lessons.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use a modern browser. Run lessons 01–04 and 06 in its developer console. Browser module and project lessons should use the local HTTP server described in the root README. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the foundation project has its own <code>examples/</code> directory and later lessons have separate <code>labs/</code>. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Values, variables, and types</strong><small>Read values and distinguish reassignment from mutation.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Control flow and functions</strong><small>Write a reusable calculation with a clear contract.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Arrays, objects, and transformations</strong><small>Model a collection and derive a new view.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Scope, closures, and destructuring</strong><small>Keep private state inside a function.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>ES modules and file organization</strong><small>Export reusable behavior and import it explicitly.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Promises, async/await, and failures</strong><small>Wait for asynchronous work and handle rejection.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>DOM events and safe rendering</strong><small>Connect a button to visible page state.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a modular study tracker</strong><small>Separate state transformations from DOM rendering.</small></span><span class="lesson-kind">Project</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09"><span class="curriculum-number">09</span><span><strong>Prototypes, classes, and this</strong><small>Understand method lookup and receiver binding.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-10"><span class="curriculum-number">10</span><span><strong>Coercion, destructuring, and immutable boundaries</strong><small>Make conversions explicit at input boundaries.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-11"><span class="curriculum-number">11</span><span><strong>Map, Set, WeakMap, and identity</strong><small>Choose a collection that matches key and lifetime semantics.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-12"><span class="curriculum-number">12</span><span><strong>Iterators, generators, and lazy sequences</strong><small>Produce values on demand through a standard protocol.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-13"><span class="curriculum-number">13</span><span><strong>The event loop, tasks, and microtasks</strong><small>Predict scheduling order and avoid blocking rendering.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-14"><span class="curriculum-number">14</span><span><strong>Fetch, HTTP errors, and cancellation</strong><small>Stop obsolete requests and distinguish transport from HTTP failures.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-15"><span class="curriculum-number">15</span><span><strong>URLs, history, and browser storage</strong><small>Persist small preferences and encode navigation state.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-16"><span class="curriculum-number">16</span><span><strong>Testing modules and injecting dependencies</strong><small>Make time and external effects replaceable in tests.</small></span><span class="lesson-kind">Intermediate</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17"><span class="curriculum-number">17</span><span><strong>Errors, regular expressions, and internationalization</strong><small>Validate text and format values without confusing the two jobs.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-18"><span class="curriculum-number">18</span><span><strong>Typed arrays, ArrayBuffer, and binary data</strong><small>Interpret bytes with explicit layouts and endianness.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-19"><span class="curriculum-number">19</span><span><strong>Web Workers and transferable ownership</strong><small>Move CPU work off the UI thread.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-20"><span class="curriculum-number">20</span><span><strong>Event delegation, custom events, and cleanup</strong><small>Attach behavior to a stable owner rather than every child.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-21"><span class="curriculum-number">21</span><span><strong>Memory ownership, weak references, and leak diagnosis</strong><small>Give every retained resource an explicit owner.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-22"><span class="curriculum-number">22</span><span><strong>Safe DOM updates, URL validation, and CSP</strong><small>Apply a separate defense at each untrusted-data boundary.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-23"><span class="curriculum-number">23</span><span><strong>Rendering performance and observers</strong><small>Schedule visual work and observe only what you need.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-24"><span class="curriculum-number">24</span><span><strong>IndexedDB and offline service workers</strong><small>Separate structured storage from network response caching.</small></span><span class="lesson-kind">Advanced</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. The foundation project is in lesson 08; later lessons add focused intermediate and advanced labs.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
     <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
     <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-tracker/
   index.html             # document and module entry point
   tracker.js             # pure data transformations
   app.js                 # DOM events and rendering</code></pre></div></section>
-    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
-  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Values, variables, and types</h2></div></div>
+    <div class="stage-heading" id="stage-foundation"><p class="eyebrow">Foundation stage</p><h2>Foundation modules</h2></div><section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 24 · Foundation</p><h2 id="lesson-01-title">Values, variables, and types</h2></div></div>
   <p class="lesson-goal">Read values and distinguish reassignment from mutation.</p>
   <p>JavaScript values include numbers, strings, booleans, null, undefined, objects, and symbols. const prevents a binding from being reassigned; let allows reassignment. Objects referenced by a const can still be changed. Use strict equality (===) when you do not want implicit type conversion.</p>
   <div class="code-block"><div class="code-label"><span>Browser console</span>
@@ -52,6 +52,7 @@ const total = 8;
 console.log(`${course}: ${completed}/${total}`);
 console.log(typeof completed);
 console.log(3 === &quot;3&quot;);</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>Template literals use backticks and ${...} to insert values into text.</li><li>+= updates the completed binding by adding one.</li><li>typeof reports number; strict equality considers a number and string different.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -61,9 +62,10 @@ number
 false</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A missing property produces undefined; it is different from null, which often represents an intentional empty value.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Calculate the percentage complete and print it with one decimal place.</p><details class="solution"><summary>Check your approach</summary><p>console.log((completed / total * 100).toFixed(1)); prints 37.5 as a string.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Control flow and functions</a></nav></div>
 </section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
-  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Control flow and functions</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 24 · Foundation</p><h2 id="lesson-02-title">Control flow and functions</h2></div></div>
   <p class="lesson-goal">Write a reusable calculation with a clear contract.</p>
   <p>Functions take inputs and return a result. A guard clause can reject an invalid input early. const with an arrow function is another way to name a function. Keep calculations independent of the document so they are easy to reuse and check.</p>
   <div class="code-block"><div class="code-label"><span>Browser console</span>
@@ -77,6 +79,7 @@ false</pre></div>
 }
 const describe = (percent) =&gt; `${percent}% complete`;
 console.log(describe(progress(3, 8)));</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The condition rejects nonintegers and counts outside the allowed range.</li><li>return passes a value to the caller; console.log only displays it.</li><li>describe receives the result of progress and turns it into a label.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -84,9 +87,10 @@ console.log(describe(progress(3, 8)));</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>38% complete</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>An arrow function with braces needs an explicit return to return a calculated value.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Use try/catch around progress(10, 8) and display the error message.</p><details class="solution"><summary>Check your approach</summary><p>try { progress(10, 8); } catch (error) { console.log(error.message); } prints Invalid lesson counts.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Arrays, objects, and transformations</a></nav></div>
 </section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
-  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Arrays, objects, and transformations</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 24 · Foundation</p><h2 id="lesson-03-title">Arrays, objects, and transformations</h2></div></div>
   <p class="lesson-goal">Model a collection and derive a new view.</p>
   <p>An object groups named properties. An array stores an ordered collection. filter selects items, map transforms each item, and reduce combines values into one result. These methods let you express a data pipeline. Object spread makes a shallow copy.</p>
   <div class="code-block"><div class="code-label"><span>Browser console</span>
@@ -102,6 +106,7 @@ const updated = lessons.map((lesson) =&gt;
 );
 console.log(updated.filter((lesson) =&gt; lesson.done).length);
 console.log(lessons[1].done);</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>pending contains only objects whose done value is false.</li><li>map replaces the selected object while retaining other objects.</li><li>The original second object still has done: false because it was not mutated.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -111,9 +116,10 @@ console.log(lessons[1].done);</code></pre></div>
 false</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Spread copies only one level; nested objects are still shared unless you copy them too.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Use reduce to count completed items in the original array.</p><details class="solution"><summary>Check your approach</summary><p>lessons.reduce((count, lesson) =&gt; count + Number(lesson.done), 0) evaluates to 1.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Scope, closures, and destructuring</a></nav></div>
 </section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
-  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Scope, closures, and destructuring</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 24 · Foundation</p><h2 id="lesson-04-title">Scope, closures, and destructuring</h2></div></div>
   <p class="lesson-goal">Keep private state inside a function.</p>
   <p>Variables declared inside a function are scoped to that function or block. A closure retains access to the surrounding lexical scope even after the outer function returns. Destructuring extracts properties into local variables, with optional defaults.</p>
   <div class="code-block"><div class="code-label"><span>Browser console</span>
@@ -131,6 +137,7 @@ const counter = createCounter(4);
 const { increment } = counter;
 console.log(increment());
 console.log(increment());</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>value belongs to one invocation of createCounter.</li><li>The returned increment function closes over that value.</li><li>Destructuring gets the increment property; this example does not depend on this.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -139,9 +146,10 @@ console.log(increment());</code></pre></div>
 6</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Destructuring an instance method that uses this can lose its receiver; this closure avoids that issue.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create another counter and show that its state is independent.</p><details class="solution"><summary>Check your approach</summary><p>const second = createCounter(); console.log(second.increment()); prints 1 while the first counter remains at 6.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: ES modules and file organization</a></nav></div>
 </section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
-  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">ES modules and file organization</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 24 · Foundation</p><h2 id="lesson-05-title">ES modules and file organization</h2></div></div>
   <p class="lesson-goal">Export reusable behavior and import it explicitly.</p>
   <p>A module is a file with its own scope. Named exports expose selected bindings, and imports declare dependencies. Browsers load ES modules using a script with type=&quot;module&quot;. Serve the folder over HTTP; local file URLs can block module loading.</p>
   <div class="code-block"><div class="code-label"><span>math.js</span>
@@ -162,6 +170,7 @@ console.log(percent(2, 8));</code></pre></div><div class="code-block"><div class
   &lt;script type=&quot;module&quot; src=&quot;./app.js&quot;&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>percent is available to other files because it is exported.</li><li>The relative path includes ./ and the .js extension for browser resolution.</li><li>type=&quot;module&quot; enables import syntax and defers execution until the document has been parsed.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -169,9 +178,10 @@ console.log(percent(2, 8));</code></pre></div><div class="code-block"><div class
   <div class="expected"><h3>Expected result</h3><pre>The page displays a heading. The developer console prints 25.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Named imports must match the exported name unless you use an explicit as alias.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Export a second function called remaining(done, total) and import it.</p><details class="solution"><summary>Check your approach</summary><p>Add export const remaining = (done, total) =&gt; total - done; and import { percent, remaining } from &quot;./math.js&quot;.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Promises, async/await, and failures</a></nav></div>
 </section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
-  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Promises, async/await, and failures</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 24 · Foundation</p><h2 id="lesson-06-title">Promises, async/await, and failures</h2></div></div>
   <p class="lesson-goal">Wait for asynchronous work and handle rejection.</p>
   <p>A Promise represents a result that may arrive later. async functions return promises, and await pauses that function until a promise settles. It does not block the whole browser. A try/catch around an awaited promise handles rejection.</p>
   <div class="code-block"><div class="code-label"><span>Browser console</span>
@@ -194,6 +204,7 @@ async function main() {
   }
 }
 main();</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The executor schedules work; resolve provides a success value and reject provides a failure.</li><li>await unwraps the result or throws the rejection inside main.</li><li>Only the main function pauses while the timer is pending.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -202,9 +213,10 @@ main();</code></pre></div>
 Lesson not found</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>An async callback passed to forEach is not awaited by forEach. Use for...of for sequential work or Promise.all with map for concurrent work.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Load lessons 1 and 2 together using Promise.all.</p><details class="solution"><summary>Check your approach</summary><p>const lessons = await Promise.all([loadLesson(1), loadLesson(2)]); inside main returns both lesson objects.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: DOM events and safe rendering</a></nav></div>
 </section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
-  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">DOM events and safe rendering</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 24 · Foundation</p><h2 id="lesson-07-title">DOM events and safe rendering</h2></div></div>
   <p class="lesson-goal">Connect a button to visible page state.</p>
   <p>The DOM represents the HTML document as objects. Query an element, subscribe to an event, then update the relevant property. textContent treats values as text, making it suitable for displaying user input. Use a real button so keyboard interaction works automatically.</p>
   <div class="code-block"><div class="code-label"><span>index.html</span>
@@ -225,6 +237,7 @@ Lesson not found</pre></div>
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>querySelector finds the element matching a CSS selector.</li><li>The event callback runs for each button activation.</li><li>aria-live=&quot;polite&quot; lets assistive technology announce status changes.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -232,9 +245,10 @@ Lesson not found</pre></div>
   <div class="expected"><h3>Expected result</h3><pre>After two button clicks, the paragraph reads 2 completed.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Setting innerHTML from user text can interpret markup. Use textContent for plain text.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a reset button that sets the count and message back to zero.</p><details class="solution"><summary>Check your approach</summary><p>Create another button and attach a click handler that assigns count = 0 and status.textContent = &quot;0 completed&quot;.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a modular study tracker</a></nav></div>
 </section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
-  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a modular study tracker</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 24 · Foundation</p><h2 id="lesson-08-title">Project: a modular study tracker</h2></div></div>
   <p class="lesson-goal">Separate state transformations from DOM rendering.</p>
   <p>Build a tracker with an input form and checkboxes. tracker.js contains a pure update function; app.js manages browser state and events. The state is intentionally kept in memory, so reloading resets it. Open the provided project through the repository HTTP server.</p>
   <div class="code-block"><div class="code-label"><span>index.html</span>
@@ -298,6 +312,7 @@ form.addEventListener(&quot;submit&quot;, (event) =&gt; {
   input.focus();
 });
 render();</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The exported toggleLesson function returns a new array without touching the DOM.</li><li>render rebuilds the list from the current state and attaches checkbox handlers.</li><li>The form prevents navigation, trims input, adds a lesson, and redraws the screen.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -305,11 +320,492 @@ render();</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Add Modules and Functions. Check Modules. The summary reads 1/2 completed.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>This compact renderer rebuilds controls, which can move keyboard focus. A larger interface should update existing keyed nodes or restore focus.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a button to remove completed lessons.</p><details class="solution"><summary>Check your approach</summary><p>In the button handler assign lessons = lessons.filter((lesson) =&gt; !lesson.done); then call render().</p></details></div>
-  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#lesson-09">Next: Prototypes, classes, and this</a></nav></div>
+</section><div class="stage-heading" id="stage-intermediate"><p class="eyebrow">Intermediate stage</p><h2>Intermediate modules</h2></div><section class="lesson" id="lesson-09" data-lesson="9" aria-labelledby="lesson-09-title">
+  <div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">Lesson 9 of 24 · Intermediate</p><h2 id="lesson-09-title">Prototypes, classes, and this</h2></div></div>
+  <p class="lesson-goal">Understand method lookup and receiver binding.</p>
+  <p>Objects inherit through a prototype chain. Class syntax organizes constructors and prototype methods without changing that underlying model. A normal method receives this from its call site; extracting the method removes that receiver. Arrow functions instead capture the surrounding this and are useful where that capture is intentional.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-09/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">class Course {
+  constructor(title) { this.title = title; }
+  describe() { return `Course: ${this.title}`; }
+}
+const course = new Course(&quot;JavaScript&quot;);
+const describe = course.describe.bind(course);
+console.log(describe());
+console.log(Object.getPrototypeOf(course) === Course.prototype);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-09/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The constructor initializes instance data.</li><li>describe is shared through the prototype rather than copied into every instance.</li><li>bind returns a function with a fixed receiver.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run node main.mjs with Node.js 22+, or paste the code into a browser console.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Course: JavaScript
+true</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not use an arrow function as an object-literal method when you expect this to refer to that object.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a subclass with an overridden describe method that calls super.describe().</p><details class="solution"><summary>Check your approach</summary><p>Use class AdvancedCourse extends Course { describe() { return super.describe() + &quot; / advanced&quot;; } }.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="9"> Mark lesson complete</label><nav aria-label="Lesson 9 navigation"><a href="#lesson-08">Previous lesson</a> <a href="#lesson-10">Next: Coercion, destructuring, and immutable boundaries</a></nav></div>
+</section><section class="lesson" id="lesson-10" data-lesson="10" aria-labelledby="lesson-10-title">
+  <div class="lesson-heading"><span class="lesson-number">10</span><div><p class="eyebrow">Lesson 10 of 24 · Intermediate</p><h2 id="lesson-10-title">Coercion, destructuring, and immutable boundaries</h2></div></div>
+  <p class="lesson-goal">Make conversions explicit at input boundaries.</p>
+  <p>JavaScript can convert values implicitly, which is convenient in some expressions and surprising in others. Convert and validate input at the boundary, then use a consistent internal type. Destructuring defaults apply to undefined rather than null. Object spread copies enumerable own properties one level deep, so nested state needs a deliberate copy.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-10/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">const raw = { done: &quot;6&quot;, settings: { theme: &quot;light&quot; } };
+const done = Number(raw.done);
+if (!Number.isSafeInteger(done) || done &lt; 0) throw new Error(&quot;Invalid count&quot;);
+const next = { ...raw, done, settings: { ...raw.settings, theme: &quot;dark&quot; } };
+console.log(next.done + 1);
+console.log(raw.settings.theme);
+console.log(&quot;&quot; == 0, &quot;&quot; === 0);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-10/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Number performs the intended conversion before arithmetic.</li><li>The nested settings object is copied before changing its theme.</li><li>The equality comparison demonstrates why strict equality is a clearer default.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs or a browser console.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>7
+light
+true false</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>structuredClone supports many data values but cannot clone functions. It is not a universal replacement for a defined application data model.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Reject an empty input before converting it to a number.</p><details class="solution"><summary>Check your approach</summary><p>Check typeof raw.done === &quot;string&quot; &amp;&amp; raw.done.trim() !== &quot;&quot; before Number; Number(&quot;&quot;) otherwise becomes zero.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="10"> Mark lesson complete</label><nav aria-label="Lesson 10 navigation"><a href="#lesson-09">Previous lesson</a> <a href="#lesson-11">Next: Map, Set, WeakMap, and identity</a></nav></div>
+</section><section class="lesson" id="lesson-11" data-lesson="11" aria-labelledby="lesson-11-title">
+  <div class="lesson-heading"><span class="lesson-number">11</span><div><p class="eyebrow">Lesson 11 of 24 · Intermediate</p><h2 id="lesson-11-title">Map, Set, WeakMap, and identity</h2></div></div>
+  <p class="lesson-goal">Choose a collection that matches key and lifetime semantics.</p>
+  <p>Map supports arbitrary keys and preserves insertion order. Set stores unique values. WeakMap accepts object keys without retaining those keys solely because they are in the map, making it suitable for metadata tied to object lifetimes. Objects are compared by identity rather than by equal-looking properties.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-11/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">const lessons = [{ id: 1, title: &quot;Maps&quot; }, { id: 2, title: &quot;Sets&quot; }];
+const byId = new Map(lessons.map((lesson) =&gt; [lesson.id, lesson]));
+const tags = new Set([&quot;web&quot;, &quot;web&quot;, &quot;data&quot;]);
+const metadata = new WeakMap();
+metadata.set(lessons[0], { viewed: true });
+console.log(byId.get(2).title);
+console.log([...tags].join(&quot;, &quot;));
+console.log(metadata.get(lessons[0]).viewed);
+console.log(new Set([{ id: 1 }, { id: 1 }]).size);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-11/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The ID map avoids repeated linear array searches.</li><li>Set removes repeated primitive values.</li><li>The two object literals are different identities, even though their fields match.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs or a browser console.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Sets
+web, data
+true
+2</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>WeakMap cannot be enumerated and has no size property. Its contents must not be used as an observable cache inventory.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Deduplicate lesson objects by their id instead of object identity.</p><details class="solution"><summary>Check your approach</summary><p>Create new Map(items.map(item =&gt; [item.id, item])) and take its values; choose whether first or last occurrence should win.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="11"> Mark lesson complete</label><nav aria-label="Lesson 11 navigation"><a href="#lesson-10">Previous lesson</a> <a href="#lesson-12">Next: Iterators, generators, and lazy sequences</a></nav></div>
+</section><section class="lesson" id="lesson-12" data-lesson="12" aria-labelledby="lesson-12-title">
+  <div class="lesson-heading"><span class="lesson-number">12</span><div><p class="eyebrow">Lesson 12 of 24 · Intermediate</p><h2 id="lesson-12-title">Iterators, generators, and lazy sequences</h2></div></div>
+  <p class="lesson-goal">Produce values on demand through a standard protocol.</p>
+  <p>An iterable supplies an iterator through Symbol.iterator. A generator function implements that protocol and pauses at each yield. Consumers such as for...of ask for the next value as needed. Laziness reduces unnecessary allocation when a consumer needs only part of a large sequence.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-12/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">function* lessonNumbers(start, end) {
+  for (let number = start; number &lt;= end; number += 1) yield number;
+}
+const iterator = lessonNumbers(9, 12);
+console.log(iterator.next().value);
+console.log([...iterator].join(&quot;,&quot;));
+for (const number of lessonNumbers(1, 1000000)) {
+  console.log(number);
+  if (number === 2) break;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-12/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Calling the generator creates an iterator without executing the whole loop.</li><li>next consumes one value; spreading the same iterator consumes only its remaining values.</li><li>The final loop stops without constructing an array of a million values.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs or a browser console.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>9
+10,11,12
+1
+2</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Iterators are usually stateful and single-use. Create a fresh iterator when repeating a traversal.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create a generator that yields only even lesson numbers.</p><details class="solution"><summary>Check your approach</summary><p>Use a normal range loop and yield number only when number % 2 === 0.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="12"> Mark lesson complete</label><nav aria-label="Lesson 12 navigation"><a href="#lesson-11">Previous lesson</a> <a href="#lesson-13">Next: The event loop, tasks, and microtasks</a></nav></div>
+</section><section class="lesson" id="lesson-13" data-lesson="13" aria-labelledby="lesson-13-title">
+  <div class="lesson-heading"><span class="lesson-number">13</span><div><p class="eyebrow">Lesson 13 of 24 · Intermediate</p><h2 id="lesson-13-title">The event loop, tasks, and microtasks</h2></div></div>
+  <p class="lesson-goal">Predict scheduling order and avoid blocking rendering.</p>
+  <p>Synchronous JavaScript runs to completion on its current execution thread. Promise reactions and queueMicrotask callbacks run at microtask checkpoints, while timers schedule later tasks. Awaiting an already resolved promise yields within that scheduling model; it does not move CPU work to another thread. A long microtask chain can still delay user interaction.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-13/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">console.log(&quot;A&quot;);
+setTimeout(() =&gt; console.log(&quot;D&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;B&quot;));
+queueMicrotask(() =&gt; console.log(&quot;C&quot;));
+console.log(&quot;E&quot;);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-13/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The two synchronous logs complete before queued callbacks.</li><li>Promise.then and queueMicrotask join the microtask queue in registration order here.</li><li>The timer callback runs in a later task even with a zero delay.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run in a browser console or Node.js 22+ as node main.mjs.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>A
+E
+B
+C
+D</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Node also has runtime-specific queues such as process.nextTick. Do not assume every host has identical scheduling phases.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Place another Promise.then inside the first promise callback and predict its position.</p><details class="solution"><summary>Check your approach</summary><p>The nested reaction is appended after the already queued C callback, so it runs before D and after C.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="13"> Mark lesson complete</label><nav aria-label="Lesson 13 navigation"><a href="#lesson-12">Previous lesson</a> <a href="#lesson-14">Next: Fetch, HTTP errors, and cancellation</a></nav></div>
+</section><section class="lesson" id="lesson-14" data-lesson="14" aria-labelledby="lesson-14-title">
+  <div class="lesson-heading"><span class="lesson-number">14</span><div><p class="eyebrow">Lesson 14 of 24 · Intermediate</p><h2 id="lesson-14-title">Fetch, HTTP errors, and cancellation</h2></div></div>
+  <p class="lesson-goal">Stop obsolete requests and distinguish transport from HTTP failures.</p>
+  <p>fetch rejects for network or abort failures, but an HTTP 404 is still a response and needs an explicit status check. AbortController lets an owner cancel work it no longer needs. Always clean up timeout handles. This example reads the local Node project API, so the browser must be on the same origin or the server must explicitly allow its origin.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-14/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">const controller = new AbortController();
+const timer = setTimeout(() =&gt; controller.abort(), 2000);
+try {
+  const response = await fetch(&quot;http://127.0.0.1:3000/lessons&quot;, { signal: controller.signal });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const lessons = await response.json();
+  if (!Array.isArray(lessons)) throw new Error(&quot;Unexpected response shape&quot;);
+  console.log(lessons.length);
+} catch (error) {
+  console.error(error.name === &quot;AbortError&quot; ? &quot;Request cancelled&quot; : error.message);
+} finally {
+  clearTimeout(timer);
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-14/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The timeout owns the controller and aborts a slow request.</li><li>The status and shape checks validate separate boundaries.</li><li>finally clears the timer regardless of success or failure.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Start nodeJs/examples with npm start. Run node main.mjs with Node.js 22+ to avoid cross-origin browser setup for this lab.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>2 with the unchanged Node project data; otherwise a clear HTTP, network, or cancellation message.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Cancellation is not a transaction rollback. A server may already have processed a mutation when the client aborts.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Cancel immediately after starting the request and observe the error name.</p><details class="solution"><summary>Check your approach</summary><p>Call controller.abort() before fetch to cause rejection with an AbortError.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">Fetch API</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="14"> Mark lesson complete</label><nav aria-label="Lesson 14 navigation"><a href="#lesson-13">Previous lesson</a> <a href="#lesson-15">Next: URLs, history, and browser storage</a></nav></div>
+</section><section class="lesson" id="lesson-15" data-lesson="15" aria-labelledby="lesson-15-title">
+  <div class="lesson-heading"><span class="lesson-number">15</span><div><p class="eyebrow">Lesson 15 of 24 · Intermediate</p><h2 id="lesson-15-title">URLs, history, and browser storage</h2></div></div>
+  <p class="lesson-goal">Persist small preferences and encode navigation state.</p>
+  <p>URL and URLSearchParams encode structured URL data without manual concatenation. localStorage stores strings synchronously and is appropriate only for small nonsensitive preferences. History updates the address bar without loading a document; your application must update its own view in response. Persisted data still requires validation when read back.</p>
+  <div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><a href="labs/lesson-15/app.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">const url = new URL(location.href);
+url.searchParams.set(&quot;level&quot;, &quot;advanced&quot;);
+history.replaceState({ level: &quot;advanced&quot; }, &quot;&quot;, url);
+try {
+  localStorage.setItem(&quot;study-theme&quot;, JSON.stringify({ mode: &quot;dark&quot; }));
+  const saved = JSON.parse(localStorage.getItem(&quot;study-theme&quot;) ?? &quot;null&quot;);
+  console.log(saved?.mode === &quot;dark&quot; ? &quot;dark&quot; : &quot;light&quot;);
+} catch (error) {
+  console.log(&quot;Preference storage unavailable&quot;);
+}
+console.log(new URL(location.href).searchParams.get(&quot;level&quot;));</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-15/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>URLSearchParams safely encodes the query value.</li><li>replaceState changes the current history entry rather than adding another Back-button stop.</li><li>Both storage access and JSON parsing can throw and are handled at this boundary.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use a separate scratch HTML page served over HTTP. Load app.js with a module script and open the developer console.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>dark and advanced are logged when storage is allowed; the page URL contains level=advanced.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not put access tokens or secrets in tutorial localStorage. Script-accessible storage is exposed to code executing in that origin.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a reset action that removes only this preference key.</p><details class="solution"><summary>Check your approach</summary><p>Use localStorage.removeItem(&quot;study-theme&quot;); do not clear every key for the origin.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="15"> Mark lesson complete</label><nav aria-label="Lesson 15 navigation"><a href="#lesson-14">Previous lesson</a> <a href="#lesson-16">Next: Testing modules and injecting dependencies</a></nav></div>
+</section><section class="lesson" id="lesson-16" data-lesson="16" aria-labelledby="lesson-16-title">
+  <div class="lesson-heading"><span class="lesson-number">16</span><div><p class="eyebrow">Lesson 16 of 24 · Intermediate</p><h2 id="lesson-16-title">Testing modules and injecting dependencies</h2></div></div>
+  <p class="lesson-goal">Make time and external effects replaceable in tests.</p>
+  <p>A pure function can be checked without a browser or server. Dependency injection means passing a collaborator such as a clock instead of reading a global directly. Tests can then supply deterministic inputs. Use the Node built-in runner for these module tests; browser rendering still requires browser-oriented tests.</p>
+  <div class="code-block"><div class="code-label"><span>review.mjs</span>
+    <div><a href="labs/lesson-16/review.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy review.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="review.mjs code"><code class="language-javascript">export function dueAt(minutes, now = () =&gt; Date.now()) {
+  if (!Number.isFinite(minutes) || minutes &lt; 0) throw new RangeError(&quot;Invalid interval&quot;);
+  return now() + minutes * 60_000;
+}</code></pre></div><div class="code-block"><div class="code-label"><span>review.test.mjs</span>
+    <div><a href="labs/lesson-16/review.test.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy review.test.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="review.test.mjs code"><code class="language-javascript">import test from &quot;node:test&quot;;
+import assert from &quot;node:assert/strict&quot;;
+import { dueAt } from &quot;./review.mjs&quot;;
+test(&quot;uses the supplied clock&quot;, () =&gt; assert.equal(dueAt(2, () =&gt; 1000), 121000));
+test(&quot;rejects negative intervals&quot;, () =&gt; assert.throws(() =&gt; dueAt(-1), RangeError));</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-16/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The default dependency preserves ordinary application usage.</li><li>The fake clock eliminates dependence on the current wall-clock time.</li><li>The invalid-input test establishes an explicit failure contract.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Node.js 22+: node --test review.test.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Two tests pass.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Mocking every internal helper can make tests follow implementation details. Prefer inputs and observable results.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add cases for zero minutes and a nonfinite interval.</p><details class="solution"><summary>Check your approach</summary><p>Assert dueAt(0, () =&gt; 42) === 42 and that dueAt(Infinity) throws RangeError.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="16"> Mark lesson complete</label><nav aria-label="Lesson 16 navigation"><a href="#lesson-15">Previous lesson</a> <a href="#lesson-17">Next: Errors, regular expressions, and internationalization</a></nav></div>
+</section><div class="stage-heading" id="stage-advanced"><p class="eyebrow">Advanced stage</p><h2>Advanced modules</h2></div><section class="lesson" id="lesson-17" data-lesson="17" aria-labelledby="lesson-17-title">
+  <div class="lesson-heading"><span class="lesson-number">17</span><div><p class="eyebrow">Lesson 17 of 24 · Advanced</p><h2 id="lesson-17-title">Errors, regular expressions, and internationalization</h2></div></div>
+  <p class="lesson-goal">Validate text and format values without confusing the two jobs.</p>
+  <p>Validation decides whether input meets a contract; formatting decides how a valid value is shown. Regular expressions are useful for bounded formats, while Intl handles locale-specific presentation. Add context to errors using cause so a boundary can report a useful message without losing the original failure.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-17/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">function parseDuration(text) {
+  if (!/^\d{1,4}$/.test(text)) throw new TypeError(&quot;Use 1–4 digits&quot;);
+  return Number(text);
+}
+try {
+  const minutes = parseDuration(&quot;1250&quot;);
+  console.log(new Intl.NumberFormat(&quot;en-IN&quot;).format(minutes));
+  parseDuration(&quot;12x&quot;);
+} catch (cause) {
+  const error = new Error(&quot;Cannot load duration&quot;, { cause });
+  console.log(error.cause.message);
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-17/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Anchors require the entire input to match the small bounded pattern.</li><li>Intl formats the validated numeric value for a selected locale.</li><li>The wrapper error retains the original cause for diagnosis.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs or a browser console.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>1,250
+Use 1–4 digits</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Avoid complex regular expressions over unbounded untrusted strings; pathological backtracking can block the main thread.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Allow one optional leading plus sign without allowing a minus sign.</p><details class="solution"><summary>Check your approach</summary><p>Use /^\+?\d{1,4}$/ and keep conversion explicit after validation.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="17"> Mark lesson complete</label><nav aria-label="Lesson 17 navigation"><a href="#lesson-16">Previous lesson</a> <a href="#lesson-18">Next: Typed arrays, ArrayBuffer, and binary data</a></nav></div>
+</section><section class="lesson" id="lesson-18" data-lesson="18" aria-labelledby="lesson-18-title">
+  <div class="lesson-heading"><span class="lesson-number">18</span><div><p class="eyebrow">Lesson 18 of 24 · Advanced</p><h2 id="lesson-18-title">Typed arrays, ArrayBuffer, and binary data</h2></div></div>
+  <p class="lesson-goal">Interpret bytes with explicit layouts and endianness.</p>
+  <p>ArrayBuffer stores raw bytes. Typed arrays provide numeric views and DataView supports explicit byte order for structured fields. Multiple views may share the same underlying buffer, so a write through one can affect another. These APIs are useful for files, network protocols, audio, and worker transfers.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-18/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">const buffer = new ArrayBuffer(4);
+const view = new DataView(buffer);
+view.setUint16(0, 513, true);
+view.setUint16(2, 7, true);
+console.log([...new Uint8Array(buffer)].join(&quot;,&quot;));
+console.log(view.getUint16(0, true));
+const copy = buffer.slice(0);
+new Uint8Array(copy)[0] = 0;
+console.log(new Uint8Array(buffer)[0]);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-18/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The true argument selects little-endian encoding for each two-byte field.</li><li>Uint8Array exposes the same storage as individual bytes.</li><li>slice creates a separate buffer, so changing the copy leaves the original intact.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs or a browser console.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>1,2,7,0
+513
+1</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A typed array’s length counts elements, while byteLength counts bytes. They differ for multi-byte element types.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Read the first field as big-endian and explain the changed value.</p><details class="solution"><summary>Check your approach</summary><p>getUint16(0, false) reads 0x0102, which is 258 instead of 513.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="18"> Mark lesson complete</label><nav aria-label="Lesson 18 navigation"><a href="#lesson-17">Previous lesson</a> <a href="#lesson-19">Next: Web Workers and transferable ownership</a></nav></div>
+</section><section class="lesson" id="lesson-19" data-lesson="19" aria-labelledby="lesson-19-title">
+  <div class="lesson-heading"><span class="lesson-number">19</span><div><p class="eyebrow">Lesson 19 of 24 · Advanced</p><h2 id="lesson-19-title">Web Workers and transferable ownership</h2></div></div>
+  <p class="lesson-goal">Move CPU work off the UI thread.</p>
+  <p>A dedicated worker has a separate JavaScript execution context and communicates through messages. It does not have DOM access. Structured cloning copies many message values; transfer lists move ownership of supported buffers instead. Keep messages small, handle worker errors, and terminate a worker when its owner is finished.</p>
+  <div class="code-block"><div class="code-label"><span>worker.js</span>
+    <div><a href="labs/lesson-19/worker.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy worker.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="worker.js code"><code class="language-javascript">self.addEventListener(&quot;message&quot;, (event) =&gt; {
+  const values = new Uint32Array(event.data);
+  const total = values.reduce((sum, value) =&gt; sum + value, 0);
+  self.postMessage(total);
+});</code></pre></div><div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><a href="labs/lesson-19/app.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">const worker = new Worker(&quot;./worker.js&quot;, { type: &quot;module&quot; });
+const values = new Uint32Array([10, 20, 30]);
+worker.addEventListener(&quot;message&quot;, (event) =&gt; {
+  console.log(event.data);
+  worker.terminate();
+});
+worker.addEventListener(&quot;error&quot;, (event) =&gt; { console.error(event.message); worker.terminate(); });
+worker.postMessage(values.buffer, [values.buffer]);
+console.log(values.byteLength);</code></pre></div><div class="code-block"><div class="code-label"><span>index.html</span>
+    <div><a href="labs/lesson-19/index.html">View source file</a><span class="code-language">html</span><button class="copy-button js-only" type="button" aria-label="Copy index.html">Copy</button></div></div>
+    <pre tabindex="0" aria-label="index.html code"><code class="language-html">&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Worker lab&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Open the console&lt;/h1&gt;&lt;script type=&quot;module&quot; src=&quot;./app.js&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-19/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The transfer list detaches the sender’s ArrayBuffer instead of copying it.</li><li>The worker reads its received buffer and calculates a sum.</li><li>The main thread owns the worker lifecycle and terminates after receiving the result.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Serve these files together over HTTP and open index.html.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The console first logs 0 for the detached byteLength, then 60 for the computed sum.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>After a buffer is transferred, the sender cannot keep using its old contents. Copy first if both contexts need independent data.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Send a job identifier along with the buffer and return it with the result.</p><details class="solution"><summary>Check your approach</summary><p>Send { id: 1, buffer: values.buffer } with the same transfer list. Read event.data.buffer and return { id, total }.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="19"> Mark lesson complete</label><nav aria-label="Lesson 19 navigation"><a href="#lesson-18">Previous lesson</a> <a href="#lesson-20">Next: Event delegation, custom events, and cleanup</a></nav></div>
+</section><section class="lesson" id="lesson-20" data-lesson="20" aria-labelledby="lesson-20-title">
+  <div class="lesson-heading"><span class="lesson-number">20</span><div><p class="eyebrow">Lesson 20 of 24 · Advanced</p><h2 id="lesson-20-title">Event delegation, custom events, and cleanup</h2></div></div>
+  <p class="lesson-goal">Attach behavior to a stable owner rather than every child.</p>
+  <p>Many DOM events bubble from the target through ancestor elements. A parent handler can inspect the closest matching control and act for dynamically added children. CustomEvent carries an application payload in detail. AbortSignal can remove a group of event listeners when a view is disposed.</p>
+  <div class="code-block"><div class="code-label"><span>index.html</span>
+    <div><a href="labs/lesson-20/index.html">View source file</a><span class="code-language">html</span><button class="copy-button js-only" type="button" aria-label="Copy index.html">Copy</button></div></div>
+    <pre tabindex="0" aria-label="index.html code"><code class="language-html">&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Delegation&lt;/title&gt;&lt;/head&gt;&lt;body&gt;
+&lt;ul id=&quot;lessons&quot;&gt;&lt;li&gt;&lt;button data-id=&quot;1&quot;&gt;Complete modules&lt;/button&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script type=&quot;module&quot;&gt;
+const list = document.querySelector(&quot;#lessons&quot;);
+const owner = new AbortController();
+list.addEventListener(&quot;click&quot;, (event) =&gt; {
+  const button = event.target.closest(&quot;button[data-id]&quot;);
+  if (!button || !list.contains(button)) return;
+  list.dispatchEvent(new CustomEvent(&quot;lessoncomplete&quot;, { detail: { id: button.dataset.id } }));
+}, { signal: owner.signal });
+list.addEventListener(&quot;lessoncomplete&quot;, (event) =&gt; {
+  document.querySelector(&quot;#status&quot;).textContent = `Completed ${event.detail.id}`;
+}, { signal: owner.signal });
+window.addEventListener(&quot;pagehide&quot;, () =&gt; owner.abort(), { once: true });
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-20/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>closest handles clicks on a child element inside a button.</li><li>The contains guard keeps the delegated action within the owner’s subtree.</li><li>Both listeners share an abort signal for deterministic cleanup.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Open the scratch page and activate the button with mouse or keyboard.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The status reads Completed 1.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Not every event bubbles. Use the appropriate bubbling event or capture option for the behavior you need.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Append another list item after initialization and confirm it works without another click listener.</p><details class="solution"><summary>Check your approach</summary><p>Create a second button with data-id=&quot;2&quot; under the list. The existing parent handler finds it.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="20"> Mark lesson complete</label><nav aria-label="Lesson 20 navigation"><a href="#lesson-19">Previous lesson</a> <a href="#lesson-21">Next: Memory ownership, weak references, and leak diagnosis</a></nav></div>
+</section><section class="lesson" id="lesson-21" data-lesson="21" aria-labelledby="lesson-21-title">
+  <div class="lesson-heading"><span class="lesson-number">21</span><div><p class="eyebrow">Lesson 21 of 24 · Advanced</p><h2 id="lesson-21-title">Memory ownership, weak references, and leak diagnosis</h2></div></div>
+  <p class="lesson-goal">Give every retained resource an explicit owner.</p>
+  <p>Garbage collection frees objects that are no longer reachable; it cannot infer that an object retained by a live event listener is no longer useful. Explicit cleanup is more reliable than waiting for finalization. Weak references can support specialized caches but must not control correctness or resource release.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-21/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">function createSubscription(bus, listener) {
+  bus.addEventListener(&quot;update&quot;, listener);
+  let active = true;
+  return () =&gt; {
+    if (!active) return;
+    active = false;
+    bus.removeEventListener(&quot;update&quot;, listener);
+  };
+}
+const bus = new EventTarget();
+let received = 0;
+const dispose = createSubscription(bus, () =&gt; received++);
+bus.dispatchEvent(new Event(&quot;update&quot;));
+dispose(); dispose();
+bus.dispatchEvent(new Event(&quot;update&quot;));
+console.log(received);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-21/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The returned closure owns the exact listener reference required for removal.</li><li>The active flag makes disposal safe to call more than once.</li><li>The second dispatched event no longer reaches the removed subscriber.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Node.js 22+: node main.mjs, or paste into a browser console.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>1</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>FinalizationRegistry callbacks are not guaranteed to run promptly or before shutdown. Never depend on them to commit data or close critical resources.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Use browser heap snapshots to compare repeatedly mounted views with and without disposal.</p><details class="solution"><summary>Check your approach</summary><p>Create and dispose a view repeatedly, force collection through developer tools if available, and inspect retained listener paths rather than relying only on total heap size.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="21"> Mark lesson complete</label><nav aria-label="Lesson 21 navigation"><a href="#lesson-20">Previous lesson</a> <a href="#lesson-22">Next: Safe DOM updates, URL validation, and CSP</a></nav></div>
+</section><section class="lesson" id="lesson-22" data-lesson="22" aria-labelledby="lesson-22-title">
+  <div class="lesson-heading"><span class="lesson-number">22</span><div><p class="eyebrow">Lesson 22 of 24 · Advanced</p><h2 id="lesson-22-title">Safe DOM updates, URL validation, and CSP</h2></div></div>
+  <p class="lesson-goal">Apply a separate defense at each untrusted-data boundary.</p>
+  <p>Text insertion and URL assignment are different security contexts. textContent displays untrusted text without interpreting HTML. For navigable URLs, parse and allow only the protocols your feature supports. Content Security Policy is an additional browser-enforced boundary delivered by the server; it does not replace safe DOM construction.</p>
+  <div class="code-block"><div class="code-label"><span>index.html</span>
+    <div><a href="labs/lesson-22/index.html">View source file</a><span class="code-language">html</span><button class="copy-button js-only" type="button" aria-label="Copy index.html">Copy</button></div></div>
+    <pre tabindex="0" aria-label="index.html code"><code class="language-html">&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Safe links&lt;/title&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div id=&quot;result&quot;&gt;&lt;/div&gt;&lt;script type=&quot;module&quot;&gt;
+function lessonLink(title, input) {
+  const url = new URL(input, location.href);
+  if (![&#x27;http:&#x27;, &#x27;https:&#x27;].includes(url.protocol)) throw new TypeError(&quot;Unsupported protocol&quot;);
+  const link = document.createElement(&quot;a&quot;);
+  link.textContent = title;
+  link.href = url.href;
+  link.rel = &quot;noopener noreferrer&quot;;
+  return link;
+}
+document.querySelector(&quot;#result&quot;).append(lessonLink(&quot;&lt;Study safely&gt;&quot;, &quot;./lesson.html&quot;));
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-22/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The title is treated as text even when it contains angle brackets.</li><li>The parsed URL is checked before it is assigned to href.</li><li>The supported protocol list excludes javascript: execution URLs.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Open the scratch page. The destination file is illustrative; test the rendered link and console behavior.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The visible link text is &lt;Study safely&gt;. Calling lessonLink with javascript:alert(1) throws Unsupported protocol.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>An HTTP(S) protocol check does not enforce an allowed destination host. Add a host allowlist when the feature requires one.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Move the inline script to app.js and serve a CSP allowing scripts only from the same origin.</p><details class="solution"><summary>Check your approach</summary><p>Use a module script src=&quot;./app.js&quot; and a server header Content-Security-Policy: default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; object-src &#x27;none&#x27;.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="22"> Mark lesson complete</label><nav aria-label="Lesson 22 navigation"><a href="#lesson-21">Previous lesson</a> <a href="#lesson-23">Next: Rendering performance and observers</a></nav></div>
+</section><section class="lesson" id="lesson-23" data-lesson="23" aria-labelledby="lesson-23-title">
+  <div class="lesson-heading"><span class="lesson-number">23</span><div><p class="eyebrow">Lesson 23 of 24 · Advanced</p><h2 id="lesson-23-title">Rendering performance and observers</h2></div></div>
+  <p class="lesson-goal">Schedule visual work and observe only what you need.</p>
+  <p>requestAnimationFrame schedules a visual update before a rendering opportunity. IntersectionObserver reports visibility changes asynchronously without manually polling every scroll event. Debounce repeated input when only the final value matters; throttle when bounded continuous updates matter. Measure user-visible latency before adding caching or memoization.</p>
+  <div class="code-block"><div class="code-label"><span>index.html</span>
+    <div><a href="labs/lesson-23/index.html">View source file</a><span class="code-language">html</span><button class="copy-button js-only" type="button" aria-label="Copy index.html">Copy</button></div></div>
+    <pre tabindex="0" aria-label="index.html code"><code class="language-html">&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Observer&lt;/title&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p&gt;Scroll to the target.&lt;/p&gt;&lt;div style=&quot;height:110vh&quot;&gt;&lt;/div&gt;&lt;section id=&quot;target&quot;&gt;Advanced lesson&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+const target = document.querySelector(&quot;#target&quot;);
+const observer = new IntersectionObserver((entries) =&gt; {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    requestAnimationFrame(() =&gt; { target.textContent = &quot;Lesson is visible&quot;; });
+    observer.unobserve(entry.target);
+  }
+}, { threshold: 0.25 });
+observer.observe(target);
+window.addEventListener(&quot;pagehide&quot;, () =&gt; observer.disconnect(), { once: true });
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-23/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The observer waits for at least a quarter of the target to become visible.</li><li>The text update is scheduled as visual work.</li><li>unobserve stops repeated work for a target that only needs one notification.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Open the scratch page and scroll until the section becomes visible.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The target changes to Lesson is visible.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Animation frames are not a background job queue and can be paused in hidden tabs. Do not use them for durable scheduling.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a debounced input handler with a 200ms delay and clean up its pending timer.</p><details class="solution"><summary>Check your approach</summary><p>Clear the previous timer on each input, schedule the latest calculation, and clear the timer when the view is disposed.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="23"> Mark lesson complete</label><nav aria-label="Lesson 23 navigation"><a href="#lesson-22">Previous lesson</a> <a href="#lesson-24">Next: IndexedDB and offline service workers</a></nav></div>
+</section><section class="lesson" id="lesson-24" data-lesson="24" aria-labelledby="lesson-24-title">
+  <div class="lesson-heading"><span class="lesson-number">24</span><div><p class="eyebrow">Lesson 24 of 24 · Advanced</p><h2 id="lesson-24-title">IndexedDB and offline service workers</h2></div></div>
+  <p class="lesson-goal">Separate structured storage from network response caching.</p>
+  <p>IndexedDB stores structured browser data asynchronously through transactions. A service worker controls requests within its registration scope and can serve cached application assets. These solve different problems: a cache contains request/response pairs, while an object store contains application records. Use a dedicated lab path so this worker does not control the tutorial library.</p>
+  <div class="code-block"><div class="code-label"><span>app.js</span>
+    <div><a href="labs/lesson-24/app.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">const request = indexedDB.open(&quot;study-advanced-lab&quot;, 1);
+request.onupgradeneeded = () =&gt; request.result.createObjectStore(&quot;notes&quot;, { keyPath: &quot;id&quot; });
+request.onerror = () =&gt; console.error(request.error);
+request.onsuccess = () =&gt; {
+  const db = request.result;
+  const tx = db.transaction(&quot;notes&quot;, &quot;readwrite&quot;);
+  tx.objectStore(&quot;notes&quot;).put({ id: 1, title: &quot;Offline study&quot; });
+  tx.oncomplete = () =&gt; { console.log(&quot;Note committed&quot;); db.close(); };
+  tx.onerror = () =&gt; console.error(tx.error);
+};
+if (&quot;serviceWorker&quot; in navigator) {
+  navigator.serviceWorker.register(&quot;./sw.js&quot;).catch(console.error);
+}</code></pre></div><div class="code-block"><div class="code-label"><span>sw.js</span>
+    <div><a href="labs/lesson-24/sw.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy sw.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="sw.js code"><code class="language-javascript">const CACHE = &quot;study-lab-v1&quot;;
+const rootURL = new URL(&quot;./&quot;, self.location.href);
+const pageURL = new URL(&quot;index.html&quot;, rootURL);
+const scriptURL = new URL(&quot;app.js&quot;, rootURL);
+self.addEventListener(&quot;install&quot;, (event) =&gt; {
+  event.waitUntil(caches.open(CACHE).then((cache) =&gt; cache.addAll([pageURL.href, scriptURL.href])));
+});
+self.addEventListener(&quot;fetch&quot;, (event) =&gt; {
+  if (event.request.method !== &quot;GET&quot;) return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  const isPage = event.request.mode === &quot;navigate&quot; &amp;&amp;
+    [rootURL.pathname, pageURL.pathname].includes(url.pathname);
+  const isScript = url.href === scriptURL.href;
+  if (!isPage &amp;&amp; !isScript) return;
+  const cacheKey = isPage ? pageURL.href : scriptURL.href;
+  event.respondWith(caches.open(CACHE)
+    .then((cache) =&gt; cache.match(cacheKey))
+    .then((cached) =&gt; cached || fetch(event.request)));
+});</code></pre></div><div class="code-block"><div class="code-label"><span>index.html</span>
+    <div><a href="labs/lesson-24/index.html">View source file</a><span class="code-language">html</span><button class="copy-button js-only" type="button" aria-label="Copy index.html">Copy</button></div></div>
+    <pre tabindex="0" aria-label="index.html code"><code class="language-html">&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Offline lab&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Offline study lab&lt;/h1&gt;&lt;script type=&quot;module&quot; src=&quot;./app.js&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-24/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The schema is created only during the database version upgrade.</li><li>A transaction complete event confirms the write committed, rather than only one request succeeding.</li><li>The service worker caches just this lab’s two static files, not arbitrary API or authenticated responses.</li><li>Directory navigation and an explicit index.html navigation share the cached HTML response. Other pages and unrelated requests stay outside this lab’s cache handling.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Serve this lab directory on localhost or HTTPS. Open it, reload once after worker activation, then use developer tools to simulate offline. Unregister this lab worker after the exercise.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The note write commits. After activation and a controlled reload, the cached lab can load offline.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Storage can be evicted and quota writes can fail. Offline support needs an explicit update and conflict strategy; this small lab is not a synchronization system.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a version-2 cache and delete only older study-lab cache names during activation.</p><details class="solution"><summary>Check your approach</summary><p>In an activate listener, wait for caches.keys(), filter names starting with study-lab- except the current name, and delete those caches. Handle database upgrades separately.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers">Service workers</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="24"> Mark lesson complete</label><nav aria-label="Lesson 24 navigation"><a href="#lesson-23">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
 </section>
-    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/index.html">index.html</a></li><li><a href="examples/tracker.js">tracker.js</a></li><li><a href="examples/app.js">app.js</a></li></ul></section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the foundation project. Follow its environment and run instructions before starting the project. Intermediate and advanced examples have separate <a href="labs/README.md">lesson lab guides and source files</a>. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/index.html">index.html</a></li><li><a href="examples/tracker.js">tracker.js</a></li><li><a href="examples/app.js">app.js</a></li></ul></section>
     <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" rel="noreferrer">JavaScript guide</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" rel="noreferrer">JavaScript modules</a></li></ul></section>
-    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Learn fetch and HTTP response handling.</li><li>Continue to Node.js for server code or React for component-based interfaces.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Extend the foundation project with two advanced modules and define observable acceptance checks before coding.</li><li>Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.</li><li>Use the linked official references to deepen specialized topics and check compatibility before applying a new version.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
     <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   </main>

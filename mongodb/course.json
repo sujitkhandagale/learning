@@ -4,12 +4,12 @@
   "category": "Database",
   "mark": "Mg",
   "color": "#307a49",
-  "description": "Model documents, query and change data, build aggregation pipelines, and choose indexes for real query patterns.",
+  "description": "Learn documents and CRUD, then study modeling, advanced aggregation, indexes, transactions, consistency, replication, change streams, sharding, and recovery.",
   "prerequisites": [
     "Basic JavaScript object and array syntax.",
     "A local MongoDB server or a separate Atlas practice database."
   ],
-  "environment": "Install MongoDB Community Server and mongosh separately, or use an Atlas practice cluster. Examples use mongosh and the dedicated learning_tutorial_mongo database. Never paste practice writes into an existing application database. Lessons 02–07 build on the seeded lessons collection.",
+  "environment": "Install MongoDB Community Server and mongosh separately, or use an Atlas practice cluster. Examples use mongosh and the dedicated learning_tutorial_mongo database. Never paste practice writes into an existing application database. Lessons 02–07 build on the seeded lessons collection. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.",
   "structure": "database: learning_tutorial_mongo\n  lessons                  # lesson 02–07 practice collection\n  validated_lessons        # schema validation exercise\n  project_lessons          # independent final project\nexamples/study.js           # repeatable project seed and report\n",
   "modules": [
     {
@@ -39,7 +39,9 @@
       "output": "The ping result includes ok: 1 and db.getName() returns learning_tutorial_mongo.",
       "exercise": "Inspect db.getCollectionNames() before and after lesson 02.",
       "pitfall": "For Atlas, use its supplied connection URI and authentication flow. Keep credentials out of scripts and source control.",
-      "solution": "Before any writes the collection list may be empty; after lesson 02 it includes lessons."
+      "solution": "Before any writes the collection list may be empty; after lesson 02 it includes lessons.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Insert documents and choose a schema",
@@ -62,7 +64,9 @@
       "output": "The collection contains 3 documents.",
       "exercise": "Add a new lesson with a unique _id and a tags array, then query it by _id.",
       "pitfall": "MongoDB documents are BSON, not plain JSON text; additional types such as dates and ObjectIds need deliberate handling.",
-      "solution": "Use db.lessons.insertOne({ _id: \"css\", title: \"CSS\", category: \"ui\", minutes: 20, done: false, tags: [\"web\"] }); Query with db.lessons.findOne({ _id: \"css\" }). Remove this extra practice document before comparing later expected outputs."
+      "solution": "Use db.lessons.insertOne({ _id: \"css\", title: \"CSS\", category: \"ui\", minutes: 20, done: false, tags: [\"web\"] }); Query with db.lessons.findOne({ _id: \"css\" }). Remove this extra practice document before comparing later expected outputs.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Find, project, sort, and limit",
@@ -85,7 +89,9 @@
       "output": "The first query returns Java (45), then JavaScript (30). The second returns JavaScript and React.",
       "exercise": "Find lessons between 25 and 40 minutes inclusive.",
       "pitfall": "find returns a cursor. Use toArray for a small result set; avoid loading an unbounded collection into memory.",
-      "solution": "db.lessons.find({ minutes: { $gte: 25, $lte: 40 } }, { _id: 0, title: 1 }).sort({ title: 1 }).toArray() returns JavaScript and React."
+      "solution": "db.lessons.find({ minutes: { $gte: 25, $lte: 40 } }, { _id: 0, title: 1 }).sort({ title: 1 }).toArray() returns JavaScript and React.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Update and delete precisely",
@@ -108,7 +114,9 @@
       "output": "React has done: true. The delete result includes deletedCount: 1. Three seed documents remain.",
       "exercise": "Increase JavaScript minutes by 5, inspect it, then subtract 5 to restore the seed value.",
       "pitfall": "replaceOne replaces an entire document except its identity; it is different from a partial update with $set.",
-      "solution": "db.lessons.updateOne({ _id: \"js\" }, { $inc: { minutes: 5 } }); restores with $inc: { minutes: -5 } after inspection."
+      "solution": "db.lessons.updateOne({ _id: \"js\" }, { $inc: { minutes: 5 } }); restores with $inc: { minutes: -5 } after inspection.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Aggregation pipelines",
@@ -131,7 +139,9 @@
       "output": "language: 2 lessons, 75 totalMinutes; ui: 1 lesson, 25 totalMinutes.",
       "exercise": "Add a $match stage to include only the web tag before grouping.",
       "pitfall": "After $group, fields not explicitly grouped or accumulated are unavailable to later stages.",
-      "solution": "Insert { $match: { tags: \"web\" } } first. The groups become language: 1/30 minutes and ui: 1/25 minutes."
+      "solution": "Insert { $match: { tags: \"web\" } } first. The groups become language: 1/30 minutes and ui: 1/25 minutes.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Indexes and query plans",
@@ -154,7 +164,9 @@
       "output": "The index is created. A query plan and execution statistics are returned; the exact winning plan depends on the server and data.",
       "exercise": "Compare explain output with an explicit hint({ category: 1, minutes: -1 }) for practice.",
       "pitfall": "Creating an index for every field wastes resources. Choose indexes from observed query patterns.",
-      "solution": "Append .hint({ category: 1, minutes: -1 }) before .explain(\"executionStats\") to request the practice index; avoid forcing plans in production without evidence."
+      "solution": "Append .hint({ category: 1, minutes: -1 }) before .explain(\"executionStats\") to request the practice index; avoid forcing plans in production without evidence.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Validation and database boundaries",
@@ -177,7 +189,9 @@
       "output": "The valid document is accepted. The string-valued done document is rejected by validation.",
       "exercise": "Add a minimum-length rule of 3 to a new collection and try a two-character title.",
       "pitfall": "A second createCollection with different options is not a validation migration. Existing collection changes need an explicit collMod workflow.",
-      "solution": "Create a separately named collection using minLength: 3. Inserting { title: \"Hi\", done: false } fails."
+      "solution": "Create a separately named collection using minLength: 3. Inserting { title: \"Hi\", done: false } fails.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Project: seed and summarize a learning catalog",
@@ -200,7 +214,510 @@
       "output": "database: total 1, completed 1, minutes 25; javascript: total 2, completed 1, minutes 70.",
       "exercise": "Add a third category to the source array and verify a new report group appears.",
       "pitfall": "Removing an item from the script does not delete an old stored document. The report limits itself to IDs currently listed in the script.",
-      "solution": "Add a unique _id with category: \"java\". Rerun the script; the output includes a java group."
+      "solution": "Add a unique _id with category: \"java\". Rerun the script; the output includes a java group.",
+      "level": "Foundation",
+      "project": true
+    },
+    {
+      "title": "Access-pattern modeling: embedding and references",
+      "goal": "Choose ownership and read shape before creating collections.",
+      "explanation": "Embed values that have the same lifecycle and a bounded size; reference independently owned or unbounded data. A single-document update is atomic, so a well-chosen embedded boundary can simplify consistency. Avoid arrays that grow without limit and duplicated fields without an update policy. The advanced labs use their own database and named collections.",
+      "blocks": [
+        {
+          "label": "model.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.model_courses.replaceOne({ _id: \"javascript\" }, {\n  _id: \"javascript\", title: \"JavaScript\", settings: { level: \"advanced\" },\n  outline: [{ id: \"workers\", title: \"Web Workers\" }, { id: \"storage\", title: \"Storage\" }]\n}, { upsert: true });\nlab.model_progress.updateOne({ userId: \"learner-a\", courseId: \"javascript\" },\n  { $set: { completedLessonIds: [\"workers\"] } }, { upsert: true });\nprintjson(lab.model_courses.findOne({ _id: \"javascript\" }));\n",
+          "language": "javascript",
+          "path": "model.js"
+        }
+      ],
+      "walkthrough": [
+        "The small owned outline is embedded with the course.",
+        "User progress has an independent lifecycle and is stored separately.",
+        "The stable filter makes each seed operation repeatable for its practice identity."
+      ],
+      "run": "Save as model.js. With a practice server running, use mongosh \"mongodb://127.0.0.1:27017\" --file model.js. Run each later mongosh lab as its own file invocation.",
+      "output": "The course document contains a bounded outline and settings object; a separate progress document belongs to learner-a.",
+      "exercise": "Model an unbounded activity feed without appending every event to the course array.",
+      "solution": "Use a separate activity collection with courseId, userId, occurredAt, and an index matching the feed filter/order.",
+      "pitfall": "Duplicating course titles into progress documents can be useful, but needs an explicit snapshot or synchronization rule.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Array predicates and filtered positional updates",
+      "goal": "Match related array conditions on the same element.",
+      "explanation": "$elemMatch requires multiple conditions to hold within one array element. Separate dotted predicates can match different elements and produce surprising results. Filtered positional updates name which array elements may be changed. Validate the enclosing document and use arrayFilters to avoid replacing an entire array for one field change.",
+      "blocks": [
+        {
+          "label": "arrays.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.array_courses.replaceOne({ _id: \"java\" }, { _id: \"java\", lessons: [\n  { id: \"streams\", level: \"advanced\", done: false },\n  { id: \"types\", level: \"foundation\", done: false }\n] }, { upsert: true });\nprintjson(lab.array_courses.findOne({ lessons: { $elemMatch: { id: \"streams\", done: false } } }));\nlab.array_courses.updateOne({ _id: \"java\" }, { $set: { \"lessons.$[lesson].done\": true } },\n  { arrayFilters: [{ \"lesson.level\": \"advanced\" }] });\nprintjson(lab.array_courses.findOne({ _id: \"java\" }).lessons);\n",
+          "language": "javascript",
+          "path": "arrays.js"
+        }
+      ],
+      "walkthrough": [
+        "$elemMatch keeps the lesson ID and done condition tied to one embedded lesson.",
+        "The named positional identifier is scoped by arrayFilters.",
+        "Only the advanced embedded lesson is marked complete."
+      ],
+      "run": "Run the separate file through mongosh against the practice server.",
+      "output": "Streams becomes done: true; Types remains done: false.",
+      "exercise": "Update only an element matching both its ID and level.",
+      "solution": "Use arrayFilters: [{ \"lesson.id\": \"streams\", \"lesson.level\": \"advanced\" }] in the existing update.",
+      "pitfall": "A bounded embedded array is important. Frequently updating huge arrays can create document contention and growth problems.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Bulk writes, upserts, and repeatable imports",
+      "goal": "Define which records an import may replace or update.",
+      "explanation": "bulkWrite groups multiple write models in one request. Upsert inserts when the filter finds no record, but uniqueness still needs an index that matches the intended identity. ordered controls whether later operations continue after an error; it does not make the whole batch a transaction. Repeatability requires deterministic identities and carefully chosen update operators.",
+      "blocks": [
+        {
+          "label": "bulk.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.bulk_lessons.createIndex({ slug: 1 }, { unique: true });\nconst result = lab.bulk_lessons.bulkWrite([\n  { updateOne: { filter: { slug: \"indexes\" }, update: { $set: { title: \"Indexes\" }, $setOnInsert: { done: false } }, upsert: true } },\n  { updateOne: { filter: { slug: \"transactions\" }, update: { $set: { title: \"Transactions\" }, $setOnInsert: { done: false } }, upsert: true } }\n], { ordered: false });\nprintjson({ upserted: result.upsertedCount, matched: result.matchedCount });\nprintjson(lab.bulk_lessons.find({}, { _id: 0 }).sort({ slug: 1 }).toArray());\n",
+          "language": "javascript",
+          "path": "bulk.js"
+        }
+      ],
+      "walkthrough": [
+        "The unique slug index enforces the import identity.",
+        "$setOnInsert initializes progress only when creating a new record.",
+        "A rerun updates titles without resetting an existing done value."
+      ],
+      "run": "Run through mongosh and rerun to compare the write result counters.",
+      "output": "The first fresh run upserts two documents; later runs match two without adding duplicates.",
+      "exercise": "Introduce one invalid write in an unordered batch and inspect partial success.",
+      "solution": "Use a separate scratch collection, catch the bulk write error, and inspect its per-operation results before deciding what to retry.",
+      "pitfall": "Unordered batches can partially succeed. Do not retry the entire input blindly when operations are not idempotent.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Lookup pipelines and reference joins",
+      "goal": "Join referenced data while keeping the foreign work bounded.",
+      "explanation": "$lookup attaches related documents as an array. A pipeline lookup can match on a variable from the current document and project only needed foreign fields. Consider indexes on the foreign match field and the size of intermediate arrays. A join is a query tool, not a reason to copy an arbitrary relational model unchanged.",
+      "blocks": [
+        {
+          "label": "lookup.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.lookup_courses.replaceOne({ _id: \"web\" }, { _id: \"web\", title: \"Web\" }, { upsert: true });\nlab.lookup_lessons.replaceOne({ _id: \"routing\" }, { _id: \"routing\", courseId: \"web\", title: \"Routing\" }, { upsert: true });\nlab.lookup_lessons.createIndex({ courseId: 1 });\nprintjson(lab.lookup_courses.aggregate([\n  { $match: { _id: \"web\" } },\n  { $lookup: { from: \"lookup_lessons\", let: { course: \"$_id\" }, pipeline: [\n    { $match: { $expr: { $eq: [\"$courseId\", \"$$course\"] } } },\n    { $project: { _id: 0, title: 1 } }\n  ], as: \"lessons\" } }\n]).toArray());\n",
+          "language": "javascript",
+          "path": "lookup.js"
+        }
+      ],
+      "walkthrough": [
+        "let captures the outer course ID for the foreign pipeline.",
+        "The double-dollar prefix refers to that variable rather than a document field.",
+        "The projection prevents unrelated foreign fields from expanding the response."
+      ],
+      "run": "Run the file through mongosh.",
+      "output": "The Web course contains a lessons array with the Routing title.",
+      "exercise": "Keep a course with no matching lessons in the result.",
+      "solution": "The lookup already produces an empty array for it. Avoid a later unwind that discards empty arrays unless that is intended.",
+      "pitfall": "Inspect lookup performance with realistic cardinality. A small local result does not prove an efficient large join.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Unwind, facets, and aggregation resource limits",
+      "goal": "Produce detail and summaries from one filtered pipeline.",
+      "explanation": "$unwind expands an array into separate pipeline documents. $facet runs multiple subpipelines over the same incoming set, making it useful for a bounded page plus counts. Each stage changes the shape and size of data. Place selective filters early and understand memory/result limits rather than assuming an aggregation can return an unlimited report.",
+      "blocks": [
+        {
+          "label": "facet.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.facet_lessons.replaceOne({ _id: 1 }, { _id: 1, title: \"Aggregation\", tags: [\"data\", \"backend\"] }, { upsert: true });\nlab.facet_lessons.replaceOne({ _id: 2 }, { _id: 2, title: \"UI\", tags: [\"web\"] }, { upsert: true });\nprintjson(lab.facet_lessons.aggregate([\n  { $match: { _id: { $in: [1, 2] } } },\n  { $facet: {\n    page: [{ $sort: { _id: 1 } }, { $limit: 1 }, { $project: { _id: 0, title: 1 } }],\n    counts: [{ $count: \"total\" }],\n    tags: [{ $unwind: \"$tags\" }, { $group: { _id: \"$tags\", lessons: { $sum: 1 } } }, { $sort: { _id: 1 } }]\n  } }\n]).toArray());\n",
+          "language": "javascript",
+          "path": "facet.js"
+        }
+      ],
+      "walkthrough": [
+        "The initial match limits the known practice input.",
+        "Each facet receives the same filtered documents and produces a separate output array.",
+        "The tags facet expands each tag before counting it."
+      ],
+      "run": "Run the script through mongosh.",
+      "output": "page contains Aggregation, counts contains total 2, and tag counts include backend, data, and web.",
+      "exercise": "Add an empty tags array and choose whether it should contribute an untagged bucket.",
+      "solution": "Set preserveNullAndEmptyArrays in unwind if empty values must survive, then normalize the grouping key deliberately.",
+      "pitfall": "A facet page is not an automatic consistency or pagination strategy for a large changing collection. Choose bounded inputs and inspect plans.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Dates, TTL indexes, and expiry semantics",
+      "goal": "Separate authorization expiry from eventual physical deletion.",
+      "explanation": "A TTL index can remove documents after a date-based expiry. With expireAfterSeconds zero, the indexed date states the expiry instant. Deletion runs in the background and is not immediate. Applications must reject an expired token or session based on its timestamp even while its stored document still exists.",
+      "blocks": [
+        {
+          "label": "ttl.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.ttl_sessions.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });\nlab.ttl_sessions.updateOne({ _id: \"practice-session\" }, {\n  $set: { userId: \"learner-a\", expiresAt: new Date(Date.now() + 60000) }\n}, { upsert: true });\nprintjson(lab.ttl_sessions.findOne({ _id: \"practice-session\", expiresAt: { $gt: new Date() } }));\n",
+          "language": "javascript",
+          "path": "ttl.js"
+        }
+      ],
+      "walkthrough": [
+        "The field contains a BSON Date rather than a formatted string.",
+        "The index defines eventual cleanup for this dedicated collection.",
+        "The query independently excludes an expired record before background deletion."
+      ],
+      "run": "Run through mongosh. Inspect the record immediately and again after the expiry time and a later TTL cleanup cycle.",
+      "output": "The fresh session is returned before expiry. An application expiry filter stops matching after the timestamp, even if physical cleanup is delayed.",
+      "exercise": "Use a separate collection for data with a different retention policy.",
+      "solution": "Create its own date field and TTL index instead of overloading one retention rule across unrelated data types.",
+      "pitfall": "TTL deletion is destructive by design. Keep this exercise in the dedicated practice collection.",
+      "references": [
+        [
+          "TTL indexes",
+          "https://www.mongodb.com/docs/manual/core/index-ttl/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Compound, partial, and unique index design",
+      "goal": "Make index predicates match the intended invariant.",
+      "explanation": "A compound index orders several fields. A unique index enforces an invariant among indexed keys. A partial index includes only documents matching a declared condition, so its uniqueness or performance guarantees apply only to that subset. Query plans can use a partial index only when doing so preserves the query’s required results.",
+      "blocks": [
+        {
+          "label": "partial.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.partial_accounts.createIndex({ email: 1 }, {\n  unique: true, partialFilterExpression: { active: true, email: { $type: \"string\" } }\n});\nlab.partial_accounts.replaceOne({ _id: \"active-a\" }, { _id: \"active-a\", email: \"learner@example.test\", active: true }, { upsert: true });\nlab.partial_accounts.replaceOne({ _id: \"archived-a\" }, { _id: \"archived-a\", email: \"learner@example.test\", active: false }, { upsert: true });\nprintjson(lab.partial_accounts.find({ active: true, email: \"learner@example.test\" }).toArray());\n",
+          "language": "javascript",
+          "path": "partial.js"
+        }
+      ],
+      "walkthrough": [
+        "Only active records with a string email enter the partial unique index.",
+        "An archived record may share the email because it lies outside that predicate.",
+        "The query includes active: true, matching the intended indexed subset."
+      ],
+      "run": "Run on a practice server supporting the shown partial-index expression. Use this dedicated collection only.",
+      "output": "The active query returns active-a, while archived-a coexists with the same email.",
+      "exercise": "Try adding another active account with the same email.",
+      "solution": "The unique index rejects the conflicting write. Handle duplicate-key errors as a business conflict rather than retrying indefinitely.",
+      "pitfall": "Email comparison rules, normalization, and collation are separate design choices. Do not assume this example defines a complete account identity policy.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Covered queries and execution evidence",
+      "goal": "Prove what the winning plan actually examined.",
+      "explanation": "A covered query can answer from index keys without fetching full documents when all required fields and predicates permit it. Projections, the default _id inclusion, array behavior, and collation can change coverage. Read executionStats using realistic data rather than requiring one plan shape for a tiny teaching collection.",
+      "blocks": [
+        {
+          "label": "explain.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.plan_lessons.replaceOne({ _id: 1 }, { _id: 1, category: \"java\", minutes: 30, title: \"Streams\" }, { upsert: true });\nlab.plan_lessons.createIndex({ category: 1, minutes: -1, title: 1 });\nprintjson(lab.plan_lessons.find({ category: \"java\" }, { _id: 0, minutes: 1, title: 1 })\n  .sort({ minutes: -1 }).explain(\"executionStats\"));\n",
+          "language": "javascript",
+          "path": "explain.js"
+        }
+      ],
+      "walkthrough": [
+        "The compound index follows the equality filter and descending duration order.",
+        "The projection excludes _id and requests fields present in the index.",
+        "Keys/documents examined and the winning stages show what the server chose."
+      ],
+      "run": "Run through mongosh and inspect queryPlanner plus executionStats.",
+      "output": "An execution report is returned; a covered index plan is possible, but the optimizer may choose another plan for the tiny collection.",
+      "exercise": "Compare the plan after also requesting a nonindexed description field.",
+      "solution": "Add that field to the document and projection. A plan may need a document fetch because the index no longer contains every requested value.",
+      "pitfall": "Do not force hints as a substitute for understanding the workload. Review plan stability after meaningful data or query changes.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Multi-document transactions with the official driver",
+      "goal": "Keep all database operations inside one explicit session.",
+      "explanation": "A multi-document transaction requires a supported replica set or sharded deployment. The driver’s withTransaction helper can retry its callback, so avoid external side effects inside it. Pass session to every operation and run transaction operations sequentially. Model a single-document atomic boundary first when it naturally fits the domain.",
+      "blocks": [
+        {
+          "label": "transaction.mjs",
+          "code": "import { MongoClient } from \"mongodb\";\nconst client = new MongoClient(process.env.MONGODB_URI ?? \"mongodb://127.0.0.1:27017\");\nawait client.connect();\nconst lab = client.db(\"learning_advanced_mongo\");\nconst session = client.startSession();\ntry {\n  await lab.collection(\"transaction_lessons\").updateOne({ _id: \"streams\" }, { $setOnInsert: { done: false } }, { upsert: true });\n  await session.withTransaction(async () => {\n    await lab.collection(\"transaction_lessons\").updateOne({ _id: \"streams\" }, { $set: { done: true } }, { session });\n    await lab.collection(\"transaction_events\").updateOne({ _id: \"streams-completed\" }, { $set: { lessonId: \"streams\", type: \"completed\" } }, { upsert: true, session });\n  }, { readConcern: { level: \"snapshot\" }, writeConcern: { w: \"majority\" } });\n  console.log(\"Committed lesson and event\");\n} finally {\n  await session.endSession();\n  await client.close();\n}\n",
+          "language": "javascript",
+          "path": "transaction.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The seed is outside the transaction and uses a stable practice identity.",
+        "Both writes receive the same session.",
+        "The callback has no emails or other nontransactional side effects that would be duplicated on retry."
+      ],
+      "run": "Node.js 22+: npm install mongodb. Supply MONGODB_URI for a disposable replica-set practice deployment, then node transaction.mjs. This does not work on an ordinary standalone server.",
+      "output": "On a supported deployment the script logs Committed lesson and event.",
+      "exercise": "Force a failure between the two writes and confirm neither transaction write commits.",
+      "solution": "Throw before the event operation inside the callback, inspect the lesson from another connection after failure, and distinguish the earlier seed from the transaction update.",
+      "pitfall": "Do not use Promise.all inside a transaction callback. Handle session lifetime and bounded retry time according to the driver contract.",
+      "references": [
+        [
+          "Driver transactions",
+          "https://www.mongodb.com/docs/drivers/node/current/crud/transactions/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Read/write concerns and causal consistency",
+      "goal": "Choose the consistency contract for a user workflow.",
+      "explanation": "Write concern describes acknowledgement requirements; read concern describes visibility guarantees. Read preference chooses eligible members and does not by itself guarantee fresh data. A causally consistent session with suitable majority read/write concerns can preserve causal ordering across the session. The correct choice depends on durability, latency, and topology requirements.",
+      "blocks": [
+        {
+          "label": "consistency.mjs",
+          "code": "import { MongoClient } from \"mongodb\";\nconst client = new MongoClient(process.env.MONGODB_URI ?? \"mongodb://127.0.0.1:27017\");\nawait client.connect();\nconst session = client.startSession({ causalConsistency: true });\ntry {\n  const lessons = client.db(\"learning_advanced_mongo\").collection(\"consistent_lessons\");\n  await lessons.updateOne({ _id: \"consistency\" }, { $set: { done: true } }, { upsert: true, session, writeConcern: { w: \"majority\" } });\n  const lesson = await lessons.findOne({ _id: \"consistency\" }, { session, readConcern: { level: \"majority\" } });\n  console.log(lesson.done);\n} finally { await session.endSession(); await client.close(); }\n",
+          "language": "javascript",
+          "path": "consistency.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The session supplies the causal relationship between the write and following read.",
+        "Majority acknowledgement and visibility are requested explicitly.",
+        "The same application workflow should not silently lose its session when moving through helper modules."
+      ],
+      "run": "Install mongodb in this separate Node lab and use a supported practice replica set through MONGODB_URI. Run node consistency.mjs.",
+      "output": "The read in this session observes the completed lesson when the requested guarantees can be satisfied.",
+      "exercise": "Document which screens require read-your-own-writes and which can tolerate stale analytics.",
+      "solution": "Keep confirmation flows under a suitable causal or source-read policy, while separately evaluating lower-consistency reporting reads.",
+      "pitfall": "Concern settings do not replace a transaction when several documents must change atomically.",
+      "references": [
+        [
+          "Causal consistency",
+          "https://www.mongodb.com/docs/manual/core/causal-consistency-read-write-concerns/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Replica sets and failure observation",
+      "goal": "Inspect election and member evidence without changing topology.",
+      "explanation": "A replica set provides redundancy and automatic primary election under its configured rules. Applications should use a topology-aware driver URI and expect transient failures during failover. A healthy member list does not prove backups or acceptable replication lag. Begin with read-only inspection in a disposable replica-set lab before testing controlled failures.",
+      "blocks": [
+        {
+          "label": "replica.js",
+          "code": "const status = rs.status();\nprintjson(status.members.map((member) => ({\n  name: member.name, state: member.stateStr, health: member.health, optimeDate: member.optimeDate\n})));\nprintjson(db.hello());\n",
+          "language": "javascript",
+          "path": "replica.js"
+        }
+      ],
+      "walkthrough": [
+        "Member state identifies roles such as PRIMARY and SECONDARY.",
+        "The observed operation times help evaluate progress and lag.",
+        "hello exposes the connected server’s topology view for diagnostic use."
+      ],
+      "run": "Run through mongosh connected to an authorized disposable replica set. A standalone server cannot supply rs.status successfully.",
+      "output": "The script prints the configured members and server topology information.",
+      "exercise": "Observe an administrator-led primary failover while a driver-based read loop reconnects.",
+      "solution": "Record client errors, recovery time, and whether retries match the application’s read/write policy. Keep topology mutations outside this read-only script.",
+      "pitfall": "Do not force elections, remove members, or change votes on a live deployment as a tutorial exercise.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Change streams and resumable consumers",
+      "goal": "Process database events with an explicit recovery position.",
+      "explanation": "Change streams expose supported database changes on replica sets and sharded deployments. A resume token tracks a stream position, but it is not a durable queue acknowledgement by itself. A robust consumer stores a resume position only after its side effect is durably handled and makes duplicate delivery safe. History availability limits how far a consumer can resume.",
+      "blocks": [
+        {
+          "label": "changes.mjs",
+          "code": "import { MongoClient } from \"mongodb\";\nconst client = new MongoClient(process.env.MONGODB_URI ?? \"mongodb://127.0.0.1:27017\");\nawait client.connect();\nconst stream = client.db(\"learning_advanced_mongo\").collection(\"stream_lessons\")\n  .watch([], { fullDocument: \"updateLookup\" });\nconst timer = setTimeout(() => stream.close().catch(console.error), 15000);\ntry {\n  for await (const change of stream) {\n    console.log(change.operationType, JSON.stringify(change._id));\n    break;\n  }\n} finally { clearTimeout(timer); await stream.close(); await client.close(); }\n",
+          "language": "javascript",
+          "path": "changes.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The stream watches one dedicated collection rather than every database event.",
+        "The loop reads one event and shows its resume token.",
+        "The timeout and finally block bound the lifetime of this teaching consumer."
+      ],
+      "run": "Install mongodb and connect to a disposable replica set. Run the script, then insert or update learning_advanced_mongo.stream_lessons from another client within 15 seconds.",
+      "output": "The script prints the operation type and token for one observed change, then closes.",
+      "exercise": "Persist the token after a durable idempotent handler succeeds and resume a fresh stream with resumeAfter.",
+      "solution": "Use an acknowledged checkpoint store and deduplicate the target side effect. Handle an unavailable historical token with an explicit rebuild policy.",
+      "pitfall": "updateLookup can observe a later version of a document after the event. It is not a guaranteed historical full-document snapshot for every update.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Sharding and shard-key tradeoffs",
+      "goal": "Choose distribution and routing from actual access patterns.",
+      "explanation": "Sharding distributes a collection across shards. A shard key affects write distribution, targeted queries, data movement, and operational complexity. Hashing a tenant ID spreads tenant values but can leave one very large tenant concentrated; a key missing from queries can require scatter-gather work. Choose from measured cardinality and traffic, not only from a convenient field.",
+      "blocks": [
+        {
+          "label": "sharding.js",
+          "code": "sh.enableSharding(\"learning_advanced_mongo\");\nconst lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.sharded_events.createIndex({ tenantId: \"hashed\" });\nsh.shardCollection(\"learning_advanced_mongo.sharded_events\", { tenantId: \"hashed\" });\nprintjson(lab.sharded_events.find({ tenantId: \"practice-tenant\" }).explain(\"queryPlanner\"));\n",
+          "language": "javascript",
+          "path": "sharding.js"
+        }
+      ],
+      "walkthrough": [
+        "These are administrative commands for a mongos-connected sharded lab, not a standalone server.",
+        "The hashed index matches the proposed key pattern.",
+        "The explain query includes the shard key so routing can be inspected."
+      ],
+      "run": "Run only on an administrator-provisioned disposable sharded practice deployment through mongos with appropriate privileges. Do not apply it to an existing application collection.",
+      "output": "The practice collection is sharded and an explain result reveals routing for the tenant query; exact shard placement depends on the lab.",
+      "exercise": "Compare tenant-only and tenant-plus-time access patterns before proposing a compound key.",
+      "solution": "Document cardinality, hot tenants, write distribution, common filters, and retention operations. Validate candidates using a representative load model.",
+      "pitfall": "Sharding is an operational commitment, not a normal first optimization for a small collection.",
+      "references": [
+        [
+          "Hashed sharding",
+          "https://www.mongodb.com/docs/manual/core/hashed-sharding/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Validation migrations and versioned documents",
+      "goal": "Evolve stored data without assuming existing records are already valid.",
+      "explanation": "Changing a validator changes future write checks; it does not automatically backfill old documents. An expand-and-contract migration can first add compatible readers, then backfill a versioned field, verify invariants, and tighten validation. moderate and strict validation have different behavior for pre-existing invalid documents. Use an explicit migration plan rather than bypassing validation globally.",
+      "blocks": [
+        {
+          "label": "migration.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.migration_lessons.updateOne({ _id: \"legacy\" }, { $setOnInsert: { title: \"Legacy lesson\" } }, { upsert: true });\nlab.migration_lessons.updateMany({}, [{ $set: {\n  done: { $ifNull: [\"$done\", false] }, schemaVersion: 2\n} }]);\nprint(lab.migration_lessons.countDocuments({ done: { $exists: false } }));\nlab.runCommand({ collMod: \"migration_lessons\", validator: { $jsonSchema: {\n  bsonType: \"object\", required: [\"title\", \"done\", \"schemaVersion\"],\n  properties: { title: { bsonType: \"string\" }, done: { bsonType: \"bool\" }, schemaVersion: { enum: [2] } }\n} }, validationLevel: \"strict\", validationAction: \"error\" });\n",
+          "language": "javascript",
+          "path": "migration.js"
+        }
+      ],
+      "walkthrough": [
+        "The seed simulates a record written by an older schema.",
+        "The pipeline backfill adds an explicit default and version.",
+        "The validator is tightened only after a check for the intended missing-field condition."
+      ],
+      "run": "Run through mongosh in the dedicated advanced database. Review all existing types before using the same pattern on real data.",
+      "output": "The missing-done count becomes zero, and future writes must meet the version-2 validator.",
+      "exercise": "Handle existing done values stored as strings without silently converting arbitrary values.",
+      "solution": "Inventory the actual values, define an allowlisted conversion, migrate in bounded batches, and verify the full schema before tightening rules.",
+      "pitfall": "A missing-field count is only one invariant. This small seed does not prove that every existing document has valid field types.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Geospatial and text query models",
+      "goal": "Choose specialized indexes for specialized predicates.",
+      "explanation": "A 2dsphere index supports GeoJSON locations on a spherical model; a text index supports the server’s text search behavior. Coordinate order is longitude then latitude. Specialized search models have their own ranking, language, and index restrictions. Atlas Search is a separate capability from a built-in text index and should be configured from its own documentation.",
+      "blocks": [
+        {
+          "label": "search.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.search_places.replaceOne({ _id: \"mumbai\" }, { _id: \"mumbai\", title: \"Mumbai study library\", location: { type: \"Point\", coordinates: [72.8777, 19.0760] } }, { upsert: true });\nlab.search_places.createIndex({ location: \"2dsphere\" });\nlab.search_places.createIndex({ title: \"text\" });\nprintjson(lab.search_places.find({ location: { $near: {\n  $geometry: { type: \"Point\", coordinates: [72.8777, 19.0760] }, $maxDistance: 1000\n} } }, { _id: 0, title: 1 }).toArray());\nprintjson(lab.search_places.find({ $text: { $search: \"library\" } }, { _id: 0, title: 1 }).toArray());\n",
+          "language": "javascript",
+          "path": "search.js"
+        }
+      ],
+      "walkthrough": [
+        "The GeoJSON point uses longitude before latitude.",
+        "The near predicate uses a distance bound and the geospatial index.",
+        "The separate text query matches the indexed title words."
+      ],
+      "run": "Run through mongosh on a compatible practice server.",
+      "output": "Both independent queries return Mumbai study library.",
+      "exercise": "Add a distant point and verify the one-kilometer query excludes it.",
+      "solution": "Insert a second valid GeoJSON point well outside the distance bound and rerun the near query.",
+      "pitfall": "Text search tokenization and language behavior are not substring matching. Choose the appropriate search system for product requirements.",
+      "references": [
+        [
+          "MongoDB shell",
+          "https://www.mongodb.com/docs/mongodb-shell/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Backup restoration and least-privilege operations",
+      "goal": "Verify recoverability before relying on a stored archive.",
+      "explanation": "Database tools can create a BSON archive and restore it into another namespace. A restoration drill should check document counts, indexes, validators, and application behavior. Different live topologies require different consistency procedures. Separately, give runtime, backup, restore, and admin identities only the permissions their task needs.",
+      "blocks": [
+        {
+          "label": "Terminal",
+          "code": "mongodump --uri \"mongodb://127.0.0.1:27017\" --db learning_advanced_mongo --archive=study.archive --gzip\nmongorestore --uri \"mongodb://127.0.0.1:27017\" --archive=study.archive --gzip --nsFrom='learning_advanced_mongo.*' --nsTo='learning_restore_mongo.*'\n",
+          "language": "shell"
+        },
+        {
+          "label": "roles.js",
+          "code": "const lab = db.getSiblingDB(\"learning_advanced_mongo\");\nlab.createRole({ role: \"studyReader\", privileges: [\n  { resource: { db: \"learning_advanced_mongo\", collection: \"\" }, actions: [\"find\"] }\n], roles: [] });\nprintjson(lab.getRole(\"studyReader\", { showPrivileges: true }));\n",
+          "language": "javascript",
+          "path": "roles.js"
+        }
+      ],
+      "walkthrough": [
+        "The restore remaps collections into an isolated target database.",
+        "The example does not use --drop against the source database.",
+        "The custom read role has only the demonstrated find privilege and is not automatically assigned to an account."
+      ],
+      "run": "Use separately installed MongoDB Database Tools and authorized practice credentials. Ensure learning_restore_mongo is an empty disposable target. Run roles.js only as a separate approved admin exercise on the practice database.",
+      "output": "The archive restores the selected namespaces into the restore database. The role inspection lists only the granted practice read privilege.",
+      "exercise": "Compare getIndexes(), validators, counts, and a sample query between source and restored collections.",
+      "solution": "Build a restoration checklist from the application’s invariants, then record recovery duration and archive/version details.",
+      "pitfall": "A running replica set or sharded cluster may need a coordinated backup strategy. Do not infer production consistency from this standalone practice dump.",
+      "references": [
+        [
+          "MongoDB backup tools",
+          "https://www.mongodb.com/docs/manual/tutorial/backup-and-restore-tools/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
     }
   ],
   "sources": [
@@ -222,7 +739,9 @@
     ]
   ],
   "next_steps": [
-    "Learn the official driver for your application language and reuse a managed connection pool.",
-    "Study transactions and data modeling before splitting related writes across documents."
-  ]
+    "Extend the foundation project with two advanced modules and define observable acceptance checks before coding.",
+    "Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.",
+    "Use the linked official references to deepen specialized topics and check compatibility before applying a new version."
+  ],
+  "project_lesson": 8
 }

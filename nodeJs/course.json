@@ -4,12 +4,12 @@
   "category": "Runtime",
   "mark": "N",
   "color": "#307444",
-  "description": "Move JavaScript beyond the browser: organize modules, read files, handle asynchronous work, and serve an HTTP API.",
+  "description": "Build server foundations, then master streams, database pools, workers, cryptography, bounded concurrency, package APIs, diagnostics, and shutdown.",
   "prerequisites": [
     "Complete JavaScript functions, arrays, ES modules, and promises first.",
     "Know how to use a terminal and change directories."
   ],
-  "environment": "Install a currently supported Node.js LTS release with npm. These examples target Node.js 22 or newer. Use .mjs for scratch lessons; the final project declares type: module.",
+  "environment": "Install a currently supported Node.js LTS release with npm. These examples target Node.js 22 or newer. Use .mjs for scratch lessons; the final project declares type: module. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.",
   "structure": "study-api/\n  package.json           # scripts and module format\n  src/catalog.js         # data access\n  src/server.js          # HTTP boundary\n  test/catalog.test.js   # focused behavior checks\n",
   "modules": [
     {
@@ -33,7 +33,9 @@
       "output": "Hello, Ada\nMode: development (unless NODE_ENV is already set)",
       "exercise": "Run the program without Ada and compare the output.",
       "pitfall": "Browser globals such as window and document are unavailable in Node.js.",
-      "solution": "node hello.mjs prints Hello, Learner because the missing argument is undefined."
+      "solution": "node hello.mjs prints Hello, Learner because the missing argument is undefined.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Packages, scripts, and ES modules",
@@ -68,7 +70,9 @@
       "output": "5 lessons remaining",
       "exercise": "Add a check script that runs node --check app.js.",
       "pitfall": "require and module.exports belong to CommonJS. Keep one module format consistent unless you deliberately use an interoperability boundary.",
-      "solution": "Add \"check\": \"node --check app.js\" to scripts and run npm run check."
+      "solution": "Add \"check\": \"node --check app.js\" to scripts and run npm run check.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "The event loop and asynchronous work",
@@ -91,7 +95,9 @@
       "output": "A: start\nB: scheduled\nC: timer\nD: finished",
       "exercise": "Create two delay promises and wait for both with Promise.all.",
       "pitfall": "A timer delay is a minimum scheduling delay, not a guarantee of exact execution time.",
-      "solution": "await Promise.all([delay(10), delay(20)]); waits until both settle successfully."
+      "solution": "await Promise.all([delay(10), delay(20)]); waits until both settle successfully.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Filesystem promises and paths",
@@ -114,7 +120,9 @@
       "output": "Files; a practice-lessons.json file is created beside the script.",
       "exercise": "Add a second lesson and print the saved array length.",
       "pitfall": "writeFile replaces an existing file. Use a dedicated scratch file; concurrent read-modify-write operations need coordination.",
-      "solution": "Push another object before writeFile, then console.log(saved.length) prints 2."
+      "solution": "Push another object before writeFile, then console.log(saved.length) prints 2.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Handle errors at useful boundaries",
@@ -137,7 +145,9 @@
       "output": "Loaded 0 lessons",
       "exercise": "Create not-created.json containing invalid JSON and run again.",
       "pitfall": "A catch block that always returns [] can hide corrupted data and permission failures.",
-      "solution": "Write the text broken into the file. JSON.parse throws, the outer catch logs the parse error, and the exit code becomes 1."
+      "solution": "Write the text broken into the file. JSON.parse throws, the outer catch logs the parse error, and the exit code becomes 1.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "HTTP requests and responses",
@@ -160,7 +170,9 @@
       "output": "HTTP 200 with {\"status\":\"ok\"}. An unknown path returns HTTP 404.",
       "exercise": "Add a GET /lessons route returning an array.",
       "pitfall": "If port 3000 is already in use, stop your earlier practice server or select another port. Ctrl+C stops this server.",
-      "solution": "Before the 404 branch, check for GET and /lessons, end with JSON.stringify([{ id: 1, title: \"HTTP\" }]), then return."
+      "solution": "Before the 404 branch, check for GET and /lessons, end with JSON.stringify([{ id: 1, title: \"HTTP\" }]), then return.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Built-in tests and assertions",
@@ -189,7 +201,9 @@
       "output": "Both tests pass; timing and test-runner formatting vary by Node version.",
       "exercise": "Add a case where every lesson is complete.",
       "pitfall": "Testing only that a function exists does not establish what it does. Assert useful observable results.",
-      "solution": "Add a test asserting completed([{ done: true }, { done: true }]) equals 2."
+      "solution": "Add a test asserting completed([{ done: true }, { done: true }]) equals 2.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Project: a modular lessons API",
@@ -230,7 +244,534 @@
       "output": "[{\"id\":1,\"title\":\"Modules\",\"done\":true}]",
       "exercise": "Add an optional title search parameter and a test for matching titles.",
       "pitfall": "This project does not require npm install: it uses only built-in modules. Stop earlier servers before npm start.",
-      "solution": "Accept a search argument in listLessons, filter with title.toLowerCase().includes(search.toLowerCase()), then pass url.searchParams.get(\"search\") ?? \"\"."
+      "solution": "Accept a search argument in listLessons, filter with title.toLowerCase().includes(search.toLowerCase()), then pass url.searchParams.get(\"search\") ?? \"\".",
+      "level": "Foundation",
+      "project": true
+    },
+    {
+      "title": "Buffers, encodings, and binary boundaries",
+      "goal": "Convert text and bytes without assuming one byte per character.",
+      "explanation": "Buffer represents bytes in Node.js. An encoding defines how those bytes map to text. UTF-8 characters can use multiple bytes, so string length and byte length are different measures. Allocate initialized storage when handling untrusted or sensitive data, and validate binary lengths before interpreting fields.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "const text = \"café\";\nconst bytes = Buffer.from(text, \"utf8\");\nconsole.log(text.length, bytes.length);\nconsole.log(bytes.toString(\"hex\"));\nconst header = Buffer.alloc(4);\nheader.writeUInt32BE(24, 0);\nconsole.log(header.readUInt32BE(0));\nconsole.log(Buffer.from(bytes.toString(\"base64\"), \"base64\").equals(bytes));\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Buffer.from encodes the text into UTF-8 bytes.",
+        "The integer header uses a defined four-byte big-endian layout.",
+        "Base64 changes representation and does not encrypt the data."
+      ],
+      "run": "Node.js 22+: node main.mjs",
+      "output": "4 5\n636166c3a9\n24\ntrue",
+      "exercise": "Try an emoji and compare JavaScript string length with Buffer.byteLength.",
+      "solution": "Buffer.byteLength(\"😀\", \"utf8\") is 4, while \"😀\".length is 2 UTF-16 code units.",
+      "pitfall": "Buffer.allocUnsafe can expose previously used memory until every byte is overwritten. Prefer Buffer.alloc unless the performance need is established.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Streams, backpressure, and compression",
+      "goal": "Process a flow without loading it all into memory.",
+      "explanation": "Streams let producers and consumers exchange chunks. Backpressure slows the producer when the consumer cannot keep up. pipeline connects stages and forwards failures while handling cleanup. A high-water mark is a buffering threshold, not a global memory cap. Use a bounded transform rather than collecting every chunk into an array.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "import { Readable, Writable } from \"node:stream\";\nimport { pipeline } from \"node:stream/promises\";\nimport { createGzip, createGunzip } from \"node:zlib\";\nlet output = \"\";\nawait pipeline(\n  Readable.from([\"modules\\n\", \"streams\\n\"]),\n  createGzip(),\n  createGunzip(),\n  new Writable({ write(chunk, encoding, callback) { output += chunk.toString(); callback(); } })\n);\nconsole.log(output.trim());\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Readable supplies a sequence of chunks.",
+        "Compression and decompression are composable transform streams.",
+        "The sink callback signals completion of a chunk so flow control can proceed."
+      ],
+      "run": "node main.mjs",
+      "output": "modules\nstreams",
+      "exercise": "Replace the final sink with createWriteStream for a large-output experiment.",
+      "solution": "Import createWriteStream from node:fs and pass it as the final stage. In that version, do not accumulate output in a string.",
+      "pitfall": "This small lab collects only two strings for inspection. Accumulating unbounded output defeats the point of streaming.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Async iterators and line-oriented processing",
+      "goal": "Read a stream one record at a time.",
+      "explanation": "for await...of consumes an asynchronous iterable. readline can turn a readable stream into a sequence of lines, keeping parsing separate from transport. Define what counts as an empty record and ensure the owner closes resources when exiting early. An iterator loop can await work per line to preserve ordering.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "import { Readable } from \"node:stream\";\nimport { createInterface } from \"node:readline\";\nconst input = Readable.from([\"Modules\\n\\nStreams\\n\"]);\nconst lines = createInterface({ input, crlfDelay: Infinity });\ntry {\n  let count = 0;\n  for await (const line of lines) {\n    if (!line.trim()) continue;\n    count += 1;\n    console.log(`${count}: ${line}`);\n  }\n} finally {\n  lines.close();\n  input.destroy();\n}\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "crlfDelay handles CRLF sequences as line endings.",
+        "The asynchronous loop waits for each next line.",
+        "Both the line interface and the owned source are cleaned up at the boundary."
+      ],
+      "run": "node main.mjs",
+      "output": "1: Modules\n2: Streams",
+      "exercise": "Stop after the first nonblank line and confirm cleanup still occurs.",
+      "solution": "Break from the loop after logging the first record. The finally block still closes the interface and destroys the source.",
+      "pitfall": "A line can itself be enormous. Streaming by line does not automatically enforce a maximum record size.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "EventEmitter contracts and listener lifetimes",
+      "goal": "Use events for notifications with explicit cleanup.",
+      "explanation": "EventEmitter dispatches listeners synchronously in registration order. once removes a listener after its first notification. An unhandled error event has special failure behavior, so an owner should define the error path. Events announce an occurrence; they are not a durable queue or an acknowledgement protocol.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "import { EventEmitter } from \"node:events\";\nconst catalog = new EventEmitter();\nconst listener = (lesson) => console.log(`Added ${lesson.title}`);\ncatalog.on(\"added\", listener);\ncatalog.once(\"added\", () => console.log(\"First addition\"));\ncatalog.on(\"error\", (error) => console.error(error.message));\ncatalog.emit(\"added\", { title: \"Events\" });\ncatalog.off(\"added\", listener);\ncatalog.emit(\"added\", { title: \"Cleanup\" });\nconsole.log(catalog.listenerCount(\"added\"));\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The normal listener runs before the once listener because it was registered first.",
+        "The once listener unregisters itself after the first event.",
+        "off removes the exact listener reference used during registration."
+      ],
+      "run": "node main.mjs",
+      "output": "Added Events\nFirst addition\n0",
+      "exercise": "Return a dispose function from a subscribe helper.",
+      "solution": "Have subscribe call emitter.on and return () => emitter.off(eventName, listener); keep the listener reference in the closure.",
+      "pitfall": "An async event listener returns a promise that a normal emit call does not await. Handle rejected asynchronous work explicitly.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Filesystem consistency and atomic replacement",
+      "goal": "Avoid partially written application snapshots.",
+      "explanation": "Writing a new file and renaming it into place can reduce the chance that readers see a partial snapshot. Put the temporary file on the same filesystem and serialize competing writers. Atomic replacement is not the same as crash durability: durability can also require syncing files and directory metadata and varies by platform.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "import { mkdtemp, writeFile, rename, readFile, rm } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nconst directory = await mkdtemp(join(tmpdir(), \"study-snapshot-\"));\ntry {\n  const target = join(directory, \"state.json\");\n  const temporary = join(directory, \"state.next.json\");\n  await writeFile(temporary, JSON.stringify({ completed: 12 }), { encoding: \"utf8\", flag: \"wx\" });\n  await rename(temporary, target);\n  console.log(JSON.parse(await readFile(target, \"utf8\")).completed);\n} finally {\n  await rm(directory, { recursive: true, force: true });\n}\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "A unique scratch directory keeps the example isolated.",
+        "wx prevents accidentally overwriting an existing temporary file.",
+        "The rename happens only after the complete serialized content has been written."
+      ],
+      "run": "node main.mjs",
+      "output": "12",
+      "exercise": "Explain how two simultaneous writers could overwrite each other despite using rename.",
+      "solution": "Each writer can create a full snapshot from an old version; the final rename wins. Serialize writes or use a database with concurrency control.",
+      "pitfall": "Do not treat this demonstration as a cross-platform durable database. Test replacement and failure semantics on the target filesystem.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Configuration validation and process boundaries",
+      "goal": "Fail early on invalid runtime settings.",
+      "explanation": "Environment variables are text and may be missing or malformed. Parse them once at startup, apply explicit defaults only where valid, and pass a typed configuration object to modules. Avoid reading mutable global environment state throughout business logic. Secrets should be supplied by the runtime and excluded from logs.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "function readConfig(env) {\n  const raw = env.PORT ?? \"3000\";\n  if (!/^\\d+$/.test(raw)) throw new Error(\"PORT must contain digits\");\n  const port = Number(raw);\n  if (!Number.isSafeInteger(port) || port < 1 || port > 65535) throw new Error(\"Invalid PORT\");\n  return Object.freeze({ port, mode: env.NODE_ENV ?? \"development\" });\n}\nconst config = readConfig(process.env);\nconsole.log(`Listening configuration: ${config.port}`);\nconsole.log(readConfig({ PORT: \"4000\" }).port);\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The parser rejects partial values such as 3000abc.",
+        "The numeric range matches valid nonzero TCP port configuration.",
+        "Object.freeze protects these top-level configuration fields from reassignment."
+      ],
+      "run": "node main.mjs",
+      "output": "Listening configuration: 3000 (unless PORT is set)\n4000",
+      "exercise": "Test PORT=\"\", PORT=\"-1\", and PORT=\"65536\".",
+      "solution": "All three inputs fail validation; add independent assertions in node:test rather than silently falling back to 3000.",
+      "pitfall": "A production application should validate permitted mode values too. Do not print an entire environment object to debug one setting.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Database drivers, pools, and prepared queries",
+      "goal": "Reuse connections and bind parameters safely.",
+      "explanation": "A connection pool limits and reuses database connections. Create it at application startup rather than once per request, and close it during shutdown. Prepared execution binds values separately from SQL. This lab uses mysql2 and the tables from the MySQL foundation lessons; it requires a practice account and a reachable MySQL server.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "import mysql from \"mysql2/promise\";\nimport { readFile } from \"node:fs/promises\";\nconst port = Number(process.env.DB_PORT ?? 3306);\nif (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error(\"Invalid DB_PORT\");\nif (!process.env.DB_USER) throw new Error(\"Set DB_USER for your practice account\");\nconst ca = process.env.DB_CA_FILE ? await readFile(process.env.DB_CA_FILE) : undefined;\nconst serverPublicKey = process.env.DB_SERVER_PUBLIC_KEY_FILE\n  ? await readFile(process.env.DB_SERVER_PUBLIC_KEY_FILE) : undefined;\nconst pool = mysql.createPool({\n  host: process.env.DB_HOST ?? \"127.0.0.1\",\n  port,\n  user: process.env.DB_USER,\n  password: process.env.DB_PASSWORD,\n  database: \"learning_tutorial_mysql\",\n  ...(ca ? { ssl: { ca } } : {}),\n  ...(serverPublicKey ? { serverPublicKey } : {}),\n  connectionLimit: 4,\n  waitForConnections: true,\n  queueLimit: 20\n});\ntry {\n  const [rows] = await pool.execute(\"SELECT id, title FROM lessons WHERE course_id = ? ORDER BY id\", [1]);\n  console.log(rows.map((row) => row.title).join(\", \"));\n} finally {\n  await pool.end();\n}\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The pool caps live database connections and limits queued acquisition requests.",
+        "DB_PORT supports a separately exposed practice server. DB_CA_FILE enables TLS with a trusted CA; for a local unencrypted practice connection, DB_SERVER_PUBLIC_KEY_FILE pins a trusted server RSA public key for password exchange.",
+        "The course ID is a bound value rather than concatenated SQL.",
+        "The short script owns the pool and closes it in finally; a long-running service keeps it until shutdown."
+      ],
+      "run": "In this separate lab run npm init -y and npm install mysql2. Supply DB_USER and DB_PASSWORD through your environment, optionally DB_HOST and DB_PORT, seed the MySQL foundation dataset, then run node main.mjs. For TLS set DB_CA_FILE to your trusted CA PEM. A local practice server requiring RSA authentication can instead use DB_SERVER_PUBLIC_KEY_FILE, obtained through a trusted administrator or local server filesystem.",
+      "output": "Modules, Promises with the unchanged practice seed.",
+      "exercise": "Request course 2 and inspect the returned rows.",
+      "solution": "Bind [2] instead of [1]; the unchanged seed returns Collections.",
+      "pitfall": "Parameterized values do not parameterize table names or sort directions. Choose those from a server-controlled allowlist. Current mysql2 blocks untrusted RSA key retrieval by default. A pinned RSA key protects password exchange only; use TLS for remote connections to protect queries and results too. Never disable certificate verification. Parameterized values do not configure transport security.",
+      "references": [
+        [
+          "mysql2 promise pools",
+          "https://sidorares.github.io/node-mysql2/docs"
+        ],
+        [
+          "mysql2 authentication and trusted keys",
+          "https://sidorares.github.io/node-mysql2/docs/documentation/authentication-switch"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Integration tests and asynchronous teardown",
+      "goal": "Test a real HTTP boundary on an isolated port.",
+      "explanation": "A useful integration test crosses a boundary such as HTTP and checks the public response. Let the operating system choose a free port so tests avoid fixed-port collisions. Await startup before requesting and await shutdown afterward. Keep such tests separate from unit tests that require no sockets.",
+      "blocks": [
+        {
+          "label": "http.test.mjs",
+          "code": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { createServer } from \"node:http\";\nimport { once } from \"node:events\";\ntest(\"serves a JSON health result\", async () => {\n  const server = createServer((req, res) => {\n    res.writeHead(200, { \"Content-Type\": \"application/json\" });\n    res.end(JSON.stringify({ status: \"ok\" }));\n  });\n  server.listen(0, \"127.0.0.1\");\n  await once(server, \"listening\");\n  try {\n    const response = await fetch(`http://127.0.0.1:${server.address().port}/health`);\n    assert.equal(response.status, 200);\n    assert.deepEqual(await response.json(), { status: \"ok\" });\n  } finally {\n    server.close();\n    await once(server, \"close\");\n  }\n});\n",
+          "language": "javascript",
+          "path": "http.test.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Port zero requests a free ephemeral port.",
+        "The assertion checks both the HTTP status and parsed response body.",
+        "The finally block closes the server even when an assertion fails."
+      ],
+      "run": "node --test http.test.mjs (requires permission to bind localhost).",
+      "output": "One integration test passes and the process exits cleanly.",
+      "exercise": "Add a 404 branch and a second assertion for an unknown path.",
+      "solution": "Check req.url before replying; request /missing and assert status 404 plus the error body.",
+      "pitfall": "An open server or timer can keep a test process running after assertions pass. Teardown is part of the test contract.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Worker threads for CPU-bound work",
+      "goal": "Keep expensive computation off the event-loop thread.",
+      "explanation": "Worker threads execute JavaScript in separate V8 isolates inside one process. Use them for CPU-heavy work, while asynchronous I/O usually needs no worker. Messages copy or transfer data. A production workload normally reuses a bounded worker pool instead of creating a worker for every tiny request.",
+      "blocks": [
+        {
+          "label": "worker.mjs",
+          "code": "import { parentPort, workerData } from \"node:worker_threads\";\nlet total = 0;\nfor (let value = 1; value <= workerData.limit; value++) total += value;\nparentPort.postMessage(total);\n",
+          "language": "javascript",
+          "path": "worker.mjs"
+        },
+        {
+          "label": "main.mjs",
+          "code": "import { Worker } from \"node:worker_threads\";\nconst result = await new Promise((resolve, reject) => {\n  const worker = new Worker(new URL(\"./worker.mjs\", import.meta.url), { workerData: { limit: 100000 } });\n  worker.once(\"message\", resolve);\n  worker.once(\"error\", reject);\n  worker.once(\"exit\", (code) => { if (code !== 0) reject(new Error(`Worker exited ${code}`)); });\n});\nconsole.log(result);\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "workerData supplies cloneable inputs during construction.",
+        "The worker owns the calculation and reports a result through parentPort.",
+        "The parent handles both computation output and worker failure."
+      ],
+      "run": "Save both files together. Run node main.mjs.",
+      "output": "5000050000",
+      "exercise": "Add cancellation for a job that exceeds a deadline.",
+      "solution": "Start a timeout that calls worker.terminate(), reject the pending job, and clear the timeout when the job settles.",
+      "pitfall": "Messages themselves have cost. Sending a huge object graph repeatedly can remove the benefit of moving computation.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Child processes without shell interpolation",
+      "goal": "Run a trusted executable with separate arguments.",
+      "explanation": "A child process has a separate operating-system process boundary. spawn streams its output and accepts an argument array. Keep shell mode disabled when arguments can contain user data. Handle process-start failure and nonzero exit status separately. Worker threads and child processes have different memory and isolation costs.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "import { spawn } from \"node:child_process\";\nconst child = spawn(process.execPath, [\"-e\", \"console.log(process.argv[1])\", \"modules; not a shell command\"], {\n  shell: false,\n  stdio: [\"ignore\", \"pipe\", \"inherit\"]\n});\nchild.stdout.setEncoding(\"utf8\");\nchild.stdout.on(\"data\", (chunk) => process.stdout.write(chunk));\nawait new Promise((resolve, reject) => {\n  child.once(\"error\", reject);\n  child.once(\"close\", (code) => code === 0 ? resolve() : reject(new Error(`Exit ${code}`)));\n});\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "process.execPath selects the current trusted Node executable.",
+        "The semicolon remains inside a data argument because no shell parses it.",
+        "close indicates the process has ended and its stdio streams have closed."
+      ],
+      "run": "node main.mjs",
+      "output": "modules; not a shell command",
+      "exercise": "Run a child that exits with code 2 and observe the rejected promise.",
+      "solution": "Change the child code to process.exit(2); the wrapper rejects with Exit 2.",
+      "pitfall": "shell: false avoids shell syntax parsing, but it does not validate the target tool’s own flags. Allowlist commands and constrain their arguments.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Cryptographic password derivation and verification",
+      "goal": "Store a salted derivation rather than a plaintext password.",
+      "explanation": "A password verifier should derive a value with a password-specific function and a unique random salt. Compare equal-length derived buffers with timingSafeEqual. Store the salt and chosen work parameters with the hash. This isolated exercise demonstrates the mechanism; a login system also needs rate limits, account recovery, secure sessions, and an operational password policy.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "import { randomBytes, scrypt, timingSafeEqual } from \"node:crypto\";\nimport { promisify } from \"node:util\";\nconst derive = promisify(scrypt);\nconst salt = randomBytes(16);\nconst options = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };\nconst expected = await derive(\"practice-only-password\", salt, 64, options);\nasync function verify(candidate) {\n  const actual = await derive(candidate, salt, expected.length, options);\n  return timingSafeEqual(actual, expected);\n}\nconsole.log(await verify(\"practice-only-password\"));\nconsole.log(await verify(\"wrong\"));\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The random salt prevents identical passwords from producing identical stored values across accounts.",
+        "The asynchronous derivation avoids a synchronous event-loop block, although it still consumes bounded worker resources.",
+        "Both derived values have the same length before the constant-time comparison."
+      ],
+      "run": "node main.mjs",
+      "output": "true\nfalse",
+      "exercise": "Serialize the salt and hash to a record with a format version and explicit parameters.",
+      "solution": "Encode the buffers as hex or base64, store N/r/p/key length and a version, and validate all decoded lengths before verification.",
+      "pitfall": "Do not copy these teaching work parameters as a universal production policy. Benchmark a maintained password-hashing policy on your deployment hardware.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "AsyncLocalStorage and request context",
+      "goal": "Carry a request identifier through asynchronous calls.",
+      "explanation": "Passing a request ID explicitly is often simplest. AsyncLocalStorage is useful when cross-cutting logging needs context across many asynchronous layers. run creates an asynchronous context, and getStore reads the current value. Keep the stored object small and avoid placing large request bodies or secrets in it.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "import { AsyncLocalStorage } from \"node:async_hooks\";\nimport { setTimeout as delay } from \"node:timers/promises\";\nconst context = new AsyncLocalStorage();\nasync function job(id, milliseconds) {\n  return context.run({ id }, async () => {\n    await delay(milliseconds);\n    return context.getStore().id;\n  });\n}\nconst results = await Promise.all([job(\"request-a\", 10), job(\"request-b\", 1)]);\nconsole.log(results.join(\", \"));\nconsole.log(context.getStore());\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Each run establishes an independent context for its asynchronous chain.",
+        "The shorter job completes first, but Promise.all returns results in input order.",
+        "There is no current store outside the run contexts."
+      ],
+      "run": "node main.mjs",
+      "output": "request-a, request-b\nundefined",
+      "exercise": "Add a logger function reading getStore and call it from a nested async helper.",
+      "solution": "Read context.getStore()?.id ?? \"background\" in the logger. Each helper invoked within a job retains its owning ID.",
+      "pitfall": "Context propagation is not authorization. Never accept a logging context as proof of an authenticated identity.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Bounded concurrency and failure policy",
+      "goal": "Keep simultaneous work within a declared capacity.",
+      "explanation": "Promise.all starts no work by itself, but mapping an async function over a large array can eagerly start too many operations. A bounded worker loop starts at most a chosen number. Decide separately whether a failure stops new work, collects per-item errors, or triggers cancellation. In-flight tasks may still finish after one task fails.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "async function mapLimit(items, limit, task) {\n  if (!Number.isInteger(limit) || limit < 1) throw new RangeError(\"Invalid limit\");\n  const results = new Array(items.length);\n  let next = 0;\n  async function worker() {\n    while (next < items.length) {\n      const index = next++;\n      results[index] = await task(items[index]);\n    }\n  }\n  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));\n  return results;\n}\nconsole.log(await mapLimit([1, 2, 3, 4], 2, async (value) => value * 2));\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Each worker claims an index synchronously before awaiting the operation.",
+        "Only the fixed worker count can have operations in flight.",
+        "Results are placed by index so output order matches input order."
+      ],
+      "run": "node main.mjs",
+      "output": "[ 2, 4, 6, 8 ]",
+      "exercise": "Instrument active and peak counts around a delayed task and assert peak never exceeds two.",
+      "solution": "Increment active before awaiting, update peak, decrement in finally, and check the observed peak after mapLimit finishes.",
+      "pitfall": "This teaching helper rejects on a worker failure but does not cancel remaining workers. Add an explicit shared stop signal when stop-on-first-error is required.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Package exports and CommonJS interoperability",
+      "goal": "Define the supported import surface of a package.",
+      "explanation": "The exports field describes which package entry points consumers can import by package name. It also supports conditions for distinct module formats. File extensions still identify explicit formats: .mjs is ESM and .cjs is CommonJS. Keep one shared implementation where practical to avoid duplicate singleton state in dual-package designs.",
+      "blocks": [
+        {
+          "label": "package.json",
+          "code": "{\n  \"name\": \"study-tools\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"exports\": { \".\": \"./index.js\", \"./progress\": \"./progress.js\" }\n}\n",
+          "language": "json",
+          "path": "package.json"
+        },
+        {
+          "label": "progress.js",
+          "code": "export const percent = (done, total) => total > 0 ? Math.round(done / total * 100) : 0;\n",
+          "language": "javascript",
+          "path": "progress.js"
+        },
+        {
+          "label": "index.js",
+          "code": "export { percent } from \"./progress.js\";\n",
+          "language": "javascript",
+          "path": "index.js"
+        },
+        {
+          "label": "main.mjs",
+          "code": "import { percent } from \"study-tools/progress\";\nconsole.log(percent(6, 24));\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "A package can self-reference its name when its exports are defined.",
+        "Only the declared progress subpath is part of this public import surface.",
+        "Re-exporting from one implementation keeps the calculation owned in one place."
+      ],
+      "run": "Save all files together in a fresh directory. Run node main.mjs.",
+      "output": "25",
+      "exercise": "Add an internal.js file and attempt to import study-tools/internal.js.",
+      "solution": "The package-name import fails because the path is not exported. A relative import within the package is a separate mechanism.",
+      "pitfall": "exports controls package resolution, not a security sandbox. It does not prevent someone with filesystem access from reading a file.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Graceful shutdown and readiness",
+      "goal": "Stop accepting work before closing dependencies.",
+      "explanation": "A shutdown signal should move the process out of readiness, stop new requests, allow active work a deadline, then close owned resources. A forced deadline is a fallback rather than the primary cleanup path. Real services should also drain background work, finish telemetry, and close connection pools in the correct order.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import { createServer } from \"node:http\";\nlet ready = true;\nlet closing = false;\nconst server = createServer((req, res) => {\n  res.writeHead(ready ? 200 : 503, { \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify({ ready }));\n});\nserver.listen(3000, \"127.0.0.1\");\nfunction shutdown() {\n  if (closing) return;\n  closing = true;\n  ready = false;\n  const deadline = setTimeout(() => { server.closeAllConnections(); process.exitCode = 1; }, 5000);\n  deadline.unref();\n  server.close(() => { clearTimeout(deadline); console.log(\"Drained\"); });\n}\nprocess.on(\"SIGTERM\", shutdown);\nprocess.on(\"SIGINT\", shutdown);\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The idempotent guard prevents duplicate shutdown sequences.",
+        "server.close stops accepting connections and waits for active responses.",
+        "The unreferenced deadline does not keep an otherwise drained process alive."
+      ],
+      "run": "node server.mjs\n# In another terminal: curl http://127.0.0.1:3000/\n# Press Ctrl+C in the server terminal.",
+      "output": "The health response reports ready: true. Shutdown logs Drained and the process exits.",
+      "exercise": "Add an asynchronous resource close after the HTTP server drains.",
+      "solution": "Move the close callback into an async cleanup path, await the pool or worker shutdown, then clear the shared deadline.",
+      "pitfall": "The small server replies immediately. Long-lived streams and upgraded connections need explicit ownership and termination rules.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Diagnostics, profiling, and deployment budgets",
+      "goal": "Observe event-loop cost before tuning process limits.",
+      "explanation": "A process needs measurable latency, error rate, memory, and readiness signals. perf_hooks provides high-resolution timing; process.memoryUsage provides memory categories. Use the inspector or CPU profiles for diagnosis and choose memory limits from measured load. Process flags do not replace bounded queues or downstream deadlines.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "import { performance } from \"node:perf_hooks\";\nconst started = performance.now();\nlet checksum = 0;\nfor (let value = 0; value < 100000; value++) checksum += value;\nconst elapsed = performance.now() - started;\nconsole.log(JSON.stringify({ event: \"batch.complete\", checksum, elapsedMs: Number(elapsed.toFixed(2)) }));\nconst memory = process.memoryUsage();\nconsole.log(JSON.stringify({ event: \"memory\", heapUsed: memory.heapUsed, rss: memory.rss }));\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The monotonic timer measures elapsed duration rather than wall-clock timestamps.",
+        "Structured events can be aggregated without parsing ad hoc prose.",
+        "Heap usage and RSS describe different memory boundaries and should not be treated as interchangeable."
+      ],
+      "run": "node main.mjs\n# To write a CPU profile for inspection:\nnode --cpu-prof main.mjs\n# To debug a scratch process locally:\nnode --inspect=127.0.0.1:9229 main.mjs",
+      "output": "A batch event reports checksum 4999950000, followed by memory measurements. Timing and memory vary by machine.",
+      "exercise": "Add a workload with a bounded cache and compare retained memory after repeated batches.",
+      "solution": "Limit cache entries explicitly, measure after a representative warmup, and inspect a heap profile if retained objects continue to grow.",
+      "pitfall": "Keep the debugger bound to loopback. A debugger endpoint permits powerful process access and must not be exposed publicly.",
+      "references": [
+        [
+          "Node.js learning",
+          "https://nodejs.org/en/learn"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
     }
   ],
   "sources": [
@@ -252,7 +793,9 @@
     ]
   ],
   "next_steps": [
-    "Learn streams, backpressure, and worker threads when handling larger workloads.",
-    "Continue to Express for reusable routing and middleware."
-  ]
+    "Extend the foundation project with two advanced modules and define observable acceptance checks before coding.",
+    "Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.",
+    "Use the linked official references to deepen specialized topics and check compatibility before applying a new version."
+  ],
+  "project_lesson": 8
 }

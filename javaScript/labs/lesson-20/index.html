@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Delegation</title></head><body>
+<ul id="lessons"><li><button data-id="1">Complete modules</button></li></ul>
+<p id="status" role="status"></p>
+<script type="module">
+const list = document.querySelector("#lessons");
+const owner = new AbortController();
+list.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-id]");
+  if (!button || !list.contains(button)) return;
+  list.dispatchEvent(new CustomEvent("lessoncomplete", { detail: { id: button.dataset.id } }));
+}, { signal: owner.signal });
+list.addEventListener("lessoncomplete", (event) => {
+  document.querySelector("#status").textContent = `Completed ${event.detail.id}`;
+}, { signal: owner.signal });
+window.addEventListener("pagehide", () => owner.abort(), { once: true });
+</script></body></html>

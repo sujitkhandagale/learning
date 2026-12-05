@@ -4,11 +4,11 @@
   "category": "Styling",
   "mark": "Sc",
   "color": "#a3437d",
-  "description": "Extend CSS with variables, nesting, mixins, functions, and a modern module system, then compile a reusable card layout.",
+  "description": "Learn the Sass module system, then design token APIs, selector tools, configurable themes, color systems, cascade layers, compiler integrations, and output checks.",
   "prerequisites": [
     "Know basic HTML, CSS selectors, the box model, and responsive layout."
   ],
-  "environment": "SCSS is a Sass syntax that compiles to CSS; browsers load the generated CSS. Use Node.js 22.12+ and Dart Sass through the sass npm package. Run npm init -y and npm install --save-dev sass in a scratch folder before the lessons.",
+  "environment": "SCSS is a Sass syntax that compiles to CSS; browsers load the generated CSS. Use Node.js 22.12+ and Dart Sass through the sass npm package. Run npm init -y and npm install --save-dev sass in a scratch folder before the lessons. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.",
   "structure": "study-cards/\n  index.html                    # loads generated CSS\n  styles/main.scss              # compilation entry point\n  styles/_tokens.scss           # design values\n  styles/_mixins.scss            # shared patterns\n  styles/components/_card.scss  # component module\n  styles.css                    # generated browser stylesheet\n",
   "modules": [
     {
@@ -38,7 +38,9 @@
       "output": "style.css is generated and the page heading is blue. Ctrl+C stops watch mode.",
       "exercise": "Change the accent value, recompile, and refresh the page.",
       "pitfall": "Editing the generated CSS directly loses changes on the next compilation. Edit SCSS source instead.",
-      "solution": "Set $accent: #8a3274; then compile again; the heading becomes purple."
+      "solution": "Set $accent: #8a3274; then compile again; the heading becomes purple.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Variables and design tokens",
@@ -61,7 +63,9 @@
       "output": "The card has 2rem padding, a white background, and blue text.",
       "exercise": "Add a Sass radius token and apply it to the card.",
       "pitfall": "Sass variable reassignment does not create a runtime theme switch. Use CSS custom properties when values need to change in the browser.",
-      "solution": "Declare $radius: .75rem; then add border-radius: $radius; inside .card."
+      "solution": "Declare $radius: .75rem; then add border-radius: $radius; inside .card.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Nesting and selector specificity",
@@ -84,7 +88,9 @@
       "output": "The output includes .card__title, .card--featured, .card:hover, and .card a:focus-visible.",
       "exercise": "Add a card modifier called compact with half the padding.",
       "pitfall": "Writing .card__title inside .card without & produces a descendant selector, which has a different meaning.",
-      "solution": "Inside .card add &--compact { padding: .5rem; }. It compiles to .card--compact."
+      "solution": "Inside .card add &--compact { padding: .5rem; }. It compiles to .card--compact.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Modules, partials, and namespaces",
@@ -113,7 +119,9 @@
       "output": "The card uses the configured purple brand color and a .75rem radius.",
       "exercise": "Add $space to the tokens module and use it for padding.",
       "pitfall": "A module is configured when it is first loaded. A later @use cannot reconfigure a module already loaded elsewhere.",
-      "solution": "Add $space: 1rem !default; to _tokens.scss, then use padding: tokens.$space;."
+      "solution": "Add $space: 1rem !default; to _tokens.scss, then use padding: tokens.$space;.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Mixins and responsive patterns",
@@ -142,7 +150,9 @@
       "output": "The grid has one column on narrow screens and two columns at viewport widths of at least 48rem.",
       "exercise": "Add an optional border-color parameter to panel.",
       "pitfall": "Mixins duplicate emitted declarations at each include. Avoid large abstractions used only once.",
-      "solution": "Declare @mixin panel($padding: 1rem, $border: #bdcada) and use border: 1px solid $border;."
+      "solution": "Declare @mixin panel($padding: 1rem, $border: #bdcada) and use border: 1px solid $border;.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Functions, maps, and loops",
@@ -165,7 +175,9 @@
       "output": "The output includes .pad-small, .pad-medium, .pad-large, and .card { gap: 1rem; }.",
       "exercise": "Add an extra-large spacing token to the map.",
       "pitfall": "Use namespaced built-in functions in modern Sass rather than relying on deprecated global aliases.",
-      "solution": "Add xlarge: 3rem to $spaces. The loop emits .pad-xlarge { padding: 3rem; }."
+      "solution": "Add xlarge: 3rem to $spaces. The loop emits .pad-xlarge { padding: 3rem; }.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Forward a public stylesheet API",
@@ -206,7 +218,9 @@
       "output": "The button rule has blue text and 1rem padding; a .button:focus-visible rule supplies the outline.",
       "exercise": "Use show on a forward rule to expose only selected tokens.",
       "pitfall": "@forward and @use have distinct roles: exporting an API does not automatically import it for the forwarding file’s own use.",
-      "solution": "Change @forward \"tokens\"; to @forward \"tokens\" show $brand; and update the consumer to use an explicit padding value."
+      "solution": "Change @forward \"tokens\"; to @forward \"tokens\" show $brand; and update the consumer to use an explicit padding value.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Project: a modular responsive card layout",
@@ -259,7 +273,541 @@
       "output": "Two learning cards stack on narrow screens and appear side by side above 48rem.",
       "exercise": "Add a third card and change the wide layout to three columns.",
       "pitfall": "Compile before opening the example. Without styles.css, the HTML still renders but has no project styling.",
-      "solution": "Add another article with card classes and use repeat(3, minmax(0, 1fr)) in the wide grid declaration."
+      "solution": "Add another article with card classes and use repeat(3, minmax(0, 1fr)) in the wide grid declaration.",
+      "level": "Foundation",
+      "project": true
+    },
+    {
+      "title": "Nested maps and token lookup contracts",
+      "goal": "Give structured design tokens a predictable lookup API.",
+      "explanation": "A map can organize tokens by semantic role and scale. Namespaced map functions read, merge, and inspect those values. A lookup function should report a missing key instead of silently emitting an invalid declaration. Keep the data small and stable so consumers understand which choices belong to the design system.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@use \"sass:map\";\n$tokens: (space: (small: .5rem, medium: 1rem), radius: (card: .75rem));\n@function token($group, $name) {\n  @if not map.has-key($tokens, $group, $name) { @error \"Unknown token #{$group}.#{$name}\"; }\n  @return map.get($tokens, $group, $name);\n}\n.card { padding: token(space, medium); border-radius: token(radius, card); }\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The nested map groups values by their meaning.",
+        "has-key checks the complete lookup path.",
+        "An unknown token stops compilation with a useful message."
+      ],
+      "run": "Use a separate lab folder with Dart Sass. Run npx sass style.scss style.css. The same compile command applies to later single-file SCSS labs.",
+      "output": "The card has padding 1rem and border-radius .75rem.",
+      "exercise": "Add a large spacing token and test an unknown key.",
+      "solution": "Add large: 2rem under space. token(space, missing) should raise the declared compilation error.",
+      "pitfall": "A token naming system is a public API. Renaming keys without compatibility can break every consuming stylesheet.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Lists, control flow, and intentional code generation",
+      "goal": "Generate a bounded utility set from explicit inputs.",
+      "explanation": "Sass supports lists, maps, loops, and conditional rules during compilation. These features can eliminate repeated declarations, but unconstrained combinations can explode generated CSS. Define the exact small set needed by the interface. Use namespaced built-ins and inspect the resulting selector count.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@use \"sass:list\";\n$positions: top, right, bottom, left;\n@for $step from 1 through 3 {\n  @each $position in $positions {\n    .margin-#{$position}-#{$step} { margin-#{$position}: $step * .25rem; }\n  }\n}\n@debug list.length($positions);\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The numeric loop has three known iterations.",
+        "The position list explicitly restricts generated property names.",
+        "Interpolation creates selectors and properties, while the value remains typed Sass arithmetic."
+      ],
+      "run": "npx sass style.scss style.css",
+      "output": "Twelve margin utility classes are generated; the debug output reports 4 list elements.",
+      "exercise": "Estimate output before adding five responsive variants to every utility.",
+      "solution": "Twelve utilities multiplied across five emitted variants can add sixty rules before accounting for base rules. Include only variants needed by actual components.",
+      "pitfall": "A shorter SCSS file can produce a much larger CSS file. Source length is not an output-size metric.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Placeholders and selector extension",
+      "goal": "Understand shared selector relationships before using @extend.",
+      "explanation": "A placeholder selector emits no CSS until another selector extends it. @extend changes selector relationships and can group rules rather than copying declarations like a mixin. That difference can produce broad selector combinations. Prefer mixins for configurable behavior and use extension only when selectors really share the same semantic category.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "%notice {\n  padding: 1rem;\n  border: 1px solid currentColor;\n}\n.notice-success { @extend %notice; color: #206044; }\n.notice-warning { @extend %notice; color: #80520c; }\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The placeholder does not become a literal %notice selector in CSS.",
+        "Both concrete notice selectors share the common declaration rule.",
+        "Each concrete class retains its own color declaration."
+      ],
+      "run": "npx sass style.scss style.css",
+      "output": "The shared padding/border rule lists both notice classes, with separate success and warning colors.",
+      "exercise": "Rewrite the shared declarations as a mixin and compare emitted CSS.",
+      "solution": "Define @mixin notice and include it in both selectors. The declarations are emitted at each include instead of merging selector relationships.",
+      "pitfall": "An extend inside a media context cannot extend a selector outside that context. Do not add !optional merely to hide an unintended missing selector.",
+      "references": [
+        [
+          "Extension rules",
+          "https://sass-lang.com/documentation/at-rules/extend/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Selector functions and generated state rules",
+      "goal": "Transform selectors structurally rather than concatenating arbitrary text.",
+      "explanation": "The selector module understands selector structure. It can combine compatible selectors and report when a combination is impossible. Use selector operations where an abstraction actually needs them; ordinary nesting is clearer for most component rules. Keep generated selectors visible in compiled-output review.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@use \"sass:selector\";\n.button {\n  color: #234879;\n  @at-root #{selector.unify(&, \".is-active\")} {\n    color: white;\n    background: #234879;\n  }\n}\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The parent selector is passed as a structured Sass selector value.",
+        "unify combines the button class with the state class on the same element.",
+        "@at-root prevents adding the original ancestor nesting around the combined selector."
+      ],
+      "run": "npx sass style.scss style.css",
+      "output": "The output contains .button and .button.is-active rules.",
+      "exercise": "Try combining incompatible element selectors and inspect the returned value before interpolation.",
+      "solution": "Use @debug selector.unify(\"button\", \"a\"); it returns null because one element cannot be both element types.",
+      "pitfall": "Selector generation can conceal specificity. Prefer a plain &:state or &.class rule when it already expresses the desired result.",
+      "references": [
+        [
+          "Selector module",
+          "https://sass-lang.com/documentation/modules/selector/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Content blocks and callback-style mixins",
+      "goal": "Let consumers provide rules inside an owned context.",
+      "explanation": "A mixin can wrap a caller-supplied content block and pass values into it. The using clause declares which arguments that block receives. This is useful for controlled theme or media contexts. Keep the abstraction’s emitted selector and at-rule structure clear so callers can predict the output.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@mixin theme($name, $foreground) {\n  [data-theme=\"#{$name}\"] {\n    @content($foreground);\n  }\n}\n@include theme(\"dark\", #f2f6ff) using ($text) {\n  .card { color: $text; background: #172438; }\n}\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The mixin owns the theme selector.",
+        "@content supplies the chosen foreground as an argument.",
+        "The caller owns the component declarations within that context."
+      ],
+      "run": "npx sass style.scss style.css",
+      "output": "A [data-theme=dark] descendant card rule contains the selected text and background colors.",
+      "exercise": "Add a light-theme include using the same mixin.",
+      "solution": "Pass a dark foreground for the light theme and choose the light background in its content block.",
+      "pitfall": "Content blocks use the caller’s lexical scope for ordinary variables. Pass needed mixin values explicitly rather than relying on hidden globals.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Interpolation, @at-root, and boundary escape",
+      "goal": "Move a rule intentionally without accidentally increasing specificity.",
+      "explanation": "Interpolation inserts values into selectors and other syntactic positions. @at-root controls which nesting context a rule leaves. These are powerful escape hatches for framework code, but a component usually benefits from ordinary shallow nesting. Explain the resulting selector rather than only the SCSS that generates it.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "$component: \"study-card\";\n.page {\n  .#{$component} {\n    padding: 1rem;\n    @at-root .#{$component}__badge { font-weight: 700; }\n  }\n}\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The outer component selector remains a descendant of .page.",
+        "The at-root badge rule is emitted without that ancestor context.",
+        "The interpolated component name is compile-time data, not user-supplied runtime input."
+      ],
+      "run": "npx sass style.scss style.css",
+      "output": "The output contains .page .study-card and a separate global .study-card__badge rule.",
+      "exercise": "Remove @at-root and compare the resulting badge selector.",
+      "solution": "Without the escape, nesting retains the .page .study-card ancestry and changes the rule’s matching and specificity.",
+      "pitfall": "Escaping component boundaries can create global collisions. Use it only when the global selector is part of an intentional API.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Units, calculations, and division",
+      "goal": "Keep compile-time arithmetic compatible with runtime CSS values.",
+      "explanation": "Sass tracks units in numeric calculations. math.div expresses arithmetic division explicitly. CSS calc can combine compatible runtime terms and custom properties that Sass cannot fully evaluate. Keep values in compatible units and avoid unit stripping that turns a meaningful size into an unexplained raw number.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@use \"sass:math\";\n$gutter: 1rem;\n$column-share: math.div(100%, 3);\n.grid { --sidebar: 16rem; gap: $gutter; }\n.column { width: $column-share; }\n.content { width: calc(100% - var(--sidebar) - #{$gutter}); }\n@debug math.compatible(1px, 1rem);\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The percent calculation is evaluated at compile time.",
+        "The custom property remains a runtime CSS input inside calc.",
+        "The compatibility check rejects treating px and rem as interchangeable arithmetic units."
+      ],
+      "run": "npx sass style.scss style.css",
+      "output": "The column width is approximately 33.3333%; the content calculation retains var(--sidebar). Debug output is false.",
+      "exercise": "Replace the three-column share with a four-column share.",
+      "solution": "Use math.div(100%, 4), which produces 25%. Keep layout gaps and box sizing in the layout design rather than assuming four widths plus gaps always fit.",
+      "pitfall": "A slash can also be CSS syntax. Do not mechanically replace every CSS slash with a Sass division function.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Modern color spaces and derived palettes",
+      "goal": "Adjust colors in an explicitly chosen color space.",
+      "explanation": "Modern Sass color functions can operate in spaces such as OKLCH. Choosing a space makes the intended adjustment clearer than relying on legacy channel assumptions. A derived palette still needs contrast checks in its final background context. Do not assume that increasing perceived lightness automatically creates an accessible text color.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@use \"sass:color\";\n$brand: #315dba;\n.button {\n  color: white;\n  background: $brand;\n  &:hover { background: color.scale($brand, $lightness: -15%, $space: oklch); }\n}\n.surface { background: color.mix(white, $brand, $weight: 92%, $method: oklch); }\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The hover color scales lightness in the selected modern space.",
+        "The mix uses an explicit interpolation method.",
+        "Only compiled colors are emitted; this does not create a runtime theme engine."
+      ],
+      "run": "Use Dart Sass 1.80+ and run npx sass style.scss style.css.",
+      "output": "The compiler emits a base brand color, a darker hover color, and a light mixed surface.",
+      "exercise": "Check the compiled button text contrast in both states.",
+      "solution": "Evaluate the actual emitted colors against their backgrounds with a contrast tool, then adjust design tokens if the required contrast is not met.",
+      "pitfall": "Modern color output may require a fallback for an older target browser set. Choose compatibility based on actual supported environments.",
+      "references": [
+        [
+          "Color module",
+          "https://sass-lang.com/documentation/modules/color/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Configurable themes and private module members",
+      "goal": "Expose only the intended styling API.",
+      "explanation": "A module can provide configurable public defaults while keeping implementation variables private with a leading hyphen or underscore. Configure the module before it is first loaded. Consumer overrides should be limited to values the library explicitly supports. This keeps the design system evolvable without every internal variable becoming a public promise.",
+      "blocks": [
+        {
+          "label": "_theme.scss",
+          "code": "$brand: #315dba !default;\n$radius: .75rem !default;\n$-border-width: 1px;\n@mixin panel {\n  border: $-border-width solid $brand;\n  border-radius: $radius;\n}\n",
+          "language": "scss",
+          "path": "_theme.scss"
+        },
+        {
+          "label": "style.scss",
+          "code": "@use \"theme\" with ($brand: #7040a0, $radius: 1rem);\n.card { @include theme.panel; }\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "!default marks the variables eligible for configuration.",
+        "The private border-width token stays inside the module.",
+        "The public mixin emits a stable shared pattern using the configured values."
+      ],
+      "run": "Save both files together. Run npx sass style.scss style.css.",
+      "output": "The card receives a purple one-pixel border and a 1rem radius.",
+      "exercise": "Attempt to access theme.$-border-width from the consumer and read the compile error.",
+      "solution": "The private member is not accessible through @use. Expose a new supported configuration option only if callers have a real need.",
+      "pitfall": "Multiple imports cannot independently configure the same already-loaded module in one compilation. Plan the module entry point.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Container queries and responsive component boundaries",
+      "goal": "Let a component respond to its available space.",
+      "explanation": "Viewport media queries respond to the browser viewport; container queries can respond to a containing element. This often fits reusable cards embedded in different layouts. Sass passes these CSS rules through while still letting you reuse tokens and mixins. Keep the container owner separate from the child whose layout changes.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "$wide-card: 32rem;\n.course-region { container-type: inline-size; container-name: course; }\n.course-card { display: grid; gap: 1rem; }\n@container course (min-width: #{$wide-card}) {\n  .course-card { grid-template-columns: 1fr 2fr; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .course-card { transition: none; }\n}\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The region establishes the query container.",
+        "The child layout changes at the container’s width rather than only the viewport’s width.",
+        "The user motion preference is a separate responsive dimension."
+      ],
+      "run": "Compile style.scss, then place a .course-card inside a .course-region in a modern browser. Resize the region independently of the viewport.",
+      "output": "The card changes to a two-column layout when its named container reaches 32rem.",
+      "exercise": "Place two regions of different widths on the same page.",
+      "solution": "Give each its own size constraint and verify the same card component can choose different layouts at the same viewport width.",
+      "pitfall": "A query container affects layout containment. Check intrinsic sizing and browser support for the component’s actual host layouts.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Cascade layers and specificity budgets",
+      "goal": "Make override order a deliberate part of the stylesheet architecture.",
+      "explanation": "Cascade layers define an ordering among author style groups before selector specificity is compared within the relevant cascade rules. They can make design-system and utility overrides easier to reason about. Unlayered normal styles have different precedence than layered normal styles, and important declarations reverse layer ordering. Keep the policy explicit rather than scattering !important.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@layer reset, base, components, utilities;\n@layer base { button { font: inherit; } }\n@layer components {\n  .button { color: white; background: #315dba; padding: .6rem 1rem; }\n}\n@layer utilities { .text-dark { color: #172333; } }\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The initial statement establishes a stable normal layer order.",
+        "The component owns its default visual treatment.",
+        "The later normal utility layer can override the component’s text color without a more specific selector."
+      ],
+      "run": "Compile and apply class=\"button text-dark\" to a button in a scratch HTML page.",
+      "output": "The button keeps the component background and padding while using the utility text color.",
+      "exercise": "Add an unlayered normal color rule and inspect its precedence.",
+      "solution": "An unlayered normal author declaration can outrank normal layered declarations; decide whether third-party CSS should be placed in a layer instead.",
+      "pitfall": "Do not memorize only the simple normal-layer case and then apply it to !important. Inspect the complete cascade when debugging an override.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Runtime themes with CSS custom properties",
+      "goal": "Compile token defaults while allowing browser-time changes.",
+      "explanation": "Sass variables are evaluated during compilation. CSS custom properties remain in the browser cascade and can change with a data attribute or media preference. Combine the two when Sass owns a token map and the UI needs runtime theme switching. Choose semantic roles instead of exposing a color name everywhere.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@use \"sass:map\";\n$themes: (\n  light: (surface: #fff, text: #172333, accent: #315dba),\n  dark: (surface: #172333, text: #edf3ff, accent: #9dbbff)\n);\n@each $name, $tokens in $themes {\n  [data-theme=\"#{$name}\"] {\n    @each $role, $value in $tokens { --#{$role}: #{$value}; }\n  }\n}\n.card { background: var(--surface); color: var(--text); }\n.card a { color: var(--accent); }\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The compiler generates only the declared theme-role combinations.",
+        "The component consumes semantic custom properties.",
+        "Changing data-theme at runtime changes the cascade without recompiling Sass."
+      ],
+      "run": "Compile and wrap a card in an element with data-theme=\"light\". Change that attribute to dark in developer tools.",
+      "output": "The card colors switch immediately using the same compiled stylesheet.",
+      "exercise": "Add a theme preference control with a fallback when storage is unavailable.",
+      "solution": "Set a root data attribute from validated light/dark values; persist only the harmless preference and catch storage failures.",
+      "pitfall": "Runtime theming still needs contrast and focus-state checks for each combination. Tokens alone do not establish accessibility.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Compile-time validation, diagnostics, and failure design",
+      "goal": "Stop invalid design input before it produces broken CSS.",
+      "explanation": "Reusable Sass APIs should validate the types and ranges they rely on. @error stops compilation, @warn reports a concern, and @debug supports local investigation. A failure message should identify the rejected value and the expected contract. Avoid suppressing diagnostics globally just to produce a successful build.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@use \"sass:meta\";\n@use \"sass:math\";\n@function positive-space($value) {\n  @if meta.type-of($value) != number { @error \"Spacing must be numeric\"; }\n  @if math.is-unitless($value) { @error \"Spacing requires a length unit\"; }\n  @if $value <= 0 * $value { @error \"Spacing must be positive\"; }\n  @return $value;\n}\n.card { padding: positive-space(1rem); }\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "Type checking occurs before numeric comparison.",
+        "The unit check avoids accepting an unexplained raw scalar.",
+        "A zero expressed in the input unit lets the positivity comparison preserve compatible units."
+      ],
+      "run": "npx sass style.scss style.css. Then try positive-space(0rem), positive-space(-1rem), and positive-space(2).",
+      "output": "1rem compiles; the three invalid examples stop with the declared diagnostics.",
+      "exercise": "Restrict the function to an explicit set of allowed length units.",
+      "solution": "Use math.unit and an allowlist, or accept only approved token values if the design system should not permit arbitrary lengths.",
+      "pitfall": "This function validates a simple contract, not every CSS dimension type. calc expressions and runtime custom properties need a separate API.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Packaging a stable @forward API",
+      "goal": "Separate public entry points from internal implementation files.",
+      "explanation": "A Sass package can expose a single forwarding entry point with prefixes that make its members clear to consumers. Hide or omit internal members, document configuration order, and preserve public names across compatible releases. Consumers should not depend on arbitrary deep private paths that may move during maintenance.",
+      "blocks": [
+        {
+          "label": "design/_tokens.scss",
+          "code": "$space: 1rem !default;\n$radius: .75rem !default;\n",
+          "language": "scss",
+          "path": "design/_tokens.scss"
+        },
+        {
+          "label": "design/_panels.scss",
+          "code": "@use \"tokens\";\n@mixin panel { padding: tokens.$space; border-radius: tokens.$radius; }\n",
+          "language": "scss",
+          "path": "design/_panels.scss"
+        },
+        {
+          "label": "design/_index.scss",
+          "code": "@forward \"tokens\" as token-*;\n@forward \"panels\" as component-*;\n",
+          "language": "scss",
+          "path": "design/_index.scss"
+        },
+        {
+          "label": "style.scss",
+          "code": "@use \"design\" with ($token-space: 1.5rem);\n.card { @include design.component-panel; }\n",
+          "language": "scss",
+          "path": "style.scss"
+        }
+      ],
+      "walkthrough": [
+        "The forwarding entry prefixes token and component member names.",
+        "Configuration reaches the public forwarded token before panels loads it.",
+        "The consumer uses one documented entry point rather than each internal file."
+      ],
+      "run": "Create the design directory and files, then run npx sass style.scss style.css.",
+      "output": "The card receives 1.5rem padding and a .75rem radius.",
+      "exercise": "Add a backwards-compatible alias before renaming a public mixin.",
+      "solution": "Keep the old public wrapper delegating to the new implementation for a documented transition period, and deprecate it with a targeted warning if appropriate.",
+      "pitfall": "A packaging change that alters emitted CSS order can change behavior even when the Sass member names stay the same.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "The modern JavaScript compiler API",
+      "goal": "Integrate compilation without the legacy render interface.",
+      "explanation": "The Sass JavaScript API provides compile and compileString, returning CSS and optional source-map data. Use the modern API for new integrations and resolve entry paths predictably. A source map is a separate artifact and needs a matching reference if the output should use it. Keep filesystem writing owned by the build script.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "$accent: #315dba;\n.card { color: $accent; padding: 1rem; }\n",
+          "language": "scss",
+          "path": "style.scss"
+        },
+        {
+          "label": "build.mjs",
+          "code": "import * as sass from \"sass\";\nimport { writeFile } from \"node:fs/promises\";\nconst result = sass.compile(\"style.scss\", { style: \"compressed\", sourceMap: true, sourceMapIncludeSources: true });\nawait writeFile(\"style.css\", `${result.css}\\n/*# sourceMappingURL=style.css.map */\\n`);\nawait writeFile(\"style.css.map\", JSON.stringify(result.sourceMap));\nconsole.log(\"Compiled CSS and source map\");\n",
+          "language": "javascript",
+          "path": "build.mjs"
+        }
+      ],
+      "walkthrough": [
+        "compile reads the declared entry file relative to this script’s working directory.",
+        "The modern result exposes CSS and a serializable source map.",
+        "The script writes both outputs and the linking comment deliberately."
+      ],
+      "run": "In this separate lab run npm init -y and npm install --save-dev sass. Run node build.mjs from the lab directory.",
+      "output": "style.css and style.css.map are written, and the script logs Compiled CSS and source map.",
+      "exercise": "Compile two independent entry points with compileAsync and a bounded build workflow.",
+      "solution": "Use the asynchronous API for each entry, map every source to an explicit output, and fail the build if any compilation fails.",
+      "pitfall": "Do not silently mix legacy render options with the modern API. Their option names and return contracts are different.",
+      "references": [
+        [
+          "Sass JavaScript API",
+          "https://sass-lang.com/documentation/js-api/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Output budgets, source maps, and regression review",
+      "goal": "Validate the generated CSS that browsers actually receive.",
+      "explanation": "A styling build should fail on compilation errors and inspect the resulting artifact rather than only source syntax. Check size growth, repeated selectors, public token contracts, browser compatibility, and representative UI states. Source maps aid diagnosis but may expose source details; choose their production distribution policy deliberately.",
+      "blocks": [
+        {
+          "label": "style.scss",
+          "code": "@use \"sass:map\";\n$spaces: (small: .5rem, medium: 1rem, large: 2rem);\n@each $name, $space in $spaces { .padding-#{$name} { padding: $space; } }\n",
+          "language": "scss",
+          "path": "style.scss"
+        },
+        {
+          "label": "check.mjs",
+          "code": "import * as sass from \"sass\";\nimport assert from \"node:assert/strict\";\nconst result = sass.compile(\"style.scss\", { style: \"compressed\" });\nconst bytes = Buffer.byteLength(result.css, \"utf8\");\nassert.ok(bytes < 1024, `Teaching stylesheet exceeded its 1KB budget: ${bytes}`);\nassert.ok(result.css.includes(\".padding-medium\"), \"Public utility is missing\");\nconsole.log(`CSS contract passes (${bytes} bytes)`);\n",
+          "language": "javascript",
+          "path": "check.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The check compiles the actual source through the same modern API.",
+        "The size assertion enforces an intentionally small lab budget.",
+        "The public selector assertion checks one supported consumer contract rather than every whitespace detail."
+      ],
+      "run": "Install sass in this separate Node lab and run node check.mjs. Also inspect the compiled stylesheet on representative desktop and mobile pages.",
+      "output": "The contract passes and reports a small variable byte count under the declared budget.",
+      "exercise": "Add a theme variant and review the output-size change before raising the budget.",
+      "solution": "Compare generated output and determine whether the new rules are needed. Increase a measured budget only with an explicit reason.",
+      "pitfall": "Compilation and a size test cannot prove visual or accessibility correctness. Use representative browser checks for focus, layout, theming, and reduced motion.",
+      "references": [
+        [
+          "Sass guide",
+          "https://sass-lang.com/guide/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
     }
   ],
   "sources": [
@@ -281,7 +829,9 @@
     ]
   ],
   "next_steps": [
-    "Practice accessible focus styles and reduced-motion preferences.",
-    "Study CSS custom properties alongside Sass for runtime theming."
-  ]
+    "Extend the foundation project with two advanced modules and define observable acceptance checks before coding.",
+    "Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.",
+    "Use the linked official references to deepen specialized topics and check compatibility before applying a new version."
+  ],
+  "project_lesson": 8
 }

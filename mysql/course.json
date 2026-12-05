@@ -4,12 +4,12 @@
   "category": "Database",
   "mark": "My",
   "color": "#1c6c91",
-  "description": "Design related tables, query with joins, summarize data, use transactions, and inspect indexes with SQL.",
+  "description": "Learn relational SQL, then use CTEs, windows, routines, triggers, JSON, query plans, locking, migration strategies, partitioning, and recovery.",
   "prerequisites": [
     "Basic terminal skills. No SQL experience required.",
     "A dedicated local MySQL server and a practice account with database creation rights."
   ],
-  "environment": "Use MySQL 8.4+ and the mysql command-line client or an IDE SQL console. Lessons 02–07 build on the learning_tutorial_mysql database. The independent final project uses learning_project_mysql. SQL statements run in a database client, not a JavaScript console.",
+  "environment": "Use MySQL 8.4+ and the mysql command-line client or an IDE SQL console. Lessons 02–07 build on the learning_tutorial_mysql database. The independent final project uses learning_project_mysql. SQL statements run in a database client, not a JavaScript console. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.",
   "structure": "learning_tutorial_mysql/\n  courses           # one row per course\n  lessons           # child rows referencing courses.id\nexamples/study.sql   # independent project schema, seed, report\n",
   "modules": [
     {
@@ -39,7 +39,9 @@
       "output": "VERSION reports the installed server version. DATABASE returns learning_tutorial_mysql.",
       "exercise": "Run SHOW TABLES before creating any tables.",
       "pitfall": "The mysql client and the MySQL server are separate programs. A connection error can mean the server is not running.",
-      "solution": "SHOW TABLES; returns an empty set for a new practice database."
+      "solution": "SHOW TABLES; returns an empty set for a new practice database.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Define tables and insert seed data",
@@ -62,7 +64,9 @@
       "output": "There are 3 courses and 3 lessons. SCSS has no lessons yet.",
       "exercise": "Attempt to insert a lesson referencing course_id 999.",
       "pitfall": "MySQL BOOLEAN is an alias for a small integer type; application validation or an extra CHECK is needed to restrict it strictly to 0 and 1.",
-      "solution": "An INSERT with course_id 999 fails because no matching courses.id exists."
+      "solution": "An INSERT with course_id 999 fails because no matching courses.id exists.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Select, filter, sort, and paginate",
@@ -85,7 +89,9 @@
       "output": "First query: Collections (45), Promises (40). Second query: Modules (id 1).",
       "exercise": "Select lessons whose minutes lie between 30 and 40 inclusive.",
       "pitfall": "SQL does not guarantee row order without ORDER BY. Natural storage order is not an API contract.",
-      "solution": "SELECT title FROM lessons WHERE minutes BETWEEN 30 AND 40 ORDER BY id; returns Modules then Promises."
+      "solution": "SELECT title FROM lessons WHERE minutes BETWEEN 30 AND 40 ORDER BY id; returns Modules then Promises.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Update and delete with narrow predicates",
@@ -108,7 +114,9 @@
       "output": "Promises temporarily has done = 1, then is restored. The temporary delete leaves 2 rows before rollback restores all 3.",
       "exercise": "Update minutes for id 1 to 35 inside a transaction, inspect it, and roll back.",
       "pitfall": "Leaving out WHERE can update or delete every row. A transaction does not make an unintended COMMIT harmless.",
-      "solution": "START TRANSACTION; UPDATE lessons SET minutes = 35 WHERE id = 1; SELECT minutes FROM lessons WHERE id = 1; ROLLBACK;"
+      "solution": "START TRANSACTION; UPDATE lessons SET minutes = 35 WHERE id = 1; SELECT minutes FROM lessons WHERE id = 1; ROLLBACK;",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Inner and left joins",
@@ -131,7 +139,9 @@
       "output": "INNER JOIN returns 3 rows. LEFT JOIN returns 4 rows, including SCSS / NULL.",
       "exercise": "Return only courses that have no lessons.",
       "pitfall": "Filtering a child field in WHERE after a LEFT JOIN can remove the NULL rows and change the intended result.",
-      "solution": "Use the LEFT JOIN and add WHERE l.id IS NULL before ORDER BY. Only SCSS is returned."
+      "solution": "Use the LEFT JOIN and add WHERE l.id IS NULL before ORDER BY. Only SCSS is returned.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Aggregation and grouping",
@@ -154,7 +164,9 @@
       "output": "JavaScript: 2 lessons / 70 minutes; Java: 1 / 45; SCSS: 0 / 0.",
       "exercise": "Show only courses with at least two lessons.",
       "pitfall": "WHERE filters input rows; HAVING filters grouped results. An aggregate condition belongs in HAVING.",
-      "solution": "Add HAVING COUNT(l.id) >= 2 between GROUP BY and ORDER BY. Only JavaScript remains."
+      "solution": "Add HAVING COUNT(l.id) >= 2 between GROUP BY and ORDER BY. Only JavaScript remains.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Transactions, indexes, and query plans",
@@ -177,7 +189,9 @@
       "output": "The transaction sees 2 completed lessons before rollback. EXPLAIN returns plan rows; exact values vary.",
       "exercise": "Use SHOW INDEX FROM lessons to inspect the created index.",
       "pitfall": "Do not place CREATE TABLE or CREATE INDEX inside a practice transaction expecting ROLLBACK to undo it.",
-      "solution": "SHOW INDEX FROM lessons; includes idx_course_done with sequence positions for course_id and done."
+      "solution": "SHOW INDEX FROM lessons; includes idx_course_done with sequence positions for course_id and done.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Project: a course progress report",
@@ -200,7 +214,514 @@
       "output": "On a fresh practice database: JavaScript total 2 / completed 1 / 50.0%; Java 1 / 1 / 100.0%; SCSS 0 / 0 / 0.0%.",
       "exercise": "Mark lesson id 2 complete in learning_project_mysql, then rerun the report.",
       "pitfall": "CREATE TABLE IF NOT EXISTS does not update an existing table definition. Schema changes require a separate migration.",
-      "solution": "UPDATE study_lessons SET done = TRUE WHERE id = 2; changes JavaScript to 2 completed and 100.0%. Rerunning the script preserves it."
+      "solution": "UPDATE study_lessons SET done = TRUE WHERE id = 2; changes JavaScript to 2 completed and 100.0%. Rerunning the script preserves it.",
+      "level": "Foundation",
+      "project": true
+    },
+    {
+      "title": "Normalization, types, and relationship modeling",
+      "goal": "Keep each fact owned by the right table.",
+      "explanation": "Normalization reduces duplication by giving independent facts one owner. A many-to-many relationship uses a junction table with a key over both references. Choose types from the domain: exact decimal values need DECIMAL, text needs a deliberate character set and collation, and absent data needs an explicit NULL policy. Denormalize only for a measured access pattern and define how copies stay consistent.",
+      "blocks": [
+        {
+          "label": "model.sql",
+          "code": "CREATE DATABASE IF NOT EXISTS learning_advanced_mysql CHARACTER SET utf8mb4;\nUSE learning_advanced_mysql;\nCREATE TABLE adv_topics (id INT PRIMARY KEY, title VARCHAR(100) NOT NULL UNIQUE) ENGINE=InnoDB;\nCREATE TABLE adv_tags (id INT PRIMARY KEY, name VARCHAR(50) NOT NULL UNIQUE) ENGINE=InnoDB;\nCREATE TABLE adv_topic_tags (\n  topic_id INT NOT NULL, tag_id INT NOT NULL,\n  PRIMARY KEY (topic_id, tag_id),\n  FOREIGN KEY (topic_id) REFERENCES adv_topics(id),\n  FOREIGN KEY (tag_id) REFERENCES adv_tags(id)\n) ENGINE=InnoDB;\nINSERT INTO adv_topics VALUES (1, 'SQL modeling');\nINSERT INTO adv_tags VALUES (1, 'database'), (2, 'backend');\nINSERT INTO adv_topic_tags VALUES (1, 1), (1, 2);\nSELECT t.title, g.name FROM adv_topics t\nJOIN adv_topic_tags x ON x.topic_id = t.id JOIN adv_tags g ON g.id = x.tag_id ORDER BY g.name;\n",
+          "language": "sql",
+          "path": "model.sql"
+        }
+      ],
+      "walkthrough": [
+        "Topics and tag names are independent facts in separate tables.",
+        "The junction primary key rejects assigning the same tag twice.",
+        "Foreign keys prevent a junction row referring to a nonexistent parent."
+      ],
+      "run": "Run model.sql once in a MySQL 8.4+ practice server. It creates a dedicated advanced database; subsequent advanced examples state which database they use.",
+      "output": "SQL modeling appears with backend and database tags.",
+      "exercise": "Add a third topic sharing an existing tag without duplicating the tag row.",
+      "solution": "Insert one new adv_topics row and one junction row referencing the existing adv_tags ID.",
+      "pitfall": "Normalization is not simply creating more tables. Start from ownership, dependencies, access patterns, and integrity requirements.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "CTEs and recursive traversal",
+      "goal": "Name query steps and bound a recursive expansion.",
+      "explanation": "A common table expression gives a name to a query result within one statement. A recursive CTE combines an initial row with a recursive member until the termination condition fails. Recursive traversal needs explicit bounds or cycle handling. The first member also influences column types, so longer recursive strings may need an explicit cast.",
+      "blocks": [
+        {
+          "label": "cte.sql",
+          "code": "WITH RECURSIVE lesson_numbers AS (\n  SELECT 1 AS number\n  UNION ALL\n  SELECT number + 1 FROM lesson_numbers WHERE number < 6\n)\nSELECT number, CONCAT('Lesson ', number) AS title\nFROM lesson_numbers ORDER BY number;\n\nWITH totals AS (\n  SELECT course_id, COUNT(*) AS lesson_count\n  FROM learning_tutorial_mysql.lessons GROUP BY course_id\n)\nSELECT course_id, lesson_count FROM totals WHERE lesson_count >= 2;\n",
+          "language": "sql",
+          "path": "cte.sql"
+        }
+      ],
+      "walkthrough": [
+        "The anchor produces number 1.",
+        "The recursive branch stops after producing number 6.",
+        "The second CTE names an aggregation for a readable outer filter."
+      ],
+      "run": "Run after the MySQL foundation seed. The sequence query needs no stored tables.",
+      "output": "The first query returns lessons 1–6; the second returns course 1 with count 2 for the unchanged seed.",
+      "exercise": "Traverse a parent-child topic table and add a maximum depth column.",
+      "solution": "Carry depth through the recursive member and require depth < your chosen bound; track visited IDs when cycles are possible.",
+      "pitfall": "The server recursion limit is a failure backstop, not a substitute for a correct termination condition.",
+      "references": [
+        [
+          "MySQL CTEs",
+          "https://dev.mysql.com/doc/refman/8.4/en/with.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Window functions and running totals",
+      "goal": "Compute per-row analytics without collapsing detail rows.",
+      "explanation": "Window functions operate over a related set of rows while preserving each input row. PARTITION BY selects the group, ORDER BY defines sequence, and a frame specifies which rows contribute to frame-sensitive aggregates. Use a stable tie-breaker and an explicit ROWS frame when you intend a row-by-row running total.",
+      "blocks": [
+        {
+          "label": "window.sql",
+          "code": "SELECT course_id, id, title, minutes,\n  ROW_NUMBER() OVER (PARTITION BY course_id ORDER BY minutes DESC, id) AS duration_rank,\n  SUM(minutes) OVER (\n    PARTITION BY course_id ORDER BY id\n    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n  ) AS running_minutes\nFROM learning_tutorial_mysql.lessons\nORDER BY course_id, id;\n",
+          "language": "sql",
+          "path": "window.sql"
+        }
+      ],
+      "walkthrough": [
+        "ROW_NUMBER assigns one ordered position within each course.",
+        "The running sum uses lesson ID order and an explicit row frame.",
+        "The outer ORDER BY controls presentation independently of each window’s order."
+      ],
+      "run": "Run against the unchanged foundation lessons table.",
+      "output": "Course 1 has running totals 30 and 70; course 2 has 45. Promises ranks ahead of Modules by duration.",
+      "exercise": "Find the longest lesson per course without discarding the other selected fields during ranking.",
+      "solution": "Wrap the window query in a CTE and filter duration_rank = 1 in the outer SELECT.",
+      "pitfall": "A window ORDER BY does not guarantee the final result order. Specify the outer order as well.",
+      "references": [
+        [
+          "Window functions",
+          "https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Views and stable read models",
+      "goal": "Publish a query interface without copying its rows.",
+      "explanation": "A view stores a query definition rather than a snapshot of its results. It can simplify a read model and limit which columns an application sees. View permissions and SQL SECURITY choices require care; a view is not automatically a permission boundary. Keep selected columns explicit so an unrelated table change does not silently expose new data.",
+      "blocks": [
+        {
+          "label": "view.sql",
+          "code": "USE learning_tutorial_mysql;\nCREATE OR REPLACE SQL SECURITY INVOKER VIEW adv_course_progress AS\nSELECT c.id, c.title, COUNT(l.id) AS total,\n       COALESCE(SUM(l.done), 0) AS completed\nFROM courses c LEFT JOIN lessons l ON l.course_id = c.id\nGROUP BY c.id, c.title;\nSELECT id, title, total, completed FROM adv_course_progress ORDER BY id;\n",
+          "language": "sql",
+          "path": "view.sql"
+        }
+      ],
+      "walkthrough": [
+        "The invoker security model uses the querying user’s permissions.",
+        "The view exposes a small summary contract.",
+        "The LEFT JOIN preserves courses with no lessons."
+      ],
+      "run": "Run after the foundation schema with permission to create a practice view.",
+      "output": "The unchanged seed reports JavaScript total 2/completed 1, Java 1/0, and SCSS 0/0.",
+      "exercise": "Add a separate view of pending lesson titles only.",
+      "solution": "Create a view selecting explicit id, course_id, and title columns where done = FALSE; inspect its result after an update.",
+      "pitfall": "Views do not necessarily materialize or improve a slow query. Inspect the actual execution plan and underlying indexes.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Stored procedures and declared error contracts",
+      "goal": "Encapsulate a database-side operation with validated inputs.",
+      "explanation": "A stored procedure can own a repeatable database operation and return results or output parameters. Declare local variables and handlers before executable statements. SIGNAL communicates an intentional application-level failure. DELIMITER is a mysql client directive for sending a body containing semicolons; it is not SQL sent through a normal driver statement.",
+      "blocks": [
+        {
+          "label": "procedure.sql",
+          "code": "USE learning_advanced_mysql;\nDELIMITER $$\nCREATE PROCEDURE adv_progress(IN p_done INT, IN p_total INT, OUT p_percent DECIMAL(6,2))\nBEGIN\n  IF p_total IS NULL OR p_done IS NULL OR p_total <= 0 OR p_done < 0 OR p_done > p_total THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Invalid counts';\n  END IF;\n  SET p_percent = ROUND(p_done * 100.0 / p_total, 2);\nEND$$\nDELIMITER ;\nCALL adv_progress(6, 24, @percent);\nSELECT @percent;\n",
+          "language": "sql",
+          "path": "procedure.sql"
+        }
+      ],
+      "walkthrough": [
+        "IN values are arguments and OUT exposes the computed result.",
+        "The validation branch prevents invalid counts and division by zero.",
+        "The client switches its statement delimiter only while defining the procedure."
+      ],
+      "run": "Create learning_advanced_mysql in lesson 09 first. Run this script once through the mysql client or an IDE that understands delimiter directives.",
+      "output": "@percent is 25.00. Calling with total zero raises Invalid counts.",
+      "exercise": "Add an exception handler to a different transactional procedure and rethrow after rollback.",
+      "solution": "Use DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END; before START TRANSACTION, and give that procedure clear transaction ownership.",
+      "pitfall": "A procedure does not automatically create a transaction, and an application should not assume procedure calls are always atomic.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Triggers and audit records",
+      "goal": "Keep a narrow database side effect visible and bounded.",
+      "explanation": "A trigger runs as part of the statement that changes a table. It can record a small audit fact, but hidden cross-table behavior becomes difficult to operate when triggers do too much. OLD and NEW expose row values appropriate to the event. The audit write participates in the same transactional engine behavior as the original update.",
+      "blocks": [
+        {
+          "label": "trigger.sql",
+          "code": "USE learning_tutorial_mysql;\nCREATE TABLE adv_lesson_audit (\n  id BIGINT PRIMARY KEY AUTO_INCREMENT,\n  lesson_id INT NOT NULL, old_done BOOLEAN NOT NULL, new_done BOOLEAN NOT NULL,\n  changed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP\n) ENGINE=InnoDB;\nDELIMITER $$\nCREATE TRIGGER adv_lesson_changed AFTER UPDATE ON lessons FOR EACH ROW\nBEGIN\n  IF NOT (OLD.done <=> NEW.done) THEN\n    INSERT INTO adv_lesson_audit (lesson_id, old_done, new_done) VALUES (NEW.id, OLD.done, NEW.done);\n  END IF;\nEND$$\nDELIMITER ;\nSTART TRANSACTION;\nUPDATE lessons SET done = NOT done WHERE id = 1;\nSELECT lesson_id, old_done, new_done FROM adv_lesson_audit ORDER BY id;\nROLLBACK;\n",
+          "language": "sql",
+          "path": "trigger.sql"
+        }
+      ],
+      "walkthrough": [
+        "The null-safe equality expression decides whether the value actually changed.",
+        "Only a small before/after fact is written to the audit table.",
+        "The practice update and its audit row are rolled back together."
+      ],
+      "run": "Run once in the dedicated foundation practice database with trigger privileges. The DDL itself is not rolled back.",
+      "output": "One audit row is visible inside the transaction; rollback removes the data change and that audit row.",
+      "exercise": "Compare this database audit with an application event written in the same transaction.",
+      "solution": "Use an explicit outbox/audit insert in service code when the operation needs richer context such as authenticated actor ID.",
+      "pitfall": "Do not trust client-supplied actor fields as a verified audit identity. Trigger-based auditing also needs an operational retention plan.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "JSON columns and indexed generated values",
+      "goal": "Keep flexible fields queryable without abandoning a data contract.",
+      "explanation": "A JSON column stores structured data with database validation of its JSON syntax. Generated columns can expose selected scalar paths for ordinary indexing. Decide which fields deserve normal columns and constraints rather than treating JSON as a place for every property. Document missing-field and type behavior.",
+      "blocks": [
+        {
+          "label": "json.sql",
+          "code": "USE learning_advanced_mysql;\nCREATE TABLE adv_resources (\n  id INT PRIMARY KEY,\n  details JSON NOT NULL,\n  level VARCHAR(20) GENERATED ALWAYS AS (JSON_UNQUOTE(JSON_EXTRACT(details, '$.level'))) STORED,\n  INDEX idx_adv_level (level)\n) ENGINE=InnoDB;\nINSERT INTO adv_resources (id, details) VALUES\n  (1, JSON_OBJECT('title', 'JSON queries', 'level', 'advanced'));\nSELECT id, level, JSON_UNQUOTE(JSON_EXTRACT(details, '$.title')) AS title\nFROM adv_resources WHERE level = 'advanced';\n",
+          "language": "sql",
+          "path": "json.sql"
+        }
+      ],
+      "walkthrough": [
+        "JSON_OBJECT constructs a valid JSON value without manual quote escaping.",
+        "The generated level column derives its value from a defined path.",
+        "The index supports the scalar filter instead of requiring a full JSON scan for that field."
+      ],
+      "run": "Run once after creating learning_advanced_mysql in lesson 09.",
+      "output": "The row reports id 1, level advanced, and title JSON queries.",
+      "exercise": "Insert a resource without level and inspect the generated value.",
+      "solution": "A missing path yields SQL NULL through this expression. Add a constraint if the application requires the field.",
+      "pitfall": "Valid JSON syntax does not guarantee an application-valid document. Validate required properties and expected types separately.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Composite indexes, covering plans, and EXPLAIN ANALYZE",
+      "goal": "Evaluate the real access pattern and its execution cost.",
+      "explanation": "A composite index orders values by its column sequence. Equality filters, range filters, and sort requirements affect whether that order is useful. A covering plan can read selected values from the index without a separate row lookup. EXPLAIN estimates; EXPLAIN ANALYZE executes the query and reports observed work, so use it deliberately on a safe workload.",
+      "blocks": [
+        {
+          "label": "plan.sql",
+          "code": "USE learning_tutorial_mysql;\nCREATE INDEX adv_course_done_title ON lessons(course_id, done, title);\nEXPLAIN SELECT title FROM lessons WHERE course_id = 1 AND done = FALSE ORDER BY title;\nEXPLAIN ANALYZE SELECT title FROM lessons WHERE course_id = 1 AND done = FALSE ORDER BY title;\n",
+          "language": "sql",
+          "path": "plan.sql"
+        }
+      ],
+      "walkthrough": [
+        "The leading equality fields narrow the index range.",
+        "title supports this projection and ordering.",
+        "Observed timing on a tiny table is not evidence of production-scale improvement."
+      ],
+      "run": "Run once against the practice table, then inspect chosen indexes, examined rows, and execution details. Repeating CREATE INDEX with the same name produces an error.",
+      "output": "Both statements return plan information; the SELECT result would be Promises with the unchanged seed. Exact plan selection varies.",
+      "exercise": "Compare a query filtering only done and explain why the leading-prefix choice changes.",
+      "solution": "The index begins with course_id, so a done-only predicate does not select the same narrow leading range. Measure whether a separate index is justified.",
+      "pitfall": "An added index also increases write and storage cost. Do not retain duplicate indexes without checking their complete query coverage.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Isolation levels and locking reads",
+      "goal": "Separate a consistent snapshot from a lock protecting a mutation.",
+      "explanation": "A normal consistent read and SELECT ... FOR UPDATE serve different purposes. A locking read can protect a read-then-write workflow within an explicit transaction. Isolation level changes what concurrent work can observe, but long transactions retain resources and can block unrelated operations. Keep the critical section small and lock rows in a predictable order.",
+      "blocks": [
+        {
+          "label": "locking.sql",
+          "code": "USE learning_tutorial_mysql;\nSET TRANSACTION ISOLATION LEVEL READ COMMITTED;\nSTART TRANSACTION;\nSELECT id, title, done FROM lessons WHERE id = 1 FOR UPDATE;\nUPDATE lessons SET done = TRUE WHERE id = 1;\nSELECT id, done FROM lessons WHERE id = 1;\nROLLBACK;\n",
+          "language": "sql",
+          "path": "locking.sql"
+        }
+      ],
+      "walkthrough": [
+        "SET TRANSACTION applies the isolation choice to the next transaction.",
+        "The primary-key locking read identifies a specific row to protect.",
+        "ROLLBACK restores the practice value and releases transaction locks."
+      ],
+      "run": "Run all statements in one practice connection. To observe blocking, hold the transaction before rollback and attempt a conflicting update in a second connection.",
+      "output": "The current connection sees its update; a conflicting second writer waits until the transaction ends.",
+      "exercise": "Compare a normal SELECT in the second connection with a conflicting UPDATE.",
+      "solution": "Under an appropriate MVCC isolation level, the normal read can see a committed version while the writer waits for the row lock.",
+      "pitfall": "Locking more rows than intended can create a broad bottleneck. Verify predicates and supporting indexes.",
+      "references": [
+        [
+          "InnoDB locking reads",
+          "https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Deadlocks, lock order, and transaction retries",
+      "goal": "Expect an entire transaction to need a retry.",
+      "explanation": "A deadlock occurs when transactions wait cyclically on resources held by each other. InnoDB can choose a victim and roll it back. The application must retry the complete transaction from a fresh boundary when its policy permits, with a bounded retry count and backoff. Consistent lock ordering reduces, but does not eliminate, deadlocks.",
+      "blocks": [
+        {
+          "label": "session-a.sql",
+          "code": "USE learning_tutorial_mysql;\nSTART TRANSACTION;\nUPDATE lessons SET minutes = minutes + 1 WHERE id = 1;\n-- Pause until session B has updated id 3.\nUPDATE lessons SET minutes = minutes + 1 WHERE id = 3;\nROLLBACK;\n",
+          "language": "sql",
+          "path": "session-a.sql"
+        },
+        {
+          "label": "session-b.sql",
+          "code": "USE learning_tutorial_mysql;\nSTART TRANSACTION;\nUPDATE lessons SET minutes = minutes + 1 WHERE id = 3;\n-- Run this after session A is waiting for id 3.\nUPDATE lessons SET minutes = minutes + 1 WHERE id = 1;\nROLLBACK;\n",
+          "language": "sql",
+          "path": "session-b.sql"
+        }
+      ],
+      "walkthrough": [
+        "Each session first locks a different row.",
+        "The second updates request the locks in opposite order.",
+        "A retry must reconstruct the entire business operation rather than only repeating the failed second statement."
+      ],
+      "run": "Use two dedicated practice connections. Interleave the marked steps as described, then ROLLBACK in both connections even after an error. Do not run the two scripts sequentially expecting a deadlock.",
+      "output": "With deadlock detection enabled and the intended interleaving, one transaction receives a deadlock error and the other can continue before rollback.",
+      "exercise": "Change both sessions to lock IDs in ascending order.",
+      "solution": "Have both operations acquire id 1 before id 3. One waits at the first lock rather than forming the demonstrated cycle.",
+      "pitfall": "A lock timeout and a deadlock are distinct errors and may have different rollback scope. Handle the driver/server contract explicitly.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Prepared statements and safe dynamic choices",
+      "goal": "Keep data values separate from SQL structure.",
+      "explanation": "Prepared statements bind values without interpreting them as SQL syntax. The SQL client supports PREPARE and EXECUTE, while application drivers normally expose their own parameterized execution API. Placeholders cannot stand for a table name, column name, or sort keyword. Choose those structural options from a trusted allowlist.",
+      "blocks": [
+        {
+          "label": "prepared.sql",
+          "code": "USE learning_tutorial_mysql;\nPREPARE adv_lessons FROM 'SELECT id, title FROM lessons WHERE course_id = ? ORDER BY id';\nSET @course_id = 1;\nEXECUTE adv_lessons USING @course_id;\nSET @course_id = 2;\nEXECUTE adv_lessons USING @course_id;\nDEALLOCATE PREPARE adv_lessons;\n",
+          "language": "sql",
+          "path": "prepared.sql"
+        }
+      ],
+      "walkthrough": [
+        "The statement structure is prepared once.",
+        "Changing the bound variable changes data selection without rebuilding the SQL string.",
+        "Deallocation releases the session’s prepared statement resource."
+      ],
+      "run": "Run in one MySQL client session after the foundation seed.",
+      "output": "Course 1 returns Modules and Promises; course 2 returns Collections.",
+      "exercise": "Design a sort option supporting only title and id.",
+      "solution": "Map an accepted application option to one of two constant SQL fragments. Reject any other option instead of concatenating an arbitrary user string.",
+      "pitfall": "Escaping and parameterization are different approaches. Prefer the driver’s parameter binding for values.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Roles, least privilege, and account boundaries",
+      "goal": "Grant only the permissions a workload needs.",
+      "explanation": "A database role groups privileges that can be assigned to accounts. Separate read-only reporting, application writes, migrations, and administration. A schema-scoped SELECT role does not need global administrative powers. Account provisioning, default role activation, network restrictions, and TLS should be handled through your controlled operational process.",
+      "blocks": [
+        {
+          "label": "role.sql",
+          "code": "CREATE ROLE IF NOT EXISTS 'study_reader';\nGRANT SELECT ON learning_tutorial_mysql.* TO 'study_reader';\nSHOW GRANTS FOR 'study_reader';\n",
+          "language": "sql",
+          "path": "role.sql"
+        }
+      ],
+      "walkthrough": [
+        "The role itself is separate from a login account.",
+        "The grant is limited to the tutorial schema rather than every database.",
+        "SHOW GRANTS makes the resulting policy reviewable."
+      ],
+      "run": "Run only in a disposable practice server or an approved admin exercise with CREATE ROLE and GRANT privileges. Do not change an existing production account for this tutorial.",
+      "output": "The displayed grants include SELECT on the practice schema for study_reader.",
+      "exercise": "Plan a separate migration role and explain why the normal application should not hold it.",
+      "solution": "Give schema-changing privileges to a controlled migration identity, keep them out of runtime credentials, and test the runtime identity’s permitted operations.",
+      "pitfall": "A broad ALL PRIVILEGES grant is not a normal setup shortcut for an application. Verify what each deployment identity actually needs.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Backups, restoration drills, and recovery points",
+      "goal": "Prove a backup by restoring it into an isolated database.",
+      "explanation": "A backup is useful only if it can be restored within the required recovery objective. A consistent transactional dump is one option for an InnoDB practice database, but concurrent schema changes and nontransactional tables need different planning. Point-in-time recovery adds binary logs and verified coordinates to a base backup. A replica alone is not a backup.",
+      "blocks": [
+        {
+          "label": "Terminal",
+          "code": "mysqldump -u YOUR_USER -p --single-transaction --no-tablespaces --set-gtid-purged=OFF learning_tutorial_mysql > study-backup.sql\nmysql -u YOUR_USER -p -e \"CREATE DATABASE learning_restore_mysql CHARACTER SET utf8mb4\"\nmysql -u YOUR_USER -p learning_restore_mysql < study-backup.sql\nmysql -u YOUR_USER -p learning_restore_mysql -e \"SELECT COUNT(*) FROM lessons\"\n",
+          "language": "shell"
+        }
+      ],
+      "walkthrough": [
+        "The dump targets only the dedicated practice database and disables GTID_PURGED output for this same-server, separate-schema restore drill.",
+        "The restore uses a new separate database, not the source database.",
+        "A post-restore query verifies an actual usable data result."
+      ],
+      "run": "Use the MySQL 8.4 client tools and an authorized practice account. Ensure learning_restore_mysql does not already contain valuable data. Run the commands from a scratch directory.",
+      "output": "The restored lesson count matches the source snapshot (three with the unchanged seed). Passwords are requested interactively.",
+      "exercise": "Record a checksum, restore duration, and expected row counts for the practice dump.",
+      "solution": "Store evidence alongside the backup inventory, restore into a fresh isolated target, and compare selected invariants rather than only checking that a dump file exists.",
+      "pitfall": "This logical same-server restore drill intentionally omits replication GTID history. A replica bootstrap or point-in-time recovery procedure needs its own GTID/binlog policy, consistent snapshot, privileges, version checks, encryption, and retention plan.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ],
+        [
+          "mysqldump GTID options",
+          "https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Schema migrations and compatibility windows",
+      "goal": "Expand a schema before making new fields mandatory.",
+      "explanation": "A compatibility-safe migration usually adds a nullable field first, deploys code that understands old and new rows, backfills in bounded batches, and tightens constraints only after verification. MySQL DDL can implicitly commit and may wait on metadata locks. Choose supported online-DDL options from the exact operation and server version rather than assuming every ALTER is nonblocking.",
+      "blocks": [
+        {
+          "label": "migration.sql",
+          "code": "USE learning_tutorial_mysql;\nALTER TABLE lessons ADD COLUMN published_at DATETIME NULL;\nUPDATE lessons SET published_at = '2026-01-01 00:00:00'\nWHERE done = TRUE AND published_at IS NULL;\nSELECT id, done, published_at FROM lessons ORDER BY id;\nSELECT COUNT(*) AS unfinished_backfill FROM lessons WHERE done = TRUE AND published_at IS NULL;\n",
+          "language": "sql",
+          "path": "migration.sql"
+        }
+      ],
+      "walkthrough": [
+        "The nullable addition keeps existing rows representable.",
+        "The conditional update is repeatable without overwriting already assigned values.",
+        "The final invariant check tells you whether the intended backfill is complete."
+      ],
+      "run": "Run the ALTER once against a practice copy. Run the backfill and verification queries after checking the business rule for the teaching timestamp.",
+      "output": "Completed practice lessons gain the chosen timestamp, and unfinished_backfill is zero.",
+      "exercise": "Plan a rollback that allows old application code to keep running.",
+      "solution": "Keep the added nullable column during an application rollback, stop new writes if needed, and remove it only in a separately planned cleanup migration.",
+      "pitfall": "CREATE TABLE IF NOT EXISTS is not schema evolution. Use versioned migration files and do not rely on ROLLBACK to undo arbitrary DDL.",
+      "references": [
+        [
+          "MySQL tutorial",
+          "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Partitioning and pruning",
+      "goal": "Partition for a measured data lifecycle or access requirement.",
+      "explanation": "Partitioning divides a table into physical partitions under one logical name. Pruning can skip partitions when a predicate matches the partition key. It does not replace indexes or automatically make every query faster. MySQL imposes restrictions on partitioned tables, including how partition columns relate to unique keys; check those before choosing the design.",
+      "blocks": [
+        {
+          "label": "partition.sql",
+          "code": "USE learning_advanced_mysql;\nCREATE TABLE adv_events (\n  id BIGINT NOT NULL,\n  logged_on DATE NOT NULL,\n  message VARCHAR(100) NOT NULL,\n  PRIMARY KEY (id, logged_on)\n) ENGINE=InnoDB\nPARTITION BY RANGE COLUMNS(logged_on) (\n  PARTITION p_before_2027 VALUES LESS THAN ('2027-01-01'),\n  PARTITION p_future VALUES LESS THAN (MAXVALUE)\n);\nINSERT INTO adv_events VALUES (1, '2026-06-01', 'Study event');\nEXPLAIN SELECT id, message FROM adv_events WHERE logged_on >= '2026-01-01' AND logged_on < '2027-01-01';\n",
+          "language": "sql",
+          "path": "partition.sql"
+        }
+      ],
+      "walkthrough": [
+        "The primary key includes logged_on, the partitioning column.",
+        "The boundary sends the 2026 example to the first partition.",
+        "The date predicate gives the optimizer information for partition pruning."
+      ],
+      "run": "Run once in the advanced practice database on MySQL 8.4+.",
+      "output": "EXPLAIN identifies the relevant partition for the bounded 2026 query; the stored row belongs to p_before_2027.",
+      "exercise": "Compare a query filtering only message and inspect its partition coverage.",
+      "solution": "Without a usable logged_on condition, the optimizer generally cannot prune by the chosen partition key.",
+      "pitfall": "Dropping a partition deletes its data. Retention operations require a tested backup and an explicit operational procedure.",
+      "references": [
+        [
+          "RANGE COLUMNS partitioning",
+          "https://dev.mysql.com/doc/refman/8.4/en/partitioning-columns-range.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Replication, lag, and production query monitoring",
+      "goal": "Read topology and workload evidence before operational changes.",
+      "explanation": "Replication copies changes but can lag and can propagate mistakes. A read replica may not yet reflect a just-committed write, so read routing is a consistency decision. Use read-only monitoring first: inspect replication state, recent errors, workload summaries, and slow queries. Topology changes, failover, and log purging belong in a separate tested operational plan.",
+      "blocks": [
+        {
+          "label": "monitor.sql",
+          "code": "SHOW REPLICA STATUS;\nSELECT CHANNEL_NAME, SERVICE_STATE, LAST_ERROR_NUMBER, LAST_ERROR_MESSAGE\nFROM performance_schema.replication_connection_status;\nSELECT DIGEST_TEXT, COUNT_STAR, SUM_TIMER_WAIT\nFROM performance_schema.events_statements_summary_by_digest\nWHERE DIGEST_TEXT IS NOT NULL\nORDER BY SUM_TIMER_WAIT DESC LIMIT 5;\n",
+          "language": "sql",
+          "path": "monitor.sql"
+        }
+      ],
+      "walkthrough": [
+        "Replica status is meaningful only on a configured replica and may be empty on a standalone server.",
+        "The replication connection table reveals channel state and errors.",
+        "Statement digests aggregate similar SQL without requiring raw sensitive literals as the query identity."
+      ],
+      "run": "Run with a read-only monitoring identity on an authorized practice server with the required Performance Schema visibility. No replication topology is configured by this script.",
+      "output": "A standalone practice server may show no replication rows. Statement summaries depend on enabled instrumentation and observed workload.",
+      "exercise": "Write a read-after-write policy for a user who just completed a lesson.",
+      "solution": "Route that confirmation read to a source that can satisfy the required consistency, or use a verified synchronization mechanism; do not assume an arbitrary replica has caught up.",
+      "pitfall": "A zero lag indicator alone is not a complete correctness or failover guarantee. Verify channel health, errors, recovery objectives, and application behavior.",
+      "references": [
+        [
+          "Replication status",
+          "https://dev.mysql.com/doc/refman/8.4/en/replication-administration-status.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
     }
   ],
   "sources": [
@@ -226,7 +747,9 @@
     ]
   ],
   "next_steps": [
-    "Learn prepared statements in the driver used by your application.",
-    "Study isolation levels, normalization, and schema migrations with realistic data."
-  ]
+    "Extend the foundation project with two advanced modules and define observable acceptance checks before coding.",
+    "Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.",
+    "Use the linked official references to deepen specialized topics and check compatibility before applying a new version."
+  ],
+  "project_lesson": 8
 }

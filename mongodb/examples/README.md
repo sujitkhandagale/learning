@@ -4,7 +4,7 @@ The final project targets project_lessons, separate from earlier exercises. repl
 
 ## Requirements
 
-Install MongoDB Community Server and mongosh separately, or use an Atlas practice cluster. Examples use mongosh and the dedicated learning_tutorial_mongo database. Never paste practice writes into an existing application database. Lessons 02–07 build on the seeded lessons collection.
+Install MongoDB Community Server and mongosh separately, or use an Atlas practice cluster. Examples use mongosh and the dedicated learning_tutorial_mongo database. Never paste practice writes into an existing application database. Lessons 02–07 build on the seeded lessons collection. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.
 
 ## Run
 

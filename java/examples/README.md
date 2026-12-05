@@ -4,7 +4,7 @@ Build a small command-line report from two source files. Topic owns the data and
 
 ## Requirements
 
-Use JDK 21 or newer. The examples use ordinary classes and Java 17-compatible syntax. Save each standalone lesson in its own scratch directory.
+Use JDK 21 or newer. The examples use ordinary classes and Java 17-compatible syntax. Save each standalone lesson in its own scratch directory. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.
 
 ## Run
 

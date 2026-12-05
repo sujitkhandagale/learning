@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Observer</title></head><body>
+<p>Scroll to the target.</p><div style="height:110vh"></div><section id="target">Advanced lesson</section>
+<script type="module">
+const target = document.querySelector("#target");
+const observer = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    requestAnimationFrame(() => { target.textContent = "Lesson is visible"; });
+    observer.unobserve(entry.target);
+  }
+}, { threshold: 0.25 });
+observer.observe(target);
+window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+</script></body></html>

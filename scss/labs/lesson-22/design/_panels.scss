@@ -1,0 +1,2 @@
+@use "tokens";
+@mixin panel { padding: tokens.$space; border-radius: tokens.$radius; }

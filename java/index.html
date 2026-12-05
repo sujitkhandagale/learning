@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Build a strong foundation in typed programming, classes, collections, packages, and reusable Java code.">
+  <meta name="description" content="Progress from typed programming to generics, JDBC, concurrency, virtual threads, reflection, pattern matching, JVM profiling, and application packaging.">
   <meta name="color-scheme" content="light">
   <title>Java tutorial · Learning Fieldnotes</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,28 +19,28 @@
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/java.svg" alt="" width="32" height="32"></span><div><strong>Java</strong><span>Language · 8 lessons</span></div></div>
-    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/java.svg" alt="" width="32" height="32"></span><div><strong>Java</strong><span>Language · 24 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/24</span></label><progress id="course-progress" value="0" max="24">0 of 24</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
-      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Install the JDK and run a program</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Variables, types, and expressions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Conditions and loops</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Methods and exceptions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Classes, objects, and encapsulation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Interfaces, generics, and collections</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Packages and named modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a study summary</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+      <ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01" data-toc="1" data-level="Foundation"><span class="toc-number">01</span><span>Install the JDK and run a program</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2" data-level="Foundation"><span class="toc-number">02</span><span>Variables, types, and expressions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3" data-level="Foundation"><span class="toc-number">03</span><span>Conditions and loops</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4" data-level="Foundation"><span class="toc-number">04</span><span>Methods and exceptions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5" data-level="Foundation"><span class="toc-number">05</span><span>Classes, objects, and encapsulation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6" data-level="Foundation"><span class="toc-number">06</span><span>Interfaces, generics, and collections</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7" data-level="Foundation"><span class="toc-number">07</span><span>Packages and named modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8" data-level="Foundation"><span class="toc-number">08</span><span>Project: a study summary</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09" data-toc="9" data-level="Intermediate"><span class="toc-number">09</span><span>Enums, BigDecimal, and immutable domain rules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-10" data-toc="10" data-level="Intermediate"><span class="toc-number">10</span><span>Inheritance, polymorphism, and sealed types</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-11" data-toc="11" data-level="Intermediate"><span class="toc-number">11</span><span>Generics, bounds, and wildcards</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-12" data-toc="12" data-level="Intermediate"><span class="toc-number">12</span><span>Sets, maps, equality, and ordering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-13" data-toc="13" data-level="Intermediate"><span class="toc-number">13</span><span>Streams, collectors, and Optional</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-14" data-toc="14" data-level="Intermediate"><span class="toc-number">14</span><span>NIO files and resource ownership</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-15" data-toc="15" data-level="Intermediate"><span class="toc-number">15</span><span>Dates, time zones, text, and regular expressions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-16" data-toc="16" data-level="Intermediate"><span class="toc-number">16</span><span>Unit tests, contracts, and boundary cases</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17" data-toc="17" data-level="Advanced"><span class="toc-number">17</span><span>JDBC prepared statements and transactions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-18" data-toc="18" data-level="Advanced"><span class="toc-number">18</span><span>Executors and virtual threads</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-19" data-toc="19" data-level="Advanced"><span class="toc-number">19</span><span>CompletableFuture composition and cancellation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-20" data-toc="20" data-level="Advanced"><span class="toc-number">20</span><span>Thread safety, atomics, and synchronization</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-21" data-toc="21" data-level="Advanced"><span class="toc-number">21</span><span>Annotations, reflection, and metadata</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-22" data-toc="22" data-level="Advanced"><span class="toc-number">22</span><span>Records, pattern matching, and exhaustive switches</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-23" data-toc="23" data-level="Advanced"><span class="toc-number">23</span><span>JVM memory, profiling, and Flight Recorder</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-24" data-toc="24" data-level="Advanced"><span class="toc-number">24</span><span>HTTP clients, timeouts, and application packaging</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
     </details>
     <a class="sidebar-resource" href="#project-files">Project source files</a>
     <a class="sidebar-resource" href="#references">Official documentation</a>
   </aside>
   <main id="main" class="course-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>Java</span></nav>
-    <header class="course-hero"><p class="eyebrow">Language / step-by-step tutorial</p><h1>Java<span class="title-dot">.</span></h1><p class="lead">Build a strong foundation in typed programming, classes, collections, packages, and reusable Java code.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
-    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Basic computer and terminal skills. No Java experience needed.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use JDK 21 or newer. The examples use ordinary classes and Java 17-compatible syntax. Save each standalone lesson in its own scratch directory.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
-    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Install the JDK and run a program</strong><small>Understand source code, compilation, and the JVM.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Variables, types, and expressions</strong><small>Store values and calculate a result.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Conditions and loops</strong><small>Choose a branch and repeat work over data.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Methods and exceptions</strong><small>Extract reusable behavior and reject invalid input.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Classes, objects, and encapsulation</strong><small>Give related state and behavior a single owner.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Interfaces, generics, and collections</strong><small>Program to a contract and work with typed lists.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Packages and named modules</strong><small>Separate files and understand dependency boundaries.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a study summary</strong><small>Combine packages, records, validation, and collections.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
-    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <header class="course-hero"><p class="eyebrow">Language / step-by-step tutorial</p><h1>Java<span class="title-dot">.</span></h1><p class="lead">Progress from typed programming to generics, JDBC, concurrency, virtual threads, reflection, pattern matching, JVM profiling, and application packaging.</p><div class="course-meta"><span>Foundation to advanced</span><span>24 numbered lessons</span><span>1 practice project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a><nav class="stage-links" aria-label="Curriculum stages"><a href="#stage-foundation"><strong>Foundation</strong><span>01–08</span></a><a href="#stage-intermediate"><strong>Intermediate</strong><span>09–16</span></a><a href="#stage-advanced"><strong>Advanced</strong><span>17–24</span></a></nav></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Basic computer and terminal skills. No Java experience needed.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use JDK 21 or newer. The examples use ordinary classes and Java 17-compatible syntax. Save each standalone lesson in its own scratch directory. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the foundation project has its own <code>examples/</code> directory and later lessons have separate <code>labs/</code>. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Install the JDK and run a program</strong><small>Understand source code, compilation, and the JVM.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Variables, types, and expressions</strong><small>Store values and calculate a result.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Conditions and loops</strong><small>Choose a branch and repeat work over data.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Methods and exceptions</strong><small>Extract reusable behavior and reject invalid input.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Classes, objects, and encapsulation</strong><small>Give related state and behavior a single owner.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Interfaces, generics, and collections</strong><small>Program to a contract and work with typed lists.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Packages and named modules</strong><small>Separate files and understand dependency boundaries.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a study summary</strong><small>Combine packages, records, validation, and collections.</small></span><span class="lesson-kind">Project</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09"><span class="curriculum-number">09</span><span><strong>Enums, BigDecimal, and immutable domain rules</strong><small>Represent a small domain without floating-point surprises.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-10"><span class="curriculum-number">10</span><span><strong>Inheritance, polymorphism, and sealed types</strong><small>Choose a contract and dispatch through its implementations.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-11"><span class="curriculum-number">11</span><span><strong>Generics, bounds, and wildcards</strong><small>Express reusable type-safe operations without raw types.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-12"><span class="curriculum-number">12</span><span><strong>Sets, maps, equality, and ordering</strong><small>Choose collection behavior deliberately.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-13"><span class="curriculum-number">13</span><span><strong>Streams, collectors, and Optional</strong><small>Build a reporting pipeline and handle absent results.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-14"><span class="curriculum-number">14</span><span><strong>NIO files and resource ownership</strong><small>Process text using deterministic cleanup.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-15"><span class="curriculum-number">15</span><span><strong>Dates, time zones, text, and regular expressions</strong><small>Separate an instant from its human representation.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-16"><span class="curriculum-number">16</span><span><strong>Unit tests, contracts, and boundary cases</strong><small>Test behavior independently of the application entry point.</small></span><span class="lesson-kind">Intermediate</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17"><span class="curriculum-number">17</span><span><strong>JDBC prepared statements and transactions</strong><small>Make database access explicit and bounded.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-18"><span class="curriculum-number">18</span><span><strong>Executors and virtual threads</strong><small>Run blocking tasks concurrently with a controlled lifecycle.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-19"><span class="curriculum-number">19</span><span><strong>CompletableFuture composition and cancellation</strong><small>Compose asynchronous results without blocking after each step.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-20"><span class="curriculum-number">20</span><span><strong>Thread safety, atomics, and synchronization</strong><small>Protect shared invariants rather than individual lines.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-21"><span class="curriculum-number">21</span><span><strong>Annotations, reflection, and metadata</strong><small>Inspect declared metadata without bypassing encapsulation.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-22"><span class="curriculum-number">22</span><span><strong>Records, pattern matching, and exhaustive switches</strong><small>Model outcomes so the compiler checks every branch.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-23"><span class="curriculum-number">23</span><span><strong>JVM memory, profiling, and Flight Recorder</strong><small>Measure allocations and execution before optimizing.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-24"><span class="curriculum-number">24</span><span><strong>HTTP clients, timeouts, and application packaging</strong><small>Bound remote work and produce a runnable application artifact.</small></span><span class="lesson-kind">Advanced</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. The foundation project is in lesson 08; later lessons add focused intermediate and advanced labs.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
     <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
     <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-tracker/
   src/learning/Topic.java       # reusable record
   src/learning/Main.java        # program entry point
   out/                         # compiled .class files</code></pre></div></section>
-    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
-  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Install the JDK and run a program</h2></div></div>
+    <div class="stage-heading" id="stage-foundation"><p class="eyebrow">Foundation stage</p><h2>Foundation modules</h2></div><section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 24 · Foundation</p><h2 id="lesson-01-title">Install the JDK and run a program</h2></div></div>
   <p class="lesson-goal">Understand source code, compilation, and the JVM.</p>
   <p>The JDK provides javac, which turns .java source into bytecode, and java, which runs bytecode on the JVM. A public class normally lives in a file with the same name. The main method is the entry point for these examples.</p>
   <div class="code-block"><div class="code-label"><span>Main.java</span>
@@ -50,6 +50,7 @@
         System.out.println(&quot;Ready to learn Java&quot;);
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>public makes the class accessible to other code; Main must match Main.java.</li><li>static allows the JVM to call main without creating a Main object.</li><li>String[] args holds command-line arguments; println writes one line.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -60,9 +61,10 @@ java Main</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Ready to learn Java</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Use java Main after compilation. Main.class is a filename, not the class name passed to the launcher.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Print your name on a second line, then compile and run again.</p><details class="solution"><summary>Check your approach</summary><p>Add System.out.println(&quot;Your name&quot;); inside main and run javac Main.java again.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Variables, types, and expressions</a></nav></div>
 </section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
-  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Variables, types, and expressions</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 24 · Foundation</p><h2 id="lesson-02-title">Variables, types, and expressions</h2></div></div>
   <p class="lesson-goal">Store values and calculate a result.</p>
   <p>Java checks variable types before execution. Use int for whole numbers, double for approximate fractional values, boolean for true/false, and String for text. final prevents reassignment of a variable. Integer arithmetic discards a fractional remainder when both operands are integers.</p>
   <div class="code-block"><div class="code-label"><span>Main.java</span>
@@ -78,6 +80,7 @@ java Main</code></pre></div>
         System.out.println(&quot;Finished: &quot; + finished);
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>100.0 makes the arithmetic floating point, preserving the fractional percentage.</li><li>== compares the numeric values; = assigns a value.</li><li>Text concatenation starts when the left operand is a String. For text equality, use .equals instead of ==.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -87,9 +90,10 @@ java Main</code></pre></div>
 Finished: false</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Using completed / total * 100 evaluates the integer division first and can produce zero.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Set completed to 5 and predict the percentage before running.</p><details class="solution"><summary>Check your approach</summary><p>5 * 100.0 / 8 is 62.5; finished remains false.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Conditions and loops</a></nav></div>
 </section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
-  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Conditions and loops</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 24 · Foundation</p><h2 id="lesson-03-title">Conditions and loops</h2></div></div>
   <p class="lesson-goal">Choose a branch and repeat work over data.</p>
   <p>An if statement executes a branch only when its condition is true. A for-each loop visits each value in an array. Keep the loop responsible for one clear job; here it counts passing scores.</p>
   <div class="code-block"><div class="code-label"><span>Main.java</span>
@@ -106,6 +110,7 @@ Finished: false</pre></div>
         System.out.println(&quot;Passed: &quot; + passed);
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>int[] declares an array whose elements are integers.</li><li>Each iteration assigns the next array element to score.</li><li>passed++ increases the counter only for values meeting the threshold.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -114,9 +119,10 @@ java Main</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Passed: 2</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A semicolon directly after if (...) creates an empty statement and changes control flow.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Count scores below 60 in a second counter.</p><details class="solution"><summary>Check your approach</summary><p>Add int failed = 0; before the loop, an else { failed++; } branch, and print failed. The result is 1.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Methods and exceptions</a></nav></div>
 </section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
-  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Methods and exceptions</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 24 · Foundation</p><h2 id="lesson-04-title">Methods and exceptions</h2></div></div>
   <p class="lesson-goal">Extract reusable behavior and reject invalid input.</p>
   <p>A method declares parameter types and a return type. Callers provide arguments and receive the returned value. Throw an exception when an input makes the operation invalid; catch a specific exception where you can turn it into a useful response.</p>
   <div class="code-block"><div class="code-label"><span>Main.java</span>
@@ -138,6 +144,7 @@ java Main</code></pre></div>
         }
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>progress is static so main can call it directly.</li><li>The guard clause exits the invalid path before performing division.</li><li>The catch block handles the expected validation failure, while the valid call returns a double.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -147,9 +154,10 @@ java Main</code></pre></div>
 Invalid lesson counts</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Catching Exception everywhere hides unrelated failures; handle the exception you actually expect.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Call progress(9, 8) inside the try block and explain why it fails.</p><details class="solution"><summary>Check your approach</summary><p>done is greater than total, so the same IllegalArgumentException is thrown before arithmetic occurs.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Classes, objects, and encapsulation</a></nav></div>
 </section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
-  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Classes, objects, and encapsulation</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 24 · Foundation</p><h2 id="lesson-05-title">Classes, objects, and encapsulation</h2></div></div>
   <p class="lesson-goal">Give related state and behavior a single owner.</p>
   <p>A class describes objects; new constructs an instance. Private fields keep callers from changing internal state directly. Constructors initialize each object. Instance methods operate on the particular object on which they are called.</p>
   <div class="code-block"><div class="code-label"><span>Main.java</span>
@@ -176,6 +184,7 @@ public class Main {
         System.out.println(topic.summary());
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>this.title refers to the field; title alone refers to the constructor parameter.</li><li>Each Topic has its own complete field, initially false.</li><li>finish changes state through a method rather than exposing a writable public field.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -184,9 +193,10 @@ java Main</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Classes: true</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>final on title prevents reassignment of that field; it does not make the entire Topic object immutable.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create a second Topic and print its summary without calling finish.</p><details class="solution"><summary>Check your approach</summary><p>new Topic(&quot;Collections&quot;).summary() returns Collections: false.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Interfaces, generics, and collections</a></nav></div>
 </section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
-  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Interfaces, generics, and collections</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 24 · Foundation</p><h2 id="lesson-06-title">Interfaces, generics, and collections</h2></div></div>
   <p class="lesson-goal">Program to a contract and work with typed lists.</p>
   <p>An interface describes behavior a class must supply. A generic type such as List&lt;Topic&gt; restricts the kind of objects held in the collection. List is a contract; ArrayList is a resizable implementation. A stream can transform values without rewriting the original list.</p>
   <div class="code-block"><div class="code-label"><span>Main.java</span>
@@ -211,6 +221,7 @@ public class Main {
         System.out.println(titles);
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The record generates a constructor and title() accessor, satisfying Named.</li><li>List&lt;Topic&gt; catches attempts to add unrelated types at compile time.</li><li>map extracts each title, sorted orders strings, and toList collects an unmodifiable result list.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -219,9 +230,10 @@ java Main</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>[Collections, Modules]</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>List.of(...) and stream.toList() return unmodifiable lists. Use a mutable ArrayList when you need add/remove.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Filter out titles shorter than 8 characters before sorting.</p><details class="solution"><summary>Check your approach</summary><p>Insert .filter(title -&gt; title.length() &gt;= 8) after map. Only Collections remains.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Packages and named modules</a></nav></div>
 </section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
-  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Packages and named modules</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 24 · Foundation</p><h2 id="lesson-07-title">Packages and named modules</h2></div></div>
   <p class="lesson-goal">Separate files and understand dependency boundaries.</p>
   <p>A package gives classes a namespace and normally matches a directory path. An import refers to a type from another package. A named Java module adds a larger boundary using module-info.java; exports exposes a package to other modules. Packages and Java modules solve different levels of organization.</p>
   <div class="code-block"><div class="code-label"><span>src/learning/Greeter.java</span>
@@ -245,6 +257,7 @@ public class Main {
     <pre tabindex="0" aria-label="src/module-info.java code"><code class="language-java">module study.app {
     exports learning;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>Both classes share the learning package, so no import is needed between them.</li><li>module-info.java belongs at the source root, outside the package directory.</li><li>The -d option places compiled output in out; --module selects module name and main class.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -253,9 +266,10 @@ java --module-path out --module study.app/learning.Main</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Hello, Learner</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Module names and package names are separate. The launcher needs tutorial.app/learning.Main, not a filesystem path.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Rename the module to tutorial.app and update the launcher command.</p><details class="solution"><summary>Check your approach</summary><p>Change module study.app to module tutorial.app, compile again, then launch with --module tutorial.app/learning.Main.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a study summary</a></nav></div>
 </section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
-  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a study summary</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 24 · Foundation</p><h2 id="lesson-08-title">Project: a study summary</h2></div></div>
   <p class="lesson-goal">Combine packages, records, validation, and collections.</p>
   <p>Build a small command-line report from two source files. Topic owns the data and rejects blank titles. Main owns the application flow. This project uses the classpath, so it does not need module-info.java. The supplied files are in examples/.</p>
   <div class="code-block"><div class="code-label"><span>src/learning/Topic.java</span>
@@ -288,6 +302,7 @@ public class Main {
         System.out.println(done + &quot;/&quot; + topics.size() + &quot; complete&quot;);
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The compact record constructor validates data before an instance is created.</li><li>filter(Topic::complete) keeps completed topics; count returns a long.</li><li>Main prints each topic and a summary without changing the source list.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -300,11 +315,512 @@ java -cp out learning.Main</code></pre></div>
 2/3 complete</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Run these commands from java/examples in a terminal starting at the repository root; do not mix this classpath project with lesson 07 output.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add one unfinished topic. Then create a Topic with a blank title and observe validation.</p><details class="solution"><summary>Check your approach</summary><p>A fourth unfinished topic changes the summary to 2/4 complete. A blank title throws IllegalArgumentException.</p></details></div>
-  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#lesson-09">Next: Enums, BigDecimal, and immutable domain rules</a></nav></div>
+</section><div class="stage-heading" id="stage-intermediate"><p class="eyebrow">Intermediate stage</p><h2>Intermediate modules</h2></div><section class="lesson" id="lesson-09" data-lesson="9" aria-labelledby="lesson-09-title">
+  <div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">Lesson 9 of 24 · Intermediate</p><h2 id="lesson-09-title">Enums, BigDecimal, and immutable domain rules</h2></div></div>
+  <p class="lesson-goal">Represent a small domain without floating-point surprises.</p>
+  <p>An enum constrains a value to a known set of alternatives. BigDecimal represents decimal arithmetic with explicit scale and rounding. Construct it from a decimal string when exact decimal input matters. Keep validation close to the value object so every caller uses the same rules.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-09/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.math.*;
+public class Main {
+    enum Status { PLANNED, ACTIVE, COMPLETE }
+    record Budget(BigDecimal amount, Status status) {
+        Budget {
+            if (amount.signum() &lt; 0) throw new IllegalArgumentException(&quot;Negative budget&quot;);
+        }
+    }
+    public static void main(String[] args) {
+        var amount = new BigDecimal(&quot;0.10&quot;).add(new BigDecimal(&quot;0.20&quot;));
+        var budget = new Budget(amount.setScale(2, RoundingMode.HALF_UP), Status.PLANNED);
+        System.out.println(budget.amount().toPlainString());
+        System.out.println(budget.status());
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-09/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The enum prevents arbitrary status strings at compile time.</li><li>String construction preserves the intended decimal inputs.</li><li>The record rejects invalid state before an instance can be used.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>0.30
+PLANNED</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>BigDecimal.equals compares scale as well as value. Use compareTo when numeric equality, rather than representation equality, is intended.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Divide one unit among three shares with an explicit two-decimal rounding policy.</p><details class="solution"><summary>Check your approach</summary><p>new BigDecimal(&quot;1.00&quot;).divide(new BigDecimal(&quot;3&quot;), 2, RoundingMode.HALF_UP) yields 0.33. Decide how the remaining cent is assigned in a real application.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="9"> Mark lesson complete</label><nav aria-label="Lesson 9 navigation"><a href="#lesson-08">Previous lesson</a> <a href="#lesson-10">Next: Inheritance, polymorphism, and sealed types</a></nav></div>
+</section><section class="lesson" id="lesson-10" data-lesson="10" aria-labelledby="lesson-10-title">
+  <div class="lesson-heading"><span class="lesson-number">10</span><div><p class="eyebrow">Lesson 10 of 24 · Intermediate</p><h2 id="lesson-10-title">Inheritance, polymorphism, and sealed types</h2></div></div>
+  <p class="lesson-goal">Choose a contract and dispatch through its implementations.</p>
+  <p>Inheritance lets a subtype supply specialized behavior, while composition assembles behavior through fields. A sealed hierarchy restricts which types may implement a contract. Code using the interface can call an implementation without knowing its concrete class. Prefer a small hierarchy with a meaningful common behavior over inheriting only to reuse a few lines.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-10/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">sealed interface Format permits TextFormat, JsonFormat {
+    String render(String title);
+}
+final class TextFormat implements Format {
+    public String render(String title) { return &quot;Lesson: &quot; + title; }
+}
+final class JsonFormat implements Format {
+    public String render(String title) { return &quot;JSON format selected&quot;; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Format format = new TextFormat();
+        System.out.println(format.render(&quot;Polymorphism&quot;));
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-10/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>permits documents the only allowed direct implementations.</li><li>The variable is typed as Format; runtime dispatch selects TextFormat.render.</li><li>The example JsonFormat is a second strategy, not a JSON serializer. Use a serializer for real JSON data.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save in a fresh directory. Run javac --release 21 Main.java, then java Main.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Lesson: Polymorphism</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>An override must not reduce visibility. Both interface implementations expose public render methods.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Switch the selected implementation, then explain how composition could select it in a report service.</p><details class="solution"><summary>Check your approach</summary><p>Assign new JsonFormat() to format. A ReportService could accept a Format constructor parameter instead of extending a formatting class.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="10"> Mark lesson complete</label><nav aria-label="Lesson 10 navigation"><a href="#lesson-09">Previous lesson</a> <a href="#lesson-11">Next: Generics, bounds, and wildcards</a></nav></div>
+</section><section class="lesson" id="lesson-11" data-lesson="11" aria-labelledby="lesson-11-title">
+  <div class="lesson-heading"><span class="lesson-number">11</span><div><p class="eyebrow">Lesson 11 of 24 · Intermediate</p><h2 id="lesson-11-title">Generics, bounds, and wildcards</h2></div></div>
+  <p class="lesson-goal">Express reusable type-safe operations without raw types.</p>
+  <p>A generic method declares a type parameter instead of accepting an arbitrary Object. Upper bounds limit valid types. A producer-extends wildcard accepts a collection that supplies some subtype of a type; consumer-super permits writing values into a collection of that type or a supertype. Generic collections are invariant: List&lt;Integer&gt; is not List&lt;Number&gt;.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-11/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.util.*;
+public class Main {
+    static &lt;T&gt; void copy(List&lt;? extends T&gt; source, List&lt;? super T&gt; target) {
+        for (T value : source) target.add(value);
+    }
+    public static void main(String[] args) {
+        List&lt;Integer&gt; numbers = List.of(1, 2, 3);
+        List&lt;Number&gt; output = new ArrayList&lt;&gt;();
+        copy(numbers, output);
+        System.out.println(output);
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-11/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The source produces values assignable to T.</li><li>The target consumes values of T without requiring exactly the same list type.</li><li>The compiler infers a compatible T for integers copied into a Number list.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>[1, 2, 3]</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Raw List or unchecked casts remove the guarantee that makes the generic method useful.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Copy the numbers into a List&lt;Object&gt;. Then try a List&lt;String&gt; target and read the compiler error.</p><details class="solution"><summary>Check your approach</summary><p>A new ArrayList&lt;Object&gt;() works; an ArrayList&lt;String&gt;() does not accept Integer values. Keep the target typed instead of casting.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="11"> Mark lesson complete</label><nav aria-label="Lesson 11 navigation"><a href="#lesson-10">Previous lesson</a> <a href="#lesson-12">Next: Sets, maps, equality, and ordering</a></nav></div>
+</section><section class="lesson" id="lesson-12" data-lesson="12" aria-labelledby="lesson-12-title">
+  <div class="lesson-heading"><span class="lesson-number">12</span><div><p class="eyebrow">Lesson 12 of 24 · Intermediate</p><h2 id="lesson-12-title">Sets, maps, equality, and ordering</h2></div></div>
+  <p class="lesson-goal">Choose collection behavior deliberately.</p>
+  <p>A Set represents unique values, a Map associates keys with values, and a Comparator defines ordering. Hash-based collections depend on equals and hashCode agreeing. Records generate both from their components. Mutable map keys are dangerous when their equality-relevant fields change after insertion.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-12/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.util.*;
+public class Main {
+    record Lesson(String title, int minutes) {}
+    public static void main(String[] args) {
+        Set&lt;String&gt; tags = new LinkedHashSet&lt;&gt;(List.of(&quot;java&quot;, &quot;web&quot;, &quot;java&quot;));
+        Map&lt;String, Integer&gt; totals = new HashMap&lt;&gt;();
+        for (String tag : List.of(&quot;java&quot;, &quot;web&quot;, &quot;java&quot;)) totals.merge(tag, 1, Integer::sum);
+        List&lt;Lesson&gt; lessons = new ArrayList&lt;&gt;(List.of(new Lesson(&quot;Files&quot;, 30), new Lesson(&quot;Maps&quot;, 20)));
+        lessons.sort(Comparator.comparingInt(Lesson::minutes).thenComparing(Lesson::title));
+        System.out.println(tags);
+        System.out.println(totals.get(&quot;java&quot;));
+        System.out.println(lessons.get(0).title());
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-12/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>LinkedHashSet removes duplicates while preserving insertion order.</li><li>merge initializes a missing count or combines the previous value with one.</li><li>The comparator sorts by minutes and then by title for a stable tie-breaker.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>[java, web]
+2
+Maps</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>HashMap iteration order is unspecified. Use an ordered map or sort entries before producing a report.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Group titles by their first letter in a Map&lt;Character, List&lt;String&gt;&gt;.</p><details class="solution"><summary>Check your approach</summary><p>Use computeIfAbsent(firstLetter, key -&gt; new ArrayList&lt;&gt;()).add(title) for each title.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="12"> Mark lesson complete</label><nav aria-label="Lesson 12 navigation"><a href="#lesson-11">Previous lesson</a> <a href="#lesson-13">Next: Streams, collectors, and Optional</a></nav></div>
+</section><section class="lesson" id="lesson-13" data-lesson="13" aria-labelledby="lesson-13-title">
+  <div class="lesson-heading"><span class="lesson-number">13</span><div><p class="eyebrow">Lesson 13 of 24 · Intermediate</p><h2 id="lesson-13-title">Streams, collectors, and Optional</h2></div></div>
+  <p class="lesson-goal">Build a reporting pipeline and handle absent results.</p>
+  <p>Streams describe transformations over a source and execute when a terminal operation is invoked. Collectors support grouping and reduction. Optional represents a possibly absent result from operations such as findFirst; it is not a substitute for every nullable field. Keep stream functions free of mutations to shared state.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-13/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.util.*;
+import java.util.stream.Collectors;
+public class Main {
+    record Lesson(String category, int minutes) {}
+    public static void main(String[] args) {
+        var lessons = List.of(new Lesson(&quot;java&quot;, 20), new Lesson(&quot;java&quot;, 30), new Lesson(&quot;web&quot;, 15));
+        var totals = lessons.stream().collect(Collectors.groupingBy(
+            Lesson::category, TreeMap::new, Collectors.summingInt(Lesson::minutes)));
+        String first = lessons.stream().filter(l -&gt; l.minutes() &gt; 60)
+            .map(Lesson::category).findFirst().orElse(&quot;none&quot;);
+        System.out.println(totals);
+        System.out.println(first);
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-13/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>groupingBy selects a key and delegates each group to a summing collector.</li><li>TreeMap makes the displayed key order deterministic.</li><li>orElse supplies a value for an empty Optional without calling get blindly.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>{java=50, web=15}
+none</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A stream cannot be reused after a terminal operation. Create a new stream from the collection for a second report.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Compute the average duration in each group instead of the sum.</p><details class="solution"><summary>Check your approach</summary><p>Replace summingInt with averagingInt. The java average is 25.0 and web is 15.0.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="13"> Mark lesson complete</label><nav aria-label="Lesson 13 navigation"><a href="#lesson-12">Previous lesson</a> <a href="#lesson-14">Next: NIO files and resource ownership</a></nav></div>
+</section><section class="lesson" id="lesson-14" data-lesson="14" aria-labelledby="lesson-14-title">
+  <div class="lesson-heading"><span class="lesson-number">14</span><div><p class="eyebrow">Lesson 14 of 24 · Intermediate</p><h2 id="lesson-14-title">NIO files and resource ownership</h2></div></div>
+  <p class="lesson-goal">Process text using deterministic cleanup.</p>
+  <p>Path represents a filesystem location and Files provides common operations. Some APIs such as Files.lines return a stream tied to an open resource. A try-with-resources statement closes AutoCloseable resources even if processing throws. Choose streaming for large inputs and explicit encodings for portable text.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-14/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Path file = Files.createTempFile(&quot;lessons-&quot;, &quot;.txt&quot;);
+        try {
+            Files.writeString(file, &quot;Modules\nStreams\n&quot;, StandardCharsets.UTF_8);
+            try (var lines = Files.lines(file, StandardCharsets.UTF_8)) {
+                System.out.println(lines.filter(s -&gt; !s.isBlank()).count());
+            }
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-14/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The temporary file isolates the practice write from project source.</li><li>The inner resource block closes the line stream before deletion.</li><li>The outer finally removes the temporary file on both success and failure.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>2</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Files.readAllLines loads the whole file. An unclosed Files.lines stream can retain a file descriptor.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Count only lines beginning with S.</p><details class="solution"><summary>Check your approach</summary><p>Replace the predicate with s -&gt; s.startsWith(&quot;S&quot;); the count becomes 1.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="14"> Mark lesson complete</label><nav aria-label="Lesson 14 navigation"><a href="#lesson-13">Previous lesson</a> <a href="#lesson-15">Next: Dates, time zones, text, and regular expressions</a></nav></div>
+</section><section class="lesson" id="lesson-15" data-lesson="15" aria-labelledby="lesson-15-title">
+  <div class="lesson-heading"><span class="lesson-number">15</span><div><p class="eyebrow">Lesson 15 of 24 · Intermediate</p><h2 id="lesson-15-title">Dates, time zones, text, and regular expressions</h2></div></div>
+  <p class="lesson-goal">Separate an instant from its human representation.</p>
+  <p>Instant represents a point on the timeline, LocalDate represents a date without a zone, and ZonedDateTime combines calendar fields with zone rules. Always choose a zone when showing an instant. Pattern compiles a regular expression for repeated use. Treat locale and format as presentation choices rather than stored business facts.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-15/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.util.regex.Pattern;
+public class Main {
+    public static void main(String[] args) {
+        Instant start = Instant.parse(&quot;2026-01-01T00:00:00Z&quot;);
+        var local = start.atZone(ZoneId.of(&quot;Asia/Kolkata&quot;));
+        System.out.println(local.format(DateTimeFormatter.ofPattern(&quot;uuuu-MM-dd HH:mm&quot;)));
+        var slug = Pattern.compile(&quot;[a-z][a-z0-9-]{2,30}&quot;);
+        System.out.println(slug.matcher(&quot;java-modules&quot;).matches());
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-15/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The Z suffix identifies the parsed instant as UTC.</li><li>The zone changes the displayed clock time while preserving the instant.</li><li>matches requires the entire string to match the slug pattern.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>2026-01-01 05:30
+true</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>LocalDateTime has no time zone. It cannot uniquely identify a global event by itself.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Display the same instant in UTC and reject a slug beginning with a digit.</p><details class="solution"><summary>Check your approach</summary><p>Use ZoneId.of(&quot;UTC&quot;) for the display; matcher(&quot;1java&quot;).matches() is false.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="15"> Mark lesson complete</label><nav aria-label="Lesson 15 navigation"><a href="#lesson-14">Previous lesson</a> <a href="#lesson-16">Next: Unit tests, contracts, and boundary cases</a></nav></div>
+</section><section class="lesson" id="lesson-16" data-lesson="16" aria-labelledby="lesson-16-title">
+  <div class="lesson-heading"><span class="lesson-number">16</span><div><p class="eyebrow">Lesson 16 of 24 · Intermediate</p><h2 id="lesson-16-title">Unit tests, contracts, and boundary cases</h2></div></div>
+  <p class="lesson-goal">Test behavior independently of the application entry point.</p>
+  <p>A useful unit test establishes a contract for a small unit. Assert valid results, invalid inputs, and empty or boundary cases. JUnit Jupiter supports named tests and exception assertions. These tests run in a Maven project with the test dependency shown; they are not compiled with the plain javac command from earlier lessons.</p>
+  <div class="code-block"><div class="code-label"><span>pom.xml</span>
+    <div><a href="labs/lesson-16/pom.xml">View source file</a><span class="code-language">xml</span><button class="copy-button js-only" type="button" aria-label="Copy pom.xml">Copy</button></div></div>
+    <pre tabindex="0" aria-label="pom.xml code"><code class="language-xml">&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;&lt;groupId&gt;learning&lt;/groupId&gt;&lt;artifactId&gt;tests&lt;/artifactId&gt;&lt;version&gt;1.0&lt;/version&gt;
+  &lt;properties&gt;&lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;&lt;/properties&gt;
+  &lt;dependencies&gt;&lt;dependency&gt;&lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;&lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;&lt;version&gt;5.12.2&lt;/version&gt;&lt;scope&gt;test&lt;/scope&gt;&lt;/dependency&gt;&lt;/dependencies&gt;
+  &lt;build&gt;&lt;plugins&gt;&lt;plugin&gt;&lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;&lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;&lt;version&gt;3.5.4&lt;/version&gt;&lt;/plugin&gt;&lt;plugin&gt;&lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;&lt;artifactId&gt;maven-compiler-plugin&lt;/artifactId&gt;&lt;version&gt;3.14.1&lt;/version&gt;&lt;/plugin&gt;&lt;/plugins&gt;&lt;/build&gt;
+&lt;/project&gt;</code></pre></div><div class="code-block"><div class="code-label"><span>src/test/java/ProgressTest.java</span>
+    <div><a href="labs/lesson-16/src/test/java/ProgressTest.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/test/java/ProgressTest.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/test/java/ProgressTest.java code"><code class="language-java">import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+class ProgressTest {
+    int percent(int done, int total) {
+        if (total &lt; 1 || done &lt; 0 || done &gt; total) throw new IllegalArgumentException();
+        return (int) Math.round(done * 100.0 / total);
+    }
+    @Test void roundsFractionalProgress() { assertEquals(38, percent(3, 8)); }
+    @Test void rejectsImpossibleCounts() {
+        assertThrows(IllegalArgumentException.class, () -&gt; percent(9, 8));
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-16/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The test-scope dependency is excluded from normal runtime requirements.</li><li>One test checks a fractional rounding boundary.</li><li>The exception assertion proves invalid data is rejected rather than silently clamped.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save the files in a fresh Maven project with JDK 21+. Run mvn test.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Two tests pass.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Avoid tests that duplicate the calculation in the expected expression; choose independently known answers.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add tests for zero completed lessons and a fully completed course.</p><details class="solution"><summary>Check your approach</summary><p>Assert percent(0, 8) == 0 and percent(8, 8) == 100. Extract percent into a production class when it is used by an application.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.junit.org/5.12.2/user-guide/">JUnit Jupiter</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="16"> Mark lesson complete</label><nav aria-label="Lesson 16 navigation"><a href="#lesson-15">Previous lesson</a> <a href="#lesson-17">Next: JDBC prepared statements and transactions</a></nav></div>
+</section><div class="stage-heading" id="stage-advanced"><p class="eyebrow">Advanced stage</p><h2>Advanced modules</h2></div><section class="lesson" id="lesson-17" data-lesson="17" aria-labelledby="lesson-17-title">
+  <div class="lesson-heading"><span class="lesson-number">17</span><div><p class="eyebrow">Lesson 17 of 24 · Advanced</p><h2 id="lesson-17-title">JDBC prepared statements and transactions</h2></div></div>
+  <p class="lesson-goal">Make database access explicit and bounded.</p>
+  <p>JDBC separates the connection, statement, and result set. PreparedStatement binds data as values rather than concatenating SQL. A transaction must use one connection from beginning to commit or rollback. This reusable class compiles with the JDK; running it requires a JDBC driver and a configured practice database containing the earlier MySQL tables.</p>
+  <div class="code-block"><div class="code-label"><span>LessonRepository.java</span>
+    <div><a href="labs/lesson-17/LessonRepository.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy LessonRepository.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="LessonRepository.java code"><code class="language-java">import java.sql.*;
+public class LessonRepository {
+    public static int complete(Connection connection, int id) throws SQLException {
+        boolean previous = connection.getAutoCommit();
+        connection.setAutoCommit(false);
+        try (var statement = connection.prepareStatement(&quot;UPDATE lessons SET done = TRUE WHERE id = ?&quot;)) {
+            statement.setInt(1, id);
+            int affected = statement.executeUpdate();
+            connection.commit();
+            return affected;
+        } catch (SQLException error) {
+            connection.rollback();
+            throw error;
+        } finally {
+            connection.setAutoCommit(previous);
+        }
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-17/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The parameter is bound as an integer; SQL structure stays constant.</li><li>The method owns transaction boundaries but leaves the caller-owned connection open.</li><li>The previous auto-commit setting is restored before returning the connection to its owner.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Compile with javac --release 21 LessonRepository.java. For a runtime exercise, call complete with a dedicated connection to learning_tutorial_mysql and a MySQL JDBC driver on the classpath.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Compilation succeeds. A call for an existing lesson reports one matched update, subject to the driver affected-row setting.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>This method must own the transaction; do not call it inside a larger caller-managed transaction. A production repository normally delegates transaction ownership to the service layer.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a read method returning Optional&lt;String&gt; for a title.</p><details class="solution"><summary>Check your approach</summary><p>Prepare SELECT title FROM lessons WHERE id = ?, bind id, and use a nested try-with-resources ResultSet. Return an empty Optional when next() is false.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html">JDBC connection contract</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="17"> Mark lesson complete</label><nav aria-label="Lesson 17 navigation"><a href="#lesson-16">Previous lesson</a> <a href="#lesson-18">Next: Executors and virtual threads</a></nav></div>
+</section><section class="lesson" id="lesson-18" data-lesson="18" aria-labelledby="lesson-18-title">
+  <div class="lesson-heading"><span class="lesson-number">18</span><div><p class="eyebrow">Lesson 18 of 24 · Advanced</p><h2 id="lesson-18-title">Executors and virtual threads</h2></div></div>
+  <p class="lesson-goal">Run blocking tasks concurrently with a controlled lifecycle.</p>
+  <p>An executor owns task execution and returns Future handles. Virtual threads are lightweight threads suited to large numbers of blocking tasks; they do not make CPU work faster. Close the executor to wait for submitted tasks to finish. Resource limits such as database pools still apply even when thread creation is inexpensive.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-18/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.util.concurrent.*;
+public class Main {
+    public static void main(String[] args) throws Exception {
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            Future&lt;String&gt; first = executor.submit(() -&gt; { Thread.sleep(10); return &quot;modules&quot;; });
+            Future&lt;String&gt; second = executor.submit(() -&gt; &quot;concurrency&quot;);
+            System.out.println(first.get());
+            System.out.println(second.get());
+        }
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-18/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Each submitted task runs on its own virtual thread.</li><li>Future.get waits for a result and propagates task failure through ExecutionException.</li><li>Printing futures in submission order makes this example’s output deterministic.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use JDK 21+. Run javac --release 21 Main.java, then java Main.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>modules
+concurrency</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not create unbounded access to a constrained downstream service just because virtual threads are available.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Compare the same code with Executors.newFixedThreadPool(2).</p><details class="solution"><summary>Check your approach</summary><p>Replace the executor factory and keep the tasks unchanged. The output is the same; the scheduling and thread resource costs differ.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="18"> Mark lesson complete</label><nav aria-label="Lesson 18 navigation"><a href="#lesson-17">Previous lesson</a> <a href="#lesson-19">Next: CompletableFuture composition and cancellation</a></nav></div>
+</section><section class="lesson" id="lesson-19" data-lesson="19" aria-labelledby="lesson-19-title">
+  <div class="lesson-heading"><span class="lesson-number">19</span><div><p class="eyebrow">Lesson 19 of 24 · Advanced</p><h2 id="lesson-19-title">CompletableFuture composition and cancellation</h2></div></div>
+  <p class="lesson-goal">Compose asynchronous results without blocking after each step.</p>
+  <p>CompletableFuture represents a completion that can be transformed and combined. thenApply transforms a value; thenCompose flattens a dependent asynchronous stage; thenCombine joins independent results. A timeout on a future does not guarantee that external work has stopped. Use an explicit executor for blocking operations.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-19/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.util.concurrent.*;
+public class Main {
+    public static void main(String[] args) {
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var lessons = CompletableFuture.supplyAsync(() -&gt; 24, executor);
+            var completed = CompletableFuture.supplyAsync(() -&gt; 6, executor);
+            String report = completed.thenCombine(lessons,
+                (done, total) -&gt; done + &quot;/&quot; + total).orTimeout(1, TimeUnit.SECONDS).join();
+            System.out.println(report);
+        }
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-19/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The two supplier stages can execute independently.</li><li>thenCombine waits for both values and constructs the report.</li><li>join exposes an unchecked CompletionException on failure; boundary code must still handle it.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>6/24</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>The common pool is shared. Blocking its worker threads can interfere with unrelated tasks; supply your own appropriately bounded executor.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Make one supplier throw and recover with exceptionally.</p><details class="solution"><summary>Check your approach</summary><p>Attach .exceptionally(error -&gt; &quot;unavailable&quot;) after the combination to provide a display fallback, while recording the cause at the application boundary.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="19"> Mark lesson complete</label><nav aria-label="Lesson 19 navigation"><a href="#lesson-18">Previous lesson</a> <a href="#lesson-20">Next: Thread safety, atomics, and synchronization</a></nav></div>
+</section><section class="lesson" id="lesson-20" data-lesson="20" aria-labelledby="lesson-20-title">
+  <div class="lesson-heading"><span class="lesson-number">20</span><div><p class="eyebrow">Lesson 20 of 24 · Advanced</p><h2 id="lesson-20-title">Thread safety, atomics, and synchronization</h2></div></div>
+  <p class="lesson-goal">Protect shared invariants rather than individual lines.</p>
+  <p>Concurrent code may interleave read-modify-write operations. AtomicInteger provides atomic single-value updates. synchronized can protect a multi-field invariant when all accesses use the same lock. A concurrent collection only protects its documented operations; it does not automatically make a multi-operation workflow atomic.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-20/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+public class Main {
+    public static void main(String[] args) throws Exception {
+        AtomicInteger count = new AtomicInteger();
+        try (var executor = Executors.newFixedThreadPool(4)) {
+            for (int i = 0; i &lt; 1000; i++) executor.submit(count::incrementAndGet);
+        }
+        System.out.println(count.get());
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-20/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The executor accepts tasks from one thread and runs them across four workers.</li><li>incrementAndGet performs the update as one atomic operation.</li><li>Closing the executor waits before reading the final count.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>1000</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Thread safety is about the whole invariant. Two independent atomic counters can still temporarily disagree if they must change together.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Explain why volatile int count with count++ would not establish the same guarantee.</p><details class="solution"><summary>Check your approach</summary><p>volatile supplies visibility for reads and writes; count++ still consists of a read, addition, and write that can overlap.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="20"> Mark lesson complete</label><nav aria-label="Lesson 20 navigation"><a href="#lesson-19">Previous lesson</a> <a href="#lesson-21">Next: Annotations, reflection, and metadata</a></nav></div>
+</section><section class="lesson" id="lesson-21" data-lesson="21" aria-labelledby="lesson-21-title">
+  <div class="lesson-heading"><span class="lesson-number">21</span><div><p class="eyebrow">Lesson 21 of 24 · Advanced</p><h2 id="lesson-21-title">Annotations, reflection, and metadata</h2></div></div>
+  <p class="lesson-goal">Inspect declared metadata without bypassing encapsulation.</p>
+  <p>Annotations attach metadata to declarations. Runtime retention keeps an annotation available to reflection. Reflection can discover constructors and methods, but unchecked dynamic invocation loses compile-time guarantees. Use it at deliberate framework or plugin boundaries and avoid opening private fields unnecessarily.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-21/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.lang.annotation.*;
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+@interface Topic { String value(); }
+@Topic(&quot;advanced-java&quot;)
+class Course {}
+public class Main {
+    public static void main(String[] args) {
+        Topic topic = Course.class.getAnnotation(Topic.class);
+        System.out.println(topic.value());
+        System.out.println(Course.class.getSimpleName());
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-21/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>RetentionPolicy.RUNTIME is required for getAnnotation to find the value at runtime.</li><li>Target restricts the annotation to type declarations.</li><li>The Class object describes metadata without constructing a Course instance.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>advanced-java
+Course</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Reflection may be restricted by module boundaries. Treat access failures as a design signal rather than automatically enabling unrestricted access.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Remove the annotation and handle getAnnotation returning null.</p><details class="solution"><summary>Check your approach</summary><p>Check topic == null before accessing value and return an explicit fallback such as unclassified.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="21"> Mark lesson complete</label><nav aria-label="Lesson 21 navigation"><a href="#lesson-20">Previous lesson</a> <a href="#lesson-22">Next: Records, pattern matching, and exhaustive switches</a></nav></div>
+</section><section class="lesson" id="lesson-22" data-lesson="22" aria-labelledby="lesson-22-title">
+  <div class="lesson-heading"><span class="lesson-number">22</span><div><p class="eyebrow">Lesson 22 of 24 · Advanced</p><h2 id="lesson-22-title">Records, pattern matching, and exhaustive switches</h2></div></div>
+  <p class="lesson-goal">Model outcomes so the compiler checks every branch.</p>
+  <p>A sealed hierarchy can describe success and failure explicitly. Record patterns unpack data in a switch, and an exhaustive switch requires handling every permitted outcome. This makes invalid combinations harder to represent than a group of loosely related flags. These examples require Java 21 and no preview features.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-22/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">sealed interface Result permits Success, Failure {}
+record Success(String title) implements Result {}
+record Failure(String message) implements Result {}
+public class Main {
+    static String describe(Result result) {
+        return switch (result) {
+            case Success(String title) -&gt; &quot;Loaded &quot; + title;
+            case Failure(String message) -&gt; &quot;Failed: &quot; + message;
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(describe(new Success(&quot;Patterns&quot;)));
+        System.out.println(describe(new Failure(&quot;missing&quot;)));
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-22/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The result type lists two permitted cases.</li><li>Record patterns bind the relevant component to a branch-local variable.</li><li>No default is needed because both permitted cases are covered.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java Main</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Loaded Patterns
+Failed: missing</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A sealed hierarchy does not rule out null. Decide whether null is rejected before switching or handled explicitly.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a third permitted outcome and observe the compile-time error until its branch is handled.</p><details class="solution"><summary>Check your approach</summary><p>Introduce record Pending() implements Result, add it to permits, and add case Pending() -&gt; &quot;Waiting&quot;.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="22"> Mark lesson complete</label><nav aria-label="Lesson 22 navigation"><a href="#lesson-21">Previous lesson</a> <a href="#lesson-23">Next: JVM memory, profiling, and Flight Recorder</a></nav></div>
+</section><section class="lesson" id="lesson-23" data-lesson="23" aria-labelledby="lesson-23-title">
+  <div class="lesson-heading"><span class="lesson-number">23</span><div><p class="eyebrow">Lesson 23 of 24 · Advanced</p><h2 id="lesson-23-title">JVM memory, profiling, and Flight Recorder</h2></div></div>
+  <p class="lesson-goal">Measure allocations and execution before optimizing.</p>
+  <p>The JVM manages heap memory, but code can still retain objects longer than intended. A leak often means reachable data growing without bounds, such as an unbounded cache. Flight Recorder collects runtime events for diagnosis. Compare representative workloads and allocation patterns instead of inferring a bottleneck from one wall-clock measurement.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-23/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.util.ArrayList;
+public class Main {
+    public static void main(String[] args) {
+        long total = 0;
+        for (int round = 0; round &lt; 100; round++) {
+            var batch = new ArrayList&lt;String&gt;();
+            for (int i = 0; i &lt; 1000; i++) batch.add(&quot;lesson-&quot; + i);
+            total += batch.size();
+        }
+        System.out.println(total);
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-23/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Each round’s batch becomes eligible for collection after it is no longer referenced.</li><li>The accumulator retains only a primitive total.</li><li>A recording can reveal allocation work even when the final heap is small.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">javac --release 21 Main.java
+java -XX:StartFlightRecording=filename=study.jfr,dumponexit=true Main
+jfr summary study.jfr</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The program prints 100000. study.jfr is written, and jfr summary lists recorded event categories.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Tiny runs are dominated by startup and JIT warmup. Use a proper benchmark harness for performance claims, not this teaching loop.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Retain every batch in an outer list and compare memory observations using a larger controlled workload.</p><details class="solution"><summary>Check your approach</summary><p>Add a collection of batches outside the loop. Retention increases because the outer list continues to reference each batch; remove it after the experiment.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="23"> Mark lesson complete</label><nav aria-label="Lesson 23 navigation"><a href="#lesson-22">Previous lesson</a> <a href="#lesson-24">Next: HTTP clients, timeouts, and application packaging</a></nav></div>
+</section><section class="lesson" id="lesson-24" data-lesson="24" aria-labelledby="lesson-24-title">
+  <div class="lesson-heading"><span class="lesson-number">24</span><div><p class="eyebrow">Lesson 24 of 24 · Advanced</p><h2 id="lesson-24-title">HTTP clients, timeouts, and application packaging</h2></div></div>
+  <p class="lesson-goal">Bound remote work and produce a runnable application artifact.</p>
+  <p>HttpClient reuses connection resources, while HttpRequest describes one call. Set both a connection timeout and a request timeout, inspect response status, and use HTTPS for real remote services. A JAR groups compiled classes and can identify the main class. These are separate concerns: packaging does not configure networking or production secrets.</p>
+  <div class="code-block"><div class="code-label"><span>Main.java</span>
+    <div><a href="labs/lesson-24/Main.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy Main.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Main.java code"><code class="language-java">import java.net.URI;
+import java.net.http.*;
+import java.time.Duration;
+public class Main {
+    public static void main(String[] args) throws Exception {
+        var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
+        var request = HttpRequest.newBuilder(URI.create(&quot;http://127.0.0.1:8000/&quot;))
+            .timeout(Duration.ofSeconds(3)).GET().build();
+        var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 200) throw new IllegalStateException(&quot;HTTP &quot; + response.statusCode());
+        System.out.println(&quot;Loaded tutorial library&quot;);
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-24/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The same client can serve multiple requests rather than opening a new client for every call.</li><li>The status guard distinguishes an HTTP error response from a successful transport call.</li><li>The JAR main-class metadata lets java -jar locate the entry point.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Start the repository HTTP server on port 8000. In this lab directory:
+javac --release 21 -d out Main.java
+jar --create --file study.jar --main-class Main -C out .
+java -jar study.jar</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Loaded tutorial library</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not retry arbitrary mutations automatically. A retry policy must consider idempotency, deadlines, and whether a previous attempt may have succeeded.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Stop the local server and distinguish a connection failure from an HTTP 404.</p><details class="solution"><summary>Check your approach</summary><p>A stopped server causes send to throw; a missing path returns a response with status 404 and triggers the explicit status check.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.java/learn/">Java learning guides</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="24"> Mark lesson complete</label><nav aria-label="Lesson 24 navigation"><a href="#lesson-23">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
 </section>
-    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/src/learning/Topic.java">src/learning/Topic.java</a></li><li><a href="examples/src/learning/Main.java">src/learning/Main.java</a></li></ul></section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the foundation project. Follow its environment and run instructions before starting the project. Intermediate and advanced examples have separate <a href="labs/README.md">lesson lab guides and source files</a>. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/src/learning/Topic.java">src/learning/Topic.java</a></li><li><a href="examples/src/learning/Main.java">src/learning/Main.java</a></li></ul></section>
     <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://dev.java/learn/" rel="noreferrer">Java learning guides</a></li><li><a href="https://dev.java/learn/modules/" rel="noreferrer">Java modules</a></li></ul></section>
-    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Practice file I/O with try-with-resources.</li><li>Learn inheritance, composition, and unit testing before Spring Boot.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Extend the foundation project with two advanced modules and define observable acceptance checks before coding.</li><li>Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.</li><li>Use the linked official references to deepen specialized topics and check compatibility before applying a new version.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
     <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   </main>

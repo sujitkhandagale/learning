@@ -84,14 +84,20 @@
   });
   updateProgress();
 
+  const toc = document.querySelector(".toc");
+  if (window.matchMedia("(max-width: 800px)").matches) toc.open = false;
   const lessonSearch = document.querySelector("#lesson-search");
   lessonSearch.addEventListener("input", () => {
     const query = lessonSearch.value.trim().toLocaleLowerCase();
     let count = 0;
     document.querySelectorAll("[data-toc]").forEach((link) => {
-      const match = link.textContent.toLocaleLowerCase().includes(query);
+      const match = `${link.dataset.level} ${link.textContent}`.toLocaleLowerCase().includes(query);
       link.parentElement.hidden = !match;
       if (match) count += 1;
+    });
+    document.querySelectorAll('.toc [data-index-stage]').forEach((heading) => {
+      const links = [...document.querySelectorAll('.toc [data-toc]')].filter((link) => link.dataset.level === heading.dataset.indexStage);
+      heading.hidden = !links.some((link) => !link.parentElement.hidden);
     });
     document.querySelector(".toc-empty").hidden = count > 0;
     announce(`${count} lessons match in the index. Lesson content remains available below.`);

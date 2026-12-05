@@ -4,7 +4,7 @@ Use a dedicated router for lesson CRUD and an app module for cross-cutting middl
 
 ## Requirements
 
-Use Node.js 22+ and Express 5. Work in a scratch project with type: module. Run npm init -y, npm pkg set type=module, and npm install express@5 before lessons 01–07.
+Use Node.js 22+ and Express 5. Work in a scratch project with type: module. Run npm init -y, npm pkg set type=module, and npm install express@5 before lessons 01–07. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.
 
 ## Run
 

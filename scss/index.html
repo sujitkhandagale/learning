@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Extend CSS with variables, nesting, mixins, functions, and a modern module system, then compile a reusable card layout.">
+  <meta name="description" content="Learn the Sass module system, then design token APIs, selector tools, configurable themes, color systems, cascade layers, compiler integrations, and output checks.">
   <meta name="color-scheme" content="light">
   <title>SCSS / Sass tutorial · Learning Fieldnotes</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,21 +19,21 @@
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/scss.svg" alt="" width="32" height="32"></span><div><strong>SCSS / Sass</strong><span>Styling · 8 lessons</span></div></div>
-    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/scss.svg" alt="" width="32" height="32"></span><div><strong>SCSS / Sass</strong><span>Styling · 24 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/24</span></label><progress id="course-progress" value="0" max="24">0 of 24</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
-      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Compile SCSS into CSS</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Variables and design tokens</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Nesting and selector specificity</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Modules, partials, and namespaces</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Mixins and responsive patterns</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Functions, maps, and loops</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Forward a public stylesheet API</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a modular responsive card layout</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+      <ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01" data-toc="1" data-level="Foundation"><span class="toc-number">01</span><span>Compile SCSS into CSS</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2" data-level="Foundation"><span class="toc-number">02</span><span>Variables and design tokens</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3" data-level="Foundation"><span class="toc-number">03</span><span>Nesting and selector specificity</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4" data-level="Foundation"><span class="toc-number">04</span><span>Modules, partials, and namespaces</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5" data-level="Foundation"><span class="toc-number">05</span><span>Mixins and responsive patterns</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6" data-level="Foundation"><span class="toc-number">06</span><span>Functions, maps, and loops</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7" data-level="Foundation"><span class="toc-number">07</span><span>Forward a public stylesheet API</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8" data-level="Foundation"><span class="toc-number">08</span><span>Project: a modular responsive card layout</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09" data-toc="9" data-level="Intermediate"><span class="toc-number">09</span><span>Nested maps and token lookup contracts</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-10" data-toc="10" data-level="Intermediate"><span class="toc-number">10</span><span>Lists, control flow, and intentional code generation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-11" data-toc="11" data-level="Intermediate"><span class="toc-number">11</span><span>Placeholders and selector extension</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-12" data-toc="12" data-level="Intermediate"><span class="toc-number">12</span><span>Selector functions and generated state rules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-13" data-toc="13" data-level="Intermediate"><span class="toc-number">13</span><span>Content blocks and callback-style mixins</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-14" data-toc="14" data-level="Intermediate"><span class="toc-number">14</span><span>Interpolation, @at-root, and boundary escape</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-15" data-toc="15" data-level="Intermediate"><span class="toc-number">15</span><span>Units, calculations, and division</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-16" data-toc="16" data-level="Intermediate"><span class="toc-number">16</span><span>Modern color spaces and derived palettes</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17" data-toc="17" data-level="Advanced"><span class="toc-number">17</span><span>Configurable themes and private module members</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-18" data-toc="18" data-level="Advanced"><span class="toc-number">18</span><span>Container queries and responsive component boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-19" data-toc="19" data-level="Advanced"><span class="toc-number">19</span><span>Cascade layers and specificity budgets</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-20" data-toc="20" data-level="Advanced"><span class="toc-number">20</span><span>Runtime themes with CSS custom properties</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-21" data-toc="21" data-level="Advanced"><span class="toc-number">21</span><span>Compile-time validation, diagnostics, and failure design</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-22" data-toc="22" data-level="Advanced"><span class="toc-number">22</span><span>Packaging a stable @forward API</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-23" data-toc="23" data-level="Advanced"><span class="toc-number">23</span><span>The modern JavaScript compiler API</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-24" data-toc="24" data-level="Advanced"><span class="toc-number">24</span><span>Output budgets, source maps, and regression review</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
     </details>
     <a class="sidebar-resource" href="#project-files">Project source files</a>
     <a class="sidebar-resource" href="#references">Official documentation</a>
   </aside>
   <main id="main" class="course-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>SCSS / Sass</span></nav>
-    <header class="course-hero"><p class="eyebrow">Styling / step-by-step tutorial</p><h1>SCSS / Sass<span class="title-dot">.</span></h1><p class="lead">Extend CSS with variables, nesting, mixins, functions, and a modern module system, then compile a reusable card layout.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
-    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Know basic HTML, CSS selectors, the box model, and responsive layout.</li></ul></div><div class="environment"><h3>Your environment</h3><p>SCSS is a Sass syntax that compiles to CSS; browsers load the generated CSS. Use Node.js 22.12+ and Dart Sass through the sass npm package. Run npm init -y and npm install --save-dev sass in a scratch folder before the lessons.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
-    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Compile SCSS into CSS</strong><small>Understand the source file and generated stylesheet.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Variables and design tokens</strong><small>Centralize values while distinguishing Sass from CSS variables.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Nesting and selector specificity</strong><small>Keep component selectors readable and shallow.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Modules, partials, and namespaces</strong><small>Share values through @use instead of global imports.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Mixins and responsive patterns</strong><small>Reuse a group of declarations with parameters.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Functions, maps, and loops</strong><small>Generate a small, deliberate set of utility classes.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Forward a public stylesheet API</strong><small>Expose a small set of tokens and mixins through one entry point.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a modular responsive card layout</strong><small>Compile tokens, mixins, and a component into one CSS file.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
-    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <header class="course-hero"><p class="eyebrow">Styling / step-by-step tutorial</p><h1>SCSS / Sass<span class="title-dot">.</span></h1><p class="lead">Learn the Sass module system, then design token APIs, selector tools, configurable themes, color systems, cascade layers, compiler integrations, and output checks.</p><div class="course-meta"><span>Foundation to advanced</span><span>24 numbered lessons</span><span>1 practice project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a><nav class="stage-links" aria-label="Curriculum stages"><a href="#stage-foundation"><strong>Foundation</strong><span>01–08</span></a><a href="#stage-intermediate"><strong>Intermediate</strong><span>09–16</span></a><a href="#stage-advanced"><strong>Advanced</strong><span>17–24</span></a></nav></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Know basic HTML, CSS selectors, the box model, and responsive layout.</li></ul></div><div class="environment"><h3>Your environment</h3><p>SCSS is a Sass syntax that compiles to CSS; browsers load the generated CSS. Use Node.js 22.12+ and Dart Sass through the sass npm package. Run npm init -y and npm install --save-dev sass in a scratch folder before the lessons. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the foundation project has its own <code>examples/</code> directory and later lessons have separate <code>labs/</code>. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Compile SCSS into CSS</strong><small>Understand the source file and generated stylesheet.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Variables and design tokens</strong><small>Centralize values while distinguishing Sass from CSS variables.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Nesting and selector specificity</strong><small>Keep component selectors readable and shallow.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Modules, partials, and namespaces</strong><small>Share values through @use instead of global imports.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Mixins and responsive patterns</strong><small>Reuse a group of declarations with parameters.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Functions, maps, and loops</strong><small>Generate a small, deliberate set of utility classes.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Forward a public stylesheet API</strong><small>Expose a small set of tokens and mixins through one entry point.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a modular responsive card layout</strong><small>Compile tokens, mixins, and a component into one CSS file.</small></span><span class="lesson-kind">Project</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09"><span class="curriculum-number">09</span><span><strong>Nested maps and token lookup contracts</strong><small>Give structured design tokens a predictable lookup API.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-10"><span class="curriculum-number">10</span><span><strong>Lists, control flow, and intentional code generation</strong><small>Generate a bounded utility set from explicit inputs.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-11"><span class="curriculum-number">11</span><span><strong>Placeholders and selector extension</strong><small>Understand shared selector relationships before using @extend.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-12"><span class="curriculum-number">12</span><span><strong>Selector functions and generated state rules</strong><small>Transform selectors structurally rather than concatenating arbitrary text.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-13"><span class="curriculum-number">13</span><span><strong>Content blocks and callback-style mixins</strong><small>Let consumers provide rules inside an owned context.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-14"><span class="curriculum-number">14</span><span><strong>Interpolation, @at-root, and boundary escape</strong><small>Move a rule intentionally without accidentally increasing specificity.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-15"><span class="curriculum-number">15</span><span><strong>Units, calculations, and division</strong><small>Keep compile-time arithmetic compatible with runtime CSS values.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-16"><span class="curriculum-number">16</span><span><strong>Modern color spaces and derived palettes</strong><small>Adjust colors in an explicitly chosen color space.</small></span><span class="lesson-kind">Intermediate</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17"><span class="curriculum-number">17</span><span><strong>Configurable themes and private module members</strong><small>Expose only the intended styling API.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-18"><span class="curriculum-number">18</span><span><strong>Container queries and responsive component boundaries</strong><small>Let a component respond to its available space.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-19"><span class="curriculum-number">19</span><span><strong>Cascade layers and specificity budgets</strong><small>Make override order a deliberate part of the stylesheet architecture.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-20"><span class="curriculum-number">20</span><span><strong>Runtime themes with CSS custom properties</strong><small>Compile token defaults while allowing browser-time changes.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-21"><span class="curriculum-number">21</span><span><strong>Compile-time validation, diagnostics, and failure design</strong><small>Stop invalid design input before it produces broken CSS.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-22"><span class="curriculum-number">22</span><span><strong>Packaging a stable @forward API</strong><small>Separate public entry points from internal implementation files.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-23"><span class="curriculum-number">23</span><span><strong>The modern JavaScript compiler API</strong><small>Integrate compilation without the legacy render interface.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-24"><span class="curriculum-number">24</span><span><strong>Output budgets, source maps, and regression review</strong><small>Validate the generated CSS that browsers actually receive.</small></span><span class="lesson-kind">Advanced</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. The foundation project is in lesson 08; later lessons add focused intermediate and advanced labs.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
     <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
     <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-cards/
   index.html                    # loads generated CSS
@@ -42,8 +42,8 @@
   styles/_mixins.scss            # shared patterns
   styles/components/_card.scss  # component module
   styles.css                    # generated browser stylesheet</code></pre></div></section>
-    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
-  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Compile SCSS into CSS</h2></div></div>
+    <div class="stage-heading" id="stage-foundation"><p class="eyebrow">Foundation stage</p><h2>Foundation modules</h2></div><section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 24 · Foundation</p><h2 id="lesson-01-title">Compile SCSS into CSS</h2></div></div>
   <p class="lesson-goal">Understand the source file and generated stylesheet.</p>
   <p>SCSS adds language features to CSS, but browsers do not execute it directly. A compiler evaluates Sass features and outputs ordinary CSS. Keep source and output paths different. Load only the generated CSS from the HTML document.</p>
   <div class="code-block"><div class="code-label"><span>style.scss</span>
@@ -60,6 +60,7 @@ h1 { color: $accent; }</code></pre></div><div class="code-block"><div class="cod
 &lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;SCSS practice&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;
 &lt;body&gt;&lt;h1&gt;One lesson at a time&lt;/h1&gt;&lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The $accent variable is evaluated at build time.</li><li>The compiler replaces the variable reference with a CSS color.</li><li>The HTML link points to style.css, not style.scss.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -69,9 +70,10 @@ npx sass --watch style.scss:style.css</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>style.css is generated and the page heading is blue. Ctrl+C stops watch mode.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Editing the generated CSS directly loses changes on the next compilation. Edit SCSS source instead.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Change the accent value, recompile, and refresh the page.</p><details class="solution"><summary>Check your approach</summary><p>Set $accent: #8a3274; then compile again; the heading becomes purple.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Variables and design tokens</a></nav></div>
 </section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
-  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Variables and design tokens</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 24 · Foundation</p><h2 id="lesson-02-title">Variables and design tokens</h2></div></div>
   <p class="lesson-goal">Centralize values while distinguishing Sass from CSS variables.</p>
   <p>A Sass variable exists during compilation; a CSS custom property exists in the browser and participates in the cascade. Use tokens for repeated design decisions. !default allows a module consumer to configure a Sass variable before the module is loaded.</p>
   <div class="code-block"><div class="code-label"><span>style.scss</span>
@@ -86,6 +88,7 @@ body { background: #eaf0f8; }
   background: var(--surface);
 }
 .dark { --surface: #142132; }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The padding is compiled to 2rem.</li><li>The brand color is fixed into the output CSS.</li><li>The --surface value can change at runtime under a .dark ancestor.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -93,9 +96,10 @@ body { background: #eaf0f8; }
   <div class="expected"><h3>Expected result</h3><pre>The card has 2rem padding, a white background, and blue text.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Sass variable reassignment does not create a runtime theme switch. Use CSS custom properties when values need to change in the browser.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a Sass radius token and apply it to the card.</p><details class="solution"><summary>Check your approach</summary><p>Declare $radius: .75rem; then add border-radius: $radius; inside .card.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Nesting and selector specificity</a></nav></div>
 </section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
-  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Nesting and selector specificity</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 24 · Foundation</p><h2 id="lesson-03-title">Nesting and selector specificity</h2></div></div>
   <p class="lesson-goal">Keep component selectors readable and shallow.</p>
   <p>SCSS nesting combines selectors. The parent selector &amp; refers to the current outer selector and is useful for states and modifiers. Excessive nesting creates overly specific CSS that becomes hard to override. Prefer a shallow component structure.</p>
   <div class="code-block"><div class="code-label"><span>style.scss</span>
@@ -111,6 +115,7 @@ body { background: #eaf0f8; }
     &amp;:focus-visible { outline: 3px solid #254dab; outline-offset: 3px; }
   }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>&amp;__title compiles to .card__title, not a descendant selector.</li><li>&amp;:hover compiles to the card hover state.</li><li>The nested a rule becomes .card a, and its focus state preserves a visible keyboard indicator.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -118,9 +123,10 @@ body { background: #eaf0f8; }
   <div class="expected"><h3>Expected result</h3><pre>The output includes .card__title, .card--featured, .card:hover, and .card a:focus-visible.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Writing .card__title inside .card without &amp; produces a descendant selector, which has a different meaning.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a card modifier called compact with half the padding.</p><details class="solution"><summary>Check your approach</summary><p>Inside .card add &amp;--compact { padding: .5rem; }. It compiles to .card--compact.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Modules, partials, and namespaces</a></nav></div>
 </section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
-  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Modules, partials, and namespaces</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 24 · Foundation</p><h2 id="lesson-04-title">Modules, partials, and namespaces</h2></div></div>
   <p class="lesson-goal">Share values through @use instead of global imports.</p>
   <p>A partial is an SCSS file whose name begins with an underscore. @use loads a module and gives its members a namespace. Place @use rules before ordinary style rules. The module system makes dependencies explicit and avoids relying on global names from legacy @import.</p>
   <div class="code-block"><div class="code-label"><span>_tokens.scss</span>
@@ -135,6 +141,7 @@ $radius: .75rem !default;</code></pre></div><div class="code-block"><div class="
   border-radius: tokens.$radius;
   padding: 1rem;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The underscore and extension can be omitted when loading the local partial.</li><li>with configures only variables declared with !default.</li><li>tokens.$brand names the module that owns the value.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -142,9 +149,10 @@ $radius: .75rem !default;</code></pre></div><div class="code-block"><div class="
   <div class="expected"><h3>Expected result</h3><pre>The card uses the configured purple brand color and a .75rem radius.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A module is configured when it is first loaded. A later @use cannot reconfigure a module already loaded elsewhere.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add $space to the tokens module and use it for padding.</p><details class="solution"><summary>Check your approach</summary><p>Add $space: 1rem !default; to _tokens.scss, then use padding: tokens.$space;.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Mixins and responsive patterns</a></nav></div>
 </section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
-  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Mixins and responsive patterns</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 24 · Foundation</p><h2 id="lesson-05-title">Mixins and responsive patterns</h2></div></div>
   <p class="lesson-goal">Reuse a group of declarations with parameters.</p>
   <p>A mixin emits CSS declarations at the include site. Parameters allow callers to customize the result. A content block lets a mixin wrap caller-provided rules, such as declarations inside a media query. Keep abstractions tied to repeated patterns you actually need.</p>
   <div class="code-block"><div class="code-label"><span>_mixins.scss</span>
@@ -165,6 +173,7 @@ $radius: .75rem !default;</code></pre></div><div class="code-block"><div class="
   gap: 1rem;
   @include mixins.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>panel emits the same group of declarations wherever it is included.</li><li>The optional padding parameter defaults to 1rem.</li><li>wide places the caller’s grid-template-columns declaration inside the media query.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -172,9 +181,10 @@ $radius: .75rem !default;</code></pre></div><div class="code-block"><div class="
   <div class="expected"><h3>Expected result</h3><pre>The grid has one column on narrow screens and two columns at viewport widths of at least 48rem.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Mixins duplicate emitted declarations at each include. Avoid large abstractions used only once.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an optional border-color parameter to panel.</p><details class="solution"><summary>Check your approach</summary><p>Declare @mixin panel($padding: 1rem, $border: #bdcada) and use border: 1px solid $border;.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Functions, maps, and loops</a></nav></div>
 </section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
-  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Functions, maps, and loops</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 24 · Foundation</p><h2 id="lesson-06-title">Functions, maps, and loops</h2></div></div>
   <p class="lesson-goal">Generate a small, deliberate set of utility classes.</p>
   <p>A Sass function returns a value; a mixin emits rules. Built-in modules provide namespaced operations such as math.div and map.get. @each iterates through a map. Interpolation inserts a value into a selector name. Keep generated utility sets small enough to understand.</p>
   <div class="code-block"><div class="code-label"><span>style.scss</span>
@@ -189,6 +199,7 @@ $spaces: (small: .5rem, medium: 1rem, large: 2rem);
   .pad-#{$name} { padding: $space; }
 }
 .card { gap: half(map.get($spaces, large)); }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>math.div performs division explicitly rather than using an ambiguous slash.</li><li>map.get reads a token by key.</li><li>Interpolation turns small, medium, and large into selector suffixes.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -196,9 +207,10 @@ $spaces: (small: .5rem, medium: 1rem, large: 2rem);
   <div class="expected"><h3>Expected result</h3><pre>The output includes .pad-small, .pad-medium, .pad-large, and .card { gap: 1rem; }.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Use namespaced built-in functions in modern Sass rather than relying on deprecated global aliases.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an extra-large spacing token to the map.</p><details class="solution"><summary>Check your approach</summary><p>Add xlarge: 3rem to $spaces. The loop emits .pad-xlarge { padding: 3rem; }.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Forward a public stylesheet API</a></nav></div>
 </section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
-  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Forward a public stylesheet API</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 24 · Foundation</p><h2 id="lesson-07-title">Forward a public stylesheet API</h2></div></div>
   <p class="lesson-goal">Expose a small set of tokens and mixins through one entry point.</p>
   <p>@forward re-exports members for consumers. It does not place those members in the forwarding file’s own local namespace; use @use as well if that file needs them. A small index module can offer a stable import path while internal files remain organized.</p>
   <div class="code-block"><div class="code-label"><span>design/_tokens.scss</span>
@@ -219,6 +231,7 @@ $space: 1rem !default;</code></pre></div><div class="code-block"><div class="cod
   padding: design.$space;
   @include design.focus-ring;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The _index.scss file is the directory entry point for @use &quot;design&quot;.</li><li>@forward makes both token values and the mixin available to a consumer.</li><li>Consumers use one namespace instead of depending on every internal file.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -226,9 +239,10 @@ $space: 1rem !default;</code></pre></div><div class="code-block"><div class="cod
   <div class="expected"><h3>Expected result</h3><pre>The button rule has blue text and 1rem padding; a .button:focus-visible rule supplies the outline.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>@forward and @use have distinct roles: exporting an API does not automatically import it for the forwarding file’s own use.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Use show on a forward rule to expose only selected tokens.</p><details class="solution"><summary>Check your approach</summary><p>Change @forward &quot;tokens&quot;; to @forward &quot;tokens&quot; show $brand; and update the consumer to use an explicit padding value.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a modular responsive card layout</a></nav></div>
 </section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
-  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a modular responsive card layout</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 24 · Foundation</p><h2 id="lesson-08-title">Project: a modular responsive card layout</h2></div></div>
   <p class="lesson-goal">Compile tokens, mixins, and a component into one CSS file.</p>
   <p>Build a responsive learning-card page. main.scss composes modules; the card partial owns component rules; shared tokens and mixins stay small. The browser loads styles.css generated by Sass. The example includes a build script and a watch script.</p>
   <div class="code-block"><div class="code-label"><span>package.json</span>
@@ -285,6 +299,7 @@ main { max-width: 64rem; margin: auto; padding: tokens.$space * 2; }
   &lt;/div&gt;
 &lt;/main&gt;&lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>@use &quot;components/card&quot; emits the component stylesheet once.</li><li>The shared wide mixin changes the grid at the breakpoint.</li><li>The HTML uses component classes, and its links open the actual repository tutorials.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -295,11 +310,404 @@ npm run build
   <div class="expected"><h3>Expected result</h3><pre>Two learning cards stack on narrow screens and appear side by side above 48rem.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Compile before opening the example. Without styles.css, the HTML still renders but has no project styling.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a third card and change the wide layout to three columns.</p><details class="solution"><summary>Check your approach</summary><p>Add another article with card classes and use repeat(3, minmax(0, 1fr)) in the wide grid declaration.</p></details></div>
-  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#lesson-09">Next: Nested maps and token lookup contracts</a></nav></div>
+</section><div class="stage-heading" id="stage-intermediate"><p class="eyebrow">Intermediate stage</p><h2>Intermediate modules</h2></div><section class="lesson" id="lesson-09" data-lesson="9" aria-labelledby="lesson-09-title">
+  <div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">Lesson 9 of 24 · Intermediate</p><h2 id="lesson-09-title">Nested maps and token lookup contracts</h2></div></div>
+  <p class="lesson-goal">Give structured design tokens a predictable lookup API.</p>
+  <p>A map can organize tokens by semantic role and scale. Namespaced map functions read, merge, and inspect those values. A lookup function should report a missing key instead of silently emitting an invalid declaration. Keep the data small and stable so consumers understand which choices belong to the design system.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-09/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;sass:map&quot;;
+$tokens: (space: (small: .5rem, medium: 1rem), radius: (card: .75rem));
+@function token($group, $name) {
+  @if not map.has-key($tokens, $group, $name) { @error &quot;Unknown token #{$group}.#{$name}&quot;; }
+  @return map.get($tokens, $group, $name);
+}
+.card { padding: token(space, medium); border-radius: token(radius, card); }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-09/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The nested map groups values by their meaning.</li><li>has-key checks the complete lookup path.</li><li>An unknown token stops compilation with a useful message.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use a separate lab folder with Dart Sass. Run npx sass style.scss style.css. The same compile command applies to later single-file SCSS labs.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The card has padding 1rem and border-radius .75rem.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A token naming system is a public API. Renaming keys without compatibility can break every consuming stylesheet.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a large spacing token and test an unknown key.</p><details class="solution"><summary>Check your approach</summary><p>Add large: 2rem under space. token(space, missing) should raise the declared compilation error.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="9"> Mark lesson complete</label><nav aria-label="Lesson 9 navigation"><a href="#lesson-08">Previous lesson</a> <a href="#lesson-10">Next: Lists, control flow, and intentional code generation</a></nav></div>
+</section><section class="lesson" id="lesson-10" data-lesson="10" aria-labelledby="lesson-10-title">
+  <div class="lesson-heading"><span class="lesson-number">10</span><div><p class="eyebrow">Lesson 10 of 24 · Intermediate</p><h2 id="lesson-10-title">Lists, control flow, and intentional code generation</h2></div></div>
+  <p class="lesson-goal">Generate a bounded utility set from explicit inputs.</p>
+  <p>Sass supports lists, maps, loops, and conditional rules during compilation. These features can eliminate repeated declarations, but unconstrained combinations can explode generated CSS. Define the exact small set needed by the interface. Use namespaced built-ins and inspect the resulting selector count.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-10/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;sass:list&quot;;
+$positions: top, right, bottom, left;
+@for $step from 1 through 3 {
+  @each $position in $positions {
+    .margin-#{$position}-#{$step} { margin-#{$position}: $step * .25rem; }
+  }
+}
+@debug list.length($positions);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-10/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The numeric loop has three known iterations.</li><li>The position list explicitly restricts generated property names.</li><li>Interpolation creates selectors and properties, while the value remains typed Sass arithmetic.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">npx sass style.scss style.css</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Twelve margin utility classes are generated; the debug output reports 4 list elements.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A shorter SCSS file can produce a much larger CSS file. Source length is not an output-size metric.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Estimate output before adding five responsive variants to every utility.</p><details class="solution"><summary>Check your approach</summary><p>Twelve utilities multiplied across five emitted variants can add sixty rules before accounting for base rules. Include only variants needed by actual components.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="10"> Mark lesson complete</label><nav aria-label="Lesson 10 navigation"><a href="#lesson-09">Previous lesson</a> <a href="#lesson-11">Next: Placeholders and selector extension</a></nav></div>
+</section><section class="lesson" id="lesson-11" data-lesson="11" aria-labelledby="lesson-11-title">
+  <div class="lesson-heading"><span class="lesson-number">11</span><div><p class="eyebrow">Lesson 11 of 24 · Intermediate</p><h2 id="lesson-11-title">Placeholders and selector extension</h2></div></div>
+  <p class="lesson-goal">Understand shared selector relationships before using @extend.</p>
+  <p>A placeholder selector emits no CSS until another selector extends it. @extend changes selector relationships and can group rules rather than copying declarations like a mixin. That difference can produce broad selector combinations. Prefer mixins for configurable behavior and use extension only when selectors really share the same semantic category.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-11/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">%notice {
+  padding: 1rem;
+  border: 1px solid currentColor;
+}
+.notice-success { @extend %notice; color: #206044; }
+.notice-warning { @extend %notice; color: #80520c; }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-11/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The placeholder does not become a literal %notice selector in CSS.</li><li>Both concrete notice selectors share the common declaration rule.</li><li>Each concrete class retains its own color declaration.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">npx sass style.scss style.css</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The shared padding/border rule lists both notice classes, with separate success and warning colors.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>An extend inside a media context cannot extend a selector outside that context. Do not add !optional merely to hide an unintended missing selector.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Rewrite the shared declarations as a mixin and compare emitted CSS.</p><details class="solution"><summary>Check your approach</summary><p>Define @mixin notice and include it in both selectors. The declarations are emitted at each include instead of merging selector relationships.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/documentation/at-rules/extend/">Extension rules</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="11"> Mark lesson complete</label><nav aria-label="Lesson 11 navigation"><a href="#lesson-10">Previous lesson</a> <a href="#lesson-12">Next: Selector functions and generated state rules</a></nav></div>
+</section><section class="lesson" id="lesson-12" data-lesson="12" aria-labelledby="lesson-12-title">
+  <div class="lesson-heading"><span class="lesson-number">12</span><div><p class="eyebrow">Lesson 12 of 24 · Intermediate</p><h2 id="lesson-12-title">Selector functions and generated state rules</h2></div></div>
+  <p class="lesson-goal">Transform selectors structurally rather than concatenating arbitrary text.</p>
+  <p>The selector module understands selector structure. It can combine compatible selectors and report when a combination is impossible. Use selector operations where an abstraction actually needs them; ordinary nesting is clearer for most component rules. Keep generated selectors visible in compiled-output review.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-12/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;sass:selector&quot;;
+.button {
+  color: #234879;
+  @at-root #{selector.unify(&amp;, &quot;.is-active&quot;)} {
+    color: white;
+    background: #234879;
+  }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-12/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The parent selector is passed as a structured Sass selector value.</li><li>unify combines the button class with the state class on the same element.</li><li>@at-root prevents adding the original ancestor nesting around the combined selector.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">npx sass style.scss style.css</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The output contains .button and .button.is-active rules.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Selector generation can conceal specificity. Prefer a plain &amp;:state or &amp;.class rule when it already expresses the desired result.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Try combining incompatible element selectors and inspect the returned value before interpolation.</p><details class="solution"><summary>Check your approach</summary><p>Use @debug selector.unify(&quot;button&quot;, &quot;a&quot;); it returns null because one element cannot be both element types.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/documentation/modules/selector/">Selector module</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="12"> Mark lesson complete</label><nav aria-label="Lesson 12 navigation"><a href="#lesson-11">Previous lesson</a> <a href="#lesson-13">Next: Content blocks and callback-style mixins</a></nav></div>
+</section><section class="lesson" id="lesson-13" data-lesson="13" aria-labelledby="lesson-13-title">
+  <div class="lesson-heading"><span class="lesson-number">13</span><div><p class="eyebrow">Lesson 13 of 24 · Intermediate</p><h2 id="lesson-13-title">Content blocks and callback-style mixins</h2></div></div>
+  <p class="lesson-goal">Let consumers provide rules inside an owned context.</p>
+  <p>A mixin can wrap a caller-supplied content block and pass values into it. The using clause declares which arguments that block receives. This is useful for controlled theme or media contexts. Keep the abstraction’s emitted selector and at-rule structure clear so callers can predict the output.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-13/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@mixin theme($name, $foreground) {
+  [data-theme=&quot;#{$name}&quot;] {
+    @content($foreground);
+  }
+}
+@include theme(&quot;dark&quot;, #f2f6ff) using ($text) {
+  .card { color: $text; background: #172438; }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-13/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The mixin owns the theme selector.</li><li>@content supplies the chosen foreground as an argument.</li><li>The caller owns the component declarations within that context.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">npx sass style.scss style.css</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>A [data-theme=dark] descendant card rule contains the selected text and background colors.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Content blocks use the caller’s lexical scope for ordinary variables. Pass needed mixin values explicitly rather than relying on hidden globals.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a light-theme include using the same mixin.</p><details class="solution"><summary>Check your approach</summary><p>Pass a dark foreground for the light theme and choose the light background in its content block.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="13"> Mark lesson complete</label><nav aria-label="Lesson 13 navigation"><a href="#lesson-12">Previous lesson</a> <a href="#lesson-14">Next: Interpolation, @at-root, and boundary escape</a></nav></div>
+</section><section class="lesson" id="lesson-14" data-lesson="14" aria-labelledby="lesson-14-title">
+  <div class="lesson-heading"><span class="lesson-number">14</span><div><p class="eyebrow">Lesson 14 of 24 · Intermediate</p><h2 id="lesson-14-title">Interpolation, @at-root, and boundary escape</h2></div></div>
+  <p class="lesson-goal">Move a rule intentionally without accidentally increasing specificity.</p>
+  <p>Interpolation inserts values into selectors and other syntactic positions. @at-root controls which nesting context a rule leaves. These are powerful escape hatches for framework code, but a component usually benefits from ordinary shallow nesting. Explain the resulting selector rather than only the SCSS that generates it.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-14/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">$component: &quot;study-card&quot;;
+.page {
+  .#{$component} {
+    padding: 1rem;
+    @at-root .#{$component}__badge { font-weight: 700; }
+  }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-14/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The outer component selector remains a descendant of .page.</li><li>The at-root badge rule is emitted without that ancestor context.</li><li>The interpolated component name is compile-time data, not user-supplied runtime input.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">npx sass style.scss style.css</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The output contains .page .study-card and a separate global .study-card__badge rule.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Escaping component boundaries can create global collisions. Use it only when the global selector is part of an intentional API.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Remove @at-root and compare the resulting badge selector.</p><details class="solution"><summary>Check your approach</summary><p>Without the escape, nesting retains the .page .study-card ancestry and changes the rule’s matching and specificity.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="14"> Mark lesson complete</label><nav aria-label="Lesson 14 navigation"><a href="#lesson-13">Previous lesson</a> <a href="#lesson-15">Next: Units, calculations, and division</a></nav></div>
+</section><section class="lesson" id="lesson-15" data-lesson="15" aria-labelledby="lesson-15-title">
+  <div class="lesson-heading"><span class="lesson-number">15</span><div><p class="eyebrow">Lesson 15 of 24 · Intermediate</p><h2 id="lesson-15-title">Units, calculations, and division</h2></div></div>
+  <p class="lesson-goal">Keep compile-time arithmetic compatible with runtime CSS values.</p>
+  <p>Sass tracks units in numeric calculations. math.div expresses arithmetic division explicitly. CSS calc can combine compatible runtime terms and custom properties that Sass cannot fully evaluate. Keep values in compatible units and avoid unit stripping that turns a meaningful size into an unexplained raw number.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-15/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;sass:math&quot;;
+$gutter: 1rem;
+$column-share: math.div(100%, 3);
+.grid { --sidebar: 16rem; gap: $gutter; }
+.column { width: $column-share; }
+.content { width: calc(100% - var(--sidebar) - #{$gutter}); }
+@debug math.compatible(1px, 1rem);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-15/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The percent calculation is evaluated at compile time.</li><li>The custom property remains a runtime CSS input inside calc.</li><li>The compatibility check rejects treating px and rem as interchangeable arithmetic units.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">npx sass style.scss style.css</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The column width is approximately 33.3333%; the content calculation retains var(--sidebar). Debug output is false.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A slash can also be CSS syntax. Do not mechanically replace every CSS slash with a Sass division function.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Replace the three-column share with a four-column share.</p><details class="solution"><summary>Check your approach</summary><p>Use math.div(100%, 4), which produces 25%. Keep layout gaps and box sizing in the layout design rather than assuming four widths plus gaps always fit.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="15"> Mark lesson complete</label><nav aria-label="Lesson 15 navigation"><a href="#lesson-14">Previous lesson</a> <a href="#lesson-16">Next: Modern color spaces and derived palettes</a></nav></div>
+</section><section class="lesson" id="lesson-16" data-lesson="16" aria-labelledby="lesson-16-title">
+  <div class="lesson-heading"><span class="lesson-number">16</span><div><p class="eyebrow">Lesson 16 of 24 · Intermediate</p><h2 id="lesson-16-title">Modern color spaces and derived palettes</h2></div></div>
+  <p class="lesson-goal">Adjust colors in an explicitly chosen color space.</p>
+  <p>Modern Sass color functions can operate in spaces such as OKLCH. Choosing a space makes the intended adjustment clearer than relying on legacy channel assumptions. A derived palette still needs contrast checks in its final background context. Do not assume that increasing perceived lightness automatically creates an accessible text color.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-16/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;sass:color&quot;;
+$brand: #315dba;
+.button {
+  color: white;
+  background: $brand;
+  &amp;:hover { background: color.scale($brand, $lightness: -15%, $space: oklch); }
+}
+.surface { background: color.mix(white, $brand, $weight: 92%, $method: oklch); }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-16/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The hover color scales lightness in the selected modern space.</li><li>The mix uses an explicit interpolation method.</li><li>Only compiled colors are emitted; this does not create a runtime theme engine.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use Dart Sass 1.80+ and run npx sass style.scss style.css.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The compiler emits a base brand color, a darker hover color, and a light mixed surface.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Modern color output may require a fallback for an older target browser set. Choose compatibility based on actual supported environments.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Check the compiled button text contrast in both states.</p><details class="solution"><summary>Check your approach</summary><p>Evaluate the actual emitted colors against their backgrounds with a contrast tool, then adjust design tokens if the required contrast is not met.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/documentation/modules/color/">Color module</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="16"> Mark lesson complete</label><nav aria-label="Lesson 16 navigation"><a href="#lesson-15">Previous lesson</a> <a href="#lesson-17">Next: Configurable themes and private module members</a></nav></div>
+</section><div class="stage-heading" id="stage-advanced"><p class="eyebrow">Advanced stage</p><h2>Advanced modules</h2></div><section class="lesson" id="lesson-17" data-lesson="17" aria-labelledby="lesson-17-title">
+  <div class="lesson-heading"><span class="lesson-number">17</span><div><p class="eyebrow">Lesson 17 of 24 · Advanced</p><h2 id="lesson-17-title">Configurable themes and private module members</h2></div></div>
+  <p class="lesson-goal">Expose only the intended styling API.</p>
+  <p>A module can provide configurable public defaults while keeping implementation variables private with a leading hyphen or underscore. Configure the module before it is first loaded. Consumer overrides should be limited to values the library explicitly supports. This keeps the design system evolvable without every internal variable becoming a public promise.</p>
+  <div class="code-block"><div class="code-label"><span>_theme.scss</span>
+    <div><a href="labs/lesson-17/_theme.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy _theme.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="_theme.scss code"><code class="language-scss">$brand: #315dba !default;
+$radius: .75rem !default;
+$-border-width: 1px;
+@mixin panel {
+  border: $-border-width solid $brand;
+  border-radius: $radius;
+}</code></pre></div><div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-17/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;theme&quot; with ($brand: #7040a0, $radius: 1rem);
+.card { @include theme.panel; }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-17/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>!default marks the variables eligible for configuration.</li><li>The private border-width token stays inside the module.</li><li>The public mixin emits a stable shared pattern using the configured values.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save both files together. Run npx sass style.scss style.css.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The card receives a purple one-pixel border and a 1rem radius.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Multiple imports cannot independently configure the same already-loaded module in one compilation. Plan the module entry point.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Attempt to access theme.$-border-width from the consumer and read the compile error.</p><details class="solution"><summary>Check your approach</summary><p>The private member is not accessible through @use. Expose a new supported configuration option only if callers have a real need.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="17"> Mark lesson complete</label><nav aria-label="Lesson 17 navigation"><a href="#lesson-16">Previous lesson</a> <a href="#lesson-18">Next: Container queries and responsive component boundaries</a></nav></div>
+</section><section class="lesson" id="lesson-18" data-lesson="18" aria-labelledby="lesson-18-title">
+  <div class="lesson-heading"><span class="lesson-number">18</span><div><p class="eyebrow">Lesson 18 of 24 · Advanced</p><h2 id="lesson-18-title">Container queries and responsive component boundaries</h2></div></div>
+  <p class="lesson-goal">Let a component respond to its available space.</p>
+  <p>Viewport media queries respond to the browser viewport; container queries can respond to a containing element. This often fits reusable cards embedded in different layouts. Sass passes these CSS rules through while still letting you reuse tokens and mixins. Keep the container owner separate from the child whose layout changes.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-18/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">$wide-card: 32rem;
+.course-region { container-type: inline-size; container-name: course; }
+.course-card { display: grid; gap: 1rem; }
+@container course (min-width: #{$wide-card}) {
+  .course-card { grid-template-columns: 1fr 2fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-card { transition: none; }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-18/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The region establishes the query container.</li><li>The child layout changes at the container’s width rather than only the viewport’s width.</li><li>The user motion preference is a separate responsive dimension.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Compile style.scss, then place a .course-card inside a .course-region in a modern browser. Resize the region independently of the viewport.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The card changes to a two-column layout when its named container reaches 32rem.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A query container affects layout containment. Check intrinsic sizing and browser support for the component’s actual host layouts.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Place two regions of different widths on the same page.</p><details class="solution"><summary>Check your approach</summary><p>Give each its own size constraint and verify the same card component can choose different layouts at the same viewport width.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="18"> Mark lesson complete</label><nav aria-label="Lesson 18 navigation"><a href="#lesson-17">Previous lesson</a> <a href="#lesson-19">Next: Cascade layers and specificity budgets</a></nav></div>
+</section><section class="lesson" id="lesson-19" data-lesson="19" aria-labelledby="lesson-19-title">
+  <div class="lesson-heading"><span class="lesson-number">19</span><div><p class="eyebrow">Lesson 19 of 24 · Advanced</p><h2 id="lesson-19-title">Cascade layers and specificity budgets</h2></div></div>
+  <p class="lesson-goal">Make override order a deliberate part of the stylesheet architecture.</p>
+  <p>Cascade layers define an ordering among author style groups before selector specificity is compared within the relevant cascade rules. They can make design-system and utility overrides easier to reason about. Unlayered normal styles have different precedence than layered normal styles, and important declarations reverse layer ordering. Keep the policy explicit rather than scattering !important.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-19/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@layer reset, base, components, utilities;
+@layer base { button { font: inherit; } }
+@layer components {
+  .button { color: white; background: #315dba; padding: .6rem 1rem; }
+}
+@layer utilities { .text-dark { color: #172333; } }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-19/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The initial statement establishes a stable normal layer order.</li><li>The component owns its default visual treatment.</li><li>The later normal utility layer can override the component’s text color without a more specific selector.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Compile and apply class=&quot;button text-dark&quot; to a button in a scratch HTML page.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The button keeps the component background and padding while using the utility text color.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not memorize only the simple normal-layer case and then apply it to !important. Inspect the complete cascade when debugging an override.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an unlayered normal color rule and inspect its precedence.</p><details class="solution"><summary>Check your approach</summary><p>An unlayered normal author declaration can outrank normal layered declarations; decide whether third-party CSS should be placed in a layer instead.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="19"> Mark lesson complete</label><nav aria-label="Lesson 19 navigation"><a href="#lesson-18">Previous lesson</a> <a href="#lesson-20">Next: Runtime themes with CSS custom properties</a></nav></div>
+</section><section class="lesson" id="lesson-20" data-lesson="20" aria-labelledby="lesson-20-title">
+  <div class="lesson-heading"><span class="lesson-number">20</span><div><p class="eyebrow">Lesson 20 of 24 · Advanced</p><h2 id="lesson-20-title">Runtime themes with CSS custom properties</h2></div></div>
+  <p class="lesson-goal">Compile token defaults while allowing browser-time changes.</p>
+  <p>Sass variables are evaluated during compilation. CSS custom properties remain in the browser cascade and can change with a data attribute or media preference. Combine the two when Sass owns a token map and the UI needs runtime theme switching. Choose semantic roles instead of exposing a color name everywhere.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-20/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;sass:map&quot;;
+$themes: (
+  light: (surface: #fff, text: #172333, accent: #315dba),
+  dark: (surface: #172333, text: #edf3ff, accent: #9dbbff)
+);
+@each $name, $tokens in $themes {
+  [data-theme=&quot;#{$name}&quot;] {
+    @each $role, $value in $tokens { --#{$role}: #{$value}; }
+  }
+}
+.card { background: var(--surface); color: var(--text); }
+.card a { color: var(--accent); }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-20/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The compiler generates only the declared theme-role combinations.</li><li>The component consumes semantic custom properties.</li><li>Changing data-theme at runtime changes the cascade without recompiling Sass.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Compile and wrap a card in an element with data-theme=&quot;light&quot;. Change that attribute to dark in developer tools.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The card colors switch immediately using the same compiled stylesheet.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Runtime theming still needs contrast and focus-state checks for each combination. Tokens alone do not establish accessibility.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a theme preference control with a fallback when storage is unavailable.</p><details class="solution"><summary>Check your approach</summary><p>Set a root data attribute from validated light/dark values; persist only the harmless preference and catch storage failures.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="20"> Mark lesson complete</label><nav aria-label="Lesson 20 navigation"><a href="#lesson-19">Previous lesson</a> <a href="#lesson-21">Next: Compile-time validation, diagnostics, and failure design</a></nav></div>
+</section><section class="lesson" id="lesson-21" data-lesson="21" aria-labelledby="lesson-21-title">
+  <div class="lesson-heading"><span class="lesson-number">21</span><div><p class="eyebrow">Lesson 21 of 24 · Advanced</p><h2 id="lesson-21-title">Compile-time validation, diagnostics, and failure design</h2></div></div>
+  <p class="lesson-goal">Stop invalid design input before it produces broken CSS.</p>
+  <p>Reusable Sass APIs should validate the types and ranges they rely on. @error stops compilation, @warn reports a concern, and @debug supports local investigation. A failure message should identify the rejected value and the expected contract. Avoid suppressing diagnostics globally just to produce a successful build.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-21/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;sass:meta&quot;;
+@use &quot;sass:math&quot;;
+@function positive-space($value) {
+  @if meta.type-of($value) != number { @error &quot;Spacing must be numeric&quot;; }
+  @if math.is-unitless($value) { @error &quot;Spacing requires a length unit&quot;; }
+  @if $value &lt;= 0 * $value { @error &quot;Spacing must be positive&quot;; }
+  @return $value;
+}
+.card { padding: positive-space(1rem); }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-21/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Type checking occurs before numeric comparison.</li><li>The unit check avoids accepting an unexplained raw scalar.</li><li>A zero expressed in the input unit lets the positivity comparison preserve compatible units.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">npx sass style.scss style.css. Then try positive-space(0rem), positive-space(-1rem), and positive-space(2).</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>1rem compiles; the three invalid examples stop with the declared diagnostics.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>This function validates a simple contract, not every CSS dimension type. calc expressions and runtime custom properties need a separate API.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Restrict the function to an explicit set of allowed length units.</p><details class="solution"><summary>Check your approach</summary><p>Use math.unit and an allowlist, or accept only approved token values if the design system should not permit arbitrary lengths.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="21"> Mark lesson complete</label><nav aria-label="Lesson 21 navigation"><a href="#lesson-20">Previous lesson</a> <a href="#lesson-22">Next: Packaging a stable @forward API</a></nav></div>
+</section><section class="lesson" id="lesson-22" data-lesson="22" aria-labelledby="lesson-22-title">
+  <div class="lesson-heading"><span class="lesson-number">22</span><div><p class="eyebrow">Lesson 22 of 24 · Advanced</p><h2 id="lesson-22-title">Packaging a stable @forward API</h2></div></div>
+  <p class="lesson-goal">Separate public entry points from internal implementation files.</p>
+  <p>A Sass package can expose a single forwarding entry point with prefixes that make its members clear to consumers. Hide or omit internal members, document configuration order, and preserve public names across compatible releases. Consumers should not depend on arbitrary deep private paths that may move during maintenance.</p>
+  <div class="code-block"><div class="code-label"><span>design/_tokens.scss</span>
+    <div><a href="labs/lesson-22/design/_tokens.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy design/_tokens.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="design/_tokens.scss code"><code class="language-scss">$space: 1rem !default;
+$radius: .75rem !default;</code></pre></div><div class="code-block"><div class="code-label"><span>design/_panels.scss</span>
+    <div><a href="labs/lesson-22/design/_panels.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy design/_panels.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="design/_panels.scss code"><code class="language-scss">@use &quot;tokens&quot;;
+@mixin panel { padding: tokens.$space; border-radius: tokens.$radius; }</code></pre></div><div class="code-block"><div class="code-label"><span>design/_index.scss</span>
+    <div><a href="labs/lesson-22/design/_index.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy design/_index.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="design/_index.scss code"><code class="language-scss">@forward &quot;tokens&quot; as token-*;
+@forward &quot;panels&quot; as component-*;</code></pre></div><div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-22/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;design&quot; with ($token-space: 1.5rem);
+.card { @include design.component-panel; }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-22/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The forwarding entry prefixes token and component member names.</li><li>Configuration reaches the public forwarded token before panels loads it.</li><li>The consumer uses one documented entry point rather than each internal file.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Create the design directory and files, then run npx sass style.scss style.css.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The card receives 1.5rem padding and a .75rem radius.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A packaging change that alters emitted CSS order can change behavior even when the Sass member names stay the same.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a backwards-compatible alias before renaming a public mixin.</p><details class="solution"><summary>Check your approach</summary><p>Keep the old public wrapper delegating to the new implementation for a documented transition period, and deprecate it with a targeted warning if appropriate.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="22"> Mark lesson complete</label><nav aria-label="Lesson 22 navigation"><a href="#lesson-21">Previous lesson</a> <a href="#lesson-23">Next: The modern JavaScript compiler API</a></nav></div>
+</section><section class="lesson" id="lesson-23" data-lesson="23" aria-labelledby="lesson-23-title">
+  <div class="lesson-heading"><span class="lesson-number">23</span><div><p class="eyebrow">Lesson 23 of 24 · Advanced</p><h2 id="lesson-23-title">The modern JavaScript compiler API</h2></div></div>
+  <p class="lesson-goal">Integrate compilation without the legacy render interface.</p>
+  <p>The Sass JavaScript API provides compile and compileString, returning CSS and optional source-map data. Use the modern API for new integrations and resolve entry paths predictably. A source map is a separate artifact and needs a matching reference if the output should use it. Keep filesystem writing owned by the build script.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-23/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">$accent: #315dba;
+.card { color: $accent; padding: 1rem; }</code></pre></div><div class="code-block"><div class="code-label"><span>build.mjs</span>
+    <div><a href="labs/lesson-23/build.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy build.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="build.mjs code"><code class="language-javascript">import * as sass from &quot;sass&quot;;
+import { writeFile } from &quot;node:fs/promises&quot;;
+const result = sass.compile(&quot;style.scss&quot;, { style: &quot;compressed&quot;, sourceMap: true, sourceMapIncludeSources: true });
+await writeFile(&quot;style.css&quot;, `${result.css}\n/*# sourceMappingURL=style.css.map */\n`);
+await writeFile(&quot;style.css.map&quot;, JSON.stringify(result.sourceMap));
+console.log(&quot;Compiled CSS and source map&quot;);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-23/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>compile reads the declared entry file relative to this script’s working directory.</li><li>The modern result exposes CSS and a serializable source map.</li><li>The script writes both outputs and the linking comment deliberately.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">In this separate lab run npm init -y and npm install --save-dev sass. Run node build.mjs from the lab directory.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>style.css and style.css.map are written, and the script logs Compiled CSS and source map.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not silently mix legacy render options with the modern API. Their option names and return contracts are different.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Compile two independent entry points with compileAsync and a bounded build workflow.</p><details class="solution"><summary>Check your approach</summary><p>Use the asynchronous API for each entry, map every source to an explicit output, and fail the build if any compilation fails.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/documentation/js-api/">Sass JavaScript API</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="23"> Mark lesson complete</label><nav aria-label="Lesson 23 navigation"><a href="#lesson-22">Previous lesson</a> <a href="#lesson-24">Next: Output budgets, source maps, and regression review</a></nav></div>
+</section><section class="lesson" id="lesson-24" data-lesson="24" aria-labelledby="lesson-24-title">
+  <div class="lesson-heading"><span class="lesson-number">24</span><div><p class="eyebrow">Lesson 24 of 24 · Advanced</p><h2 id="lesson-24-title">Output budgets, source maps, and regression review</h2></div></div>
+  <p class="lesson-goal">Validate the generated CSS that browsers actually receive.</p>
+  <p>A styling build should fail on compilation errors and inspect the resulting artifact rather than only source syntax. Check size growth, repeated selectors, public token contracts, browser compatibility, and representative UI states. Source maps aid diagnosis but may expose source details; choose their production distribution policy deliberately.</p>
+  <div class="code-block"><div class="code-label"><span>style.scss</span>
+    <div><a href="labs/lesson-24/style.scss">View source file</a><span class="code-language">scss</span><button class="copy-button js-only" type="button" aria-label="Copy style.scss">Copy</button></div></div>
+    <pre tabindex="0" aria-label="style.scss code"><code class="language-scss">@use &quot;sass:map&quot;;
+$spaces: (small: .5rem, medium: 1rem, large: 2rem);
+@each $name, $space in $spaces { .padding-#{$name} { padding: $space; } }</code></pre></div><div class="code-block"><div class="code-label"><span>check.mjs</span>
+    <div><a href="labs/lesson-24/check.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy check.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="check.mjs code"><code class="language-javascript">import * as sass from &quot;sass&quot;;
+import assert from &quot;node:assert/strict&quot;;
+const result = sass.compile(&quot;style.scss&quot;, { style: &quot;compressed&quot; });
+const bytes = Buffer.byteLength(result.css, &quot;utf8&quot;);
+assert.ok(bytes &lt; 1024, `Teaching stylesheet exceeded its 1KB budget: ${bytes}`);
+assert.ok(result.css.includes(&quot;.padding-medium&quot;), &quot;Public utility is missing&quot;);
+console.log(`CSS contract passes (${bytes} bytes)`);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-24/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The check compiles the actual source through the same modern API.</li><li>The size assertion enforces an intentionally small lab budget.</li><li>The public selector assertion checks one supported consumer contract rather than every whitespace detail.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Install sass in this separate Node lab and run node check.mjs. Also inspect the compiled stylesheet on representative desktop and mobile pages.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The contract passes and reports a small variable byte count under the declared budget.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Compilation and a size test cannot prove visual or accessibility correctness. Use representative browser checks for focus, layout, theming, and reduced motion.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a theme variant and review the output-size change before raising the budget.</p><details class="solution"><summary>Check your approach</summary><p>Compare generated output and determine whether the new rules are needed. Increase a measured budget only with an explicit reason.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sass-lang.com/guide/">Sass guide</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="24"> Mark lesson complete</label><nav aria-label="Lesson 24 navigation"><a href="#lesson-23">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
 </section>
-    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/styles/_tokens.scss">styles/_tokens.scss</a></li><li><a href="examples/styles/_mixins.scss">styles/_mixins.scss</a></li><li><a href="examples/styles/components/_card.scss">styles/components/_card.scss</a></li><li><a href="examples/styles/main.scss">styles/main.scss</a></li><li><a href="examples/index.html">index.html</a></li></ul></section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the foundation project. Follow its environment and run instructions before starting the project. Intermediate and advanced examples have separate <a href="labs/README.md">lesson lab guides and source files</a>. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/styles/_tokens.scss">styles/_tokens.scss</a></li><li><a href="examples/styles/_mixins.scss">styles/_mixins.scss</a></li><li><a href="examples/styles/components/_card.scss">styles/components/_card.scss</a></li><li><a href="examples/styles/main.scss">styles/main.scss</a></li><li><a href="examples/index.html">index.html</a></li></ul></section>
     <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://sass-lang.com/guide/" rel="noreferrer">Sass guide</a></li><li><a href="https://sass-lang.com/documentation/at-rules/use/" rel="noreferrer">Module system</a></li><li><a href="https://sass-lang.com/documentation/at-rules/forward/" rel="noreferrer">Forwarding</a></li><li><a href="https://sass-lang.com/documentation/cli/dart-sass/" rel="noreferrer">Dart Sass CLI</a></li></ul></section>
-    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Practice accessible focus styles and reduced-motion preferences.</li><li>Study CSS custom properties alongside Sass for runtime theming.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Extend the foundation project with two advanced modules and define observable acceptance checks before coding.</li><li>Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.</li><li>Use the linked official references to deepen specialized topics and check compatibility before applying a new version.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
     <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   </main>

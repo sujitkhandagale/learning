@@ -1,0 +1,2 @@
+@use "theme" with ($brand: #7040a0, $radius: 1rem);
+.card { @include theme.panel; }

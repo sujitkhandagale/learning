@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Safe links</title></head><body>
+<div id="result"></div><script type="module">
+function lessonLink(title, input) {
+  const url = new URL(input, location.href);
+  if (!['http:', 'https:'].includes(url.protocol)) throw new TypeError("Unsupported protocol");
+  const link = document.createElement("a");
+  link.textContent = title;
+  link.href = url.href;
+  link.rel = "noopener noreferrer";
+  return link;
+}
+document.querySelector("#result").append(lessonLink("<Study safely>", "./lesson.html"));
+</script></body></html>

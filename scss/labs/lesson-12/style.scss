@@ -1,0 +1,8 @@
+@use "sass:selector";
+.button {
+  color: #234879;
+  @at-root #{selector.unify(&, ".is-active")} {
+    color: white;
+    background: #234879;
+  }
+}

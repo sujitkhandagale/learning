@@ -4,7 +4,7 @@ The final script uses its own practice database and prefixed tables. It creates 
 
 ## Requirements
 
-Use MySQL 8.4+ and the mysql command-line client or an IDE SQL console. Lessons 02–07 build on the learning_tutorial_mysql database. The independent final project uses learning_project_mysql. SQL statements run in a database client, not a JavaScript console.
+Use MySQL 8.4+ and the mysql command-line client or an IDE SQL console. Lessons 02–07 build on the learning_tutorial_mysql database. The independent final project uses learning_project_mysql. SQL statements run in a database client, not a JavaScript console. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.
 
 ## Run
 

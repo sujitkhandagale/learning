@@ -1,0 +1,7 @@
+@use "sass:math";
+$gutter: 1rem;
+$column-share: math.div(100%, 3);
+.grid { --sidebar: 16rem; gap: $gutter; }
+.column { width: $column-share; }
+.content { width: calc(100% - var(--sidebar) - #{$gutter}); }
+@debug math.compatible(1px, 1rem);

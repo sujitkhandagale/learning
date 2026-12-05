@@ -4,7 +4,7 @@ Build a read-only API with a completed filter. The catalog module owns the data 
 
 ## Requirements
 
-Install a currently supported Node.js LTS release with npm. These examples target Node.js 22 or newer. Use .mjs for scratch lessons; the final project declares type: module.
+Install a currently supported Node.js LTS release with npm. These examples target Node.js 22 or newer. Use .mjs for scratch lessons; the final project declares type: module. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.
 
 ## Run
 

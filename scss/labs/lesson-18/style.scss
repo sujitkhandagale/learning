@@ -1,0 +1,9 @@
+$wide-card: 32rem;
+.course-region { container-type: inline-size; container-name: course; }
+.course-card { display: grid; gap: 1rem; }
+@container course (min-width: #{$wide-card}) {
+  .course-card { grid-template-columns: 1fr 2fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-card { transition: none; }
+}

@@ -1,0 +1,7 @@
+$component: "study-card";
+.page {
+  .#{$component} {
+    padding: 1rem;
+    @at-root .#{$component}__badge { font-weight: 700; }
+  }
+}

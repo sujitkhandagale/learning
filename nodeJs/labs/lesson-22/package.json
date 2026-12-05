@@ -1,0 +1,6 @@
+{
+  "name": "study-tools",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.js", "./progress": "./progress.js" }
+}

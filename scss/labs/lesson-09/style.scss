@@ -1,0 +1,7 @@
+@use "sass:map";
+$tokens: (space: (small: .5rem, medium: 1rem), radius: (card: .75rem));
+@function token($group, $name) {
+  @if not map.has-key($tokens, $group, $name) { @error "Unknown token #{$group}.#{$name}"; }
+  @return map.get($tokens, $group, $name);
+}
+.card { padding: token(space, medium); border-radius: token(radius, card); }

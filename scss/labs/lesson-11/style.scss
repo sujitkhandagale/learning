@@ -1,0 +1,6 @@
+%notice {
+  padding: 1rem;
+  border: 1px solid currentColor;
+}
+.notice-success { @extend %notice; color: #206044; }
+.notice-warning { @extend %notice; color: #80520c; }

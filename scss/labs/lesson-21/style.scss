@@ -1,0 +1,9 @@
+@use "sass:meta";
+@use "sass:math";
+@function positive-space($value) {
+  @if meta.type-of($value) != number { @error "Spacing must be numeric"; }
+  @if math.is-unitless($value) { @error "Spacing requires a length unit"; }
+  @if $value <= 0 * $value { @error "Spacing must be positive"; }
+  @return $value;
+}
+.card { padding: positive-space(1rem); }

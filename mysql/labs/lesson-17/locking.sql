@@ -1,0 +1,7 @@
+USE learning_tutorial_mysql;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+START TRANSACTION;
+SELECT id, title, done FROM lessons WHERE id = 1 FOR UPDATE;
+UPDATE lessons SET done = TRUE WHERE id = 1;
+SELECT id, done FROM lessons WHERE id = 1;
+ROLLBACK;

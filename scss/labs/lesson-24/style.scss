@@ -1,0 +1,3 @@
+@use "sass:map";
+$spaces: (small: .5rem, medium: 1rem, large: 2rem);
+@each $name, $space in $spaces { .padding-#{$name} { padding: $space; } }

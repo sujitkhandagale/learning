@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn the App Router, layouts, dynamic routes, server and client boundaries, and JSON endpoints.">
+  <meta name="description" content="Learn the App Router, then cover form Actions, cache invalidation, signed sessions, Proxy, streaming, runtime boundaries, metadata, testing, and deployment.">
   <meta name="color-scheme" content="light">
   <title>Next.js tutorial · Learning Fieldnotes</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,21 +19,21 @@
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/nextJs.svg" alt="" width="32" height="32"></span><div><strong>Next.js</strong><span>Framework · 8 lessons</span></div></div>
-    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/nextJs.svg" alt="" width="32" height="32"></span><div><strong>Next.js</strong><span>Framework · 24 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/24</span></label><progress id="course-progress" value="0" max="24">0 of 24</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
-      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Create an App Router project</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Routes, layouts, and links</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Dynamic routes and missing data</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Server and Client Components</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Data modules and asynchronous server rendering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Loading and error boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Route handlers and JSON endpoints</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a full-stack study library</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+      <ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01" data-toc="1" data-level="Foundation"><span class="toc-number">01</span><span>Create an App Router project</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2" data-level="Foundation"><span class="toc-number">02</span><span>Routes, layouts, and links</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3" data-level="Foundation"><span class="toc-number">03</span><span>Dynamic routes and missing data</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4" data-level="Foundation"><span class="toc-number">04</span><span>Server and Client Components</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5" data-level="Foundation"><span class="toc-number">05</span><span>Data modules and asynchronous server rendering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6" data-level="Foundation"><span class="toc-number">06</span><span>Loading and error boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7" data-level="Foundation"><span class="toc-number">07</span><span>Route handlers and JSON endpoints</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8" data-level="Foundation"><span class="toc-number">08</span><span>Project: a full-stack study library</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09" data-toc="9" data-level="Intermediate"><span class="toc-number">09</span><span>Search parameters and URL-driven filters</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-10" data-toc="10" data-level="Intermediate"><span class="toc-number">10</span><span>Nested layouts, route groups, and parallel slots</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-11" data-toc="11" data-level="Intermediate"><span class="toc-number">11</span><span>Validated form Actions and redirects</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-12" data-toc="12" data-level="Intermediate"><span class="toc-number">12</span><span>Cache Components, tags, and revalidation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-13" data-toc="13" data-level="Intermediate"><span class="toc-number">13</span><span>Metadata, sitemaps, and canonical URLs</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-14" data-toc="14" data-level="Intermediate"><span class="toc-number">14</span><span>Images, fonts, and layout stability</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-15" data-toc="15" data-level="Intermediate"><span class="toc-number">15</span><span>Cookies, headers, and request-dependent rendering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-16" data-toc="16" data-level="Intermediate"><span class="toc-number">16</span><span>Signed sessions and server-side authorization</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17" data-toc="17" data-level="Advanced"><span class="toc-number">17</span><span>Internationalization and locale routes</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-18" data-toc="18" data-level="Advanced"><span class="toc-number">18</span><span>Proxy routing and response headers</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-19" data-toc="19" data-level="Advanced"><span class="toc-number">19</span><span>Parallel data loading and streaming boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-20" data-toc="20" data-level="Advanced"><span class="toc-number">20</span><span>Cursor pagination and validated route handlers</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-21" data-toc="21" data-level="Advanced"><span class="toc-number">21</span><span>Runtime boundaries and server-only dependencies</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-22" data-toc="22" data-level="Advanced"><span class="toc-number">22</span><span>Unit and request tests for App Router code</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-23" data-toc="23" data-level="Advanced"><span class="toc-number">23</span><span>Error instrumentation and observability</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-24" data-toc="24" data-level="Advanced"><span class="toc-number">24</span><span>Production builds, static export, and deployment checks</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
     </details>
     <a class="sidebar-resource" href="#project-files">Project source files</a>
     <a class="sidebar-resource" href="#references">Official documentation</a>
   </aside>
   <main id="main" class="course-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>Next.js</span></nav>
-    <header class="course-hero"><p class="eyebrow">Framework / step-by-step tutorial</p><h1>Next.js<span class="title-dot">.</span></h1><p class="lead">Learn the App Router, layouts, dynamic routes, server and client boundaries, and JSON endpoints.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
-    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete React components, props, state, and ES modules.</li><li>Understand HTTP and basic asynchronous JavaScript.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use Node.js 22.12+ and Next.js 16 App Router with JavaScript. Keep the app directory at the project root. Examples use ordinary rendering without enabling Cache Components. The final project includes its own package.json.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
-    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Create an App Router project</strong><small>Locate the route entry point and root layout.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Routes, layouts, and links</strong><small>Create another URL and navigate using Link.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Dynamic routes and missing data</strong><small>Read an awaited route parameter and return a 404.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Server and Client Components</strong><small>Place browser interaction at an explicit boundary.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Data modules and asynchronous server rendering</strong><small>Load data without a browser Effect.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Loading and error boundaries</strong><small>Create useful fallback UI around asynchronous routes.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Route handlers and JSON endpoints</strong><small>Expose a read-only API alongside pages.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a full-stack study library</strong><small>Combine server data, detail pages, and client filtering.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
-    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <header class="course-hero"><p class="eyebrow">Framework / step-by-step tutorial</p><h1>Next.js<span class="title-dot">.</span></h1><p class="lead">Learn the App Router, then cover form Actions, cache invalidation, signed sessions, Proxy, streaming, runtime boundaries, metadata, testing, and deployment.</p><div class="course-meta"><span>Foundation to advanced</span><span>24 numbered lessons</span><span>1 practice project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a><nav class="stage-links" aria-label="Curriculum stages"><a href="#stage-foundation"><strong>Foundation</strong><span>01–08</span></a><a href="#stage-intermediate"><strong>Intermediate</strong><span>09–16</span></a><a href="#stage-advanced"><strong>Advanced</strong><span>17–24</span></a></nav></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete React components, props, state, and ES modules.</li><li>Understand HTTP and basic asynchronous JavaScript.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use Node.js 22.12+ and Next.js 16 App Router with JavaScript. Keep the app directory at the project root. Examples use ordinary rendering without enabling Cache Components. The final project includes its own package.json. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the foundation project has its own <code>examples/</code> directory and later lessons have separate <code>labs/</code>. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Create an App Router project</strong><small>Locate the route entry point and root layout.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Routes, layouts, and links</strong><small>Create another URL and navigate using Link.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Dynamic routes and missing data</strong><small>Read an awaited route parameter and return a 404.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Server and Client Components</strong><small>Place browser interaction at an explicit boundary.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Data modules and asynchronous server rendering</strong><small>Load data without a browser Effect.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Loading and error boundaries</strong><small>Create useful fallback UI around asynchronous routes.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Route handlers and JSON endpoints</strong><small>Expose a read-only API alongside pages.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a full-stack study library</strong><small>Combine server data, detail pages, and client filtering.</small></span><span class="lesson-kind">Project</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09"><span class="curriculum-number">09</span><span><strong>Search parameters and URL-driven filters</strong><small>Make a server-rendered filter linkable and reload-safe.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-10"><span class="curriculum-number">10</span><span><strong>Nested layouts, route groups, and parallel slots</strong><small>Match persistent UI boundaries to route structure.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-11"><span class="curriculum-number">11</span><span><strong>Validated form Actions and redirects</strong><small>Treat a Server Action as a public input boundary.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-12"><span class="curriculum-number">12</span><span><strong>Cache Components, tags, and revalidation</strong><small>Choose cache lifetime and invalidation explicitly.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-13"><span class="curriculum-number">13</span><span><strong>Metadata, sitemaps, and canonical URLs</strong><small>Describe content with the framework’s metadata conventions.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-14"><span class="curriculum-number">14</span><span><strong>Images, fonts, and layout stability</strong><small>Reserve visual space and keep asset origins intentional.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-15"><span class="curriculum-number">15</span><span><strong>Cookies, headers, and request-dependent rendering</strong><small>Keep request data at the server boundary that needs it.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-16"><span class="curriculum-number">16</span><span><strong>Signed sessions and server-side authorization</strong><small>Verify session integrity before using an identity.</small></span><span class="lesson-kind">Intermediate</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17"><span class="curriculum-number">17</span><span><strong>Internationalization and locale routes</strong><small>Validate supported locales before formatting or rendering content.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-18"><span class="curriculum-number">18</span><span><strong>Proxy routing and response headers</strong><small>Use request interception for routing concerns, not the only authorization check.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-19"><span class="curriculum-number">19</span><span><strong>Parallel data loading and streaming boundaries</strong><small>Avoid serial waits when independent regions can render separately.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-20"><span class="curriculum-number">20</span><span><strong>Cursor pagination and validated route handlers</strong><small>Expose a bounded, deterministic API view.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-21"><span class="curriculum-number">21</span><span><strong>Runtime boundaries and server-only dependencies</strong><small>Choose execution capabilities before importing libraries.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-22"><span class="curriculum-number">22</span><span><strong>Unit and request tests for App Router code</strong><small>Test pure policy independently from framework request state.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-23"><span class="curriculum-number">23</span><span><strong>Error instrumentation and observability</strong><small>Record server failures without leaking request secrets.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-24"><span class="curriculum-number">24</span><span><strong>Production builds, static export, and deployment checks</strong><small>Select an output mode that supports the application features.</small></span><span class="lesson-kind">Advanced</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. The foundation project is in lesson 08; later lessons add focused intermediate and advanced labs.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
     <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
     <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-library/
   app/layout.jsx          # shared document shell
@@ -42,8 +42,8 @@
   app/api/lessons/route.js # JSON endpoint
   components/StudyList.jsx # client interaction
   lib/lessons.js          # shared read-only sample data</code></pre></div></section>
-    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
-  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Create an App Router project</h2></div></div>
+    <div class="stage-heading" id="stage-foundation"><p class="eyebrow">Foundation stage</p><h2>Foundation modules</h2></div><section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 24 · Foundation</p><h2 id="lesson-01-title">Create an App Router project</h2></div></div>
   <p class="lesson-goal">Locate the route entry point and root layout.</p>
   <p>Next.js builds a React application around filesystem route conventions. A page file makes a route available, and a layout wraps its child routes. The root layout provides html and body. Use a separate scratch folder for the scaffold; the supplied final project does not require scaffolding.</p>
   <div class="code-block"><div class="code-label"><span>Terminal</span>
@@ -60,6 +60,7 @@ export default function RootLayout({ children }) {
     <pre tabindex="0" aria-label="app/page.jsx — replace generated app/page.js, do not keep both code"><code class="language-jsx">export default function Home() {
   return &lt;main&gt;&lt;h1&gt;Study library&lt;/h1&gt;&lt;p&gt;Start with one lesson.&lt;/p&gt;&lt;/main&gt;;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>Customize remaining prompts: JavaScript, App Router, no src directory, and no Cache Components for these lessons.</li><li>The root layout is shared by routes nested underneath it.</li><li>Metadata exports describe the document without manually adding a head tag.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -67,9 +68,10 @@ export default function RootLayout({ children }) {
   <div class="expected"><h3>Expected result</h3><pre>The home page displays Study library and the browser tab uses the same title.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Only keep one page and one layout per route segment. Duplicate .js and .jsx files for the same convention are ambiguous.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Change the metadata description and inspect the document head in browser developer tools.</p><details class="solution"><summary>Check your approach</summary><p>Set metadata.description to your own text. Next includes it in a generated meta description tag.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Routes, layouts, and links</a></nav></div>
 </section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
-  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Routes, layouts, and links</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 24 · Foundation</p><h2 id="lesson-02-title">Routes, layouts, and links</h2></div></div>
   <p class="lesson-goal">Create another URL and navigate using Link.</p>
   <p>Folders below app form route segments. A page inside app/lessons creates /lessons. Link provides navigation between application routes. A shared layout stays around its child pages; the children prop receives the active route content.</p>
   <div class="code-block"><div class="code-label"><span>app/lessons/page.jsx</span>
@@ -83,6 +85,7 @@ export default function LessonsPage() {
 export default function Home() {
   return &lt;main&gt;&lt;h1&gt;Study library&lt;/h1&gt;&lt;Link href=&quot;/lessons&quot;&gt;Browse lessons&lt;/Link&gt;&lt;/main&gt;;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The directory name lessons becomes the URL segment.</li><li>The page filename is a convention and does not appear in the URL.</li><li>Link receives href and renders a navigable link.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -90,9 +93,10 @@ export default function Home() {
   <div class="expected"><h3>Expected result</h3><pre>The URL becomes /lessons and the page displays Lessons.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A folder without a page or route handler does not by itself make a public endpoint.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an /about route with a link back home.</p><details class="solution"><summary>Check your approach</summary><p>Create app/about/page.jsx exporting a component with an About heading and &lt;Link href=&quot;/&quot;&gt;Home&lt;/Link&gt;.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Dynamic routes and missing data</a></nav></div>
 </section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
-  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Dynamic routes and missing data</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 24 · Foundation</p><h2 id="lesson-03-title">Dynamic routes and missing data</h2></div></div>
   <p class="lesson-goal">Read an awaited route parameter and return a 404.</p>
   <p>Square-bracket folders represent dynamic segments. In this App Router version, params is asynchronous: await it before reading the id. Data may be absent even for a valid URL. notFound ends rendering with the route’s not-found behavior.</p>
   <div class="code-block"><div class="code-label"><span>app/lessons/[id]/page.jsx</span>
@@ -109,6 +113,7 @@ export default async function LessonPage({ params }) {
     <pre tabindex="0" aria-label="app/lessons/[id]/not-found.jsx code"><code class="language-jsx">export default function MissingLesson() {
   return &lt;main&gt;&lt;h1&gt;Lesson not found&lt;/h1&gt;&lt;p&gt;Choose another lesson.&lt;/p&gt;&lt;/main&gt;;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>[id] captures the final URL segment as text.</li><li>await params obtains the resolved object.</li><li>The absence check happens before rendering lesson.title.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -116,9 +121,10 @@ export default async function LessonPage({ params }) {
   <div class="expected"><h3>Expected result</h3><pre>The first page shows JavaScript modules. The second shows Lesson not found.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Do not treat params as an ordinary synchronously available object in these examples.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a second lesson and navigate directly to its slug.</p><details class="solution"><summary>Check your approach</summary><p>Add { id: &quot;state&quot;, title: &quot;React state&quot; } to lessons, then visit /lessons/state.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Server and Client Components</a></nav></div>
 </section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
-  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Server and Client Components</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 24 · Foundation</p><h2 id="lesson-04-title">Server and Client Components</h2></div></div>
   <p class="lesson-goal">Place browser interaction at an explicit boundary.</p>
   <p>App Router components are Server Components by default. Interactive state and browser events belong in a Client Component marked with use client. A server parent can pass serializable data to that component. Keep secrets and server-only dependencies out of the client import graph.</p>
   <div class="code-block"><div class="code-label"><span>components/Counter.jsx</span>
@@ -134,6 +140,7 @@ export default function Counter({ initial = 0 }) {
 export default function Home() {
   return &lt;main&gt;&lt;h1&gt;Study library&lt;/h1&gt;&lt;Counter initial={2} /&gt;&lt;/main&gt;;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The directive must appear before imports to define the client boundary.</li><li>A number prop can be serialized from the server parent.</li><li>The state setter and click handler execute as browser interaction after hydration.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -141,9 +148,10 @@ export default function Home() {
   <div class="expected"><h3>Expected result</h3><pre>The button starts at 2 completed and increments when clicked.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Marking a component use client also brings its imported component dependencies into the client side of the boundary.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Move a static descriptive paragraph into the server page while keeping the counter interactive.</p><details class="solution"><summary>Check your approach</summary><p>Add &lt;p&gt;Track your progress here.&lt;/p&gt; in Home, before &lt;Counter initial={2} /&gt;.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Data modules and asynchronous server rendering</a></nav></div>
 </section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
-  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Data modules and asynchronous server rendering</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 24 · Foundation</p><h2 id="lesson-05-title">Data modules and asynchronous server rendering</h2></div></div>
   <p class="lesson-goal">Load data without a browser Effect.</p>
   <p>A Server Component can await a server data function directly. Keep data access in a separate module so multiple routes can share it. This example uses fixed sample data and a promise to teach the boundary without depending on an external service or database.</p>
   <div class="code-block"><div class="code-label"><span>lib/lessons.js</span>
@@ -161,6 +169,7 @@ export default async function LessonsPage() {
     {lessons.map((lesson) =&gt; &lt;li key={lesson.id}&gt;&lt;Link href={`/lessons/${lesson.id}`}&gt;{lesson.title}&lt;/Link&gt;&lt;/li&gt;)}
   &lt;/ul&gt;&lt;/main&gt;;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The module owns retrieval, while the page owns markup.</li><li>await works because the page is a Server Component.</li><li>The dynamic lesson page must use the same data source; replace its local array with getLessons to resolve these links.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -168,9 +177,10 @@ export default async function LessonsPage() {
   <div class="expected"><h3>Expected result</h3><pre>/lessons displays App Router; its link opens /lessons/routing after the shared-data update.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A server-side fetch of your own HTTP API adds an unnecessary network hop when the page can call the shared data function directly.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add another lesson to the data module and confirm both routes can find it.</p><details class="solution"><summary>Check your approach</summary><p>Import getLessons from ../../../lib/lessons.js in [id]/page.jsx, await it, and find the lesson by id.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Loading and error boundaries</a></nav></div>
 </section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
-  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Loading and error boundaries</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 24 · Foundation</p><h2 id="lesson-06-title">Loading and error boundaries</h2></div></div>
   <p class="lesson-goal">Create useful fallback UI around asynchronous routes.</p>
   <p>A loading file supplies a pending UI for its route segment. An error file supplies a client error boundary for uncaught render failures below that boundary. Keep expected absent data in the notFound path. An error boundary in a segment does not catch errors from that same segment’s layout.</p>
   <div class="code-block"><div class="code-label"><span>app/lessons/loading.jsx</span>
@@ -183,6 +193,7 @@ export default async function LessonsPage() {
 export default function LessonError() {
   return &lt;main&gt;&lt;h1&gt;Unable to load lessons&lt;/h1&gt;&lt;p&gt;Refresh the page to try again.&lt;/p&gt;&lt;/main&gt;;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The loading convention provides a Suspense fallback for the segment.</li><li>The error component uses the client directive because it is an error boundary UI.</li><li>The public message avoids exposing internal error details.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -190,9 +201,10 @@ export default function LessonError() {
   <div class="expected"><h3>Expected result</h3><pre>The boundary provides an error fallback; development may also display a debugging overlay. Fast static routes may not visibly show loading UI.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A loading indicator is not guaranteed to appear for fast or prefetched navigation.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Explain why a missing lesson should use notFound rather than throwing an unexpected error.</p><details class="solution"><summary>Check your approach</summary><p>A missing resource is an expected outcome with a 404 page. An unexpected exception describes a failure of rendering or data access.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Route handlers and JSON endpoints</a></nav></div>
 </section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
-  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Route handlers and JSON endpoints</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 24 · Foundation</p><h2 id="lesson-07-title">Route handlers and JSON endpoints</h2></div></div>
   <p class="lesson-goal">Expose a read-only API alongside pages.</p>
   <p>A route.js file exports functions named for HTTP methods. GET receives a web Request and returns a Response. Share the data module with server pages so the API and interface use the same source. Route handlers and page files must not compete for the same exact URL segment.</p>
   <div class="code-block"><div class="code-label"><span>app/api/lessons/route.js</span>
@@ -201,6 +213,7 @@ export default function LessonError() {
 export async function GET() {
   return Response.json(await getLessons());
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>app/api/lessons maps to /api/lessons.</li><li>The named GET export handles GET requests.</li><li>Response.json serializes the retrieved data into a JSON response.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -209,9 +222,10 @@ curl http://localhost:3000/api/lessons</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>[{&quot;id&quot;:&quot;routing&quot;,&quot;title&quot;:&quot;App Router&quot;}] if lesson 05 sample data is unchanged.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Relative imports are resolved from the file location. From app/api/lessons/route.js, three parent steps reach the project root.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an API detail route at /api/lessons/[id] that returns 404 for a missing ID.</p><details class="solution"><summary>Check your approach</summary><p>In app/api/lessons/[id]/route.js, await context.params, find the lesson using getLessons, and return Response.json({ error: &quot;Not found&quot; }, { status: 404 }) when absent.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a full-stack study library</a></nav></div>
 </section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
-  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a full-stack study library</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 24 · Foundation</p><h2 id="lesson-08-title">Project: a full-stack study library</h2></div></div>
   <p class="lesson-goal">Combine server data, detail pages, and client filtering.</p>
   <p>This project has a server-rendered home page, a client search component, dynamic lesson pages, and a read-only JSON API. The data module supplies all routes. Client filtering changes only the visible view; it does not mutate server data.</p>
   <div class="code-block"><div class="code-label"><span>package.json</span>
@@ -284,6 +298,7 @@ input { padding: .6rem; max-width: 100%; box-sizing: border-box; font: inherit; 
 a { color: #254dab; }
 li { margin-block: .7rem; }
 @media (max-width: 48rem) { main { margin: 1rem; padding: 1rem; } }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>Home retrieves serializable lesson data and passes it to StudyList.</li><li>StudyList stores only the query; its visible array is derived from props.</li><li>The dynamic page and JSON route call the same shared module.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -296,11 +311,476 @@ npm start</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>The home page lists two lessons. Searching routing shows one. Detail links work, and /api/lessons returns both sample objects.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>This fixed-data example does not implement persistence or user accounts. A database connection belongs in server-only data access, not the client component.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a third lesson and check the search, detail page, and API all reflect it.</p><details class="solution"><summary>Check your approach</summary><p>Add a uniquely identified object to lib/lessons.js. Verify its title in search, visit /lessons/&lt;id&gt;, and request /api/lessons.</p></details></div>
-  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#lesson-09">Next: Search parameters and URL-driven filters</a></nav></div>
+</section><div class="stage-heading" id="stage-intermediate"><p class="eyebrow">Intermediate stage</p><h2>Intermediate modules</h2></div><section class="lesson" id="lesson-09" data-lesson="9" aria-labelledby="lesson-09-title">
+  <div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">Lesson 9 of 24 · Intermediate</p><h2 id="lesson-09-title">Search parameters and URL-driven filters</h2></div></div>
+  <p class="lesson-goal">Make a server-rendered filter linkable and reload-safe.</p>
+  <p>Search parameters represent navigation state that can be shared in a URL. In the App Router version used here, await searchParams before reading its values. Validate each value because query parameters are untrusted input and may be repeated. A GET form naturally produces a navigable filter URL without a client state mirror.</p>
+  <div class="code-block"><div class="code-label"><span>app/page.jsx</span>
+    <div><a href="labs/lesson-09/app/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/page.jsx code"><code class="language-jsx">export default async function Home({ searchParams }) {
+  const params = await searchParams;
+  const query = typeof params.q === &quot;string&quot; ? params.q.slice(0, 100) : &quot;&quot;;
+  const lessons = [&quot;Routing&quot;, &quot;Caching&quot;, &quot;Security&quot;];
+  const visible = lessons.filter((title) =&gt; title.toLowerCase().includes(query.toLowerCase()));
+  return &lt;main&gt;&lt;h1&gt;Search lessons&lt;/h1&gt;
+    &lt;form action=&quot;/&quot; method=&quot;get&quot;&gt;&lt;label&gt;Search &lt;input name=&quot;q&quot; defaultValue={query} maxLength={100} /&gt;&lt;/label&gt;&lt;button&gt;Find&lt;/button&gt;&lt;/form&gt;
+    &lt;ul&gt;{visible.map((title) =&gt; &lt;li key={title}&gt;{title}&lt;/li&gt;)}&lt;/ul&gt;
+  &lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-09/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The awaited object contains the current request’s search values.</li><li>The bounded string is safe as application input for this in-memory filter.</li><li>The URL itself retains the filter across a reload or copied link.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use a separate Next.js 16 JavaScript App Router scaffold with the root layout from lesson 01. Replace app/page.jsx and visit /?q=cache.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The page displays Caching and the search input retains cache.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not use raw search values as SQL identifiers, redirect destinations, or authorization decisions.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a level parameter from a select control and validate it against three permitted values.</p><details class="solution"><summary>Check your approach</summary><p>Read one string value, check an allowlist such as foundation/intermediate/advanced, and derive the filtered collection from both validated options.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/getting-started/installation">Next.js installation</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="9"> Mark lesson complete</label><nav aria-label="Lesson 9 navigation"><a href="#lesson-08">Previous lesson</a> <a href="#lesson-10">Next: Nested layouts, route groups, and parallel slots</a></nav></div>
+</section><section class="lesson" id="lesson-10" data-lesson="10" aria-labelledby="lesson-10-title">
+  <div class="lesson-heading"><span class="lesson-number">10</span><div><p class="eyebrow">Lesson 10 of 24 · Intermediate</p><h2 id="lesson-10-title">Nested layouts, route groups, and parallel slots</h2></div></div>
+  <p class="lesson-goal">Match persistent UI boundaries to route structure.</p>
+  <p>A route group changes organization without adding a URL segment. A nested layout provides a shared shell. A parallel @slot passes an additional region to its parent layout; it is not an ordinary URL segment. default.jsx defines fallback slot content for unmatched state during a full reload. Intercepting routes build on these conventions for contextual detail overlays.</p>
+  <div class="code-block"><div class="code-label"><span>app/dashboard/layout.jsx</span>
+    <div><a href="labs/lesson-10/app/dashboard/layout.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/dashboard/layout.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/dashboard/layout.jsx code"><code class="language-jsx">export default function DashboardLayout({ children, activity }) {
+  return &lt;main&gt;&lt;h1&gt;Study dashboard&lt;/h1&gt;&lt;div&gt;{children}&lt;/div&gt;&lt;aside&gt;{activity}&lt;/aside&gt;&lt;/main&gt;;
+}</code></pre></div><div class="code-block"><div class="code-label"><span>app/dashboard/page.jsx</span>
+    <div><a href="labs/lesson-10/app/dashboard/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/dashboard/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/dashboard/page.jsx code"><code class="language-jsx">export default function Dashboard() { return &lt;p&gt;Your lessons&lt;/p&gt;; }</code></pre></div><div class="code-block"><div class="code-label"><span>app/dashboard/@activity/page.jsx</span>
+    <div><a href="labs/lesson-10/app/dashboard/@activity/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/dashboard/@activity/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/dashboard/@activity/page.jsx code"><code class="language-jsx">export default function Activity() { return &lt;p&gt;Recent study activity&lt;/p&gt;; }</code></pre></div><div class="code-block"><div class="code-label"><span>app/dashboard/@activity/default.jsx</span>
+    <div><a href="labs/lesson-10/app/dashboard/@activity/default.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/dashboard/@activity/default.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/dashboard/@activity/default.jsx code"><code class="language-jsx">export default function DefaultActivity() { return null; }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-10/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The activity prop name matches the @activity directory.</li><li>The primary route content still flows through children.</li><li>The slot default supplies an intentional fallback instead of relying on remembered navigation state.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Add these files to a separate App Router scaffold and visit /dashboard. Keep the required root layout.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The dashboard displays lessons and the activity region at the same URL.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Interception depth counts route segments, not every filesystem directory. Test both soft navigation and a direct reload for modal-route designs.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Place dashboard inside an organizational (study) group without changing its URL.</p><details class="solution"><summary>Check your approach</summary><p>Move the directory to app/(study)/dashboard. The parenthesized group is omitted from the public path.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes">Parallel routes</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="10"> Mark lesson complete</label><nav aria-label="Lesson 10 navigation"><a href="#lesson-09">Previous lesson</a> <a href="#lesson-11">Next: Validated form Actions and redirects</a></nav></div>
+</section><section class="lesson" id="lesson-11" data-lesson="11" aria-labelledby="lesson-11-title">
+  <div class="lesson-heading"><span class="lesson-number">11</span><div><p class="eyebrow">Lesson 11 of 24 · Intermediate</p><h2 id="lesson-11-title">Validated form Actions and redirects</h2></div></div>
+  <p class="lesson-goal">Treat a Server Action as a public input boundary.</p>
+  <p>A Server Action can process form data on the server and redirect after validation. A server directive is not authorization; every mutation must verify the current user and permission. This lab previews a validated title in a URL and deliberately makes no persistent write, so the request lifecycle can be learned before connecting storage.</p>
+  <div class="code-block"><div class="code-label"><span>app/actions.js</span>
+    <div><a href="labs/lesson-11/app/actions.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app/actions.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/actions.js code"><code class="language-javascript">&quot;use server&quot;;
+import { redirect } from &quot;next/navigation&quot;;
+export async function preview(formData) {
+  const title = formData.get(&quot;title&quot;);
+  if (typeof title !== &quot;string&quot; || !title.trim() || title.trim().length &gt; 100) {
+    throw new Error(&quot;Use 1–100 title characters&quot;);
+  }
+  redirect(`/preview?title=${encodeURIComponent(title.trim())}`);
+}</code></pre></div><div class="code-block"><div class="code-label"><span>app/page.jsx</span>
+    <div><a href="labs/lesson-11/app/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/page.jsx code"><code class="language-jsx">import { preview } from &quot;./actions.js&quot;;
+export default function Home() {
+  return &lt;main&gt;&lt;form action={preview}&gt;&lt;label&gt;Title &lt;input name=&quot;title&quot; required maxLength={100} /&gt;&lt;/label&gt;&lt;button&gt;Preview&lt;/button&gt;&lt;/form&gt;&lt;/main&gt;;
+}</code></pre></div><div class="code-block"><div class="code-label"><span>app/preview/page.jsx</span>
+    <div><a href="labs/lesson-11/app/preview/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/preview/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/preview/page.jsx code"><code class="language-jsx">export default async function Preview({ searchParams }) {
+  const params = await searchParams;
+  const title = typeof params.title === &quot;string&quot; ? params.title.slice(0, 100) : &quot;Untitled&quot;;
+  return &lt;main&gt;&lt;h1&gt;{title}&lt;/h1&gt;&lt;p&gt;This is a preview, not a saved lesson.&lt;/p&gt;&lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-11/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Only an exported async server function handles the submitted FormData.</li><li>Validation occurs again on the server even though the input has browser constraints.</li><li>redirect terminates action control flow and should not be swallowed by a broad catch.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Add the files to a separate Next.js 16 scaffold and submit a title from /.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The browser navigates to /preview with an encoded title, which is displayed as escaped text.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Use a real database and server-side ownership checks for saving. Process memory and URL state are not durable persistence.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Return expected validation failures through useActionState instead of throwing a generic error.</p><details class="solution"><summary>Check your approach</summary><p>Define an action accepting previousState and formData, return a structured field error, and connect it to a Client Component form with pending state.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/getting-started/installation">Next.js installation</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="11"> Mark lesson complete</label><nav aria-label="Lesson 11 navigation"><a href="#lesson-10">Previous lesson</a> <a href="#lesson-12">Next: Cache Components, tags, and revalidation</a></nav></div>
+</section><section class="lesson" id="lesson-12" data-lesson="12" aria-labelledby="lesson-12-title">
+  <div class="lesson-heading"><span class="lesson-number">12</span><div><p class="eyebrow">Lesson 12 of 24 · Intermediate</p><h2 id="lesson-12-title">Cache Components, tags, and revalidation</h2></div></div>
+  <p class="lesson-goal">Choose cache lifetime and invalidation explicitly.</p>
+  <p>With Cache Components enabled, use cache can retain serializable server results. cacheLife sets a lifetime profile and cacheTag associates entries with an invalidation key. revalidateTag with max marks entries stale for stale-while-revalidate behavior; it does not mean every caller must immediately receive a newly computed value. Keep request-specific identity outside shared cached results.</p>
+  <div class="code-block"><div class="code-label"><span>next.config.mjs</span>
+    <div><a href="labs/lesson-12/next.config.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy next.config.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="next.config.mjs code"><code class="language-javascript">export default { cacheComponents: true };</code></pre></div><div class="code-block"><div class="code-label"><span>lib/snapshot.js</span>
+    <div><a href="labs/lesson-12/lib/snapshot.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy lib/snapshot.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="lib/snapshot.js code"><code class="language-javascript">import { cacheLife, cacheTag } from &quot;next/cache&quot;;
+export async function snapshot() {
+  &quot;use cache&quot;;
+  cacheLife(&quot;minutes&quot;);
+  cacheTag(&quot;study-snapshot&quot;);
+  return { generatedAt: new Date().toISOString() };
+}</code></pre></div><div class="code-block"><div class="code-label"><span>app/actions.js</span>
+    <div><a href="labs/lesson-12/app/actions.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app/actions.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/actions.js code"><code class="language-javascript">&quot;use server&quot;;
+import { revalidateTag } from &quot;next/cache&quot;;
+export async function refreshSnapshot() { revalidateTag(&quot;study-snapshot&quot;, &quot;max&quot;); }</code></pre></div><div class="code-block"><div class="code-label"><span>app/page.jsx</span>
+    <div><a href="labs/lesson-12/app/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/page.jsx code"><code class="language-jsx">import { snapshot } from &quot;../lib/snapshot.js&quot;;
+import { refreshSnapshot } from &quot;./actions.js&quot;;
+export default async function Home() {
+  const value = await snapshot();
+  return &lt;main&gt;&lt;p&gt;{value.generatedAt}&lt;/p&gt;&lt;form action={refreshSnapshot}&gt;&lt;button&gt;Mark snapshot stale&lt;/button&gt;&lt;/form&gt;&lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-12/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>This lab explicitly enables Cache Components in its own configuration.</li><li>The data function owns both lifetime and tag metadata.</li><li>The read-only refresh action invalidates a benign teaching snapshot rather than an authenticated business resource.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use a fresh Next.js 16 App Router scaffold. Save these files, keep its root layout, run npm run build then npm start, and compare reloads before and after marking the snapshot stale.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Reloads reuse the cached timestamp until its policy or tag invalidation triggers recomputation. A stale value can be served during background revalidation.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not cache per-user results under a shared key. Include the correct identity scope and avoid accessing request APIs inside a shared cache scope.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Compare updateTag inside a Server Action when immediate read-your-own-writes behavior is required.</p><details class="solution"><summary>Check your approach</summary><p>Use updateTag for entries that must expire immediately after an authorized mutation, and test the resulting post-mutation read rather than assuming all invalidators are interchangeable.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/getting-started/caching-and-revalidating">Cache revalidation</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="12"> Mark lesson complete</label><nav aria-label="Lesson 12 navigation"><a href="#lesson-11">Previous lesson</a> <a href="#lesson-13">Next: Metadata, sitemaps, and canonical URLs</a></nav></div>
+</section><section class="lesson" id="lesson-13" data-lesson="13" aria-labelledby="lesson-13-title">
+  <div class="lesson-heading"><span class="lesson-number">13</span><div><p class="eyebrow">Lesson 13 of 24 · Intermediate</p><h2 id="lesson-13-title">Metadata, sitemaps, and canonical URLs</h2></div></div>
+  <p class="lesson-goal">Describe content with the framework’s metadata conventions.</p>
+  <p>Metadata should follow the same data and missing-resource decisions as the page. generateMetadata can await route parameters and return a title or canonical URL. A sitemap enumerates canonical public URLs for discovery; it is not an access-control list. Use your actual deployment origin from validated configuration rather than deriving canonical links from an untrusted Host header.</p>
+  <div class="code-block"><div class="code-label"><span>app/lessons/[id]/page.jsx</span>
+    <div><a href="labs/lesson-13/app/lessons/[id]/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/lessons/[id]/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/lessons/[id]/page.jsx code"><code class="language-jsx">import { notFound } from &quot;next/navigation&quot;;
+const lessons = { routing: { title: &quot;App Router&quot; } };
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const lesson = Object.hasOwn(lessons, id) ? lessons[id] : null;
+  return { title: lesson ? `${lesson.title} | Study library` : &quot;Lesson not found&quot; };
+}
+export default async function Lesson({ params }) {
+  const { id } = await params;
+  const lesson = Object.hasOwn(lessons, id) ? lessons[id] : null;
+  if (!lesson) notFound();
+  return &lt;h1&gt;{lesson.title}&lt;/h1&gt;;
+}</code></pre></div><div class="code-block"><div class="code-label"><span>app/sitemap.js</span>
+    <div><a href="labs/lesson-13/app/sitemap.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app/sitemap.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/sitemap.js code"><code class="language-javascript">export default function sitemap() {
+  const origin = process.env.SITE_ORIGIN;
+  if (!origin) throw new Error(&quot;Set SITE_ORIGIN to your canonical HTTPS origin&quot;);
+  return [{ url: new URL(&quot;/lessons/routing&quot;, origin).href, changeFrequency: &quot;weekly&quot;, priority: 0.8 }];
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-13/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The metadata function awaits the same dynamic id convention as the page.</li><li>The sitemap contains the actual public lesson path.</li><li>The canonical origin is supplied by deployment configuration.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use a separate scaffold and set SITE_ORIGIN to a valid practice origin. Visit /lessons/routing and /sitemap.xml.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The document title includes App Router and the sitemap lists its canonical URL.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A noindex directive or omitted sitemap URL does not secure private content. Enforce permission on the server.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Use one shared data loader in the page, metadata function, and sitemap.</p><details class="solution"><summary>Check your approach</summary><p>Export the lookup from lib/lessons.js, preserve the same missing-data rule, and list only public published lessons in the sitemap.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/getting-started/installation">Next.js installation</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="13"> Mark lesson complete</label><nav aria-label="Lesson 13 navigation"><a href="#lesson-12">Previous lesson</a> <a href="#lesson-14">Next: Images, fonts, and layout stability</a></nav></div>
+</section><section class="lesson" id="lesson-14" data-lesson="14" aria-labelledby="lesson-14-title">
+  <div class="lesson-heading"><span class="lesson-number">14</span><div><p class="eyebrow">Lesson 14 of 24 · Intermediate</p><h2 id="lesson-14-title">Images, fonts, and layout stability</h2></div></div>
+  <p class="lesson-goal">Reserve visual space and keep asset origins intentional.</p>
+  <p>The Image component uses intrinsic dimensions to reserve an aspect ratio and reduce layout shift. Local assets can avoid arbitrary remote image fetching. When remote assets are required, constrain remotePatterns to expected origins and paths. Local font files can be integrated with next/font/local when you have the files and appropriate usage rights.</p>
+  <div class="code-block"><div class="code-label"><span>app/page.jsx</span>
+    <div><a href="labs/lesson-14/app/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/page.jsx code"><code class="language-jsx">import Image from &quot;next/image&quot;;
+export default function Home() {
+  return &lt;main&gt;&lt;h1&gt;Study library&lt;/h1&gt;
+    &lt;Image src=&quot;/course-cover.png&quot; width={640} height={360} alt=&quot;An overview of the course learning path&quot; style={{ maxWidth: &quot;100%&quot;, height: &quot;auto&quot; }} /&gt;
+  &lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-14/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The declared 640-by-360 dimensions reserve the image’s intrinsic ratio.</li><li>The CSS lets the rendered image shrink to its container.</li><li>Alternative text explains informative image content; decorative images should use an empty alt instead.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Place an actual 640-by-360 practice image at public/course-cover.png in a separate scaffold. Replace app/page.jsx and run npm run dev.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The image renders responsively without losing its reserved aspect ratio.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>The image file is a prerequisite asset, not included by this code block. Do not use a remote wildcard as a shortcut to allow arbitrary user URLs.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a local font to a fresh scaffold using next/font/local.</p><details class="solution"><summary>Check your approach</summary><p>Store a licensed .woff2 file, load it with localFont({ src: &quot;./font.woff2&quot;, display: &quot;swap&quot; }), and apply its generated className in the layout.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/api-reference/components/image">Image component</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="14"> Mark lesson complete</label><nav aria-label="Lesson 14 navigation"><a href="#lesson-13">Previous lesson</a> <a href="#lesson-15">Next: Cookies, headers, and request-dependent rendering</a></nav></div>
+</section><section class="lesson" id="lesson-15" data-lesson="15" aria-labelledby="lesson-15-title">
+  <div class="lesson-heading"><span class="lesson-number">15</span><div><p class="eyebrow">Lesson 15 of 24 · Intermediate</p><h2 id="lesson-15-title">Cookies, headers, and request-dependent rendering</h2></div></div>
+  <p class="lesson-goal">Keep request data at the server boundary that needs it.</p>
+  <p>cookies and headers are asynchronous request APIs in this version. Read cookies in server rendering, but write response cookies in a Server Action or Route Handler. A preference cookie is ordinary untrusted input, not proof of identity. Match caching behavior to whether a result depends on one request’s values.</p>
+  <div class="code-block"><div class="code-label"><span>app/actions.js</span>
+    <div><a href="labs/lesson-15/app/actions.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app/actions.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/actions.js code"><code class="language-javascript">&quot;use server&quot;;
+import { cookies } from &quot;next/headers&quot;;
+export async function chooseTheme(formData) {
+  const theme = formData.get(&quot;theme&quot;);
+  if (theme !== &quot;light&quot; &amp;&amp; theme !== &quot;dark&quot;) throw new Error(&quot;Invalid theme&quot;);
+  const jar = await cookies();
+  jar.set(&quot;study-theme&quot;, theme, { httpOnly: true, sameSite: &quot;lax&quot;, secure: process.env.NODE_ENV === &quot;production&quot;, path: &quot;/&quot;, maxAge: 86400 });
+}</code></pre></div><div class="code-block"><div class="code-label"><span>app/page.jsx</span>
+    <div><a href="labs/lesson-15/app/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/page.jsx code"><code class="language-jsx">import { cookies } from &quot;next/headers&quot;;
+import { chooseTheme } from &quot;./actions.js&quot;;
+export default async function Home() {
+  const theme = (await cookies()).get(&quot;study-theme&quot;)?.value === &quot;dark&quot; ? &quot;dark&quot; : &quot;light&quot;;
+  return &lt;main&gt;&lt;p&gt;Theme: {theme}&lt;/p&gt;&lt;form action={chooseTheme}&gt;&lt;select name=&quot;theme&quot; defaultValue={theme}&gt;&lt;option&gt;light&lt;/option&gt;&lt;option&gt;dark&lt;/option&gt;&lt;/select&gt;&lt;button&gt;Apply&lt;/button&gt;&lt;/form&gt;&lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-15/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The action checks an allowlist before setting the cookie.</li><li>The page handles an absent or invalid cookie with a default.</li><li>The cookie path and lifetime are explicit.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use a separate ordinary App Router scaffold without Cache Components for this lab. Submit the preference form, then reload /.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The chosen theme label persists across reloads in the same browser.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>secure cookies require HTTPS in production. Do not disable that setting to work around an incorrect proxy or deployment configuration.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a clear-preference action.</p><details class="solution"><summary>Check your approach</summary><p>Call (await cookies()).delete(&quot;study-theme&quot;) from a Server Action and ensure the next render uses the default.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/getting-started/installation">Next.js installation</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="15"> Mark lesson complete</label><nav aria-label="Lesson 15 navigation"><a href="#lesson-14">Previous lesson</a> <a href="#lesson-16">Next: Signed sessions and server-side authorization</a></nav></div>
+</section><section class="lesson" id="lesson-16" data-lesson="16" aria-labelledby="lesson-16-title">
+  <div class="lesson-heading"><span class="lesson-number">16</span><div><p class="eyebrow">Lesson 16 of 24 · Intermediate</p><h2 id="lesson-16-title">Signed sessions and server-side authorization</h2></div></div>
+  <p class="lesson-goal">Verify session integrity before using an identity.</p>
+  <p>A signed session token can prove that a trusted issuer created its claims, but it is not encrypted and needs expiry, issuer, audience, and algorithm validation. This module uses jose rather than implementing token cryptography. Issue a session only after a real authentication provider or password verifier has established identity, and check resource ownership independently before mutations.</p>
+  <div class="code-block"><div class="code-label"><span>lib/session.js</span>
+    <div><a href="labs/lesson-16/lib/session.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy lib/session.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="lib/session.js code"><code class="language-javascript">import &quot;server-only&quot;;
+import { SignJWT, jwtVerify } from &quot;jose&quot;;
+import { cookies } from &quot;next/headers&quot;;
+function key() {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret || secret.length &lt; 32) throw new Error(&quot;SESSION_SECRET must contain at least 32 characters&quot;);
+  return new TextEncoder().encode(secret);
+}
+export async function createSessionForVerifiedUser(userId) {
+  const token = await new SignJWT({}).setProtectedHeader({ alg: &quot;HS256&quot; }).setSubject(userId)
+    .setIssuer(&quot;study-library&quot;).setAudience(&quot;study-library&quot;).setIssuedAt().setExpirationTime(&quot;1h&quot;).sign(key());
+  (await cookies()).set(&quot;study-session&quot;, token, { httpOnly: true, sameSite: &quot;lax&quot;, secure: process.env.NODE_ENV === &quot;production&quot;, path: &quot;/&quot;, maxAge: 3600 });
+}
+export async function sessionUserId() {
+  const token = (await cookies()).get(&quot;study-session&quot;)?.value;
+  if (!token) return null;
+  try {
+    const { payload } = await jwtVerify(token, key(), { algorithms: [&quot;HS256&quot;], issuer: &quot;study-library&quot;, audience: &quot;study-library&quot; });
+    return typeof payload.sub === &quot;string&quot; ? payload.sub : null;
+  } catch { return null; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>app/api/me/route.js</span>
+    <div><a href="labs/lesson-16/app/api/me/route.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app/api/me/route.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/api/me/route.js code"><code class="language-javascript">import { sessionUserId } from &quot;../../../lib/session.js&quot;;
+export async function GET() {
+  const id = await sessionUserId();
+  return id ? Response.json({ id }, { headers: { &quot;Cache-Control&quot;: &quot;no-store&quot; } }) : Response.json({ error: &quot;Unauthenticated&quot; }, { status: 401 });
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-16/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The secret remains in a server-only module and is required at runtime.</li><li>Verification checks the accepted algorithm, issuer, audience, and token expiry before reading the subject.</li><li>The read endpoint does not expose a token-issuing route or accept a client-supplied user ID as authentication.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">In a separate Next.js 16 scaffold run npm install jose server-only. Set a random SESSION_SECRET, save both files, and request /api/me without a session. Integrate creation only after a trusted authentication flow, from a Server Action or Route Handler.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>An anonymous request returns 401. A valid session issued for an authenticated user returns its verified subject with no-store.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Signed tokens alone do not provide revocation, account lifecycle, CSRF policy, or permission freshness. Use a maintained authentication solution for a production account system.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an ownership helper for a database lesson.</p><details class="solution"><summary>Check your approach</summary><p>Load the lesson on the server, call sessionUserId, and require the verified subject to match the stored owner or an independently verified privileged role.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://github.com/panva/jose">jose JWT verification</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="16"> Mark lesson complete</label><nav aria-label="Lesson 16 navigation"><a href="#lesson-15">Previous lesson</a> <a href="#lesson-17">Next: Internationalization and locale routes</a></nav></div>
+</section><div class="stage-heading" id="stage-advanced"><p class="eyebrow">Advanced stage</p><h2>Advanced modules</h2></div><section class="lesson" id="lesson-17" data-lesson="17" aria-labelledby="lesson-17-title">
+  <div class="lesson-heading"><span class="lesson-number">17</span><div><p class="eyebrow">Lesson 17 of 24 · Advanced</p><h2 id="lesson-17-title">Internationalization and locale routes</h2></div></div>
+  <p class="lesson-goal">Validate supported locales before formatting or rendering content.</p>
+  <p>A locale route makes a language or regional choice explicit in navigation. Validate the captured segment against supported values and use Intl for locale-specific number/date presentation. Translating messages, formatting data, and determining a user’s permitted content are separate concerns. This small lab uses fixed dictionaries and a fixed instant.</p>
+  <div class="code-block"><div class="code-label"><span>app/[locale]/page.jsx</span>
+    <div><a href="labs/lesson-17/app/[locale]/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/[locale]/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/[locale]/page.jsx code"><code class="language-jsx">import { notFound } from &quot;next/navigation&quot;;
+const messages = new Map([
+  [&quot;en-IN&quot;, { heading: &quot;Study library&quot; }],
+  [&quot;hi-IN&quot;, { heading: &quot;अध्ययन पुस्तकालय&quot; }]
+]);
+export default async function LocalizedPage({ params }) {
+  const { locale } = await params;
+  const dictionary = messages.get(locale);
+  if (!dictionary) notFound();
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: &quot;long&quot;, timeZone: &quot;Asia/Kolkata&quot; }).format(new Date(&quot;2026-01-01T00:00:00Z&quot;));
+  return &lt;main lang={locale}&gt;&lt;h1&gt;{dictionary.heading}&lt;/h1&gt;&lt;p&gt;{date}&lt;/p&gt;&lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-17/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>A Map avoids treating inherited object-property names as dictionary entries.</li><li>The locale allowlist rejects unsupported routes before formatting.</li><li>An explicit time zone keeps the server output predictable across hosts.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Add the route to a separate scaffold with a root layout. Visit /en-IN and /hi-IN, then try /unsupported.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Supported routes show their dictionary heading and formatted date; the unsupported locale produces 404.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not interpolate arbitrary locale/path values into redirects. A complete locale setup also considers root document language and direction.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add language-switch links that preserve the lesson path and set localized metadata.</p><details class="solution"><summary>Check your approach</summary><p>Build each link from a known supported locale plus validated resource path. Generate language alternatives from the same supported-language registry.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/guides/internationalization">Internationalization</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="17"> Mark lesson complete</label><nav aria-label="Lesson 17 navigation"><a href="#lesson-16">Previous lesson</a> <a href="#lesson-18">Next: Proxy routing and response headers</a></nav></div>
+</section><section class="lesson" id="lesson-18" data-lesson="18" aria-labelledby="lesson-18-title">
+  <div class="lesson-heading"><span class="lesson-number">18</span><div><p class="eyebrow">Lesson 18 of 24 · Advanced</p><h2 id="lesson-18-title">Proxy routing and response headers</h2></div></div>
+  <p class="lesson-goal">Use request interception for routing concerns, not the only authorization check.</p>
+  <p>Next.js 16 uses the proxy file convention for request interception. A proxy can add response headers or make narrow routing decisions. Keep its matcher explicit and avoid broad expensive work on every static asset. Even if a proxy redirects unauthenticated navigation, protected data and Server Actions must enforce their own authorization.</p>
+  <div class="code-block"><div class="code-label"><span>proxy.js</span>
+    <div><a href="labs/lesson-18/proxy.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy proxy.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="proxy.js code"><code class="language-javascript">import { NextResponse } from &quot;next/server&quot;;
+export function proxy(request) {
+  if (request.nextUrl.pathname === &quot;/old-lessons&quot;) {
+    return NextResponse.redirect(new URL(&quot;/lessons&quot;, request.url));
+  }
+  const response = NextResponse.next();
+  response.headers.set(&quot;X-Study-Route&quot;, &quot;library&quot;);
+  return response;
+}
+export const config = { matcher: [&quot;/lessons/:path*&quot;, &quot;/old-lessons&quot;] };</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-18/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The file belongs at the project root next to app.</li><li>The redirect constructs a same-origin destination.</li><li>The matcher restricts the interception surface to the listed routes.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Add proxy.js to a Next.js 16 scaffold that has /lessons. Request /old-lessons and inspect /lessons response headers.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>/old-lessons redirects to /lessons, and matching requests receive X-Study-Route: library.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not forward secrets or arbitrary internal headers to external services. Proxy behavior depends on the deployment runtime.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a request identifier as an upstream request header instead of exposing all request headers back to the client.</p><details class="solution"><summary>Check your approach</summary><p>Clone request.headers, set a server-generated identifier, and use NextResponse.next({ request: { headers } }); return only selected response headers.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/api-reference/file-conventions/proxy">Proxy convention</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="18"> Mark lesson complete</label><nav aria-label="Lesson 18 navigation"><a href="#lesson-17">Previous lesson</a> <a href="#lesson-19">Next: Parallel data loading and streaming boundaries</a></nav></div>
+</section><section class="lesson" id="lesson-19" data-lesson="19" aria-labelledby="lesson-19-title">
+  <div class="lesson-heading"><span class="lesson-number">19</span><div><p class="eyebrow">Lesson 19 of 24 · Advanced</p><h2 id="lesson-19-title">Parallel data loading and streaming boundaries</h2></div></div>
+  <p class="lesson-goal">Avoid serial waits when independent regions can render separately.</p>
+  <p>Independent asynchronous work can start together. Suspense places a pending boundary around a slower server region so another region can be delivered first. Avoid fetching a parent result only to block all children unnecessarily. These timers simulate server latency and should be replaced by real bounded data access in a feature.</p>
+  <div class="code-block"><div class="code-label"><span>app/page.jsx</span>
+    <div><a href="labs/lesson-19/app/page.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy app/page.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/page.jsx code"><code class="language-jsx">import { Suspense } from &quot;react&quot;;
+async function SlowReport() {
+  await new Promise((resolve) =&gt; setTimeout(resolve, 500));
+  return &lt;section&gt;&lt;h2&gt;Report ready&lt;/h2&gt;&lt;p&gt;24 lessons&lt;/p&gt;&lt;/section&gt;;
+}
+export default function Home() {
+  return &lt;main&gt;&lt;h1&gt;Study dashboard&lt;/h1&gt;
+    &lt;p&gt;This section does not wait for the report.&lt;/p&gt;
+    &lt;Suspense fallback={&lt;p role=&quot;status&quot;&gt;Loading report…&lt;/p&gt;}&gt;&lt;SlowReport /&gt;&lt;/Suspense&gt;
+  &lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-19/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The top-level content is outside the slow region’s boundary.</li><li>The async child suspends while its work is pending.</li><li>A local fallback describes the waiting region rather than replacing the full page.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use a separate Next.js scaffold without Cache Components, replace app/page.jsx, and request the page through the dev server.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The page contains the immediate dashboard region and the completed report; the fallback may be visible while the report is pending.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Buffering by a browser, reverse proxy, or development tooling can hide streaming. Test production delivery rather than assuming visible timing proves the transport behavior.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Start two independent real data calls before awaiting Promise.all.</p><details class="solution"><summary>Check your approach</summary><p>Create both promises first and then await their combined result. Keep any true dependency sequential and define a timeout/error policy for each call.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/getting-started/installation">Next.js installation</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="19"> Mark lesson complete</label><nav aria-label="Lesson 19 navigation"><a href="#lesson-18">Previous lesson</a> <a href="#lesson-20">Next: Cursor pagination and validated route handlers</a></nav></div>
+</section><section class="lesson" id="lesson-20" data-lesson="20" aria-labelledby="lesson-20-title">
+  <div class="lesson-heading"><span class="lesson-number">20</span><div><p class="eyebrow">Lesson 20 of 24 · Advanced</p><h2 id="lesson-20-title">Cursor pagination and validated route handlers</h2></div></div>
+  <p class="lesson-goal">Expose a bounded, deterministic API view.</p>
+  <p>A cursor represents a position in an ordered collection rather than a numeric page offset. Validate it, use a stable tie-breaker, and return the next cursor from the last item in the result. This small in-memory example uses increasing integer IDs; a real database query needs an index matching the order and filter.</p>
+  <div class="code-block"><div class="code-label"><span>app/api/lessons/route.js</span>
+    <div><a href="labs/lesson-20/app/api/lessons/route.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app/api/lessons/route.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/api/lessons/route.js code"><code class="language-javascript">const lessons = Array.from({ length: 30 }, (_, index) =&gt; ({ id: index + 1, title: `Lesson ${index + 1}` }));
+export async function GET(request) {
+  const query = new URL(request.url).searchParams;
+  const after = Number(query.get(&quot;after&quot;) ?? 0);
+  const size = Number(query.get(&quot;size&quot;) ?? 5);
+  if (!Number.isSafeInteger(after) || after &lt; 0 || !Number.isInteger(size) || size &lt; 1 || size &gt; 20) {
+    return Response.json({ error: &quot;Invalid cursor or size&quot; }, { status: 400 });
+  }
+  const candidates = lessons.filter((lesson) =&gt; lesson.id &gt; after);
+  const items = candidates.slice(0, size);
+  return Response.json({ items, nextCursor: candidates.length &gt; size ? items.at(-1).id : null });
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-20/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The cursor is validated separately from the bounded page size.</li><li>The stable ordering is implicit in this fixed sample array’s ascending IDs.</li><li>An extra candidate beyond the returned page tells the client another page exists.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save in a separate scaffold and request /api/lessons?after=5&amp;size=5.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Items have IDs 6–10 and nextCursor is 10.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A cursor is not a permission token. Apply owner and visibility filters before pagination, not after sending a shared page.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Use a database cursor ordered by created_at and id.</p><details class="solution"><summary>Check your approach</summary><p>Filter lexicographically on both values, order by both in the same direction, and encode a validated cursor containing both fields.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/getting-started/installation">Next.js installation</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="20"> Mark lesson complete</label><nav aria-label="Lesson 20 navigation"><a href="#lesson-19">Previous lesson</a> <a href="#lesson-21">Next: Runtime boundaries and server-only dependencies</a></nav></div>
+</section><section class="lesson" id="lesson-21" data-lesson="21" aria-labelledby="lesson-21-title">
+  <div class="lesson-heading"><span class="lesson-number">21</span><div><p class="eyebrow">Lesson 21 of 24 · Advanced</p><h2 id="lesson-21-title">Runtime boundaries and server-only dependencies</h2></div></div>
+  <p class="lesson-goal">Choose execution capabilities before importing libraries.</p>
+  <p>Server rendering does not imply every deployment runtime exposes the same APIs. Node-oriented code such as filesystem access needs a Node-compatible runtime. Keep server-only modules out of the client import graph and avoid assuming local disk is durable across serverless instances. Use explicit runtime configuration only where the feature needs it.</p>
+  <div class="code-block"><div class="code-label"><span>app/api/runtime/route.js</span>
+    <div><a href="labs/lesson-21/app/api/runtime/route.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app/api/runtime/route.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/api/runtime/route.js code"><code class="language-javascript">export const runtime = &quot;nodejs&quot;;
+export async function GET() {
+  const { createHash } = await import(&quot;node:crypto&quot;);
+  const digest = createHash(&quot;sha256&quot;).update(&quot;study-library&quot;).digest(&quot;hex&quot;);
+  return Response.json({ runtime: &quot;nodejs&quot;, digest });
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-21/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The route states that its implementation uses the Node runtime.</li><li>The built-in crypto import stays in server code.</li><li>The SHA-256 output is an ordinary digest, not an encrypted secret.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Add the route to a separate Next.js scaffold and request /api/runtime.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The response identifies nodejs and includes a 64-character hexadecimal digest.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not import this server module into a use client component. Public environment values and server secrets have different exposure rules.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Explain how the feature would change in a runtime supporting only Web Crypto.</p><details class="solution"><summary>Check your approach</summary><p>Use crypto.subtle.digest with encoded bytes and format the result, or keep the Node route. Verify library compatibility rather than assuming imports will be polyfilled.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/getting-started/installation">Next.js installation</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="21"> Mark lesson complete</label><nav aria-label="Lesson 21 navigation"><a href="#lesson-20">Previous lesson</a> <a href="#lesson-22">Next: Unit and request tests for App Router code</a></nav></div>
+</section><section class="lesson" id="lesson-22" data-lesson="22" aria-labelledby="lesson-22-title">
+  <div class="lesson-heading"><span class="lesson-number">22</span><div><p class="eyebrow">Lesson 22 of 24 · Advanced</p><h2 id="lesson-22-title">Unit and request tests for App Router code</h2></div></div>
+  <p class="lesson-goal">Test pure policy independently from framework request state.</p>
+  <p>Route handlers use web Request and Response objects, which makes pure request validation easy to test when the handler does not depend on request-scoped framework APIs. Separate data policies from rendering, then add real server checks for routing and serialization. Component tests alone cannot prove Server Action authorization or deployment behavior.</p>
+  <div class="code-block"><div class="code-label"><span>app/api/limit/route.js</span>
+    <div><a href="labs/lesson-22/app/api/limit/route.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app/api/limit/route.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="app/api/limit/route.js code"><code class="language-javascript">export async function GET(request) {
+  const value = Number(new URL(request.url).searchParams.get(&quot;size&quot;) ?? 5);
+  if (!Number.isInteger(value) || value &lt; 1 || value &gt; 20) return Response.json({ error: &quot;Invalid size&quot; }, { status: 400 });
+  return Response.json({ size: value });
+}</code></pre></div><div class="code-block"><div class="code-label"><span>tests/limit.test.js</span>
+    <div><a href="labs/lesson-22/tests/limit.test.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy tests/limit.test.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="tests/limit.test.js code"><code class="language-javascript">import { expect, test } from &quot;vitest&quot;;
+import { GET } from &quot;../app/api/limit/route.js&quot;;
+test(&quot;rejects an oversized request&quot;, async () =&gt; {
+  const response = await GET(new Request(&quot;http://localhost/api/limit?size=1000&quot;));
+  expect(response.status).toBe(400);
+  expect(await response.json()).toEqual({ error: &quot;Invalid size&quot; });
+});
+test(&quot;returns the bounded default&quot;, async () =&gt; {
+  const response = await GET(new Request(&quot;http://localhost/api/limit&quot;));
+  expect(await response.json()).toEqual({ size: 5 });
+});</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-22/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The test calls a handler that needs no Next request context.</li><li>The status assertion and body assertion verify different aspects of the contract.</li><li>A second case proves the documented default rather than only failure behavior.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">In a separate Next.js 16 scaffold run npm install -D vitest, save both files, and run npx vitest run tests/limit.test.js.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Two tests pass.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>cookies, headers, and many framework hooks require a real request context. Do not fake that context accidentally by testing only a helper.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add real HTTP checks against a production build for this route and a missing page.</p><details class="solution"><summary>Check your approach</summary><p>Build and start the scaffold, request /api/limit?size=1000 and /missing, and assert 400 and 404 respectively.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/guides/testing/vitest">Next.js testing</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="22"> Mark lesson complete</label><nav aria-label="Lesson 22 navigation"><a href="#lesson-21">Previous lesson</a> <a href="#lesson-23">Next: Error instrumentation and observability</a></nav></div>
+</section><section class="lesson" id="lesson-23" data-lesson="23" aria-labelledby="lesson-23-title">
+  <div class="lesson-heading"><span class="lesson-number">23</span><div><p class="eyebrow">Lesson 23 of 24 · Advanced</p><h2 id="lesson-23-title">Error instrumentation and observability</h2></div></div>
+  <p class="lesson-goal">Record server failures without leaking request secrets.</p>
+  <p>Instrumentation hooks initialize monitoring at process startup and can observe server request errors. Keep public error UI separate from internal diagnostic data. Record selected context, redact sensitive values, and use a reporting backend with an operational retention policy. A logging hook should not throw a second error or perform unbounded work while handling the first.</p>
+  <div class="code-block"><div class="code-label"><span>instrumentation.js</span>
+    <div><a href="labs/lesson-23/instrumentation.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy instrumentation.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="instrumentation.js code"><code class="language-javascript">export async function register() {
+  if (process.env.NEXT_RUNTIME === &quot;nodejs&quot;) console.log(JSON.stringify({ event: &quot;study.start&quot; }));
+}
+export async function onRequestError(error, request, context) {
+  console.error(JSON.stringify({
+    event: &quot;study.request_error&quot;,
+    name: error.name,
+    digest: error.digest ?? null,
+    method: request.method,
+    route: context.routePath,
+    routeType: context.routeType
+  }));
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-23/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The root instrumentation file owns initialization rather than a page render.</li><li>The error hook logs selected fields without dumping headers or request bodies.</li><li>The digest can connect a public error reference with internal diagnostics where the framework supplies it.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Add instrumentation.js to a separate Next.js 16 scaffold. Start it and trigger a controlled server-render error in a practice route.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>A structured startup event and a structured request error are logged. Exact error context depends on where the failure occurred.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Monitoring initialization is runtime-specific. Keep Node-only telemetry imports out of incompatible execution environments.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a latency histogram through your chosen monitoring backend without making user IDs metric labels.</p><details class="solution"><summary>Check your approach</summary><p>Use bounded route/status labels for metrics and retain request identifiers in logs or traces instead.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/guides/instrumentation">Instrumentation</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="23"> Mark lesson complete</label><nav aria-label="Lesson 23 navigation"><a href="#lesson-22">Previous lesson</a> <a href="#lesson-24">Next: Production builds, static export, and deployment checks</a></nav></div>
+</section><section class="lesson" id="lesson-24" data-lesson="24" aria-labelledby="lesson-24-title">
+  <div class="lesson-heading"><span class="lesson-number">24</span><div><p class="eyebrow">Lesson 24 of 24 · Advanced</p><h2 id="lesson-24-title">Production builds, static export, and deployment checks</h2></div></div>
+  <p class="lesson-goal">Select an output mode that supports the application features.</p>
+  <p>A static export has no runtime server for request-dependent cookies, arbitrary dynamic routes, or mutations. A standalone build packages a server runtime with selected dependencies, but its static assets still need to be included. Choose the mode from actual feature requirements, then verify health, detail, API, and failure paths after deployment.</p>
+  <div class="code-block"><div class="code-label"><span>next.config.mjs</span>
+    <div><a href="labs/lesson-24/next.config.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy next.config.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="next.config.mjs code"><code class="language-javascript">export default { output: &quot;standalone&quot; };</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-24/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The configuration asks for a deployable standalone server output.</li><li>The standalone server still needs public assets and .next/static at the corresponding locations.</li><li>A runtime-based app should not be switched to static export just to avoid operating its server dependencies.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">In a separate runtime-based Next.js scaffold run npm run build. Copy public into .next/standalone/public when it exists, and copy .next/static into .next/standalone/.next/static. Start with node .next/standalone/server.js.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The standalone server serves the built application when its static assets and runtime environment are present.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not bake production secrets into client bundles or build artifacts. Validate runtime configuration, HTTPS behavior, asset paths, and shutdown in the actual hosting environment.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Build a separate purely static scaffold with output: &quot;export&quot; and compare its capabilities.</p><details class="solution"><summary>Check your approach</summary><p>Use only statically resolvable pages and supported export features, run next build, and serve out/. Keep this separate from the authenticated runtime labs.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nextjs.org/docs/app/api-reference/config/next-config-js/output">Deployment outputs</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="24"> Mark lesson complete</label><nav aria-label="Lesson 24 navigation"><a href="#lesson-23">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
 </section>
-    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/lib/lessons.js">lib/lessons.js</a></li><li><a href="examples/app/layout.jsx">app/layout.jsx</a></li><li><a href="examples/app/page.jsx">app/page.jsx</a></li><li><a href="examples/components/StudyList.jsx">components/StudyList.jsx</a></li><li><a href="examples/app/lessons/[id]/page.jsx">app/lessons/[id]/page.jsx</a></li><li><a href="examples/app/lessons/[id]/not-found.jsx">app/lessons/[id]/not-found.jsx</a></li><li><a href="examples/app/api/lessons/route.js">app/api/lessons/route.js</a></li><li><a href="examples/app/globals.css">app/globals.css</a></li></ul></section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the foundation project. Follow its environment and run instructions before starting the project. Intermediate and advanced examples have separate <a href="labs/README.md">lesson lab guides and source files</a>. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/lib/lessons.js">lib/lessons.js</a></li><li><a href="examples/app/layout.jsx">app/layout.jsx</a></li><li><a href="examples/app/page.jsx">app/page.jsx</a></li><li><a href="examples/components/StudyList.jsx">components/StudyList.jsx</a></li><li><a href="examples/app/lessons/[id]/page.jsx">app/lessons/[id]/page.jsx</a></li><li><a href="examples/app/lessons/[id]/not-found.jsx">app/lessons/[id]/not-found.jsx</a></li><li><a href="examples/app/api/lessons/route.js">app/api/lessons/route.js</a></li><li><a href="examples/app/globals.css">app/globals.css</a></li></ul></section>
     <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://nextjs.org/docs/app/getting-started/installation" rel="noreferrer">Next.js installation</a></li><li><a href="https://nextjs.org/docs/app/getting-started/server-and-client-components" rel="noreferrer">Server and Client Components</a></li><li><a href="https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes" rel="noreferrer">Dynamic segments</a></li><li><a href="https://nextjs.org/docs/app/api-reference/file-conventions/route" rel="noreferrer">Route handlers</a></li></ul></section>
-    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Study server-only data access and explicit caching policies before using live services.</li><li>Add request validation and persistence when extending the JSON API.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Extend the foundation project with two advanced modules and define observable acceptance checks before coding.</li><li>Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.</li><li>Use the linked official references to deepen specialized topics and check compatibility before applying a new version.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
     <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   </main>

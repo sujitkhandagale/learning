@@ -285,3 +285,18 @@ progress::-moz-progress-bar { background: var(--accent); }
   a { color: #111; }
   details.solution:not([open]) > p { display: block !important; }
 }
+
+/* Curriculum stages and focused lesson labs. */
+.stage-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.7rem; }
+.stage-links a { display: flex; align-items: center; gap: 1rem; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: .4rem; background: white; text-decoration: none; font-size: .85rem; }
+.stage-links a span { color: var(--muted); font-family: monospace; }
+.index-stage { list-style: none; color: var(--accent); font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.toc .index-stage { padding: 1rem .5rem .4rem; }
+.curriculum .index-stage { padding: 1.3rem .3rem .6rem; border-bottom: 1px solid var(--line); background: #edf2f8; }
+.stage-heading { margin-top: 4rem; padding: 1.4rem 1.6rem; background: color-mix(in srgb, var(--accent) 7%, white); border: 1px solid var(--line); border-radius: .6rem; scroll-margin-top: 1.5rem; }
+.stage-heading .eyebrow { margin-bottom: .5rem; }
+.stage-heading h2 { margin: 0; }
+.lab-download { font-size: .9rem; }
+.lesson-references { margin: 1.5rem 0; font-size: .875rem; }
+.lesson-references h3 { font-size: .95rem; }
+@media (max-width: 800px) { .toc .index-stage { grid-column: 1 / -1; } }

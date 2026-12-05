@@ -1,0 +1,10 @@
+import { EventEmitter } from "node:events";
+const catalog = new EventEmitter();
+const listener = (lesson) => console.log(`Added ${lesson.title}`);
+catalog.on("added", listener);
+catalog.once("added", () => console.log("First addition"));
+catalog.on("error", (error) => console.error(error.message));
+catalog.emit("added", { title: "Events" });
+catalog.off("added", listener);
+catalog.emit("added", { title: "Cleanup" });
+console.log(catalog.listenerCount("added"));

@@ -1,0 +1,8 @@
+@use "sass:list";
+$positions: top, right, bottom, left;
+@for $step from 1 through 3 {
+  @each $position in $positions {
+    .margin-#{$position}-#{$step} { margin-#{$position}: $step * .25rem; }
+  }
+}
+@debug list.length($positions);

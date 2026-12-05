@@ -4,11 +4,11 @@
   "category": "Language",
   "mark": "Ja",
   "color": "#b64b28",
-  "description": "Build a strong foundation in typed programming, classes, collections, packages, and reusable Java code.",
+  "description": "Progress from typed programming to generics, JDBC, concurrency, virtual threads, reflection, pattern matching, JVM profiling, and application packaging.",
   "prerequisites": [
     "Basic computer and terminal skills. No Java experience needed."
   ],
-  "environment": "Use JDK 21 or newer. The examples use ordinary classes and Java 17-compatible syntax. Save each standalone lesson in its own scratch directory.",
+  "environment": "Use JDK 21 or newer. The examples use ordinary classes and Java 17-compatible syntax. Save each standalone lesson in its own scratch directory. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.",
   "structure": "study-tracker/\n  src/learning/Topic.java       # reusable record\n  src/learning/Main.java        # program entry point\n  out/                         # compiled .class files\n",
   "modules": [
     {
@@ -32,7 +32,9 @@
       "output": "Ready to learn Java",
       "exercise": "Print your name on a second line, then compile and run again.",
       "pitfall": "Use java Main after compilation. Main.class is a filename, not the class name passed to the launcher.",
-      "solution": "Add System.out.println(\"Your name\"); inside main and run javac Main.java again."
+      "solution": "Add System.out.println(\"Your name\"); inside main and run javac Main.java again.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Variables, types, and expressions",
@@ -55,7 +57,9 @@
       "output": "Java: 37.5%\nFinished: false",
       "exercise": "Set completed to 5 and predict the percentage before running.",
       "pitfall": "Using completed / total * 100 evaluates the integer division first and can produce zero.",
-      "solution": "5 * 100.0 / 8 is 62.5; finished remains false."
+      "solution": "5 * 100.0 / 8 is 62.5; finished remains false.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Conditions and loops",
@@ -78,7 +82,9 @@
       "output": "Passed: 2",
       "exercise": "Count scores below 60 in a second counter.",
       "pitfall": "A semicolon directly after if (...) creates an empty statement and changes control flow.",
-      "solution": "Add int failed = 0; before the loop, an else { failed++; } branch, and print failed. The result is 1."
+      "solution": "Add int failed = 0; before the loop, an else { failed++; } branch, and print failed. The result is 1.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Methods and exceptions",
@@ -101,7 +107,9 @@
       "output": "25.0\nInvalid lesson counts",
       "exercise": "Call progress(9, 8) inside the try block and explain why it fails.",
       "pitfall": "Catching Exception everywhere hides unrelated failures; handle the exception you actually expect.",
-      "solution": "done is greater than total, so the same IllegalArgumentException is thrown before arithmetic occurs."
+      "solution": "done is greater than total, so the same IllegalArgumentException is thrown before arithmetic occurs.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Classes, objects, and encapsulation",
@@ -124,7 +132,9 @@
       "output": "Classes: true",
       "exercise": "Create a second Topic and print its summary without calling finish.",
       "pitfall": "final on title prevents reassignment of that field; it does not make the entire Topic object immutable.",
-      "solution": "new Topic(\"Collections\").summary() returns Collections: false."
+      "solution": "new Topic(\"Collections\").summary() returns Collections: false.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Interfaces, generics, and collections",
@@ -147,7 +157,9 @@
       "output": "[Collections, Modules]",
       "exercise": "Filter out titles shorter than 8 characters before sorting.",
       "pitfall": "List.of(...) and stream.toList() return unmodifiable lists. Use a mutable ArrayList when you need add/remove.",
-      "solution": "Insert .filter(title -> title.length() >= 8) after map. Only Collections remains."
+      "solution": "Insert .filter(title -> title.length() >= 8) after map. Only Collections remains.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Packages and named modules",
@@ -182,7 +194,9 @@
       "output": "Hello, Learner",
       "exercise": "Rename the module to tutorial.app and update the launcher command.",
       "pitfall": "Module names and package names are separate. The launcher needs tutorial.app/learning.Main, not a filesystem path.",
-      "solution": "Change module study.app to module tutorial.app, compile again, then launch with --module tutorial.app/learning.Main."
+      "solution": "Change module study.app to module tutorial.app, compile again, then launch with --module tutorial.app/learning.Main.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Project: a study summary",
@@ -211,7 +225,511 @@
       "output": "[x] Variables\n[ ] Modules\n[x] Collections\n2/3 complete",
       "exercise": "Add one unfinished topic. Then create a Topic with a blank title and observe validation.",
       "pitfall": "Run these commands from java/examples in a terminal starting at the repository root; do not mix this classpath project with lesson 07 output.",
-      "solution": "A fourth unfinished topic changes the summary to 2/4 complete. A blank title throws IllegalArgumentException."
+      "solution": "A fourth unfinished topic changes the summary to 2/4 complete. A blank title throws IllegalArgumentException.",
+      "level": "Foundation",
+      "project": true
+    },
+    {
+      "title": "Enums, BigDecimal, and immutable domain rules",
+      "goal": "Represent a small domain without floating-point surprises.",
+      "explanation": "An enum constrains a value to a known set of alternatives. BigDecimal represents decimal arithmetic with explicit scale and rounding. Construct it from a decimal string when exact decimal input matters. Keep validation close to the value object so every caller uses the same rules.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.math.*;\npublic class Main {\n    enum Status { PLANNED, ACTIVE, COMPLETE }\n    record Budget(BigDecimal amount, Status status) {\n        Budget {\n            if (amount.signum() < 0) throw new IllegalArgumentException(\"Negative budget\");\n        }\n    }\n    public static void main(String[] args) {\n        var amount = new BigDecimal(\"0.10\").add(new BigDecimal(\"0.20\"));\n        var budget = new Budget(amount.setScale(2, RoundingMode.HALF_UP), Status.PLANNED);\n        System.out.println(budget.amount().toPlainString());\n        System.out.println(budget.status());\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "The enum prevents arbitrary status strings at compile time.",
+        "String construction preserves the intended decimal inputs.",
+        "The record rejects invalid state before an instance can be used."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "0.30\nPLANNED",
+      "exercise": "Divide one unit among three shares with an explicit two-decimal rounding policy.",
+      "solution": "new BigDecimal(\"1.00\").divide(new BigDecimal(\"3\"), 2, RoundingMode.HALF_UP) yields 0.33. Decide how the remaining cent is assigned in a real application.",
+      "pitfall": "BigDecimal.equals compares scale as well as value. Use compareTo when numeric equality, rather than representation equality, is intended.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Inheritance, polymorphism, and sealed types",
+      "goal": "Choose a contract and dispatch through its implementations.",
+      "explanation": "Inheritance lets a subtype supply specialized behavior, while composition assembles behavior through fields. A sealed hierarchy restricts which types may implement a contract. Code using the interface can call an implementation without knowing its concrete class. Prefer a small hierarchy with a meaningful common behavior over inheriting only to reuse a few lines.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "sealed interface Format permits TextFormat, JsonFormat {\n    String render(String title);\n}\nfinal class TextFormat implements Format {\n    public String render(String title) { return \"Lesson: \" + title; }\n}\nfinal class JsonFormat implements Format {\n    public String render(String title) { return \"JSON format selected\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Format format = new TextFormat();\n        System.out.println(format.render(\"Polymorphism\"));\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "permits documents the only allowed direct implementations.",
+        "The variable is typed as Format; runtime dispatch selects TextFormat.render.",
+        "The example JsonFormat is a second strategy, not a JSON serializer. Use a serializer for real JSON data."
+      ],
+      "run": "Save in a fresh directory. Run javac --release 21 Main.java, then java Main.",
+      "output": "Lesson: Polymorphism",
+      "exercise": "Switch the selected implementation, then explain how composition could select it in a report service.",
+      "solution": "Assign new JsonFormat() to format. A ReportService could accept a Format constructor parameter instead of extending a formatting class.",
+      "pitfall": "An override must not reduce visibility. Both interface implementations expose public render methods.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Generics, bounds, and wildcards",
+      "goal": "Express reusable type-safe operations without raw types.",
+      "explanation": "A generic method declares a type parameter instead of accepting an arbitrary Object. Upper bounds limit valid types. A producer-extends wildcard accepts a collection that supplies some subtype of a type; consumer-super permits writing values into a collection of that type or a supertype. Generic collections are invariant: List<Integer> is not List<Number>.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.util.*;\npublic class Main {\n    static <T> void copy(List<? extends T> source, List<? super T> target) {\n        for (T value : source) target.add(value);\n    }\n    public static void main(String[] args) {\n        List<Integer> numbers = List.of(1, 2, 3);\n        List<Number> output = new ArrayList<>();\n        copy(numbers, output);\n        System.out.println(output);\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "The source produces values assignable to T.",
+        "The target consumes values of T without requiring exactly the same list type.",
+        "The compiler infers a compatible T for integers copied into a Number list."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "[1, 2, 3]",
+      "exercise": "Copy the numbers into a List<Object>. Then try a List<String> target and read the compiler error.",
+      "solution": "A new ArrayList<Object>() works; an ArrayList<String>() does not accept Integer values. Keep the target typed instead of casting.",
+      "pitfall": "Raw List or unchecked casts remove the guarantee that makes the generic method useful.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Sets, maps, equality, and ordering",
+      "goal": "Choose collection behavior deliberately.",
+      "explanation": "A Set represents unique values, a Map associates keys with values, and a Comparator defines ordering. Hash-based collections depend on equals and hashCode agreeing. Records generate both from their components. Mutable map keys are dangerous when their equality-relevant fields change after insertion.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.util.*;\npublic class Main {\n    record Lesson(String title, int minutes) {}\n    public static void main(String[] args) {\n        Set<String> tags = new LinkedHashSet<>(List.of(\"java\", \"web\", \"java\"));\n        Map<String, Integer> totals = new HashMap<>();\n        for (String tag : List.of(\"java\", \"web\", \"java\")) totals.merge(tag, 1, Integer::sum);\n        List<Lesson> lessons = new ArrayList<>(List.of(new Lesson(\"Files\", 30), new Lesson(\"Maps\", 20)));\n        lessons.sort(Comparator.comparingInt(Lesson::minutes).thenComparing(Lesson::title));\n        System.out.println(tags);\n        System.out.println(totals.get(\"java\"));\n        System.out.println(lessons.get(0).title());\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "LinkedHashSet removes duplicates while preserving insertion order.",
+        "merge initializes a missing count or combines the previous value with one.",
+        "The comparator sorts by minutes and then by title for a stable tie-breaker."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "[java, web]\n2\nMaps",
+      "exercise": "Group titles by their first letter in a Map<Character, List<String>>.",
+      "solution": "Use computeIfAbsent(firstLetter, key -> new ArrayList<>()).add(title) for each title.",
+      "pitfall": "HashMap iteration order is unspecified. Use an ordered map or sort entries before producing a report.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Streams, collectors, and Optional",
+      "goal": "Build a reporting pipeline and handle absent results.",
+      "explanation": "Streams describe transformations over a source and execute when a terminal operation is invoked. Collectors support grouping and reduction. Optional represents a possibly absent result from operations such as findFirst; it is not a substitute for every nullable field. Keep stream functions free of mutations to shared state.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.util.*;\nimport java.util.stream.Collectors;\npublic class Main {\n    record Lesson(String category, int minutes) {}\n    public static void main(String[] args) {\n        var lessons = List.of(new Lesson(\"java\", 20), new Lesson(\"java\", 30), new Lesson(\"web\", 15));\n        var totals = lessons.stream().collect(Collectors.groupingBy(\n            Lesson::category, TreeMap::new, Collectors.summingInt(Lesson::minutes)));\n        String first = lessons.stream().filter(l -> l.minutes() > 60)\n            .map(Lesson::category).findFirst().orElse(\"none\");\n        System.out.println(totals);\n        System.out.println(first);\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "groupingBy selects a key and delegates each group to a summing collector.",
+        "TreeMap makes the displayed key order deterministic.",
+        "orElse supplies a value for an empty Optional without calling get blindly."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "{java=50, web=15}\nnone",
+      "exercise": "Compute the average duration in each group instead of the sum.",
+      "solution": "Replace summingInt with averagingInt. The java average is 25.0 and web is 15.0.",
+      "pitfall": "A stream cannot be reused after a terminal operation. Create a new stream from the collection for a second report.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "NIO files and resource ownership",
+      "goal": "Process text using deterministic cleanup.",
+      "explanation": "Path represents a filesystem location and Files provides common operations. Some APIs such as Files.lines return a stream tied to an open resource. A try-with-resources statement closes AutoCloseable resources even if processing throws. Choose streaming for large inputs and explicit encodings for portable text.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.nio.charset.StandardCharsets;\nimport java.nio.file.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path file = Files.createTempFile(\"lessons-\", \".txt\");\n        try {\n            Files.writeString(file, \"Modules\\nStreams\\n\", StandardCharsets.UTF_8);\n            try (var lines = Files.lines(file, StandardCharsets.UTF_8)) {\n                System.out.println(lines.filter(s -> !s.isBlank()).count());\n            }\n        } finally {\n            Files.deleteIfExists(file);\n        }\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "The temporary file isolates the practice write from project source.",
+        "The inner resource block closes the line stream before deletion.",
+        "The outer finally removes the temporary file on both success and failure."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "2",
+      "exercise": "Count only lines beginning with S.",
+      "solution": "Replace the predicate with s -> s.startsWith(\"S\"); the count becomes 1.",
+      "pitfall": "Files.readAllLines loads the whole file. An unclosed Files.lines stream can retain a file descriptor.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Dates, time zones, text, and regular expressions",
+      "goal": "Separate an instant from its human representation.",
+      "explanation": "Instant represents a point on the timeline, LocalDate represents a date without a zone, and ZonedDateTime combines calendar fields with zone rules. Always choose a zone when showing an instant. Pattern compiles a regular expression for repeated use. Treat locale and format as presentation choices rather than stored business facts.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.time.*;\nimport java.time.format.DateTimeFormatter;\nimport java.util.regex.Pattern;\npublic class Main {\n    public static void main(String[] args) {\n        Instant start = Instant.parse(\"2026-01-01T00:00:00Z\");\n        var local = start.atZone(ZoneId.of(\"Asia/Kolkata\"));\n        System.out.println(local.format(DateTimeFormatter.ofPattern(\"uuuu-MM-dd HH:mm\")));\n        var slug = Pattern.compile(\"[a-z][a-z0-9-]{2,30}\");\n        System.out.println(slug.matcher(\"java-modules\").matches());\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "The Z suffix identifies the parsed instant as UTC.",
+        "The zone changes the displayed clock time while preserving the instant.",
+        "matches requires the entire string to match the slug pattern."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "2026-01-01 05:30\ntrue",
+      "exercise": "Display the same instant in UTC and reject a slug beginning with a digit.",
+      "solution": "Use ZoneId.of(\"UTC\") for the display; matcher(\"1java\").matches() is false.",
+      "pitfall": "LocalDateTime has no time zone. It cannot uniquely identify a global event by itself.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Unit tests, contracts, and boundary cases",
+      "goal": "Test behavior independently of the application entry point.",
+      "explanation": "A useful unit test establishes a contract for a small unit. Assert valid results, invalid inputs, and empty or boundary cases. JUnit Jupiter supports named tests and exception assertions. These tests run in a Maven project with the test dependency shown; they are not compiled with the plain javac command from earlier lessons.",
+      "blocks": [
+        {
+          "label": "pom.xml",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion><groupId>learning</groupId><artifactId>tests</artifactId><version>1.0</version>\n  <properties><maven.compiler.release>21</maven.compiler.release></properties>\n  <dependencies><dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.12.2</version><scope>test</scope></dependency></dependencies>\n  <build><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.4</version></plugin><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin></plugins></build>\n</project>\n",
+          "language": "xml",
+          "path": "pom.xml"
+        },
+        {
+          "label": "src/test/java/ProgressTest.java",
+          "code": "import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nclass ProgressTest {\n    int percent(int done, int total) {\n        if (total < 1 || done < 0 || done > total) throw new IllegalArgumentException();\n        return (int) Math.round(done * 100.0 / total);\n    }\n    @Test void roundsFractionalProgress() { assertEquals(38, percent(3, 8)); }\n    @Test void rejectsImpossibleCounts() {\n        assertThrows(IllegalArgumentException.class, () -> percent(9, 8));\n    }\n}\n",
+          "language": "java",
+          "path": "src/test/java/ProgressTest.java"
+        }
+      ],
+      "walkthrough": [
+        "The test-scope dependency is excluded from normal runtime requirements.",
+        "One test checks a fractional rounding boundary.",
+        "The exception assertion proves invalid data is rejected rather than silently clamped."
+      ],
+      "run": "Save the files in a fresh Maven project with JDK 21+. Run mvn test.",
+      "output": "Two tests pass.",
+      "exercise": "Add tests for zero completed lessons and a fully completed course.",
+      "solution": "Assert percent(0, 8) == 0 and percent(8, 8) == 100. Extract percent into a production class when it is used by an application.",
+      "pitfall": "Avoid tests that duplicate the calculation in the expected expression; choose independently known answers.",
+      "references": [
+        [
+          "JUnit Jupiter",
+          "https://docs.junit.org/5.12.2/user-guide/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "JDBC prepared statements and transactions",
+      "goal": "Make database access explicit and bounded.",
+      "explanation": "JDBC separates the connection, statement, and result set. PreparedStatement binds data as values rather than concatenating SQL. A transaction must use one connection from beginning to commit or rollback. This reusable class compiles with the JDK; running it requires a JDBC driver and a configured practice database containing the earlier MySQL tables.",
+      "blocks": [
+        {
+          "label": "LessonRepository.java",
+          "code": "import java.sql.*;\npublic class LessonRepository {\n    public static int complete(Connection connection, int id) throws SQLException {\n        boolean previous = connection.getAutoCommit();\n        connection.setAutoCommit(false);\n        try (var statement = connection.prepareStatement(\"UPDATE lessons SET done = TRUE WHERE id = ?\")) {\n            statement.setInt(1, id);\n            int affected = statement.executeUpdate();\n            connection.commit();\n            return affected;\n        } catch (SQLException error) {\n            connection.rollback();\n            throw error;\n        } finally {\n            connection.setAutoCommit(previous);\n        }\n    }\n}\n",
+          "language": "java",
+          "path": "LessonRepository.java"
+        }
+      ],
+      "walkthrough": [
+        "The parameter is bound as an integer; SQL structure stays constant.",
+        "The method owns transaction boundaries but leaves the caller-owned connection open.",
+        "The previous auto-commit setting is restored before returning the connection to its owner."
+      ],
+      "run": "Compile with javac --release 21 LessonRepository.java. For a runtime exercise, call complete with a dedicated connection to learning_tutorial_mysql and a MySQL JDBC driver on the classpath.",
+      "output": "Compilation succeeds. A call for an existing lesson reports one matched update, subject to the driver affected-row setting.",
+      "exercise": "Add a read method returning Optional<String> for a title.",
+      "solution": "Prepare SELECT title FROM lessons WHERE id = ?, bind id, and use a nested try-with-resources ResultSet. Return an empty Optional when next() is false.",
+      "pitfall": "This method must own the transaction; do not call it inside a larger caller-managed transaction. A production repository normally delegates transaction ownership to the service layer.",
+      "references": [
+        [
+          "JDBC connection contract",
+          "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Executors and virtual threads",
+      "goal": "Run blocking tasks concurrently with a controlled lifecycle.",
+      "explanation": "An executor owns task execution and returns Future handles. Virtual threads are lightweight threads suited to large numbers of blocking tasks; they do not make CPU work faster. Close the executor to wait for submitted tasks to finish. Resource limits such as database pools still apply even when thread creation is inexpensive.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.util.concurrent.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n            Future<String> first = executor.submit(() -> { Thread.sleep(10); return \"modules\"; });\n            Future<String> second = executor.submit(() -> \"concurrency\");\n            System.out.println(first.get());\n            System.out.println(second.get());\n        }\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "Each submitted task runs on its own virtual thread.",
+        "Future.get waits for a result and propagates task failure through ExecutionException.",
+        "Printing futures in submission order makes this example’s output deterministic."
+      ],
+      "run": "Use JDK 21+. Run javac --release 21 Main.java, then java Main.",
+      "output": "modules\nconcurrency",
+      "exercise": "Compare the same code with Executors.newFixedThreadPool(2).",
+      "solution": "Replace the executor factory and keep the tasks unchanged. The output is the same; the scheduling and thread resource costs differ.",
+      "pitfall": "Do not create unbounded access to a constrained downstream service just because virtual threads are available.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "CompletableFuture composition and cancellation",
+      "goal": "Compose asynchronous results without blocking after each step.",
+      "explanation": "CompletableFuture represents a completion that can be transformed and combined. thenApply transforms a value; thenCompose flattens a dependent asynchronous stage; thenCombine joins independent results. A timeout on a future does not guarantee that external work has stopped. Use an explicit executor for blocking operations.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.util.concurrent.*;\npublic class Main {\n    public static void main(String[] args) {\n        try (var executor = Executors.newFixedThreadPool(2)) {\n            var lessons = CompletableFuture.supplyAsync(() -> 24, executor);\n            var completed = CompletableFuture.supplyAsync(() -> 6, executor);\n            String report = completed.thenCombine(lessons,\n                (done, total) -> done + \"/\" + total).orTimeout(1, TimeUnit.SECONDS).join();\n            System.out.println(report);\n        }\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "The two supplier stages can execute independently.",
+        "thenCombine waits for both values and constructs the report.",
+        "join exposes an unchecked CompletionException on failure; boundary code must still handle it."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "6/24",
+      "exercise": "Make one supplier throw and recover with exceptionally.",
+      "solution": "Attach .exceptionally(error -> \"unavailable\") after the combination to provide a display fallback, while recording the cause at the application boundary.",
+      "pitfall": "The common pool is shared. Blocking its worker threads can interfere with unrelated tasks; supply your own appropriately bounded executor.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Thread safety, atomics, and synchronization",
+      "goal": "Protect shared invariants rather than individual lines.",
+      "explanation": "Concurrent code may interleave read-modify-write operations. AtomicInteger provides atomic single-value updates. synchronized can protect a multi-field invariant when all accesses use the same lock. A concurrent collection only protects its documented operations; it does not automatically make a multi-operation workflow atomic.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.util.concurrent.*;\nimport java.util.concurrent.atomic.AtomicInteger;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        AtomicInteger count = new AtomicInteger();\n        try (var executor = Executors.newFixedThreadPool(4)) {\n            for (int i = 0; i < 1000; i++) executor.submit(count::incrementAndGet);\n        }\n        System.out.println(count.get());\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "The executor accepts tasks from one thread and runs them across four workers.",
+        "incrementAndGet performs the update as one atomic operation.",
+        "Closing the executor waits before reading the final count."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "1000",
+      "exercise": "Explain why volatile int count with count++ would not establish the same guarantee.",
+      "solution": "volatile supplies visibility for reads and writes; count++ still consists of a read, addition, and write that can overlap.",
+      "pitfall": "Thread safety is about the whole invariant. Two independent atomic counters can still temporarily disagree if they must change together.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Annotations, reflection, and metadata",
+      "goal": "Inspect declared metadata without bypassing encapsulation.",
+      "explanation": "Annotations attach metadata to declarations. Runtime retention keeps an annotation available to reflection. Reflection can discover constructors and methods, but unchecked dynamic invocation loses compile-time guarantees. Use it at deliberate framework or plugin boundaries and avoid opening private fields unnecessarily.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.lang.annotation.*;\n@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.TYPE)\n@interface Topic { String value(); }\n@Topic(\"advanced-java\")\nclass Course {}\npublic class Main {\n    public static void main(String[] args) {\n        Topic topic = Course.class.getAnnotation(Topic.class);\n        System.out.println(topic.value());\n        System.out.println(Course.class.getSimpleName());\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "RetentionPolicy.RUNTIME is required for getAnnotation to find the value at runtime.",
+        "Target restricts the annotation to type declarations.",
+        "The Class object describes metadata without constructing a Course instance."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "advanced-java\nCourse",
+      "exercise": "Remove the annotation and handle getAnnotation returning null.",
+      "solution": "Check topic == null before accessing value and return an explicit fallback such as unclassified.",
+      "pitfall": "Reflection may be restricted by module boundaries. Treat access failures as a design signal rather than automatically enabling unrestricted access.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Records, pattern matching, and exhaustive switches",
+      "goal": "Model outcomes so the compiler checks every branch.",
+      "explanation": "A sealed hierarchy can describe success and failure explicitly. Record patterns unpack data in a switch, and an exhaustive switch requires handling every permitted outcome. This makes invalid combinations harder to represent than a group of loosely related flags. These examples require Java 21 and no preview features.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "sealed interface Result permits Success, Failure {}\nrecord Success(String title) implements Result {}\nrecord Failure(String message) implements Result {}\npublic class Main {\n    static String describe(Result result) {\n        return switch (result) {\n            case Success(String title) -> \"Loaded \" + title;\n            case Failure(String message) -> \"Failed: \" + message;\n        };\n    }\n    public static void main(String[] args) {\n        System.out.println(describe(new Success(\"Patterns\")));\n        System.out.println(describe(new Failure(\"missing\")));\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "The result type lists two permitted cases.",
+        "Record patterns bind the relevant component to a branch-local variable.",
+        "No default is needed because both permitted cases are covered."
+      ],
+      "run": "javac --release 21 Main.java\njava Main",
+      "output": "Loaded Patterns\nFailed: missing",
+      "exercise": "Add a third permitted outcome and observe the compile-time error until its branch is handled.",
+      "solution": "Introduce record Pending() implements Result, add it to permits, and add case Pending() -> \"Waiting\".",
+      "pitfall": "A sealed hierarchy does not rule out null. Decide whether null is rejected before switching or handled explicitly.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "JVM memory, profiling, and Flight Recorder",
+      "goal": "Measure allocations and execution before optimizing.",
+      "explanation": "The JVM manages heap memory, but code can still retain objects longer than intended. A leak often means reachable data growing without bounds, such as an unbounded cache. Flight Recorder collects runtime events for diagnosis. Compare representative workloads and allocation patterns instead of inferring a bottleneck from one wall-clock measurement.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.util.ArrayList;\npublic class Main {\n    public static void main(String[] args) {\n        long total = 0;\n        for (int round = 0; round < 100; round++) {\n            var batch = new ArrayList<String>();\n            for (int i = 0; i < 1000; i++) batch.add(\"lesson-\" + i);\n            total += batch.size();\n        }\n        System.out.println(total);\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "Each round’s batch becomes eligible for collection after it is no longer referenced.",
+        "The accumulator retains only a primitive total.",
+        "A recording can reveal allocation work even when the final heap is small."
+      ],
+      "run": "javac --release 21 Main.java\njava -XX:StartFlightRecording=filename=study.jfr,dumponexit=true Main\njfr summary study.jfr",
+      "output": "The program prints 100000. study.jfr is written, and jfr summary lists recorded event categories.",
+      "exercise": "Retain every batch in an outer list and compare memory observations using a larger controlled workload.",
+      "solution": "Add a collection of batches outside the loop. Retention increases because the outer list continues to reference each batch; remove it after the experiment.",
+      "pitfall": "Tiny runs are dominated by startup and JIT warmup. Use a proper benchmark harness for performance claims, not this teaching loop.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "HTTP clients, timeouts, and application packaging",
+      "goal": "Bound remote work and produce a runnable application artifact.",
+      "explanation": "HttpClient reuses connection resources, while HttpRequest describes one call. Set both a connection timeout and a request timeout, inspect response status, and use HTTPS for real remote services. A JAR groups compiled classes and can identify the main class. These are separate concerns: packaging does not configure networking or production secrets.",
+      "blocks": [
+        {
+          "label": "Main.java",
+          "code": "import java.net.URI;\nimport java.net.http.*;\nimport java.time.Duration;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();\n        var request = HttpRequest.newBuilder(URI.create(\"http://127.0.0.1:8000/\"))\n            .timeout(Duration.ofSeconds(3)).GET().build();\n        var response = client.send(request, HttpResponse.BodyHandlers.ofString());\n        if (response.statusCode() != 200) throw new IllegalStateException(\"HTTP \" + response.statusCode());\n        System.out.println(\"Loaded tutorial library\");\n    }\n}\n",
+          "language": "java",
+          "path": "Main.java"
+        }
+      ],
+      "walkthrough": [
+        "The same client can serve multiple requests rather than opening a new client for every call.",
+        "The status guard distinguishes an HTTP error response from a successful transport call.",
+        "The JAR main-class metadata lets java -jar locate the entry point."
+      ],
+      "run": "Start the repository HTTP server on port 8000. In this lab directory:\njavac --release 21 -d out Main.java\njar --create --file study.jar --main-class Main -C out .\njava -jar study.jar",
+      "output": "Loaded tutorial library",
+      "exercise": "Stop the local server and distinguish a connection failure from an HTTP 404.",
+      "solution": "A stopped server causes send to throw; a missing path returns a response with status 404 and triggers the explicit status check.",
+      "pitfall": "Do not retry arbitrary mutations automatically. A retry policy must consider idempotency, deadlines, and whether a previous attempt may have succeeded.",
+      "references": [
+        [
+          "Java learning guides",
+          "https://dev.java/learn/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
     }
   ],
   "sources": [
@@ -225,7 +743,9 @@
     ]
   ],
   "next_steps": [
-    "Practice file I/O with try-with-resources.",
-    "Learn inheritance, composition, and unit testing before Spring Boot."
-  ]
+    "Extend the foundation project with two advanced modules and define observable acceptance checks before coding.",
+    "Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.",
+    "Use the linked official references to deepen specialized topics and check compatibility before applying a new version."
+  ],
+  "project_lesson": 8
 }

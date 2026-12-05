@@ -4,11 +4,11 @@
   "category": "Language",
   "mark": "JS",
   "color": "#a56b00",
-  "description": "Learn values, functions, objects, modules, browser events, and asynchronous code by building a small study tracker.",
+  "description": "Progress from language fundamentals to prototypes, generators, binary data, workers, storage, security, performance, and offline browser applications.",
   "prerequisites": [
     "Basic HTML helps for the browser lessons."
   ],
-  "environment": "Use a modern browser. Run lessons 01–04 and 06 in its developer console. Browser module and project lessons should use the local HTTP server described in the root README.",
+  "environment": "Use a modern browser. Run lessons 01–04 and 06 in its developer console. Browser module and project lessons should use the local HTTP server described in the root README. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.",
   "structure": "study-tracker/\n  index.html             # document and module entry point\n  tracker.js             # pure data transformations\n  app.js                 # DOM events and rendering\n",
   "modules": [
     {
@@ -32,7 +32,9 @@
       "output": "JavaScript: 3/8\nnumber\nfalse",
       "exercise": "Calculate the percentage complete and print it with one decimal place.",
       "pitfall": "A missing property produces undefined; it is different from null, which often represents an intentional empty value.",
-      "solution": "console.log((completed / total * 100).toFixed(1)); prints 37.5 as a string."
+      "solution": "console.log((completed / total * 100).toFixed(1)); prints 37.5 as a string.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Control flow and functions",
@@ -55,7 +57,9 @@
       "output": "38% complete",
       "exercise": "Use try/catch around progress(10, 8) and display the error message.",
       "pitfall": "An arrow function with braces needs an explicit return to return a calculated value.",
-      "solution": "try { progress(10, 8); } catch (error) { console.log(error.message); } prints Invalid lesson counts."
+      "solution": "try { progress(10, 8); } catch (error) { console.log(error.message); } prints Invalid lesson counts.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Arrays, objects, and transformations",
@@ -78,7 +82,9 @@
       "output": "Modules\n2\nfalse",
       "exercise": "Use reduce to count completed items in the original array.",
       "pitfall": "Spread copies only one level; nested objects are still shared unless you copy them too.",
-      "solution": "lessons.reduce((count, lesson) => count + Number(lesson.done), 0) evaluates to 1."
+      "solution": "lessons.reduce((count, lesson) => count + Number(lesson.done), 0) evaluates to 1.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Scope, closures, and destructuring",
@@ -101,7 +107,9 @@
       "output": "5\n6",
       "exercise": "Create another counter and show that its state is independent.",
       "pitfall": "Destructuring an instance method that uses this can lose its receiver; this closure avoids that issue.",
-      "solution": "const second = createCounter(); console.log(second.increment()); prints 1 while the first counter remains at 6."
+      "solution": "const second = createCounter(); console.log(second.increment()); prints 1 while the first counter remains at 6.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "ES modules and file organization",
@@ -136,7 +144,9 @@
       "output": "The page displays a heading. The developer console prints 25.",
       "exercise": "Export a second function called remaining(done, total) and import it.",
       "pitfall": "Named imports must match the exported name unless you use an explicit as alias.",
-      "solution": "Add export const remaining = (done, total) => total - done; and import { percent, remaining } from \"./math.js\"."
+      "solution": "Add export const remaining = (done, total) => total - done; and import { percent, remaining } from \"./math.js\".",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Promises, async/await, and failures",
@@ -159,7 +169,9 @@
       "output": "Async JavaScript\nLesson not found",
       "exercise": "Load lessons 1 and 2 together using Promise.all.",
       "pitfall": "An async callback passed to forEach is not awaited by forEach. Use for...of for sequential work or Promise.all with map for concurrent work.",
-      "solution": "const lessons = await Promise.all([loadLesson(1), loadLesson(2)]); inside main returns both lesson objects."
+      "solution": "const lessons = await Promise.all([loadLesson(1), loadLesson(2)]); inside main returns both lesson objects.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "DOM events and safe rendering",
@@ -182,7 +194,9 @@
       "output": "After two button clicks, the paragraph reads 2 completed.",
       "exercise": "Add a reset button that sets the count and message back to zero.",
       "pitfall": "Setting innerHTML from user text can interpret markup. Use textContent for plain text.",
-      "solution": "Create another button and attach a click handler that assigns count = 0 and status.textContent = \"0 completed\"."
+      "solution": "Create another button and attach a click handler that assigns count = 0 and status.textContent = \"0 completed\".",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Project: a modular study tracker",
@@ -217,7 +231,536 @@
       "output": "Add Modules and Functions. Check Modules. The summary reads 1/2 completed.",
       "exercise": "Add a button to remove completed lessons.",
       "pitfall": "This compact renderer rebuilds controls, which can move keyboard focus. A larger interface should update existing keyed nodes or restore focus.",
-      "solution": "In the button handler assign lessons = lessons.filter((lesson) => !lesson.done); then call render()."
+      "solution": "In the button handler assign lessons = lessons.filter((lesson) => !lesson.done); then call render().",
+      "level": "Foundation",
+      "project": true
+    },
+    {
+      "title": "Prototypes, classes, and this",
+      "goal": "Understand method lookup and receiver binding.",
+      "explanation": "Objects inherit through a prototype chain. Class syntax organizes constructors and prototype methods without changing that underlying model. A normal method receives this from its call site; extracting the method removes that receiver. Arrow functions instead capture the surrounding this and are useful where that capture is intentional.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "class Course {\n  constructor(title) { this.title = title; }\n  describe() { return `Course: ${this.title}`; }\n}\nconst course = new Course(\"JavaScript\");\nconst describe = course.describe.bind(course);\nconsole.log(describe());\nconsole.log(Object.getPrototypeOf(course) === Course.prototype);\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The constructor initializes instance data.",
+        "describe is shared through the prototype rather than copied into every instance.",
+        "bind returns a function with a fixed receiver."
+      ],
+      "run": "Run node main.mjs with Node.js 22+, or paste the code into a browser console.",
+      "output": "Course: JavaScript\ntrue",
+      "exercise": "Add a subclass with an overridden describe method that calls super.describe().",
+      "solution": "Use class AdvancedCourse extends Course { describe() { return super.describe() + \" / advanced\"; } }.",
+      "pitfall": "Do not use an arrow function as an object-literal method when you expect this to refer to that object.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Coercion, destructuring, and immutable boundaries",
+      "goal": "Make conversions explicit at input boundaries.",
+      "explanation": "JavaScript can convert values implicitly, which is convenient in some expressions and surprising in others. Convert and validate input at the boundary, then use a consistent internal type. Destructuring defaults apply to undefined rather than null. Object spread copies enumerable own properties one level deep, so nested state needs a deliberate copy.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "const raw = { done: \"6\", settings: { theme: \"light\" } };\nconst done = Number(raw.done);\nif (!Number.isSafeInteger(done) || done < 0) throw new Error(\"Invalid count\");\nconst next = { ...raw, done, settings: { ...raw.settings, theme: \"dark\" } };\nconsole.log(next.done + 1);\nconsole.log(raw.settings.theme);\nconsole.log(\"\" == 0, \"\" === 0);\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Number performs the intended conversion before arithmetic.",
+        "The nested settings object is copied before changing its theme.",
+        "The equality comparison demonstrates why strict equality is a clearer default."
+      ],
+      "run": "node main.mjs or a browser console.",
+      "output": "7\nlight\ntrue false",
+      "exercise": "Reject an empty input before converting it to a number.",
+      "solution": "Check typeof raw.done === \"string\" && raw.done.trim() !== \"\" before Number; Number(\"\") otherwise becomes zero.",
+      "pitfall": "structuredClone supports many data values but cannot clone functions. It is not a universal replacement for a defined application data model.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Map, Set, WeakMap, and identity",
+      "goal": "Choose a collection that matches key and lifetime semantics.",
+      "explanation": "Map supports arbitrary keys and preserves insertion order. Set stores unique values. WeakMap accepts object keys without retaining those keys solely because they are in the map, making it suitable for metadata tied to object lifetimes. Objects are compared by identity rather than by equal-looking properties.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "const lessons = [{ id: 1, title: \"Maps\" }, { id: 2, title: \"Sets\" }];\nconst byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));\nconst tags = new Set([\"web\", \"web\", \"data\"]);\nconst metadata = new WeakMap();\nmetadata.set(lessons[0], { viewed: true });\nconsole.log(byId.get(2).title);\nconsole.log([...tags].join(\", \"));\nconsole.log(metadata.get(lessons[0]).viewed);\nconsole.log(new Set([{ id: 1 }, { id: 1 }]).size);\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The ID map avoids repeated linear array searches.",
+        "Set removes repeated primitive values.",
+        "The two object literals are different identities, even though their fields match."
+      ],
+      "run": "node main.mjs or a browser console.",
+      "output": "Sets\nweb, data\ntrue\n2",
+      "exercise": "Deduplicate lesson objects by their id instead of object identity.",
+      "solution": "Create new Map(items.map(item => [item.id, item])) and take its values; choose whether first or last occurrence should win.",
+      "pitfall": "WeakMap cannot be enumerated and has no size property. Its contents must not be used as an observable cache inventory.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Iterators, generators, and lazy sequences",
+      "goal": "Produce values on demand through a standard protocol.",
+      "explanation": "An iterable supplies an iterator through Symbol.iterator. A generator function implements that protocol and pauses at each yield. Consumers such as for...of ask for the next value as needed. Laziness reduces unnecessary allocation when a consumer needs only part of a large sequence.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "function* lessonNumbers(start, end) {\n  for (let number = start; number <= end; number += 1) yield number;\n}\nconst iterator = lessonNumbers(9, 12);\nconsole.log(iterator.next().value);\nconsole.log([...iterator].join(\",\"));\nfor (const number of lessonNumbers(1, 1000000)) {\n  console.log(number);\n  if (number === 2) break;\n}\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Calling the generator creates an iterator without executing the whole loop.",
+        "next consumes one value; spreading the same iterator consumes only its remaining values.",
+        "The final loop stops without constructing an array of a million values."
+      ],
+      "run": "node main.mjs or a browser console.",
+      "output": "9\n10,11,12\n1\n2",
+      "exercise": "Create a generator that yields only even lesson numbers.",
+      "solution": "Use a normal range loop and yield number only when number % 2 === 0.",
+      "pitfall": "Iterators are usually stateful and single-use. Create a fresh iterator when repeating a traversal.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "The event loop, tasks, and microtasks",
+      "goal": "Predict scheduling order and avoid blocking rendering.",
+      "explanation": "Synchronous JavaScript runs to completion on its current execution thread. Promise reactions and queueMicrotask callbacks run at microtask checkpoints, while timers schedule later tasks. Awaiting an already resolved promise yields within that scheduling model; it does not move CPU work to another thread. A long microtask chain can still delay user interaction.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"D\"), 0);\nPromise.resolve().then(() => console.log(\"B\"));\nqueueMicrotask(() => console.log(\"C\"));\nconsole.log(\"E\");\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The two synchronous logs complete before queued callbacks.",
+        "Promise.then and queueMicrotask join the microtask queue in registration order here.",
+        "The timer callback runs in a later task even with a zero delay."
+      ],
+      "run": "Run in a browser console or Node.js 22+ as node main.mjs.",
+      "output": "A\nE\nB\nC\nD",
+      "exercise": "Place another Promise.then inside the first promise callback and predict its position.",
+      "solution": "The nested reaction is appended after the already queued C callback, so it runs before D and after C.",
+      "pitfall": "Node also has runtime-specific queues such as process.nextTick. Do not assume every host has identical scheduling phases.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Fetch, HTTP errors, and cancellation",
+      "goal": "Stop obsolete requests and distinguish transport from HTTP failures.",
+      "explanation": "fetch rejects for network or abort failures, but an HTTP 404 is still a response and needs an explicit status check. AbortController lets an owner cancel work it no longer needs. Always clean up timeout handles. This example reads the local Node project API, so the browser must be on the same origin or the server must explicitly allow its origin.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "const controller = new AbortController();\nconst timer = setTimeout(() => controller.abort(), 2000);\ntry {\n  const response = await fetch(\"http://127.0.0.1:3000/lessons\", { signal: controller.signal });\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  const lessons = await response.json();\n  if (!Array.isArray(lessons)) throw new Error(\"Unexpected response shape\");\n  console.log(lessons.length);\n} catch (error) {\n  console.error(error.name === \"AbortError\" ? \"Request cancelled\" : error.message);\n} finally {\n  clearTimeout(timer);\n}\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The timeout owns the controller and aborts a slow request.",
+        "The status and shape checks validate separate boundaries.",
+        "finally clears the timer regardless of success or failure."
+      ],
+      "run": "Start nodeJs/examples with npm start. Run node main.mjs with Node.js 22+ to avoid cross-origin browser setup for this lab.",
+      "output": "2 with the unchanged Node project data; otherwise a clear HTTP, network, or cancellation message.",
+      "exercise": "Cancel immediately after starting the request and observe the error name.",
+      "solution": "Call controller.abort() before fetch to cause rejection with an AbortError.",
+      "pitfall": "Cancellation is not a transaction rollback. A server may already have processed a mutation when the client aborts.",
+      "references": [
+        [
+          "Fetch API",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "URLs, history, and browser storage",
+      "goal": "Persist small preferences and encode navigation state.",
+      "explanation": "URL and URLSearchParams encode structured URL data without manual concatenation. localStorage stores strings synchronously and is appropriate only for small nonsensitive preferences. History updates the address bar without loading a document; your application must update its own view in response. Persisted data still requires validation when read back.",
+      "blocks": [
+        {
+          "label": "app.js",
+          "code": "const url = new URL(location.href);\nurl.searchParams.set(\"level\", \"advanced\");\nhistory.replaceState({ level: \"advanced\" }, \"\", url);\ntry {\n  localStorage.setItem(\"study-theme\", JSON.stringify({ mode: \"dark\" }));\n  const saved = JSON.parse(localStorage.getItem(\"study-theme\") ?? \"null\");\n  console.log(saved?.mode === \"dark\" ? \"dark\" : \"light\");\n} catch (error) {\n  console.log(\"Preference storage unavailable\");\n}\nconsole.log(new URL(location.href).searchParams.get(\"level\"));\n",
+          "language": "javascript",
+          "path": "app.js"
+        }
+      ],
+      "walkthrough": [
+        "URLSearchParams safely encodes the query value.",
+        "replaceState changes the current history entry rather than adding another Back-button stop.",
+        "Both storage access and JSON parsing can throw and are handled at this boundary."
+      ],
+      "run": "Use a separate scratch HTML page served over HTTP. Load app.js with a module script and open the developer console.",
+      "output": "dark and advanced are logged when storage is allowed; the page URL contains level=advanced.",
+      "exercise": "Add a reset action that removes only this preference key.",
+      "solution": "Use localStorage.removeItem(\"study-theme\"); do not clear every key for the origin.",
+      "pitfall": "Do not put access tokens or secrets in tutorial localStorage. Script-accessible storage is exposed to code executing in that origin.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Testing modules and injecting dependencies",
+      "goal": "Make time and external effects replaceable in tests.",
+      "explanation": "A pure function can be checked without a browser or server. Dependency injection means passing a collaborator such as a clock instead of reading a global directly. Tests can then supply deterministic inputs. Use the Node built-in runner for these module tests; browser rendering still requires browser-oriented tests.",
+      "blocks": [
+        {
+          "label": "review.mjs",
+          "code": "export function dueAt(minutes, now = () => Date.now()) {\n  if (!Number.isFinite(minutes) || minutes < 0) throw new RangeError(\"Invalid interval\");\n  return now() + minutes * 60_000;\n}\n",
+          "language": "javascript",
+          "path": "review.mjs"
+        },
+        {
+          "label": "review.test.mjs",
+          "code": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { dueAt } from \"./review.mjs\";\ntest(\"uses the supplied clock\", () => assert.equal(dueAt(2, () => 1000), 121000));\ntest(\"rejects negative intervals\", () => assert.throws(() => dueAt(-1), RangeError));\n",
+          "language": "javascript",
+          "path": "review.test.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The default dependency preserves ordinary application usage.",
+        "The fake clock eliminates dependence on the current wall-clock time.",
+        "The invalid-input test establishes an explicit failure contract."
+      ],
+      "run": "Node.js 22+: node --test review.test.mjs",
+      "output": "Two tests pass.",
+      "exercise": "Add cases for zero minutes and a nonfinite interval.",
+      "solution": "Assert dueAt(0, () => 42) === 42 and that dueAt(Infinity) throws RangeError.",
+      "pitfall": "Mocking every internal helper can make tests follow implementation details. Prefer inputs and observable results.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Errors, regular expressions, and internationalization",
+      "goal": "Validate text and format values without confusing the two jobs.",
+      "explanation": "Validation decides whether input meets a contract; formatting decides how a valid value is shown. Regular expressions are useful for bounded formats, while Intl handles locale-specific presentation. Add context to errors using cause so a boundary can report a useful message without losing the original failure.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "function parseDuration(text) {\n  if (!/^\\d{1,4}$/.test(text)) throw new TypeError(\"Use 1–4 digits\");\n  return Number(text);\n}\ntry {\n  const minutes = parseDuration(\"1250\");\n  console.log(new Intl.NumberFormat(\"en-IN\").format(minutes));\n  parseDuration(\"12x\");\n} catch (cause) {\n  const error = new Error(\"Cannot load duration\", { cause });\n  console.log(error.cause.message);\n}\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Anchors require the entire input to match the small bounded pattern.",
+        "Intl formats the validated numeric value for a selected locale.",
+        "The wrapper error retains the original cause for diagnosis."
+      ],
+      "run": "node main.mjs or a browser console.",
+      "output": "1,250\nUse 1–4 digits",
+      "exercise": "Allow one optional leading plus sign without allowing a minus sign.",
+      "solution": "Use /^\\+?\\d{1,4}$/ and keep conversion explicit after validation.",
+      "pitfall": "Avoid complex regular expressions over unbounded untrusted strings; pathological backtracking can block the main thread.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Typed arrays, ArrayBuffer, and binary data",
+      "goal": "Interpret bytes with explicit layouts and endianness.",
+      "explanation": "ArrayBuffer stores raw bytes. Typed arrays provide numeric views and DataView supports explicit byte order for structured fields. Multiple views may share the same underlying buffer, so a write through one can affect another. These APIs are useful for files, network protocols, audio, and worker transfers.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "const buffer = new ArrayBuffer(4);\nconst view = new DataView(buffer);\nview.setUint16(0, 513, true);\nview.setUint16(2, 7, true);\nconsole.log([...new Uint8Array(buffer)].join(\",\"));\nconsole.log(view.getUint16(0, true));\nconst copy = buffer.slice(0);\nnew Uint8Array(copy)[0] = 0;\nconsole.log(new Uint8Array(buffer)[0]);\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The true argument selects little-endian encoding for each two-byte field.",
+        "Uint8Array exposes the same storage as individual bytes.",
+        "slice creates a separate buffer, so changing the copy leaves the original intact."
+      ],
+      "run": "node main.mjs or a browser console.",
+      "output": "1,2,7,0\n513\n1",
+      "exercise": "Read the first field as big-endian and explain the changed value.",
+      "solution": "getUint16(0, false) reads 0x0102, which is 258 instead of 513.",
+      "pitfall": "A typed array’s length counts elements, while byteLength counts bytes. They differ for multi-byte element types.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Web Workers and transferable ownership",
+      "goal": "Move CPU work off the UI thread.",
+      "explanation": "A dedicated worker has a separate JavaScript execution context and communicates through messages. It does not have DOM access. Structured cloning copies many message values; transfer lists move ownership of supported buffers instead. Keep messages small, handle worker errors, and terminate a worker when its owner is finished.",
+      "blocks": [
+        {
+          "label": "worker.js",
+          "code": "self.addEventListener(\"message\", (event) => {\n  const values = new Uint32Array(event.data);\n  const total = values.reduce((sum, value) => sum + value, 0);\n  self.postMessage(total);\n});\n",
+          "language": "javascript",
+          "path": "worker.js"
+        },
+        {
+          "label": "app.js",
+          "code": "const worker = new Worker(\"./worker.js\", { type: \"module\" });\nconst values = new Uint32Array([10, 20, 30]);\nworker.addEventListener(\"message\", (event) => {\n  console.log(event.data);\n  worker.terminate();\n});\nworker.addEventListener(\"error\", (event) => { console.error(event.message); worker.terminate(); });\nworker.postMessage(values.buffer, [values.buffer]);\nconsole.log(values.byteLength);\n",
+          "language": "javascript",
+          "path": "app.js"
+        },
+        {
+          "label": "index.html",
+          "code": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Worker lab</title></head>\n<body><h1>Open the console</h1><script type=\"module\" src=\"./app.js\"></script></body></html>\n",
+          "language": "html",
+          "path": "index.html"
+        }
+      ],
+      "walkthrough": [
+        "The transfer list detaches the sender’s ArrayBuffer instead of copying it.",
+        "The worker reads its received buffer and calculates a sum.",
+        "The main thread owns the worker lifecycle and terminates after receiving the result."
+      ],
+      "run": "Serve these files together over HTTP and open index.html.",
+      "output": "The console first logs 0 for the detached byteLength, then 60 for the computed sum.",
+      "exercise": "Send a job identifier along with the buffer and return it with the result.",
+      "solution": "Send { id: 1, buffer: values.buffer } with the same transfer list. Read event.data.buffer and return { id, total }.",
+      "pitfall": "After a buffer is transferred, the sender cannot keep using its old contents. Copy first if both contexts need independent data.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Event delegation, custom events, and cleanup",
+      "goal": "Attach behavior to a stable owner rather than every child.",
+      "explanation": "Many DOM events bubble from the target through ancestor elements. A parent handler can inspect the closest matching control and act for dynamically added children. CustomEvent carries an application payload in detail. AbortSignal can remove a group of event listeners when a view is disposed.",
+      "blocks": [
+        {
+          "label": "index.html",
+          "code": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Delegation</title></head><body>\n<ul id=\"lessons\"><li><button data-id=\"1\">Complete modules</button></li></ul>\n<p id=\"status\" role=\"status\"></p>\n<script type=\"module\">\nconst list = document.querySelector(\"#lessons\");\nconst owner = new AbortController();\nlist.addEventListener(\"click\", (event) => {\n  const button = event.target.closest(\"button[data-id]\");\n  if (!button || !list.contains(button)) return;\n  list.dispatchEvent(new CustomEvent(\"lessoncomplete\", { detail: { id: button.dataset.id } }));\n}, { signal: owner.signal });\nlist.addEventListener(\"lessoncomplete\", (event) => {\n  document.querySelector(\"#status\").textContent = `Completed ${event.detail.id}`;\n}, { signal: owner.signal });\nwindow.addEventListener(\"pagehide\", () => owner.abort(), { once: true });\n</script></body></html>\n",
+          "language": "html",
+          "path": "index.html"
+        }
+      ],
+      "walkthrough": [
+        "closest handles clicks on a child element inside a button.",
+        "The contains guard keeps the delegated action within the owner’s subtree.",
+        "Both listeners share an abort signal for deterministic cleanup."
+      ],
+      "run": "Open the scratch page and activate the button with mouse or keyboard.",
+      "output": "The status reads Completed 1.",
+      "exercise": "Append another list item after initialization and confirm it works without another click listener.",
+      "solution": "Create a second button with data-id=\"2\" under the list. The existing parent handler finds it.",
+      "pitfall": "Not every event bubbles. Use the appropriate bubbling event or capture option for the behavior you need.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Memory ownership, weak references, and leak diagnosis",
+      "goal": "Give every retained resource an explicit owner.",
+      "explanation": "Garbage collection frees objects that are no longer reachable; it cannot infer that an object retained by a live event listener is no longer useful. Explicit cleanup is more reliable than waiting for finalization. Weak references can support specialized caches but must not control correctness or resource release.",
+      "blocks": [
+        {
+          "label": "main.mjs",
+          "code": "function createSubscription(bus, listener) {\n  bus.addEventListener(\"update\", listener);\n  let active = true;\n  return () => {\n    if (!active) return;\n    active = false;\n    bus.removeEventListener(\"update\", listener);\n  };\n}\nconst bus = new EventTarget();\nlet received = 0;\nconst dispose = createSubscription(bus, () => received++);\nbus.dispatchEvent(new Event(\"update\"));\ndispose(); dispose();\nbus.dispatchEvent(new Event(\"update\"));\nconsole.log(received);\n",
+          "language": "javascript",
+          "path": "main.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The returned closure owns the exact listener reference required for removal.",
+        "The active flag makes disposal safe to call more than once.",
+        "The second dispatched event no longer reaches the removed subscriber."
+      ],
+      "run": "Node.js 22+: node main.mjs, or paste into a browser console.",
+      "output": "1",
+      "exercise": "Use browser heap snapshots to compare repeatedly mounted views with and without disposal.",
+      "solution": "Create and dispose a view repeatedly, force collection through developer tools if available, and inspect retained listener paths rather than relying only on total heap size.",
+      "pitfall": "FinalizationRegistry callbacks are not guaranteed to run promptly or before shutdown. Never depend on them to commit data or close critical resources.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Safe DOM updates, URL validation, and CSP",
+      "goal": "Apply a separate defense at each untrusted-data boundary.",
+      "explanation": "Text insertion and URL assignment are different security contexts. textContent displays untrusted text without interpreting HTML. For navigable URLs, parse and allow only the protocols your feature supports. Content Security Policy is an additional browser-enforced boundary delivered by the server; it does not replace safe DOM construction.",
+      "blocks": [
+        {
+          "label": "index.html",
+          "code": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Safe links</title></head><body>\n<div id=\"result\"></div><script type=\"module\">\nfunction lessonLink(title, input) {\n  const url = new URL(input, location.href);\n  if (!['http:', 'https:'].includes(url.protocol)) throw new TypeError(\"Unsupported protocol\");\n  const link = document.createElement(\"a\");\n  link.textContent = title;\n  link.href = url.href;\n  link.rel = \"noopener noreferrer\";\n  return link;\n}\ndocument.querySelector(\"#result\").append(lessonLink(\"<Study safely>\", \"./lesson.html\"));\n</script></body></html>\n",
+          "language": "html",
+          "path": "index.html"
+        }
+      ],
+      "walkthrough": [
+        "The title is treated as text even when it contains angle brackets.",
+        "The parsed URL is checked before it is assigned to href.",
+        "The supported protocol list excludes javascript: execution URLs."
+      ],
+      "run": "Open the scratch page. The destination file is illustrative; test the rendered link and console behavior.",
+      "output": "The visible link text is <Study safely>. Calling lessonLink with javascript:alert(1) throws Unsupported protocol.",
+      "exercise": "Move the inline script to app.js and serve a CSP allowing scripts only from the same origin.",
+      "solution": "Use a module script src=\"./app.js\" and a server header Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'.",
+      "pitfall": "An HTTP(S) protocol check does not enforce an allowed destination host. Add a host allowlist when the feature requires one.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Rendering performance and observers",
+      "goal": "Schedule visual work and observe only what you need.",
+      "explanation": "requestAnimationFrame schedules a visual update before a rendering opportunity. IntersectionObserver reports visibility changes asynchronously without manually polling every scroll event. Debounce repeated input when only the final value matters; throttle when bounded continuous updates matter. Measure user-visible latency before adding caching or memoization.",
+      "blocks": [
+        {
+          "label": "index.html",
+          "code": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Observer</title></head><body>\n<p>Scroll to the target.</p><div style=\"height:110vh\"></div><section id=\"target\">Advanced lesson</section>\n<script type=\"module\">\nconst target = document.querySelector(\"#target\");\nconst observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (!entry.isIntersecting) continue;\n    requestAnimationFrame(() => { target.textContent = \"Lesson is visible\"; });\n    observer.unobserve(entry.target);\n  }\n}, { threshold: 0.25 });\nobserver.observe(target);\nwindow.addEventListener(\"pagehide\", () => observer.disconnect(), { once: true });\n</script></body></html>\n",
+          "language": "html",
+          "path": "index.html"
+        }
+      ],
+      "walkthrough": [
+        "The observer waits for at least a quarter of the target to become visible.",
+        "The text update is scheduled as visual work.",
+        "unobserve stops repeated work for a target that only needs one notification."
+      ],
+      "run": "Open the scratch page and scroll until the section becomes visible.",
+      "output": "The target changes to Lesson is visible.",
+      "exercise": "Add a debounced input handler with a 200ms delay and clean up its pending timer.",
+      "solution": "Clear the previous timer on each input, schedule the latest calculation, and clear the timer when the view is disposed.",
+      "pitfall": "Animation frames are not a background job queue and can be paused in hidden tabs. Do not use them for durable scheduling.",
+      "references": [
+        [
+          "JavaScript guide",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "IndexedDB and offline service workers",
+      "goal": "Separate structured storage from network response caching.",
+      "explanation": "IndexedDB stores structured browser data asynchronously through transactions. A service worker controls requests within its registration scope and can serve cached application assets. These solve different problems: a cache contains request/response pairs, while an object store contains application records. Use a dedicated lab path so this worker does not control the tutorial library.",
+      "blocks": [
+        {
+          "label": "app.js",
+          "code": "const request = indexedDB.open(\"study-advanced-lab\", 1);\nrequest.onupgradeneeded = () => request.result.createObjectStore(\"notes\", { keyPath: \"id\" });\nrequest.onerror = () => console.error(request.error);\nrequest.onsuccess = () => {\n  const db = request.result;\n  const tx = db.transaction(\"notes\", \"readwrite\");\n  tx.objectStore(\"notes\").put({ id: 1, title: \"Offline study\" });\n  tx.oncomplete = () => { console.log(\"Note committed\"); db.close(); };\n  tx.onerror = () => console.error(tx.error);\n};\nif (\"serviceWorker\" in navigator) {\n  navigator.serviceWorker.register(\"./sw.js\").catch(console.error);\n}\n",
+          "language": "javascript",
+          "path": "app.js"
+        },
+        {
+          "label": "sw.js",
+          "code": "const CACHE = \"study-lab-v1\";\nconst rootURL = new URL(\"./\", self.location.href);\nconst pageURL = new URL(\"index.html\", rootURL);\nconst scriptURL = new URL(\"app.js\", rootURL);\nself.addEventListener(\"install\", (event) => {\n  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([pageURL.href, scriptURL.href])));\n});\nself.addEventListener(\"fetch\", (event) => {\n  if (event.request.method !== \"GET\") return;\n  const url = new URL(event.request.url);\n  if (url.origin !== self.location.origin) return;\n  const isPage = event.request.mode === \"navigate\" &&\n    [rootURL.pathname, pageURL.pathname].includes(url.pathname);\n  const isScript = url.href === scriptURL.href;\n  if (!isPage && !isScript) return;\n  const cacheKey = isPage ? pageURL.href : scriptURL.href;\n  event.respondWith(caches.open(CACHE)\n    .then((cache) => cache.match(cacheKey))\n    .then((cached) => cached || fetch(event.request)));\n});\n",
+          "language": "javascript",
+          "path": "sw.js"
+        },
+        {
+          "label": "index.html",
+          "code": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Offline lab</title></head>\n<body><h1>Offline study lab</h1><script type=\"module\" src=\"./app.js\"></script></body></html>\n",
+          "language": "html",
+          "path": "index.html"
+        }
+      ],
+      "walkthrough": [
+        "The schema is created only during the database version upgrade.",
+        "A transaction complete event confirms the write committed, rather than only one request succeeding.",
+        "The service worker caches just this lab’s two static files, not arbitrary API or authenticated responses.",
+        "Directory navigation and an explicit index.html navigation share the cached HTML response. Other pages and unrelated requests stay outside this lab’s cache handling."
+      ],
+      "run": "Serve this lab directory on localhost or HTTPS. Open it, reload once after worker activation, then use developer tools to simulate offline. Unregister this lab worker after the exercise.",
+      "output": "The note write commits. After activation and a controlled reload, the cached lab can load offline.",
+      "exercise": "Add a version-2 cache and delete only older study-lab cache names during activation.",
+      "solution": "In an activate listener, wait for caches.keys(), filter names starting with study-lab- except the current name, and delete those caches. Handle database upgrades separately.",
+      "pitfall": "Storage can be evicted and quota writes can fail. Offline support needs an explicit update and conflict strategy; this small lab is not a synchronization system.",
+      "references": [
+        [
+          "Service workers",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
     }
   ],
   "sources": [
@@ -231,7 +774,9 @@
     ]
   ],
   "next_steps": [
-    "Learn fetch and HTTP response handling.",
-    "Continue to Node.js for server code or React for component-based interfaces."
-  ]
+    "Extend the foundation project with two advanced modules and define observable acceptance checks before coding.",
+    "Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.",
+    "Use the linked official references to deepen specialized topics and check compatibility before applying a new version."
+  ],
+  "project_lesson": 8
 }

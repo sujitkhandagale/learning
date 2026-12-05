@@ -1,0 +1,2 @@
+@use "design" with ($token-space: 1.5rem);
+.card { @include design.component-panel; }

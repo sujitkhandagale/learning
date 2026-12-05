@@ -1,0 +1,7 @@
+$brand: #315dba !default;
+$radius: .75rem !default;
+$-border-width: 1px;
+@mixin panel {
+  border: $-border-width solid $brand;
+  border-radius: $radius;
+}

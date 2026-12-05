@@ -4,7 +4,7 @@ The final project includes a Maven build, thread-safe in-memory service, REST co
 
 ## Requirements
 
-Use JDK 21+ and Maven 3.9+. The supplied project pins Spring Boot 4.0.3 and uses the webmvc and validation starters. For lessons 01–07 use a separate practice project, or inspect the corresponding final-project files. Java files belong under src/main/java/learning/demo/.
+Use JDK 21+ and Maven 3.9+. The supplied project pins Spring Boot 4.0.3 and uses the webmvc and validation starters. For lessons 01–07 use a separate practice project, or inspect the corresponding final-project files. Java files belong under src/main/java/learning/demo/. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.
 
 ## Run
 

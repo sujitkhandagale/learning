@@ -1,0 +1,8 @@
+@mixin theme($name, $foreground) {
+  [data-theme="#{$name}"] {
+    @content($foreground);
+  }
+}
+@include theme("dark", #f2f6ff) using ($text) {
+  .card { color: $text; background: #172438; }
+}

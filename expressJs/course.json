@@ -4,12 +4,12 @@
   "category": "Framework",
   "mark": "Ex",
   "color": "#4354aa",
-  "description": "Build a small REST API with routes, ordered middleware, validation, reusable routers, and predictable error responses.",
+  "description": "Build a REST API, then add sessions, authentication, authorization, upload validation, rate limits, transactions, streaming, tests, and operational controls.",
   "prerequisites": [
     "Complete the Node.js ES modules and HTTP lessons.",
     "Understand JSON, HTTP methods, and status codes."
   ],
-  "environment": "Use Node.js 22+ and Express 5. Work in a scratch project with type: module. Run npm init -y, npm pkg set type=module, and npm install express@5 before lessons 01–07.",
+  "environment": "Use Node.js 22+ and Express 5. Work in a scratch project with type: module. Run npm init -y, npm pkg set type=module, and npm install express@5 before lessons 01–07. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.",
   "structure": "study-api/\n  package.json         # dependency and scripts\n  src/app.js           # middleware and route composition\n  src/lessons.js       # Router and in-memory lesson data\n  src/server.js        # process entry point\n",
   "modules": [
     {
@@ -33,7 +33,9 @@
       "output": "HTTP 200 with {\"status\":\"ok\"}.",
       "exercise": "Add GET /about returning the name of the API.",
       "pitfall": "The earlier setup commands belong in a new scratch directory, not the repository root. Stop each server before the next lesson.",
-      "solution": "Before listen, add app.get(\"/about\", (req, res) => res.json({ name: \"Study API\" }));"
+      "solution": "Before listen, add app.get(\"/about\", (req, res) => res.json({ name: \"Study API\" }));",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Route parameters and query strings",
@@ -56,7 +58,9 @@
       "output": "{\"id\":2,\"search\":\"module\"}; /lessons/nope returns HTTP 400.",
       "exercise": "Reject repeated search parameters instead of accepting a nonstring value.",
       "pitfall": "Do not assume req.query.search is always a string; repeated or structured query values can have another shape.",
-      "solution": "If req.query.search !== undefined && typeof req.query.search !== \"string\", return a 400 response."
+      "solution": "If req.query.search !== undefined && typeof req.query.search !== \"string\", return a 400 response.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Middleware and execution order",
@@ -79,7 +83,9 @@
       "output": "The response includes X-Tutorial: express and {\"received\":{\"title\":\"Middleware\"}}.",
       "exercise": "Add middleware that measures the response duration using the finish event.",
       "pitfall": "Calling next() after sending a response can run another handler and cause a headers-already-sent error.",
-      "solution": "Record const start = Date.now(); then res.on(\"finish\", () => console.log(Date.now() - start)); and call next()."
+      "solution": "Record const start = Date.now(); then res.on(\"finish\", () => console.log(Date.now() - start)); and call next().",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Create resources with validation",
@@ -102,7 +108,9 @@
       "output": "HTTP 201, Location: /lessons/1, and {\"id\":1,\"title\":\"Validation\",\"done\":false}.",
       "exercise": "Send a blank title and confirm the list remains unchanged.",
       "pitfall": "Client-side checks do not replace server validation; clients can send requests without your frontend.",
-      "solution": "POST {\"title\":\"   \"} returns 400. A following GET /lessons still contains only the valid item."
+      "solution": "POST {\"title\":\"   \"} returns 400. A following GET /lessons still contains only the valid item.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Routers and application modules",
@@ -137,7 +145,9 @@
       "output": "[{\"id\":1,\"title\":\"Routers\"}]",
       "exercise": "Add a second router for /health and mount it in app.js.",
       "pitfall": "Writing /lessons again inside the router would produce /lessons/lessons.",
-      "solution": "Use router.get(\"/\", ...) in health.js, export it, then app.use(\"/health\", health) in app.js."
+      "solution": "Use router.get(\"/\", ...) in health.js, export it, then app.use(\"/health\", health) in app.js.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Errors, async routes, and unknown paths",
@@ -160,7 +170,9 @@
       "output": "/failure returns 500 with Internal server error; /missing returns 404 with Not found.",
       "exercise": "Add a failing awaited async helper and confirm the same handler runs.",
       "pitfall": "Errors thrown later in a detached timer are not automatically part of the returned route promise. Forward those explicitly or await the operation.",
-      "solution": "Create async function load() { throw new Error(\"Failed\"); } and await load() inside the /failure handler."
+      "solution": "Create async function load() { throw new Error(\"Failed\"); } and await load() inside the /failure handler.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Update and delete semantics",
@@ -183,7 +195,9 @@
       "output": "PATCH returns the completed lesson. DELETE returns HTTP 204 with no body.",
       "exercise": "Repeat DELETE for id 1 and compare the result.",
       "pitfall": "Do not send JSON after a 204 response: that status means there is no content.",
-      "solution": "The second DELETE returns 404 because the resource has already been removed."
+      "solution": "The second DELETE returns 404 because the resource has already been removed.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Project: a modular CRUD API",
@@ -224,7 +238,511 @@
       "output": "POST creates id 1, GET lists it, PATCH marks it complete, DELETE responds with 204.",
       "exercise": "Extract storage functions into a separate repository module before connecting a database.",
       "pitfall": "Data disappears on restart. Adding a database requires asynchronous error handling and tests for failed writes, not just replacing the array.",
-      "solution": "Move list/create/find/update/remove into a store.js module. Keep HTTP status codes and req/res handling in the router."
+      "solution": "Move list/create/find/update/remove into a store.js module. Keep HTTP status codes and req/res handling in the router.",
+      "level": "Foundation",
+      "project": true
+    },
+    {
+      "title": "Pagination, filtering, and bounded queries",
+      "goal": "Validate collection options before selecting data.",
+      "explanation": "Collection endpoints need bounded work and deterministic order. Parse each query option once, reject unsupported shapes, and cap the requested page size. Offset pagination is simple but can drift under concurrent changes; cursor pagination is often better for large changing datasets. This lab uses a fixed ordered array so the behavior is easy to inspect.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nconst app = express();\nconst lessons = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, title: `Lesson ${i + 1}` }));\napp.get(\"/lessons\", (req, res) => {\n  const page = Number(req.query.page ?? 1);\n  const size = Number(req.query.size ?? 5);\n  if (!Number.isInteger(page) || page < 1 || !Number.isInteger(size) || size < 1 || size > 20) {\n    return res.status(400).json({ error: \"Invalid pagination\" });\n  }\n  const offset = (page - 1) * size;\n  res.json({ items: lessons.slice(offset, offset + size), page, size, total: lessons.length });\n});\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The size maximum prevents an unlimited response.",
+        "The offset is derived from validated positive integers.",
+        "The metadata tells clients which slice they received."
+      ],
+      "run": "Initialize a separate Node project and install express@5. Run node server.mjs, then request /lessons?page=2&size=5.",
+      "output": "The response contains IDs 6–10, page 2, size 5, and total 30.",
+      "exercise": "Reject nonstring or repeated query options before numeric conversion.",
+      "solution": "Check typeof req.query.page and size when provided; return 400 for arrays or objects rather than relying on Number coercion.",
+      "pitfall": "A bounded result count does not guarantee a cheap database query. Pair pagination with indexes and execution-plan checks.",
+      "references": [
+        [
+          "Express routing",
+          "https://expressjs.com/en/guide/routing.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "HTTP caching and conditional requests",
+      "goal": "Use validators for read-only resources.",
+      "explanation": "An ETag identifies a representation so a client can ask whether it changed. A matching conditional GET can return 304 without a body. Cache-Control states who may cache a response and for how long. Private user data requires a different policy from public reference data; do not reuse a public cache policy on account-specific content.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nconst app = express();\napp.set(\"etag\", \"strong\");\napp.get(\"/catalog\", (req, res) => {\n  res.set(\"Cache-Control\", \"public, max-age=60\");\n  res.json([{ id: 1, title: \"HTTP caching\" }]);\n});\napp.get(\"/account\", (req, res) => {\n  res.set(\"Cache-Control\", \"no-store\");\n  res.status(401).json({ error: \"Authentication required\" });\n});\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Express generates an ETag for the sent representation.",
+        "A public catalog can permit short caching without implying all routes are public.",
+        "The account boundary explicitly prevents storing its response."
+      ],
+      "run": "Install express@5 in a scratch project. Run node server.mjs. Request curl -i http://127.0.0.1:3000/catalog, then repeat with If-None-Match containing the returned ETag.",
+      "output": "The first response is 200 with an ETag; a matching conditional request returns 304 with no representation body.",
+      "exercise": "Change the catalog title and compare the new ETag.",
+      "solution": "Restart after changing the data. The validator changes, so the old If-None-Match receives a fresh 200 response.",
+      "pitfall": "A cache validator is not an authorization check or a general database version token.",
+      "references": [
+        [
+          "Express routing",
+          "https://expressjs.com/en/guide/routing.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "CORS and credentialed browser requests",
+      "goal": "Allow selected browser origins without mistaking CORS for authentication.",
+      "explanation": "CORS determines whether a browser exposes a cross-origin response to JavaScript. It does not prevent nonbrowser clients from making requests and does not authenticate users. For credentialed requests, use an explicit trusted origin and a compatible cookie policy. Register middleware before the relevant routes so it also handles preflight requests.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nimport cors from \"cors\";\nconst app = express();\napp.use(cors({ origin: \"http://localhost:5173\", credentials: true, methods: [\"GET\", \"POST\"] }));\napp.get(\"/lessons\", (req, res) => res.json([{ title: \"CORS\" }]));\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The configured origin is a complete scheme/host/port origin.",
+        "credentials enables the response header needed by credentialed browser requests.",
+        "The cors middleware handles qualifying OPTIONS preflight before reaching the route."
+      ],
+      "run": "npm install express@5 cors\nnode server.mjs\n# Another terminal:\ncurl -i -H \"Origin: http://localhost:5173\" http://127.0.0.1:3000/lessons",
+      "output": "The response includes Access-Control-Allow-Origin: http://localhost:5173 and Access-Control-Allow-Credentials: true.",
+      "exercise": "Send the same request with a different Origin and explain the browser result.",
+      "solution": "The response still allows only the configured trusted origin, so a browser page at another origin cannot read it through CORS. curl is not restricted by browser CORS enforcement.",
+      "pitfall": "Using a wildcard origin with credentials is not a valid credentialed CORS policy.",
+      "references": [
+        [
+          "CORS middleware",
+          "https://github.com/expressjs/cors"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Security headers, input limits, and public errors",
+      "goal": "Layer defensive defaults around a narrow API.",
+      "explanation": "Security headers constrain how browsers handle responses. Helmet provides a maintained baseline, while each application must still validate input, enforce authorization, and define a useful content policy. Limit request bodies before parsing and return stable public failures instead of exposing stack traces. These controls address different boundaries.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nimport helmet from \"helmet\";\nconst app = express();\napp.disable(\"x-powered-by\");\napp.use(helmet());\napp.use(express.json({ limit: \"8kb\" }));\napp.post(\"/echo\", (req, res) => {\n  if (typeof req.body?.title !== \"string\" || req.body.title.length > 100) {\n    return res.status(400).json({ error: \"Invalid title\" });\n  }\n  res.json({ title: req.body.title });\n});\napp.use((error, req, res, next) => {\n  if (res.headersSent) return next(error);\n  const status = error.status === 413 ? 413 : error.status === 400 ? 400 : 500;\n  res.status(status).json({ error: status === 500 ? \"Internal error\" : \"Invalid request body\" });\n});\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Helmet sets browser-oriented response headers.",
+        "The parser refuses an oversized body before application processing.",
+        "Only known error statuses are preserved, and internal error details stay out of the response."
+      ],
+      "run": "npm install express@5 helmet\nnode server.mjs\n# Inspect headers with curl -i http://127.0.0.1:3000/",
+      "output": "Helmet response headers are present, including on the normal unmatched-path response. Valid POST /echo requests return the selected title.",
+      "exercise": "Send malformed JSON and an oversized body and compare statuses.",
+      "solution": "Malformed JSON receives 400; a body beyond the configured byte limit receives 413.",
+      "pitfall": "Default CSP may need adjustment for an HTML application. Keep development allowances separate from the production policy.",
+      "references": [
+        [
+          "Helmet headers",
+          "https://helmetjs.github.io/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Sessions, cookies, and store ownership",
+      "goal": "Keep session state server-side with an explicit lifecycle.",
+      "explanation": "express-session stores a session ID in a cookie and the session data in a server-side store. Use a secret from the runtime, disable unnecessary resaves, and avoid creating empty sessions. This localhost lab uses the default development store; production requires a shared supported store with expiration and a cookie policy matched to HTTPS and proxy topology.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nimport session from \"express-session\";\nconst secret = process.env.SESSION_SECRET;\nif (!secret || secret.length < 32) throw new Error(\"Supply SESSION_SECRET with at least 32 characters\");\nconst app = express();\napp.use(session({ secret, resave: false, saveUninitialized: false,\n  cookie: { httpOnly: true, sameSite: \"strict\", secure: false, maxAge: 600000 } }));\napp.get(\"/visits\", (req, res) => {\n  req.session.visits = (req.session.visits ?? 0) + 1;\n  res.set(\"Cache-Control\", \"no-store\").json({ visits: req.session.visits });\n});\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The application refuses to start without an externally supplied session secret.",
+        "The browser cannot read an httpOnly session cookie through JavaScript.",
+        "The route intentionally mutates this practice session so repeat requests can demonstrate persistence."
+      ],
+      "run": "npm install express@5 express-session. Supply a random SESSION_SECRET through the environment. Run node server.mjs, then visit /visits twice with the same browser or a curl cookie jar.",
+      "output": "The same session sees visits 1 then 2.",
+      "exercise": "Add POST /logout using req.session.destroy and clear the matching cookie.",
+      "solution": "Destroy the server-side session, handle the callback error, clear connect.sid with the same path/cookie attributes, and send 204.",
+      "pitfall": "secure: false is for this loopback HTTP lab. Use secure cookies over HTTPS in production and replace MemoryStore.",
+      "references": [
+        [
+          "express-session",
+          "https://github.com/expressjs/session"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Login verification and session regeneration",
+      "goal": "Replace a pre-login session after successful authentication.",
+      "explanation": "A successful login should verify a password derivation and rotate the session ID before attaching the authenticated identity. This local-only example creates one ephemeral practice account from an environment password. It demonstrates the transition rather than providing account provisioning, recovery, CSRF middleware, or a production store.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nimport session from \"express-session\";\nimport { randomBytes, scryptSync, scrypt, timingSafeEqual } from \"node:crypto\";\nimport { promisify } from \"node:util\";\nconst secret = process.env.SESSION_SECRET, password = process.env.DEMO_PASSWORD;\nif (!secret || secret.length < 32 || !password) throw new Error(\"Set SESSION_SECRET and DEMO_PASSWORD\");\nconst salt = randomBytes(16);\nconst expected = scryptSync(password, salt, 64);\nconst derive = promisify(scrypt);\nconst app = express();\napp.use(express.json({ limit: \"4kb\" }));\napp.use(session({ secret, resave: false, saveUninitialized: false,\n  cookie: { httpOnly: true, sameSite: \"strict\", secure: false } }));\napp.post(\"/login\", async (req, res) => {\n  const candidate = req.body?.password;\n  if (typeof candidate !== \"string\" || candidate.length > 200) return res.sendStatus(400);\n  const actual = await derive(candidate, salt, 64);\n  if (!timingSafeEqual(actual, expected)) return res.status(401).json({ error: \"Invalid credentials\" });\n  await new Promise((resolve, reject) => req.session.regenerate((error) => error ? reject(error) : resolve()));\n  req.session.user = { id: \"practice-user\", role: \"student\" };\n  await new Promise((resolve, reject) => req.session.save((error) => error ? reject(error) : resolve()));\n  res.json({ authenticated: true });\n});\napp.get(\"/me\", (req, res) => req.session.user ? res.json(req.session.user) : res.sendStatus(401));\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The stored practice derivation is computed once during startup; request verification uses the asynchronous API.",
+        "Regeneration replaces the old session identifier before identity is stored.",
+        "Saving finishes before the response so a following request can read the authenticated session."
+      ],
+      "run": "Install express@5 and express-session in a separate lab. Set SESSION_SECRET and DEMO_PASSWORD, run node server.mjs, then POST JSON {\"password\":\"your practice value\"} to /login with a cookie jar. Request /me with that jar.",
+      "output": "A correct password returns authenticated: true; /me returns the practice identity. A wrong password returns 401.",
+      "exercise": "Add the limiter from lesson 17 to /login and reject untrusted browser origins before state-changing session requests.",
+      "solution": "Mount a dedicated login rate limiter before the route and add an origin/CSRF policy suitable for your same-site application. Keep authentication and CSRF checks separate.",
+      "pitfall": "This loopback demo omits production account and session infrastructure. Do not deploy it as an authentication service.",
+      "references": [
+        [
+          "Express routing",
+          "https://expressjs.com/en/guide/routing.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Authorization, roles, and resource ownership",
+      "goal": "Check who may act on each resource after authentication.",
+      "explanation": "Authentication establishes identity; authorization decides what that identity may do. Enforce permission at the service or resource boundary on every request. Never take an owner ID or role supplied by the client as proof. A pure policy function is easy to test and can be shared by routes and background workflows.",
+      "blocks": [
+        {
+          "label": "policy.mjs",
+          "code": "export function mayEdit(user, lesson) {\n  if (!user || !lesson) return false;\n  return user.role === \"admin\" || lesson.ownerId === user.id;\n}\n",
+          "language": "javascript",
+          "path": "policy.mjs"
+        },
+        {
+          "label": "policy.test.mjs",
+          "code": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { mayEdit } from \"./policy.mjs\";\nconst lesson = { id: 1, ownerId: \"student-a\" };\ntest(\"owner can edit\", () => assert.equal(mayEdit({ id: \"student-a\", role: \"student\" }, lesson), true));\ntest(\"another student cannot edit\", () => assert.equal(mayEdit({ id: \"student-b\", role: \"student\" }, lesson), false));\ntest(\"anonymous access is denied\", () => assert.equal(mayEdit(null, lesson), false));\n",
+          "language": "javascript",
+          "path": "policy.test.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The policy defaults to deny when identity or resource is absent.",
+        "The resource owner is compared with the authenticated identity.",
+        "The tests exercise allowed and forbidden access independently of HTTP."
+      ],
+      "run": "node --test policy.test.mjs. In a route using lesson 14, pass req.session.user and the server-loaded lesson to mayEdit before mutating.",
+      "output": "Three policy tests pass. A denied authenticated mutation should produce the application’s 403 policy response.",
+      "exercise": "Add a test for an admin and a rule restricting archived resources.",
+      "solution": "Test mayEdit({ role: \"admin\" }, lesson). For archived resources, add an explicit early denial or a separate permission that matches the product rule.",
+      "pitfall": "Choose consistently whether forbidden resource existence is disclosed as 403 or hidden as 404. A client-side disabled button is not enforcement.",
+      "references": [
+        [
+          "Express routing",
+          "https://expressjs.com/en/guide/routing.html"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Multipart uploads and content validation",
+      "goal": "Bound upload memory and validate decoded content.",
+      "explanation": "Multipart middleware handles file fields separately from JSON bodies. Apply it only to upload routes and set explicit file size and count limits. A declared MIME type and filename are client claims, not proof of content. This lab imports a small JSON array into memory and validates its shape before accepting it.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nimport multer from \"multer\";\nconst app = express();\nconst upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 65536, files: 1, fields: 0 } });\napp.post(\"/imports\", upload.single(\"catalog\"), (req, res) => {\n  if (!req.file) return res.status(400).json({ error: \"Missing catalog\" });\n  let data;\n  try { data = JSON.parse(req.file.buffer.toString(\"utf8\")); }\n  catch { return res.status(400).json({ error: \"Invalid JSON\" }); }\n  if (!Array.isArray(data) || data.length > 100 || data.some((item) => typeof item?.title !== \"string\" || item.title.length > 100)) {\n    return res.status(400).json({ error: \"Invalid catalog shape\" });\n  }\n  res.json({ accepted: data.length });\n});\napp.use((error, req, res, next) => res.status(error.code === \"LIMIT_FILE_SIZE\" ? 413 : 400).json({ error: \"Upload rejected\" }));\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The middleware applies only to /imports and accepts one named file.",
+        "The byte limit bounds memory before JSON parsing.",
+        "Validation checks actual parsed structure rather than trusting a .json filename."
+      ],
+      "run": "npm install express@5 multer. Create catalog.json containing [{\"title\":\"Uploads\"}], run node server.mjs, then curl -F catalog=@catalog.json http://127.0.0.1:3000/imports.",
+      "output": "{\"accepted\":1}",
+      "exercise": "Reject duplicate titles after parsing without writing partial data.",
+      "solution": "Normalize titles, compare a Set size with the array length, and return 400 before beginning any persistence operation.",
+      "pitfall": "For large files, use streaming storage and scanning rather than memoryStorage. Never use a client filename as an unrestricted filesystem path.",
+      "references": [
+        [
+          "Multer",
+          "https://github.com/expressjs/multer"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Rate limits and shared deployment state",
+      "goal": "Bound repeated requests without relying on one process in production.",
+      "explanation": "A rate limiter enforces a policy over a time window. An in-memory counter is useful for a local lab but resets on restart and is independent in each process. A multi-instance deployment needs a suitable shared store and a trustworthy client key. Expose useful headers so clients can back off rather than repeatedly failing.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nimport { rateLimit } from \"express-rate-limit\";\nconst app = express();\nconst limiter = rateLimit({ windowMs: 60000, limit: 3, standardHeaders: \"draft-8\", legacyHeaders: false });\napp.use(\"/practice\", limiter);\napp.get(\"/practice\", (req, res) => res.json({ status: \"ok\" }));\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The limit is scoped to the practice route prefix.",
+        "Three requests per window are permitted for a local client key.",
+        "The standard headers communicate the policy and remaining allowance."
+      ],
+      "run": "npm install express@5 express-rate-limit. Run node server.mjs and request /practice four times within one minute.",
+      "output": "The first three requests return 200; the fourth returns 429.",
+      "exercise": "Use a stricter limiter for login than for ordinary read-only catalog access.",
+      "solution": "Create separate middleware instances with independent windows and stores/prefixes, then mount each before its relevant route.",
+      "pitfall": "IP-only policies affect shared networks and must handle IPv6 correctly. Do not use a spoofable forwarding header as a custom key.",
+      "references": [
+        [
+          "Rate-limit configuration",
+          "https://express-rate-limit.mintlify.app/reference/configuration"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Transactions across a service boundary",
+      "goal": "Use one pooled connection for every statement in a unit of work.",
+      "explanation": "A route should delegate a database workflow to a service rather than manage scattered independent writes. When multiple statements must succeed together, acquire one connection and keep the transaction on it. Parameterize values, rollback on failure, and release in finally. This reusable service requires the MySQL practice schema and mysql2.",
+      "blocks": [
+        {
+          "label": "service.mjs",
+          "code": "export async function completePair(pool, firstId, secondId) {\n  if (![firstId, secondId].every((id) => Number.isSafeInteger(id) && id > 0) || firstId === secondId) {\n    throw new TypeError(\"Supply two distinct positive ids\");\n  }\n  const connection = await pool.getConnection();\n  try {\n    await connection.beginTransaction();\n    const [rows] = await connection.execute(\"SELECT id FROM lessons WHERE id IN (?, ?) FOR UPDATE\", [firstId, secondId]);\n    if (rows.length !== 2) throw new Error(\"Lesson not found\");\n    await connection.execute(\"UPDATE lessons SET done = TRUE WHERE id IN (?, ?)\", [firstId, secondId]);\n    await connection.commit();\n  } catch (error) {\n    await connection.rollback();\n    throw error;\n  } finally {\n    connection.release();\n  }\n}\n",
+          "language": "javascript",
+          "path": "service.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Validation happens before a scarce connection is acquired.",
+        "The locked read checks that both target rows exist inside the transaction.",
+        "The service releases the connection in both successful and failing paths."
+      ],
+      "run": "Install mysql2 in a separate lab and use the configured pool from Node.js lesson 15. Call completePair(pool, 1, 2) against the seeded practice database. Do not mount this mutation before the earlier authentication/authorization boundary.",
+      "output": "Both practice lessons become complete after commit. An absent target causes a rollback and failure.",
+      "exercise": "Add a test that forces the second SQL operation to fail and verifies rollback.",
+      "solution": "Use a real disposable test database, inject a failure after the locked read, then query both rows from a separate connection after the transaction settles.",
+      "pitfall": "Do not run transaction statements through pool.execute individually: different calls may use different connections.",
+      "references": [
+        [
+          "mysql2 transactions",
+          "https://sidorares.github.io/node-mysql2/docs"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Server-sent events and connection cleanup",
+      "goal": "Stream notifications without retaining abandoned clients.",
+      "explanation": "Server-sent events keep a response open and send UTF-8 event frames separated by blank lines. They are useful for one-way updates. A connection owner must clear timers and stop work when the client disconnects. Respect backpressure and avoid accumulating an unbounded per-client queue.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nconst app = express();\napp.get(\"/events\", (req, res) => {\n  res.set({ \"Content-Type\": \"text/event-stream\", \"Cache-Control\": \"no-cache\" });\n  res.flushHeaders();\n  let blocked = false;\n  let sequence = 0;\n  res.on(\"drain\", () => { blocked = false; });\n  const timer = setInterval(() => {\n    if (blocked || res.destroyed) return;\n    blocked = !res.write(`id: ${++sequence}\\ndata: ${JSON.stringify({ tick: sequence })}\\n\\n`);\n  }, 1000);\n  res.on(\"close\", () => clearInterval(timer));\n});\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "flushHeaders makes the streaming response available before the first event.",
+        "A false write result pauses further timer writes until drain.",
+        "The response close event releases the per-connection interval."
+      ],
+      "run": "Install express@5, run node server.mjs, then curl -N http://127.0.0.1:3000/events. Stop the client after several events.",
+      "output": "An event frame arrives about once per second and the connection ends when the client disconnects.",
+      "exercise": "Connect with EventSource from a same-origin page and render tick values as text.",
+      "solution": "Create new EventSource(\"/events\"), handle message events with JSON.parse, update textContent, and call source.close when disposing the view.",
+      "pitfall": "This lab drops ticks while blocked and has no durable replay. A real event feed needs a retention and Last-Event-ID policy.",
+      "references": [
+        [
+          "Express routing",
+          "https://expressjs.com/en/guide/routing.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Reverse proxies, HTTPS, and trusted forwarding",
+      "goal": "Match proxy trust to the actual network topology.",
+      "explanation": "A reverse proxy may terminate HTTPS and forward requests over an internal connection. Express can use forwarding headers only when the connecting proxy is trusted. Configure trust for known proxy networks or hops that match every supported path. Overbroad trust lets clients influence protocol and IP values used by cookies, redirects, or limits.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nconst app = express();\napp.set(\"trust proxy\", \"loopback\");\napp.get(\"/connection\", (req, res) => {\n  res.json({ ip: req.ip, protocol: req.protocol, secure: req.secure });\n});\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The lab trusts only a loopback connecting peer, representing a local reverse proxy.",
+        "req.protocol and req.secure can reflect the trusted forwarded protocol.",
+        "Production trust must describe the real proxy addresses rather than copying a generic true setting."
+      ],
+      "run": "Run locally with express@5. Compare GET /connection with and without X-Forwarded-Proto: https from a loopback curl request.",
+      "output": "The loopback forwarded request reports protocol https and secure true because this lab explicitly trusts that peer.",
+      "exercise": "Explain what must change before using this behind a nonloopback ingress.",
+      "solution": "Configure the ingress network or a validated trust function, prevent direct bypass to the backend, and test all request paths with the deployment team.",
+      "pitfall": "A header indicating https does not encrypt a direct HTTP connection. TLS termination and backend access restrictions are separate controls.",
+      "references": [
+        [
+          "Express behind proxies",
+          "https://expressjs.com/en/guide/behind-proxies.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Request-level testing with Supertest",
+      "goal": "Assert validation at the HTTP boundary.",
+      "explanation": "Supertest can exercise an Express application without a separately managed fixed-port listener. Tests should verify status, response shape, and absence of side effects on invalid input. Export an app factory when tests need independent state. Keep setup and cleanup within each test so order does not hide dependencies.",
+      "blocks": [
+        {
+          "label": "api.test.mjs",
+          "code": "import test from \"node:test\";\nimport request from \"supertest\";\nimport express from \"express\";\nfunction createApp() {\n  const app = express();\n  app.use(express.json());\n  app.post(\"/lessons\", (req, res) => {\n    const title = req.body?.title;\n    if (typeof title !== \"string\" || !title.trim()) return res.status(400).json({ error: \"Title required\" });\n    res.status(201).json({ id: 1, title: title.trim() });\n  });\n  return app;\n}\ntest(\"creates a normalized lesson\", async () => {\n  await request(createApp()).post(\"/lessons\").send({ title: \" Tests \" }).expect(201, { id: 1, title: \"Tests\" });\n});\ntest(\"rejects a blank title\", async () => {\n  await request(createApp()).post(\"/lessons\").send({ title: \" \" }).expect(400, { error: \"Title required\" });\n});\n",
+          "language": "javascript",
+          "path": "api.test.mjs"
+        }
+      ],
+      "walkthrough": [
+        "A fresh factory instance isolates every test’s application state.",
+        "send supplies JSON and the expected status is asserted explicitly.",
+        "The failure case establishes the public error contract."
+      ],
+      "run": "npm install express@5 supertest\nnode --test api.test.mjs",
+      "output": "Two request-level tests pass; localhost socket permission may be required by the environment.",
+      "exercise": "Add a persistent in-memory list inside the factory and assert invalid POSTs do not add items.",
+      "solution": "Define GET /lessons in the factory, make an invalid POST, then assert the GET body is an empty array in the same test.",
+      "pitfall": "A test of a simplified fixture does not prove the real project’s route wiring. Apply the same assertions to its exported app as the next step.",
+      "references": [
+        [
+          "Supertest",
+          "https://github.com/forwardemail/supertest"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Versioned contracts and OpenAPI descriptions",
+      "goal": "Document concrete requests, responses, and error shapes.",
+      "explanation": "An API contract describes the external behavior independently of its storage implementation. OpenAPI can describe methods, paths, schemas, and responses in a machine-readable document. Version the contract when incompatible behavior changes, and test that the actual route conforms. The document below describes a minimal read endpoint; it does not generate the implementation.",
+      "blocks": [
+        {
+          "label": "openapi.json",
+          "code": "{\n  \"openapi\": \"3.1.1\",\n  \"info\": { \"title\": \"Study API\", \"version\": \"1.0.0\" },\n  \"paths\": {\n    \"/v1/lessons\": {\n      \"get\": {\n        \"responses\": {\n          \"200\": {\n            \"description\": \"The lesson list\",\n            \"content\": { \"application/json\": { \"schema\": {\n              \"type\": \"array\", \"items\": { \"type\": \"object\", \"required\": [\"id\", \"title\"],\n                \"properties\": { \"id\": { \"type\": \"integer\" }, \"title\": { \"type\": \"string\" } } }\n            } } }\n          }\n        }\n      }\n    }\n  }\n}\n",
+          "language": "json",
+          "path": "openapi.json"
+        }
+      ],
+      "walkthrough": [
+        "The OpenAPI version identifies the description format, not the application version.",
+        "The path and method match one externally visible operation.",
+        "The success schema requires each listed lesson to contain id and title."
+      ],
+      "run": "Save openapi.json and inspect it with an OpenAPI-aware editor. Implement GET /v1/lessons with the described JSON response in the scratch Express app.",
+      "output": "The contract describes an array of lesson objects and can be inspected without running the server.",
+      "exercise": "Document a 400 error response and a query parameter for bounded size.",
+      "solution": "Add a query parameter schema with integer minimum 1 and maximum 20, plus a 400 response schema with a required error string.",
+      "pitfall": "Documentation drifts unless checked against implementation. Do not mark unimplemented routes or security requirements as completed.",
+      "references": [
+        [
+          "OpenAPI 3.1.1",
+          "https://spec.openapis.org/oas/v3.1.1.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Request IDs, structured logs, and redaction",
+      "goal": "Record useful evidence without collecting secrets.",
+      "explanation": "Request logging should connect a response to server-side work using a stable request identifier. Generate or validate that identifier at the trust boundary. Record status and duration after the response finishes. Avoid logging bodies, cookies, authorization headers, and raw URLs that may contain sensitive query values.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nimport { randomUUID } from \"node:crypto\";\nimport { performance } from \"node:perf_hooks\";\nconst app = express();\napp.use((req, res, next) => {\n  const id = randomUUID(), started = performance.now();\n  req.requestId = id;\n  res.set(\"X-Request-ID\", id);\n  res.on(\"finish\", () => console.log(JSON.stringify({\n    requestId: id, method: req.method, route: req.route?.path ?? \"unmatched\",\n    status: res.statusCode, durationMs: Number((performance.now() - started).toFixed(2))\n  })));\n  next();\n});\napp.get(\"/health\", (req, res) => res.json({ status: \"ok\", requestId: req.requestId }));\napp.listen(3000, \"127.0.0.1\");\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "Each request gets a server-generated UUID.",
+        "The finish listener records the final response status and elapsed time.",
+        "Only selected fields enter the log; the query string and credential headers do not."
+      ],
+      "run": "Run with express@5 and request /health. Inspect the response and the terminal JSON event.",
+      "output": "The response header, response body, and log share the same request ID. The log includes status 200 and a variable duration.",
+      "exercise": "Add a separate close listener to distinguish aborted responses from completed ones.",
+      "solution": "On close, check whether res.writableFinished is false before logging an aborted outcome so normal completed responses are not counted twice.",
+      "pitfall": "High-cardinality labels such as request IDs belong in logs or traces, not in an unbounded metrics label set.",
+      "references": [
+        [
+          "Express routing",
+          "https://expressjs.com/en/guide/routing.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Readiness, shutdown, and deployment verification",
+      "goal": "Compose lifecycle behavior around the application.",
+      "explanation": "A web service lifecycle includes startup checks, readiness, accepted work, and shutdown. Keep liveness lightweight and make readiness reflect whether new requests can be served. Stop accepting connections before closing owned resources. A deployment should verify real routes after startup rather than assuming a listening port proves the application is ready.",
+      "blocks": [
+        {
+          "label": "server.mjs",
+          "code": "import express from \"express\";\nconst app = express();\nlet ready = true, closing = false;\napp.get(\"/live\", (req, res) => res.json({ live: true }));\napp.get(\"/ready\", (req, res) => res.status(ready ? 200 : 503).json({ ready }));\napp.get(\"/lessons\", (req, res) => res.json([{ title: \"Lifecycle\" }]));\nconst server = app.listen(3000, \"127.0.0.1\");\nfunction stop() {\n  if (closing) return;\n  closing = true; ready = false;\n  const deadline = setTimeout(() => { server.closeAllConnections(); process.exitCode = 1; }, 5000);\n  deadline.unref();\n  server.close(() => { clearTimeout(deadline); console.log(\"HTTP drained\"); });\n}\nprocess.on(\"SIGTERM\", stop);\nprocess.on(\"SIGINT\", stop);\n",
+          "language": "javascript",
+          "path": "server.mjs"
+        }
+      ],
+      "walkthrough": [
+        "The readiness status differs from liveness rather than combining all health concepts into one probe.",
+        "The shutdown guard is safe if more than one signal arrives.",
+        "The deadline bounds draining, while the normal path closes cleanly."
+      ],
+      "run": "Run with express@5. Request /live, /ready, and /lessons, then stop the process with Ctrl+C.",
+      "output": "All three routes return 200 before shutdown, and the terminal logs HTTP drained during cleanup.",
+      "exercise": "Extend startup so ready stays false until the database pool has passed a bounded health check.",
+      "solution": "Initialize dependencies first, record readiness only after success, and make failed startup exit rather than exposing a permanently broken service.",
+      "pitfall": "Do not use an expensive database query as a liveness probe that can create a restart storm during a downstream outage.",
+      "references": [
+        [
+          "Express routing",
+          "https://expressjs.com/en/guide/routing.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
     }
   ],
   "sources": [
@@ -246,7 +764,9 @@
     ]
   ],
   "next_steps": [
-    "Add request-level tests and persistent storage.",
-    "Study authentication, authorization, and deployment before exposing an API publicly."
-  ]
+    "Extend the foundation project with two advanced modules and define observable acceptance checks before coding.",
+    "Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.",
+    "Use the linked official references to deepen specialized topics and check compatibility before applying a new version."
+  ],
+  "project_lesson": 8
 }

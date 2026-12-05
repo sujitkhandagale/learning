@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Build interfaces from components, pass data through props, manage state, and organize a small React application.">
+  <meta name="description" content="Learn components and state, then build with reducers, custom Hooks, routing, testing, Suspense, transitions, portals, Actions, optimistic UI, and hydration.">
   <meta name="color-scheme" content="light">
   <title>React tutorial · Learning Fieldnotes</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,21 +19,21 @@
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/reactJs.svg" alt="" width="32" height="32"></span><div><strong>React</strong><span>UI library · 8 lessons</span></div></div>
-    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/reactJs.svg" alt="" width="32" height="32"></span><div><strong>React</strong><span>UI library · 24 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/24</span></label><progress id="course-progress" value="0" max="24">0 of 24</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
-      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Set up React with Vite</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Components, JSX, and props</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Events and state</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Lists, keys, and conditional rendering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Controlled forms and immutable updates</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Lift state and extract modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Effects, cleanup, and refs</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a component-based study tracker</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+      <ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01" data-toc="1" data-level="Foundation"><span class="toc-number">01</span><span>Set up React with Vite</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2" data-level="Foundation"><span class="toc-number">02</span><span>Components, JSX, and props</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3" data-level="Foundation"><span class="toc-number">03</span><span>Events and state</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4" data-level="Foundation"><span class="toc-number">04</span><span>Lists, keys, and conditional rendering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5" data-level="Foundation"><span class="toc-number">05</span><span>Controlled forms and immutable updates</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6" data-level="Foundation"><span class="toc-number">06</span><span>Lift state and extract modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7" data-level="Foundation"><span class="toc-number">07</span><span>Effects, cleanup, and refs</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8" data-level="Foundation"><span class="toc-number">08</span><span>Project: a component-based study tracker</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09" data-toc="9" data-level="Intermediate"><span class="toc-number">09</span><span>Custom Hooks and reusable stateful logic</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-10" data-toc="10" data-level="Intermediate"><span class="toc-number">10</span><span>Context, reducers, and state ownership</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-11" data-toc="11" data-level="Intermediate"><span class="toc-number">11</span><span>Refs, imperative handles, and controlled boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-12" data-toc="12" data-level="Intermediate"><span class="toc-number">12</span><span>Asynchronous Effects and race-free cleanup</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-13" data-toc="13" data-level="Intermediate"><span class="toc-number">13</span><span>Routing, nested layouts, and URL parameters</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-14" data-toc="14" data-level="Intermediate"><span class="toc-number">14</span><span>Component tests with accessible queries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-15" data-toc="15" data-level="Intermediate"><span class="toc-number">15</span><span>Accessible reusable controls</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-16" data-toc="16" data-level="Intermediate"><span class="toc-number">16</span><span>Memoization, identity, and profiling</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17" data-toc="17" data-level="Advanced"><span class="toc-number">17</span><span>Code splitting with lazy and Suspense</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-18" data-toc="18" data-level="Advanced"><span class="toc-number">18</span><span>Transitions and deferred rendering</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-19" data-toc="19" data-level="Advanced"><span class="toc-number">19</span><span>Error boundaries and recovery scope</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-20" data-toc="20" data-level="Advanced"><span class="toc-number">20</span><span>Portals, dialogs, and focus restoration</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-21" data-toc="21" data-level="Advanced"><span class="toc-number">21</span><span>External stores and consistent snapshots</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-22" data-toc="22" data-level="Advanced"><span class="toc-number">22</span><span>Form Actions and useActionState</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-23" data-toc="23" data-level="Advanced"><span class="toc-number">23</span><span>Optimistic UI and reconciliation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-24" data-toc="24" data-level="Advanced"><span class="toc-number">24</span><span>Server rendering and hydration contracts</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
     </details>
     <a class="sidebar-resource" href="#project-files">Project source files</a>
     <a class="sidebar-resource" href="#references">Official documentation</a>
   </aside>
   <main id="main" class="course-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>React</span></nav>
-    <header class="course-hero"><p class="eyebrow">UI library / step-by-step tutorial</p><h1>React<span class="title-dot">.</span></h1><p class="lead">Build interfaces from components, pass data through props, manage state, and organize a small React application.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
-    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete JavaScript arrays, functions, modules, and DOM concepts.</li><li>Know basic HTML and CSS.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use Node.js 22.12+ and npm. Lessons 02–07 run inside the Vite React scaffold from lesson 01; replace src/App.jsx for each standalone example. The final project is supplied separately in examples/.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
-    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Set up React with Vite</strong><small>Understand the root document, entry module, and component.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Components, JSX, and props</strong><small>Reuse a component with different input data.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Events and state</strong><small>Make user interaction trigger a render.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Lists, keys, and conditional rendering</strong><small>Render an array and handle its empty state.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Controlled forms and immutable updates</strong><small>Add data through a form while keeping state consistent.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Lift state and extract modules</strong><small>Keep one source of truth in the closest shared parent.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Effects, cleanup, and refs</strong><small>Synchronize with a timer and access a DOM element.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a component-based study tracker</strong><small>Combine form state, list state, and reusable controls.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
-    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <header class="course-hero"><p class="eyebrow">UI library / step-by-step tutorial</p><h1>React<span class="title-dot">.</span></h1><p class="lead">Learn components and state, then build with reducers, custom Hooks, routing, testing, Suspense, transitions, portals, Actions, optimistic UI, and hydration.</p><div class="course-meta"><span>Foundation to advanced</span><span>24 numbered lessons</span><span>1 practice project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a><nav class="stage-links" aria-label="Curriculum stages"><a href="#stage-foundation"><strong>Foundation</strong><span>01–08</span></a><a href="#stage-intermediate"><strong>Intermediate</strong><span>09–16</span></a><a href="#stage-advanced"><strong>Advanced</strong><span>17–24</span></a></nav></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete JavaScript arrays, functions, modules, and DOM concepts.</li><li>Know basic HTML and CSS.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use Node.js 22.12+ and npm. Lessons 02–07 run inside the Vite React scaffold from lesson 01; replace src/App.jsx for each standalone example. The final project is supplied separately in examples/. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the foundation project has its own <code>examples/</code> directory and later lessons have separate <code>labs/</code>. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Set up React with Vite</strong><small>Understand the root document, entry module, and component.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Components, JSX, and props</strong><small>Reuse a component with different input data.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Events and state</strong><small>Make user interaction trigger a render.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Lists, keys, and conditional rendering</strong><small>Render an array and handle its empty state.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Controlled forms and immutable updates</strong><small>Add data through a form while keeping state consistent.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Lift state and extract modules</strong><small>Keep one source of truth in the closest shared parent.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Effects, cleanup, and refs</strong><small>Synchronize with a timer and access a DOM element.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a component-based study tracker</strong><small>Combine form state, list state, and reusable controls.</small></span><span class="lesson-kind">Project</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09"><span class="curriculum-number">09</span><span><strong>Custom Hooks and reusable stateful logic</strong><small>Share a behavior without sharing one state instance.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-10"><span class="curriculum-number">10</span><span><strong>Context, reducers, and state ownership</strong><small>Coordinate a small shared state transition model.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-11"><span class="curriculum-number">11</span><span><strong>Refs, imperative handles, and controlled boundaries</strong><small>Expose a small imperative API only where declarative props are insufficient.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-12"><span class="curriculum-number">12</span><span><strong>Asynchronous Effects and race-free cleanup</strong><small>Keep obsolete responses from replacing newer state.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-13"><span class="curriculum-number">13</span><span><strong>Routing, nested layouts, and URL parameters</strong><small>Make the URL part of the application state.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-14"><span class="curriculum-number">14</span><span><strong>Component tests with accessible queries</strong><small>Assert what a user can perceive and operate.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-15"><span class="curriculum-number">15</span><span><strong>Accessible reusable controls</strong><small>Keep labels, errors, and IDs connected across instances.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-16"><span class="curriculum-number">16</span><span><strong>Memoization, identity, and profiling</strong><small>Optimize an observed render cost rather than every function.</small></span><span class="lesson-kind">Intermediate</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17"><span class="curriculum-number">17</span><span><strong>Code splitting with lazy and Suspense</strong><small>Load a secondary UI module when it is first needed.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-18"><span class="curriculum-number">18</span><span><strong>Transitions and deferred rendering</strong><small>Keep urgent input separate from slower view updates.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-19"><span class="curriculum-number">19</span><span><strong>Error boundaries and recovery scope</strong><small>Keep a failed feature from removing the entire interface.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-20"><span class="curriculum-number">20</span><span><strong>Portals, dialogs, and focus restoration</strong><small>Render an overlay outside layout constraints while preserving semantics.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-21"><span class="curriculum-number">21</span><span><strong>External stores and consistent snapshots</strong><small>Subscribe to state owned outside React.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-22"><span class="curriculum-number">22</span><span><strong>Form Actions and useActionState</strong><small>Model pending, success, and validation failure as one action flow.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-23"><span class="curriculum-number">23</span><span><strong>Optimistic UI and reconciliation</strong><small>Show an anticipated result while preserving an authoritative state.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-24"><span class="curriculum-number">24</span><span><strong>Server rendering and hydration contracts</strong><small>Keep the initial client tree identical to the server output.</small></span><span class="lesson-kind">Advanced</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. The foundation project is in lesson 08; later lessons add focused intermediate and advanced labs.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
     <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
     <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-tracker/
   index.html                 # browser entry document
@@ -41,8 +41,8 @@
   src/App.jsx                # state and composition
   src/components/Lesson.jsx  # reusable child component
   src/styles.css             # presentation</code></pre></div></section>
-    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
-  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Set up React with Vite</h2></div></div>
+    <div class="stage-heading" id="stage-foundation"><p class="eyebrow">Foundation stage</p><h2>Foundation modules</h2></div><section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 24 · Foundation</p><h2 id="lesson-01-title">Set up React with Vite</h2></div></div>
   <p class="lesson-goal">Understand the root document, entry module, and component.</p>
   <p>React describes the interface as a tree of components. JSX is a JavaScript syntax extension transformed by tooling. Vite provides the development server and build process for these examples. A component is a function whose name starts with an uppercase letter and returns renderable content.</p>
   <div class="code-block"><div class="code-label"><span>Terminal</span>
@@ -55,6 +55,7 @@ npm run dev</code></pre></div><div class="code-block"><div class="code-label"><s
     <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">export default function App() {
   return &lt;h1&gt;Ready to learn React&lt;/h1&gt;;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>Choose the JavaScript React template; the generated src/main.jsx mounts App into the root DOM element.</li><li>Replace src/App.jsx with the example while retaining the scaffold entry file.</li><li>npm run dev starts the development server; use the Local URL printed in the terminal.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -62,9 +63,10 @@ npm run dev</code></pre></div><div class="code-block"><div class="code-label"><s
   <div class="expected"><h3>Expected result</h3><pre>The page displays Ready to learn React.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Do not open src/App.jsx directly in a browser. Vite transforms JSX and resolves package imports.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a paragraph below the heading inside a fragment.</p><details class="solution"><summary>Check your approach</summary><p>Return &lt;&gt;&lt;h1&gt;Ready to learn React&lt;/h1&gt;&lt;p&gt;One component at a time.&lt;/p&gt;&lt;/&gt;.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Components, JSX, and props</a></nav></div>
 </section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
-  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Components, JSX, and props</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 24 · Foundation</p><h2 id="lesson-02-title">Components, JSX, and props</h2></div></div>
   <p class="lesson-goal">Reuse a component with different input data.</p>
   <p>Props are read-only inputs from a parent. Use curly braces inside JSX to evaluate a JavaScript expression. A component can return a tree wrapped in one parent or a fragment. JSX uses className for CSS classes and requires closed tags.</p>
   <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
@@ -86,6 +88,7 @@ export default function App() {
     &lt;/main&gt;
   );
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>Destructuring extracts title and lessons from the props object.</li><li>lessons={8} passes a number; lessons=&quot;8&quot; would pass a string.</li><li>Each CourseCard call creates an independently rendered instance with its own inputs.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -93,9 +96,10 @@ export default function App() {
   <div class="expected"><h3>Expected result</h3><pre>Two cards show React / 8 lessons and JavaScript / 8 lessons.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Do not assign to a prop inside a child. Ask the parent to pass a different value.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a level prop and render it below the lesson count.</p><details class="solution"><summary>Check your approach</summary><p>Destructure level, render &lt;p&gt;{level}&lt;/p&gt;, and pass level=&quot;Beginner&quot; from App.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Events and state</a></nav></div>
 </section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
-  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Events and state</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 24 · Foundation</p><h2 id="lesson-03-title">Events and state</h2></div></div>
   <p class="lesson-goal">Make user interaction trigger a render.</p>
   <p>A local variable does not persist as component state between renders. useState stores a value and provides a setter that schedules another render. When the next value depends on the previous one, pass an updater function. Call Hooks at the top level of a component or custom Hook.</p>
   <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
@@ -112,6 +116,7 @@ export default function App() {
     &lt;/main&gt;
   );
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>useState(0) initializes the state once for this mounted component.</li><li>The event prop receives a function that runs when the button is activated.</li><li>The updater receives the pending count, making repeated updates predictable.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -119,9 +124,10 @@ export default function App() {
   <div class="expected"><h3>Expected result</h3><pre>The heading changes from 0 completed to 2 completed.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>onClick={setCompleted(1)} calls the setter while rendering. Pass a function instead.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a reset button and prevent incrementing beyond 8.</p><details class="solution"><summary>Check your approach</summary><p>Use onClick={() =&gt; setCompleted(0)} for reset and Math.min(count + 1, 8) in the updater.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Lists, keys, and conditional rendering</a></nav></div>
 </section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
-  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Lists, keys, and conditional rendering</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 24 · Foundation</p><h2 id="lesson-04-title">Lists, keys, and conditional rendering</h2></div></div>
   <p class="lesson-goal">Render an array and handle its empty state.</p>
   <p>Use map to turn data into elements. A key tells React which sibling represents the same item across renders. Choose a stable identifier from your data. Conditional rendering can return a fallback message when the list is empty.</p>
   <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
@@ -142,6 +148,7 @@ export default function App() {
     &lt;/ul&gt;
   );
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>map returns an array of list item elements.</li><li>The data ID is stable even when items are reordered.</li><li>The conditional expression chooses a label based on each done value.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -149,9 +156,10 @@ export default function App() {
   <div class="expected"><h3>Expected result</h3><pre>The original array displays two items; an empty array displays No lessons yet.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Array index keys can attach state to the wrong item when the list changes order. Generate IDs when creating data, not during rendering.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Render only incomplete lessons without changing the original array.</p><details class="solution"><summary>Check your approach</summary><p>Use lessons.filter((lesson) =&gt; !lesson.done).map(...) for the list.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Controlled forms and immutable updates</a></nav></div>
 </section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
-  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Controlled forms and immutable updates</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 24 · Foundation</p><h2 id="lesson-05-title">Controlled forms and immutable updates</h2></div></div>
   <p class="lesson-goal">Add data through a form while keeping state consistent.</p>
   <p>A controlled input receives its value from state and writes changes through onChange. Prevent the form’s default navigation. Create a new array for state updates rather than mutating the current one. Reset the draft only after validating it.</p>
   <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
@@ -179,6 +187,7 @@ export default function App() {
     &lt;/main&gt;
   );
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The input value always reflects title state.</li><li>The new ID is generated once when submitting, then retained with the data.</li><li>The spread operator creates a new array, allowing React to see a new state value.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -186,9 +195,10 @@ export default function App() {
   <div class="expected"><h3>Expected result</h3><pre>Modules appears in the list and the input clears.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>lessons.push(...) mutates the old array. Do not pass the same mutated reference back to the setter.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a maximum title length of 100 characters.</p><details class="solution"><summary>Check your approach</summary><p>Add maxLength={100} to the input and validate text.length &lt;= 100 in add.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Lift state and extract modules</a></nav></div>
 </section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
-  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Lift state and extract modules</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 24 · Foundation</p><h2 id="lesson-06-title">Lift state and extract modules</h2></div></div>
   <p class="lesson-goal">Keep one source of truth in the closest shared parent.</p>
   <p>When siblings need the same data, their parent should own it and pass values and event callbacks downward. A child can ask for a change without knowing how the parent stores the data. Exporting a component from its own file makes the dependency explicit.</p>
   <div class="code-block"><div class="code-label"><span>src/Lesson.jsx</span>
@@ -218,6 +228,7 @@ export default function App() {
     &lt;/main&gt;
   );
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>App owns the array because both the summary and lesson controls use it.</li><li>Lesson receives one object and an onToggle callback.</li><li>map replaces the changed object and leaves other objects intact.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -225,9 +236,10 @@ export default function App() {
   <div class="expected"><h3>Expected result</h3><pre>Checking Modules changes the summary from 0 completed to 1 completed.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Copying props into separate child state can create two sources of truth that drift apart.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a second lesson and verify the controls work independently.</p><details class="solution"><summary>Check your approach</summary><p>Add { id: 2, title: &quot;Forms&quot;, done: false } to initial state. Toggle either checkbox; only its corresponding object changes.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Effects, cleanup, and refs</a></nav></div>
 </section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
-  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Effects, cleanup, and refs</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 24 · Foundation</p><h2 id="lesson-07-title">Effects, cleanup, and refs</h2></div></div>
   <p class="lesson-goal">Synchronize with a timer and access a DOM element.</p>
   <p>An Effect synchronizes with something outside rendering, such as a timer or subscription. Return a cleanup function to undo setup. A ref stores a mutable value without causing a render and can hold a DOM node. Derived values such as completed counts usually belong directly in rendering, not in an Effect.</p>
   <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
@@ -249,6 +261,7 @@ export default function App() {
     &lt;/main&gt;
   );
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The empty dependency list means the setup has no reactive dependencies in this example.</li><li>The functional updater avoids capturing a stale seconds value.</li><li>Cleanup clears the interval; development Strict Mode can run setup and cleanup again to check correctness.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -256,9 +269,10 @@ export default function App() {
   <div class="expected"><h3>Expected result</h3><pre>The timer increases once per second and the button moves focus to the input.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Omitting cleanup can leave duplicate timers and work running after a component unmounts.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Show or hide this timer from a parent and verify it resets when remounted.</p><details class="solution"><summary>Check your approach</summary><p>Move this component to Timer.jsx. In App, conditionally render &lt;Timer /&gt; using a boolean useState and a toggle button.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a component-based study tracker</a></nav></div>
 </section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
-  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a component-based study tracker</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 24 · Foundation</p><h2 id="lesson-08-title">Project: a component-based study tracker</h2></div></div>
   <p class="lesson-goal">Combine form state, list state, and reusable controls.</p>
   <p>The parent owns the collection and draft input. A child renders one lesson and reports toggle events. A derived summary avoids duplicated state. This complete Vite project is in examples/ and keeps its data in memory.</p>
   <div class="code-block"><div class="code-label"><span>package.json</span>
@@ -337,6 +351,7 @@ input, button { font: inherit; padding: .5rem; }
 li { margin-block: .5rem; }
 input[type=&quot;checkbox&quot;] { margin-right: .7rem; }
 @media (max-width: 45rem) { main { margin: 1rem; padding: 1rem; } }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>main.jsx mounts the application once, while App composes state and child elements.</li><li>Each list entry retains a generated ID across renders.</li><li>Completed count is recalculated from lessons, keeping a single source of truth.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -348,11 +363,506 @@ npm run build</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Add Props and State, then check Props. The summary shows 1/2 completed.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A reload resets the sample state. Persisting data requires a separate storage decision and error handling.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a filter for all, active, and completed lessons without changing the source array.</p><details class="solution"><summary>Check your approach</summary><p>Store a filter value in state, derive visibleLessons with filter(...), and map that derived list. Compute the summary from the full array.</p></details></div>
-  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#lesson-09">Next: Custom Hooks and reusable stateful logic</a></nav></div>
+</section><div class="stage-heading" id="stage-intermediate"><p class="eyebrow">Intermediate stage</p><h2>Intermediate modules</h2></div><section class="lesson" id="lesson-09" data-lesson="9" aria-labelledby="lesson-09-title">
+  <div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">Lesson 9 of 24 · Intermediate</p><h2 id="lesson-09-title">Custom Hooks and reusable stateful logic</h2></div></div>
+  <p class="lesson-goal">Share a behavior without sharing one state instance.</p>
+  <p>A custom Hook composes React Hooks and follows the same top-level calling rules. Each component calling it gets its own state. Return a small interface based on what consumers need rather than exposing all internal details. This example packages a bounded counter; it does not create a global store.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-09/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { useState } from &quot;react&quot;;
+function useCounter(initial = 0, maximum = 24) {
+  const [count, setCount] = useState(initial);
+  return {
+    count,
+    increment: () =&gt; setCount((value) =&gt; Math.min(maximum, value + 1)),
+    reset: () =&gt; setCount(initial)
+  };
+}
+export default function App() {
+  const first = useCounter(0, 3);
+  const second = useCounter(1, 3);
+  return &lt;main&gt;
+    &lt;button onClick={first.increment}&gt;First: {first.count}&lt;/button&gt;
+    &lt;button onClick={second.increment}&gt;Second: {second.count}&lt;/button&gt;
+    &lt;button onClick={first.reset}&gt;Reset first&lt;/button&gt;
+  &lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-09/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The use prefix marks the function as a Hook for tooling and readers.</li><li>Each call owns an independent useState slot in App.</li><li>Functional updates compute from the current state rather than a captured value.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use the Vite React scaffold from lesson 01. Replace src/App.jsx and run npm run dev. Each later React lab is independent unless its instructions say otherwise.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The counters change independently and stop at three.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Calling a custom Hook conditionally is still calling Hooks conditionally. Extract a component if the behavior is conditional.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Reject an invalid initial value before using this Hook in an application.</p><details class="solution"><summary>Check your approach</summary><p>Define and validate a contract such as 0 &lt;= initial &lt;= maximum in the owner or initializer, and test the boundary cases.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="9"> Mark lesson complete</label><nav aria-label="Lesson 9 navigation"><a href="#lesson-08">Previous lesson</a> <a href="#lesson-10">Next: Context, reducers, and state ownership</a></nav></div>
+</section><section class="lesson" id="lesson-10" data-lesson="10" aria-labelledby="lesson-10-title">
+  <div class="lesson-heading"><span class="lesson-number">10</span><div><p class="eyebrow">Lesson 10 of 24 · Intermediate</p><h2 id="lesson-10-title">Context, reducers, and state ownership</h2></div></div>
+  <p class="lesson-goal">Coordinate a small shared state transition model.</p>
+  <p>A reducer computes next state from current state and an action. Context delivers that state or a dispatch function to descendants without threading props through every intermediate component. Keep transitions pure and place providers near the consumers that need them. Context is a distribution mechanism, not automatic performance isolation.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-10/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { createContext, useContext, useReducer } from &quot;react&quot;;
+const StudyContext = createContext(null);
+function reducer(state, action) {
+  if (action.type === &quot;complete&quot;) return { ...state, completed: state.completed + 1 };
+  if (action.type === &quot;reset&quot;) return { ...state, completed: 0 };
+  throw new Error(`Unknown action: ${action.type}`);
+}
+function Summary() {
+  const study = useContext(StudyContext);
+  if (!study) throw new Error(&quot;Study provider required&quot;);
+  return &lt;button onClick={() =&gt; study.dispatch({ type: &quot;complete&quot; })}&gt;{study.state.completed} completed&lt;/button&gt;;
+}
+export default function App() {
+  const [state, dispatch] = useReducer(reducer, { completed: 0 });
+  return &lt;StudyContext.Provider value={{ state, dispatch }}&gt;&lt;Summary /&gt;&lt;/StudyContext.Provider&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-10/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The reducer returns a replacement state object and performs no I/O.</li><li>The consumer checks its required provider boundary.</li><li>Dispatching an action describes an event instead of exposing arbitrary field mutation.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx in the Vite scaffold and run npm run dev.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Clicking the summary increases the shared completed count.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not put every fast-changing field into one application-wide context. Measure updates and keep ownership local when possible.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Split state and dispatch into two contexts for consumers that only dispatch.</p><details class="solution"><summary>Check your approach</summary><p>Create StateContext and DispatchContext, provide them separately, and make consumer Hooks enforce each provider requirement.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="10"> Mark lesson complete</label><nav aria-label="Lesson 10 navigation"><a href="#lesson-09">Previous lesson</a> <a href="#lesson-11">Next: Refs, imperative handles, and controlled boundaries</a></nav></div>
+</section><section class="lesson" id="lesson-11" data-lesson="11" aria-labelledby="lesson-11-title">
+  <div class="lesson-heading"><span class="lesson-number">11</span><div><p class="eyebrow">Lesson 11 of 24 · Intermediate</p><h2 id="lesson-11-title">Refs, imperative handles, and controlled boundaries</h2></div></div>
+  <p class="lesson-goal">Expose a small imperative API only where declarative props are insufficient.</p>
+  <p>Refs are useful for DOM operations such as focusing an input. useImperativeHandle can expose selected operations rather than the entire implementation. In React 19 a function component can receive ref as a prop. Most data flow should still use values and callbacks; a ref change does not trigger a render.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-11/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { useRef, useImperativeHandle } from &quot;react&quot;;
+function StudyInput({ ref }) {
+  const input = useRef(null);
+  useImperativeHandle(ref, () =&gt; ({ focus: () =&gt; input.current?.focus() }), []);
+  return &lt;label&gt;Study note &lt;input ref={input} /&gt;&lt;/label&gt;;
+}
+export default function App() {
+  const field = useRef(null);
+  return &lt;main&gt;
+    &lt;StudyInput ref={field} /&gt;
+    &lt;button onClick={() =&gt; field.current?.focus()}&gt;Focus note&lt;/button&gt;
+  &lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-11/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The child retains the real DOM ref internally.</li><li>The public handle exposes only focus.</li><li>The parent invokes the operation in an event handler rather than during rendering.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use React 19 in the Vite scaffold. Replace src/App.jsx and activate Focus note.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Keyboard focus moves to the child input.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>React 18 components generally use forwardRef for this pattern. Do not mix a version-specific ref API into an older project without checking its React version.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a selectAll operation to the handle.</p><details class="solution"><summary>Check your approach</summary><p>Expose selectAll: () =&gt; input.current?.select() and invoke it from a second button.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="11"> Mark lesson complete</label><nav aria-label="Lesson 11 navigation"><a href="#lesson-10">Previous lesson</a> <a href="#lesson-12">Next: Asynchronous Effects and race-free cleanup</a></nav></div>
+</section><section class="lesson" id="lesson-12" data-lesson="12" aria-labelledby="lesson-12-title">
+  <div class="lesson-heading"><span class="lesson-number">12</span><div><p class="eyebrow">Lesson 12 of 24 · Intermediate</p><h2 id="lesson-12-title">Asynchronous Effects and race-free cleanup</h2></div></div>
+  <p class="lesson-goal">Keep obsolete responses from replacing newer state.</p>
+  <p>An Effect that loads data must clean up obsolete work when its dependencies change or it unmounts. Abort fetch where possible and ignore results from work that can no longer be cancelled. Keep loading, success, and failure states explicit. This example simulates latency locally so it can be run without a remote API.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-12/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { useEffect, useState } from &quot;react&quot;;
+function loadTopic(id) {
+  return new Promise((resolve) =&gt; setTimeout(() =&gt; resolve(`Topic ${id}`), id === 1 ? 500 : 50));
+}
+export default function App() {
+  const [id, setId] = useState(1);
+  const [result, setResult] = useState(&quot;Loading&quot;);
+  useEffect(() =&gt; {
+    let ignore = false;
+    setResult(&quot;Loading&quot;);
+    loadTopic(id).then((value) =&gt; { if (!ignore) setResult(value); });
+    return () =&gt; { ignore = true; };
+  }, [id]);
+  return &lt;main&gt;&lt;button onClick={() =&gt; setId((value) =&gt; value === 1 ? 2 : 1)}&gt;Switch topic&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;{result}&lt;/p&gt;&lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-12/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Each Effect invocation has its own ignore flag.</li><li>Cleanup marks an old request result as obsolete before the next Effect becomes authoritative.</li><li>The dependency list makes id the cause for reloading.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx, run the Vite server, and quickly switch from topic 1 to topic 2.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Topic 2 remains displayed even if the slower topic 1 promise finishes afterward.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Client Effects are not a complete data cache. Framework loaders or a query library may better handle deduplication, retries, and server rendering.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Replace the simulator with fetch and an AbortController plus an error state.</p><details class="solution"><summary>Check your approach</summary><p>Abort in cleanup, check response.ok, handle non-abort errors, and still prevent obsolete state updates after parsing.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="12"> Mark lesson complete</label><nav aria-label="Lesson 12 navigation"><a href="#lesson-11">Previous lesson</a> <a href="#lesson-13">Next: Routing, nested layouts, and URL parameters</a></nav></div>
+</section><section class="lesson" id="lesson-13" data-lesson="13" aria-labelledby="lesson-13-title">
+  <div class="lesson-heading"><span class="lesson-number">13</span><div><p class="eyebrow">Lesson 13 of 24 · Intermediate</p><h2 id="lesson-13-title">Routing, nested layouts, and URL parameters</h2></div></div>
+  <p class="lesson-goal">Make the URL part of the application state.</p>
+  <p>React itself does not choose a routing system. React Router’s declarative mode maps locations to elements. A nested route renders through its parent Outlet, and useParams reads matched dynamic segments. Keep navigation in links so keyboard users and browser history have normal semantics.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-13/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React from &quot;react&quot;;
+import { BrowserRouter, Routes, Route, Link, Outlet, useParams } from &quot;react-router&quot;;
+function Layout() { return &lt;main&gt;&lt;nav&gt;&lt;Link to=&quot;/&quot;&gt;Home&lt;/Link&gt; &lt;Link to=&quot;/lessons/modules&quot;&gt;Modules&lt;/Link&gt;&lt;/nav&gt;&lt;Outlet /&gt;&lt;/main&gt;; }
+function Lesson() { const { id } = useParams(); return &lt;h1&gt;Lesson: {id}&lt;/h1&gt;; }
+export default function App() {
+  return &lt;BrowserRouter&gt;&lt;Routes&gt;
+    &lt;Route element={&lt;Layout /&gt;}&gt;
+      &lt;Route index element={&lt;h1&gt;Study library&lt;/h1&gt;} /&gt;
+      &lt;Route path=&quot;lessons/:id&quot; element={&lt;Lesson /&gt;} /&gt;
+      &lt;Route path=&quot;*&quot; element={&lt;h1&gt;Not found&lt;/h1&gt;} /&gt;
+    &lt;/Route&gt;
+  &lt;/Routes&gt;&lt;/BrowserRouter&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-13/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>BrowserRouter owns history integration for this client application.</li><li>The pathless layout supplies shared navigation and an Outlet.</li><li>The dynamic segment identifies data but still needs existence and permission checks in a real feature.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">In the Vite scaffold run npm install react-router@7, replace src/App.jsx, then npm run dev.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Home and Modules navigate without a full document reload; /lessons/modules displays Lesson: modules.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Production hosting must serve the SPA entry for valid client routes. A direct deep-link refresh otherwise may be handled as a server 404.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a nested lesson index and a link from that index to the detail route.</p><details class="solution"><summary>Check your approach</summary><p>Add a lessons route with an Outlet, an index child listing links, and a :id child for details.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://reactrouter.com/start/declarative/routing">React Router declarative mode</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="13"> Mark lesson complete</label><nav aria-label="Lesson 13 navigation"><a href="#lesson-12">Previous lesson</a> <a href="#lesson-14">Next: Component tests with accessible queries</a></nav></div>
+</section><section class="lesson" id="lesson-14" data-lesson="14" aria-labelledby="lesson-14-title">
+  <div class="lesson-heading"><span class="lesson-number">14</span><div><p class="eyebrow">Lesson 14 of 24 · Intermediate</p><h2 id="lesson-14-title">Component tests with accessible queries</h2></div></div>
+  <p class="lesson-goal">Assert what a user can perceive and operate.</p>
+  <p>Component tests render a small interface and interact through its public controls. Queries by role and accessible name encourage useful semantics. jsdom supplies a simulated DOM for these tests; it is not a layout engine and cannot prove visual correctness. Explicit cleanup keeps test DOM and subscriptions isolated.</p>
+  <div class="code-block"><div class="code-label"><span>src/Counter.jsx</span>
+    <div><a href="labs/lesson-14/src/Counter.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/Counter.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/Counter.jsx code"><code class="language-jsx">import React, { useState } from &quot;react&quot;;
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return &lt;button onClick={() =&gt; setCount((value) =&gt; value + 1)}&gt;Completed {count}&lt;/button&gt;;
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/Counter.test.jsx</span>
+    <div><a href="labs/lesson-14/src/Counter.test.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/Counter.test.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/Counter.test.jsx code"><code class="language-jsx">// @vitest-environment jsdom
+import React from &quot;react&quot;;
+import { afterEach, expect, test } from &quot;vitest&quot;;
+import { cleanup, fireEvent, render, screen } from &quot;@testing-library/react&quot;;
+import Counter from &quot;./Counter.jsx&quot;;
+afterEach(cleanup);
+test(&quot;increments from the user control&quot;, () =&gt; {
+  render(&lt;Counter /&gt;);
+  fireEvent.click(screen.getByRole(&quot;button&quot;, { name: &quot;Completed 0&quot; }));
+  expect(screen.getByRole(&quot;button&quot;, { name: &quot;Completed 1&quot; })).toBeTruthy();
+});</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-14/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The test specifies its DOM environment at file level.</li><li>The accessible button name selects the control without coupling to a CSS class.</li><li>The expected post-click name proves the visible state changed.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">In the Vite scaffold run npm install -D vitest jsdom @testing-library/react @testing-library/dom. Save both files, then npx vitest run src/Counter.test.jsx.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>One component test passes.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>fireEvent is a low-level event helper. Use realistic user-event or browser tests when full keyboard and pointer sequences matter.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Test a disabled state after reaching a maximum count.</p><details class="solution"><summary>Check your approach</summary><p>Give the component a maximum, disable the button at that count, and assert the disabled property through the accessible button query.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://testing-library.com/docs/react-testing-library/intro/">Testing Library</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="14"> Mark lesson complete</label><nav aria-label="Lesson 14 navigation"><a href="#lesson-13">Previous lesson</a> <a href="#lesson-15">Next: Accessible reusable controls</a></nav></div>
+</section><section class="lesson" id="lesson-15" data-lesson="15" aria-labelledby="lesson-15-title">
+  <div class="lesson-heading"><span class="lesson-number">15</span><div><p class="eyebrow">Lesson 15 of 24 · Intermediate</p><h2 id="lesson-15-title">Accessible reusable controls</h2></div></div>
+  <p class="lesson-goal">Keep labels, errors, and IDs connected across instances.</p>
+  <p>A reusable form control must expose its accessible name and any error message. useId generates an identifier appropriate for component instances and server/client consistency. It is intended for accessibility relationships rather than list keys. Prefer native controls so keyboard and browser behavior are preserved.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-15/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { useId, useState } from &quot;react&quot;;
+function TitleField({ value, onChange, error }) {
+  const id = useId();
+  const errorId = `${id}-error`;
+  return &lt;div&gt;
+    &lt;label htmlFor={id}&gt;Lesson title&lt;/label&gt;
+    &lt;input id={id} value={value} onChange={onChange} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} /&gt;
+    {error &amp;&amp; &lt;p id={errorId}&gt;{error}&lt;/p&gt;}
+  &lt;/div&gt;;
+}
+export default function App() {
+  const [title, setTitle] = useState(&quot;&quot;);
+  return &lt;TitleField value={title} onChange={(event) =&gt; setTitle(event.target.value)} error={title.trim() ? &quot;&quot; : &quot;Enter a title&quot;} /&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-15/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The generated input ID connects its visible label.</li><li>aria-describedby connects the error only when one is present.</li><li>The parent owns validation and passes the current value rather than duplicating it inside the field.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx. Focus the input and inspect its accessibility properties.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The input is named Lesson title and its empty-state error is associated with it.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Error announcements and timing require care. Avoid repeatedly announcing validation before a user has had a chance to enter a value.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Render two TitleField instances and verify their IDs do not collide.</p><details class="solution"><summary>Check your approach</summary><p>Give each field its own parent state; useId produces independent relationships for each rendered instance.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="15"> Mark lesson complete</label><nav aria-label="Lesson 15 navigation"><a href="#lesson-14">Previous lesson</a> <a href="#lesson-16">Next: Memoization, identity, and profiling</a></nav></div>
+</section><section class="lesson" id="lesson-16" data-lesson="16" aria-labelledby="lesson-16-title">
+  <div class="lesson-heading"><span class="lesson-number">16</span><div><p class="eyebrow">Lesson 16 of 24 · Intermediate</p><h2 id="lesson-16-title">Memoization, identity, and profiling</h2></div></div>
+  <p class="lesson-goal">Optimize an observed render cost rather than every function.</p>
+  <p>memo can skip a child render when its props compare equal. useMemo retains a calculation result and useCallback retains a function identity between dependency changes. These are performance tools, not correctness guarantees. Measure with the Profiler and verify that the work being avoided is more expensive than the optimization overhead.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-16/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { memo, useCallback, useMemo, useState } from &quot;react&quot;;
+const LessonList = memo(function LessonList({ lessons, onSelect }) {
+  return &lt;ul&gt;{lessons.map((lesson) =&gt; &lt;li key={lesson.id}&gt;&lt;button onClick={() =&gt; onSelect(lesson.id)}&gt;{lesson.title}&lt;/button&gt;&lt;/li&gt;)}&lt;/ul&gt;;
+});
+const source = [{ id: 1, title: &quot;Memoization&quot; }, { id: 2, title: &quot;Profiling&quot; }];
+export default function App() {
+  const [query, setQuery] = useState(&quot;&quot;);
+  const [selected, setSelected] = useState(null);
+  const visible = useMemo(() =&gt; source.filter((item) =&gt; item.title.toLowerCase().includes(query.toLowerCase())), [query]);
+  const select = useCallback((id) =&gt; setSelected(id), []);
+  return &lt;main&gt;&lt;input aria-label=&quot;Search lessons&quot; value={query} onChange={(event) =&gt; setQuery(event.target.value)} /&gt;&lt;LessonList lessons={visible} onSelect={select} /&gt;&lt;p&gt;Selected: {selected}&lt;/p&gt;&lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-16/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The filtered array identity is retained while query is unchanged.</li><li>The selection callback does not depend on a captured selected value.</li><li>The memoized child can skip a render caused only by the selected state changing.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx and inspect renders using React developer tools Profiler if available.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Filtering and selection work; selecting an item does not change the filtered data props.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>React Compiler may perform memoization in configured projects. Do not assume a manual optimization is necessary or preserve it without evidence.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Remove memoization and compare representative profiling results rather than render-count guesses.</p><details class="solution"><summary>Check your approach</summary><p>Use the same list size and interaction sequence for both versions, then compare commit duration and user-visible latency.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="16"> Mark lesson complete</label><nav aria-label="Lesson 16 navigation"><a href="#lesson-15">Previous lesson</a> <a href="#lesson-17">Next: Code splitting with lazy and Suspense</a></nav></div>
+</section><div class="stage-heading" id="stage-advanced"><p class="eyebrow">Advanced stage</p><h2>Advanced modules</h2></div><section class="lesson" id="lesson-17" data-lesson="17" aria-labelledby="lesson-17-title">
+  <div class="lesson-heading"><span class="lesson-number">17</span><div><p class="eyebrow">Lesson 17 of 24 · Advanced</p><h2 id="lesson-17-title">Code splitting with lazy and Suspense</h2></div></div>
+  <p class="lesson-goal">Load a secondary UI module when it is first needed.</p>
+  <p>lazy defers loading a component module until it is rendered. Suspense provides a fallback while that import is pending. The imported module must provide a default component export for this usage. Loading failures belong in an error boundary. Splitting every tiny component creates overhead, so choose meaningful feature boundaries.</p>
+  <div class="code-block"><div class="code-label"><span>src/Report.jsx</span>
+    <div><a href="labs/lesson-17/src/Report.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/Report.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/Report.jsx code"><code class="language-jsx">import React from &quot;react&quot;;
+export default function Report() { return &lt;section&gt;&lt;h2&gt;Advanced report&lt;/h2&gt;&lt;p&gt;24 modules available&lt;/p&gt;&lt;/section&gt;; }</code></pre></div><div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-17/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { lazy, Suspense, useState } from &quot;react&quot;;
+const Report = lazy(() =&gt; import(&quot;./Report.jsx&quot;));
+export default function App() {
+  const [open, setOpen] = useState(false);
+  return &lt;main&gt;
+    &lt;button onClick={() =&gt; setOpen(true)}&gt;Open report&lt;/button&gt;
+    {open &amp;&amp; &lt;Suspense fallback={&lt;p role=&quot;status&quot;&gt;Loading report…&lt;/p&gt;}&gt;&lt;Report /&gt;&lt;/Suspense&gt;}
+  &lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-17/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The lazy declaration is outside the component so its identity stays stable.</li><li>The feature module is requested when open first becomes true.</li><li>Suspense displays the pending fallback without blocking the entire application.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save both files in the Vite scaffold. Run npm run build and inspect the generated chunks, or use the development network panel while opening the report.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The report appears after loading. A production build creates a separate report chunk.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A fast local import may finish before its loading fallback is visible. That does not mean splitting or Suspense is broken.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Wrap the Suspense region in the error boundary from lesson 19.</p><details class="solution"><summary>Check your approach</summary><p>Place the boundary outside Suspense so a rejected module import produces a useful error fallback rather than an uncaught application failure.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="17"> Mark lesson complete</label><nav aria-label="Lesson 17 navigation"><a href="#lesson-16">Previous lesson</a> <a href="#lesson-18">Next: Transitions and deferred rendering</a></nav></div>
+</section><section class="lesson" id="lesson-18" data-lesson="18" aria-labelledby="lesson-18-title">
+  <div class="lesson-heading"><span class="lesson-number">18</span><div><p class="eyebrow">Lesson 18 of 24 · Advanced</p><h2 id="lesson-18-title">Transitions and deferred rendering</h2></div></div>
+  <p class="lesson-goal">Keep urgent input separate from slower view updates.</p>
+  <p>A transition marks a state update as nonurgent so React can keep urgent interactions responsive. useDeferredValue lets part of the interface lag behind an input value. Neither mechanism makes an expensive synchronous event-handler calculation asynchronous. Split expensive rendering into components and measure a realistic workload.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-18/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { memo, useDeferredValue, useMemo, useState } from &quot;react&quot;;
+const items = Array.from({ length: 10000 }, (_, id) =&gt; `Lesson ${id}`);
+const Results = memo(function Results({ query }) {
+  const matching = useMemo(() =&gt; items.filter((item) =&gt; item.includes(query)), [query]);
+  return &lt;p&gt;{matching.length} matching lessons&lt;/p&gt;;
+});
+export default function App() {
+  const [query, setQuery] = useState(&quot;&quot;);
+  const deferredQuery = useDeferredValue(query);
+  return &lt;main&gt;
+    &lt;input aria-label=&quot;Search&quot; value={query} onChange={(event) =&gt; setQuery(event.target.value)} /&gt;
+    &lt;div style={{ opacity: query !== deferredQuery ? 0.6 : 1 }}&gt;&lt;Results query={deferredQuery} /&gt;&lt;/div&gt;
+  &lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-18/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The input uses the immediate query state.</li><li>The result component receives the deferred value.</li><li>Visual dimming signals when the displayed result is temporarily behind the input.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx and type a numeric query. Profile with a representative slower result renderer if needed.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The input remains controlled and the result count eventually matches the latest query.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A transition is not a debounce and does not reduce the number of network requests by itself.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Implement the same split using useTransition and a separate result-query state.</p><details class="solution"><summary>Check your approach</summary><p>Keep setQuery urgent and call setResultQuery inside startTransition. Display isPending while the nonurgent result update is rendering.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="18"> Mark lesson complete</label><nav aria-label="Lesson 18 navigation"><a href="#lesson-17">Previous lesson</a> <a href="#lesson-19">Next: Error boundaries and recovery scope</a></nav></div>
+</section><section class="lesson" id="lesson-19" data-lesson="19" aria-labelledby="lesson-19-title">
+  <div class="lesson-heading"><span class="lesson-number">19</span><div><p class="eyebrow">Lesson 19 of 24 · Advanced</p><h2 id="lesson-19-title">Error boundaries and recovery scope</h2></div></div>
+  <p class="lesson-goal">Keep a failed feature from removing the entire interface.</p>
+  <p>An error boundary catches rendering failures in its descendant tree and supplies a fallback. It does not catch arbitrary event-handler failures or rejected promises outside rendering. Place boundaries at recoverable feature boundaries, log useful diagnostics through the reporting system, and make retry behavior reset the right state.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-19/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { Component, useState } from &quot;react&quot;;
+class Boundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error, info) { console.error(error.message, info.componentStack); }
+  render() {
+    if (this.state.failed) return &lt;section&gt;&lt;p role=&quot;alert&quot;&gt;The report failed.&lt;/p&gt;&lt;button onClick={() =&gt; this.setState({ failed: false })}&gt;Retry report&lt;/button&gt;&lt;/section&gt;;
+    return this.props.children;
+  }
+}
+function Report() {
+  const [broken, setBroken] = useState(false);
+  if (broken) throw new Error(&quot;Practice render failure&quot;);
+  return &lt;button onClick={() =&gt; setBroken(true)}&gt;Simulate report failure&lt;/button&gt;;
+}
+export default function App() { return &lt;main&gt;&lt;h1&gt;Study library&lt;/h1&gt;&lt;Boundary&gt;&lt;Report /&gt;&lt;/Boundary&gt;&lt;/main&gt;; }</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-19/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The failure is thrown during a render triggered by the event.</li><li>The surrounding heading remains outside the failed feature boundary.</li><li>Retry renders a fresh Report after the failed child was unmounted.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx, trigger the practice failure, and activate Retry report. Development tooling may also show an error overlay.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>A feature fallback appears while the Study library heading remains visible; retry restores the feature.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not expose raw server errors or user data through a public fallback or client logs in production.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Catch a failed event-triggered save explicitly and show it as state instead of throwing it outside rendering.</p><details class="solution"><summary>Check your approach</summary><p>Use try/catch in the async event handler, set an error message state, and render a local status next to the form.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="19"> Mark lesson complete</label><nav aria-label="Lesson 19 navigation"><a href="#lesson-18">Previous lesson</a> <a href="#lesson-20">Next: Portals, dialogs, and focus restoration</a></nav></div>
+</section><section class="lesson" id="lesson-20" data-lesson="20" aria-labelledby="lesson-20-title">
+  <div class="lesson-heading"><span class="lesson-number">20</span><div><p class="eyebrow">Lesson 20 of 24 · Advanced</p><h2 id="lesson-20-title">Portals, dialogs, and focus restoration</h2></div></div>
+  <p class="lesson-goal">Render an overlay outside layout constraints while preserving semantics.</p>
+  <p>A portal changes where elements are inserted into the DOM without changing their React ownership. A native dialog provides modal semantics and focus behavior. Opening and closing it are imperative DOM operations, so synchronize them in an Effect. Restore focus to the invoking control when the modal is disposed.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-20/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { useEffect, useRef, useState } from &quot;react&quot;;
+import { createPortal } from &quot;react-dom&quot;;
+function StudyDialog({ onClose }) {
+  const dialog = useRef(null);
+  useEffect(() =&gt; {
+    const previous = document.activeElement;
+    dialog.current.showModal();
+    return () =&gt; { dialog.current?.close(); previous?.focus(); };
+  }, []);
+  return createPortal(&lt;dialog ref={dialog} onClose={() =&gt; { if (!dialog.current?.open) onClose(); }} aria-labelledby=&quot;dialog-title&quot;&gt;
+    &lt;h2 id=&quot;dialog-title&quot;&gt;Study settings&lt;/h2&gt;
+    &lt;form method=&quot;dialog&quot;&gt;&lt;button&gt;Close settings&lt;/button&gt;&lt;/form&gt;
+  &lt;/dialog&gt;, document.body);
+}
+export default function App() {
+  const [open, setOpen] = useState(false);
+  return &lt;main&gt;&lt;button onClick={() =&gt; setOpen(true)}&gt;Open settings&lt;/button&gt;{open &amp;&amp; &lt;StudyDialog onClose={() =&gt; setOpen(false)} /&gt;}&lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-20/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The portal places the dialog under body without lifting its state out of App.</li><li>showModal is called after the DOM node exists.</li><li>The dialog close event synchronizes the parent’s open state.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx in a modern browser. Open the dialog and close it with its button or Escape.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The dialog is modal and focus returns to the invoking button after it closes.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A portal alone does not create an accessible modal. Focus containment, accessible naming, dismissal, and scroll behavior still need deliberate handling.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a labeled input and confirm keyboard focus remains inside the open modal.</p><details class="solution"><summary>Check your approach</summary><p>Place a native labeled input inside the dialog and test Tab, Shift+Tab, Escape, and reopening with a keyboard.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="20"> Mark lesson complete</label><nav aria-label="Lesson 20 navigation"><a href="#lesson-19">Previous lesson</a> <a href="#lesson-21">Next: External stores and consistent snapshots</a></nav></div>
+</section><section class="lesson" id="lesson-21" data-lesson="21" aria-labelledby="lesson-21-title">
+  <div class="lesson-heading"><span class="lesson-number">21</span><div><p class="eyebrow">Lesson 21 of 24 · Advanced</p><h2 id="lesson-21-title">External stores and consistent snapshots</h2></div></div>
+  <p class="lesson-goal">Subscribe to state owned outside React.</p>
+  <p>useSyncExternalStore connects React rendering to an external source with a subscription and snapshot contract. A snapshot must retain its identity while the store has not changed. Return an unsubscribe function and keep subscription functions stable. For server rendering, supply a consistent initial server snapshot.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-21/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { useSyncExternalStore } from &quot;react&quot;;
+let count = 0;
+const listeners = new Set();
+const subscribe = (listener) =&gt; { listeners.add(listener); return () =&gt; listeners.delete(listener); };
+const getSnapshot = () =&gt; count;
+const getServerSnapshot = () =&gt; 0;
+function increment() { count += 1; listeners.forEach((listener) =&gt; listener()); }
+export default function App() {
+  const completed = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return &lt;button onClick={increment}&gt;{completed} completed&lt;/button&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-21/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The store owns its value and notifies subscribers after a change.</li><li>The primitive count is a stable snapshot until it actually changes.</li><li>The server snapshot gives hydration a known initial value for this toy store.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Replace src/App.jsx and click the counter.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The rendered count follows the external value.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A mutable module-level store is shared across server requests if used on a server. Isolate per-user/request state rather than copying this browser-only store into SSR.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Convert the snapshot to an object while preserving reference stability.</p><details class="solution"><summary>Check your approach</summary><p>Replace the stored value with an immutable object only on an update and return that object directly; do not create a fresh object inside every getSnapshot call.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="21"> Mark lesson complete</label><nav aria-label="Lesson 21 navigation"><a href="#lesson-20">Previous lesson</a> <a href="#lesson-22">Next: Form Actions and useActionState</a></nav></div>
+</section><section class="lesson" id="lesson-22" data-lesson="22" aria-labelledby="lesson-22-title">
+  <div class="lesson-heading"><span class="lesson-number">22</span><div><p class="eyebrow">Lesson 22 of 24 · Advanced</p><h2 id="lesson-22-title">Form Actions and useActionState</h2></div></div>
+  <p class="lesson-goal">Model pending, success, and validation failure as one action flow.</p>
+  <p>React 19 form Actions can receive FormData and return updated state through useActionState. The Hook supplies pending state and serializes the action’s state updates. Validate data before saving and return expected validation failures as state. This example simulates saving locally and does not create a trusted server boundary.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-22/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { useActionState } from &quot;react&quot;;
+async function save(previous, formData) {
+  const title = String(formData.get(&quot;title&quot;) ?? &quot;&quot;).trim();
+  if (!title || title.length &gt; 100) return { message: &quot;Use 1–100 title characters&quot; };
+  await new Promise((resolve) =&gt; setTimeout(resolve, 200));
+  return { message: `Saved ${title}` };
+}
+export default function App() {
+  const [state, action, pending] = useActionState(save, { message: &quot;&quot; });
+  return &lt;form action={action}&gt;
+    &lt;label&gt;Title &lt;input name=&quot;title&quot; required maxLength={100} /&gt;&lt;/label&gt;
+    &lt;button disabled={pending}&gt;{pending ? &quot;Saving…&quot; : &quot;Save&quot;}&lt;/button&gt;
+    &lt;p role=&quot;status&quot;&gt;{state.message}&lt;/p&gt;
+  &lt;/form&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-22/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The action receives previous action state followed by FormData.</li><li>The form passes its named control values to the action.</li><li>The pending flag controls the UI during asynchronous work.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use React 19 in the Vite scaffold. Replace src/App.jsx and submit a title.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The button shows Saving… briefly, then the status reads Saved followed by the title.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Client validation can be bypassed. A real server action or API must independently authenticate, authorize, and validate the request.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Simulate a recoverable save failure and retain a useful retry message.</p><details class="solution"><summary>Check your approach</summary><p>Catch an expected transport failure inside the action, return a structured error state, and let the user submit again.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="22"> Mark lesson complete</label><nav aria-label="Lesson 22 navigation"><a href="#lesson-21">Previous lesson</a> <a href="#lesson-23">Next: Optimistic UI and reconciliation</a></nav></div>
+</section><section class="lesson" id="lesson-23" data-lesson="23" aria-labelledby="lesson-23-title">
+  <div class="lesson-heading"><span class="lesson-number">23</span><div><p class="eyebrow">Lesson 23 of 24 · Advanced</p><h2 id="lesson-23-title">Optimistic UI and reconciliation</h2></div></div>
+  <p class="lesson-goal">Show an anticipated result while preserving an authoritative state.</p>
+  <p>useOptimistic derives a temporary view while an Action is pending. Keep the confirmed state separate and update it only when the operation succeeds. When the Action finishes or fails, reconcile from that authoritative state. This local example simulates a confirmation delay; network mutations also need idempotency and failure policy.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.jsx</span>
+    <div><a href="labs/lesson-23/src/App.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.jsx code"><code class="language-jsx">import React, { startTransition, useOptimistic, useState } from &quot;react&quot;;
+export default function App() {
+  const [confirmed, setConfirmed] = useState(0);
+  const [optimistic, addOptimistic] = useOptimistic(confirmed, (value, delta) =&gt; value + delta);
+  const [error, setError] = useState(&quot;&quot;);
+  function complete() {
+    startTransition(async () =&gt; {
+      addOptimistic(1);
+      setError(&quot;&quot;);
+      try {
+        await new Promise((resolve) =&gt; setTimeout(resolve, 300));
+        startTransition(() =&gt; setConfirmed((value) =&gt; value + 1));
+      } catch {
+        setError(&quot;Could not confirm completion&quot;);
+      }
+    });
+  }
+  return &lt;main&gt;&lt;button onClick={complete}&gt;Complete lesson&lt;/button&gt;&lt;p&gt;{optimistic} completed {optimistic !== confirmed ? &quot;(confirming)&quot; : &quot;&quot;}&lt;/p&gt;&lt;p role=&quot;status&quot;&gt;{error}&lt;/p&gt;&lt;/main&gt;;
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-23/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Optimistic state starts from the last confirmed value.</li><li>The temporary delta is applied within an Action transition.</li><li>The authoritative count changes only after the simulated operation succeeds.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use React 19. Replace src/App.jsx and click Complete lesson.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The count increases immediately with a confirming label, then remains after confirmation.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Optimistic updates are a presentation strategy, not proof of server success. Financial, inventory, and permission-sensitive flows need an appropriate product policy.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Reject the simulated operation and verify the optimistic value returns to confirmed state.</p><details class="solution"><summary>Check your approach</summary><p>Replace the delay promise with one that rejects. Catch it as shown; do not update confirmed, and show the recoverable failure message.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="23"> Mark lesson complete</label><nav aria-label="Lesson 23 navigation"><a href="#lesson-22">Previous lesson</a> <a href="#lesson-24">Next: Server rendering and hydration contracts</a></nav></div>
+</section><section class="lesson" id="lesson-24" data-lesson="24" aria-labelledby="lesson-24-title">
+  <div class="lesson-heading"><span class="lesson-number">24</span><div><p class="eyebrow">Lesson 24 of 24 · Advanced</p><h2 id="lesson-24-title">Server rendering and hydration contracts</h2></div></div>
+  <p class="lesson-goal">Keep the initial client tree identical to the server output.</p>
+  <p>Server rendering produces initial HTML; hydration attaches React behavior to matching markup. The server and first client render must agree on content. This lab uses a shared component without JSX on the server and demonstrates its matching static output in a Vite-served document. It is a hydration exercise rather than a full production SSR server.</p>
+  <div class="code-block"><div class="code-label"><span>src/App.mjs</span>
+    <div><a href="labs/lesson-24/src/App.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy src/App.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/App.mjs code"><code class="language-javascript">import React from &quot;react&quot;;
+export default function App() { return React.createElement(&quot;h1&quot;, null, &quot;Study library&quot;); }</code></pre></div><div class="code-block"><div class="code-label"><span>server.mjs</span>
+    <div><a href="labs/lesson-24/server.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy server.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="server.mjs code"><code class="language-javascript">import React from &quot;react&quot;;
+import { renderToString } from &quot;react-dom/server&quot;;
+import App from &quot;./src/App.mjs&quot;;
+console.log(renderToString(React.createElement(App)));</code></pre></div><div class="code-block"><div class="code-label"><span>src/client.jsx</span>
+    <div><a href="labs/lesson-24/src/client.jsx">View source file</a><span class="code-language">jsx</span><button class="copy-button js-only" type="button" aria-label="Copy src/client.jsx">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/client.jsx code"><code class="language-jsx">import React from &quot;react&quot;;
+import { hydrateRoot } from &quot;react-dom/client&quot;;
+import App from &quot;./App.mjs&quot;;
+hydrateRoot(document.getElementById(&quot;root&quot;), &lt;App /&gt;);</code></pre></div><div class="code-block"><div class="code-label"><span>index.html</span>
+    <div><a href="labs/lesson-24/index.html">View source file</a><span class="code-language">html</span><button class="copy-button js-only" type="button" aria-label="Copy index.html">Copy</button></div></div>
+    <pre tabindex="0" aria-label="index.html code"><code class="language-html">&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Hydration lab&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;div id=&quot;root&quot;&gt;&lt;h1&gt;Study library&lt;/h1&gt;&lt;/div&gt;&lt;script type=&quot;module&quot; src=&quot;/src/client.jsx&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-24/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The same component defines server and browser content.</li><li>renderToString demonstrates the markup that belongs inside the root.</li><li>hydrateRoot reuses existing markup instead of starting with an empty client render.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save these files in a separate Vite React scaffold. Run node server.mjs to inspect HTML, then npm run dev to hydrate the matching document.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The server command prints &lt;h1&gt;Study library&lt;/h1&gt;; the browser hydrates that same heading.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not silence hydration warnings to hide arbitrary mismatches. They can attach behavior to an unexpected initial tree.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Introduce a Date.now value during rendering and explain why hydration can mismatch.</p><details class="solution"><summary>Check your approach</summary><p>Server and browser render at different times. Serialize a shared initial value from the server or defer browser-only display until after hydration.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://react.dev/learn">React learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="24"> Mark lesson complete</label><nav aria-label="Lesson 24 navigation"><a href="#lesson-23">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
 </section>
-    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/index.html">index.html</a></li><li><a href="examples/src/main.jsx">src/main.jsx</a></li><li><a href="examples/src/components/Lesson.jsx">src/components/Lesson.jsx</a></li><li><a href="examples/src/App.jsx">src/App.jsx</a></li><li><a href="examples/src/styles.css">src/styles.css</a></li></ul></section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the foundation project. Follow its environment and run instructions before starting the project. Intermediate and advanced examples have separate <a href="labs/README.md">lesson lab guides and source files</a>. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/index.html">index.html</a></li><li><a href="examples/src/main.jsx">src/main.jsx</a></li><li><a href="examples/src/components/Lesson.jsx">src/components/Lesson.jsx</a></li><li><a href="examples/src/App.jsx">src/App.jsx</a></li><li><a href="examples/src/styles.css">src/styles.css</a></li></ul></section>
     <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://react.dev/learn" rel="noreferrer">React learning</a></li><li><a href="https://react.dev/reference/react/useState" rel="noreferrer">State updates</a></li><li><a href="https://react.dev/reference/react/useEffect" rel="noreferrer">Effects</a></li><li><a href="https://vite.dev/guide/" rel="noreferrer">Vite setup</a></li></ul></section>
-    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Learn context and reducers when component data flow becomes more complex.</li><li>Continue to Next.js for routing and server-rendered React.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Extend the foundation project with two advanced modules and define observable acceptance checks before coding.</li><li>Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.</li><li>Use the linked official references to deepen specialized topics and check compatibility before applying a new version.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
     <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   </main>

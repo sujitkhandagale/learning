@@ -1,0 +1,8 @@
+@use "sass:color";
+$brand: #315dba;
+.button {
+  color: white;
+  background: $brand;
+  &:hover { background: color.scale($brand, $lightness: -15%, $space: oklch); }
+}
+.surface { background: color.mix(white, $brand, $weight: 92%, $method: oklch); }

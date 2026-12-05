@@ -4,12 +4,12 @@
   "category": "Framework",
   "mark": "Sp",
   "color": "#397a35",
-  "description": "Create a Java REST service with controllers, constructor injection, validation, configuration, error handling, and tests.",
+  "description": "Learn Java REST services, then build a tested companion with JPA, migrations, transactions, security, async work, caching, an outbox, metrics, and packaging.",
   "prerequisites": [
     "Complete Java classes, records, packages, collections, and exceptions.",
     "Understand JSON and HTTP methods/status codes."
   ],
-  "environment": "Use JDK 21+ and Maven 3.9+. The supplied project pins Spring Boot 4.0.3 and uses the webmvc and validation starters. For lessons 01–07 use a separate practice project, or inspect the corresponding final-project files. Java files belong under src/main/java/learning/demo/.",
+  "environment": "Use JDK 21+ and Maven 3.9+. The supplied project pins Spring Boot 4.0.3 and uses the webmvc and validation starters. For lessons 01–07 use a separate practice project, or inspect the corresponding final-project files. Java files belong under src/main/java/learning/demo/. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.",
   "structure": "study-service/\n  pom.xml                          # Maven dependencies and plugins\n  src/main/java/learning/demo/\n    StudyApplication.java          # entry point and component scan root\n    Lesson.java                    # data model\n    LessonService.java             # operations and in-memory data\n    LessonController.java          # HTTP endpoints\n    ApiErrors.java                 # HTTP error mapping\n  src/main/resources/application.properties\n  src/test/java/learning/demo/LessonServiceTest.java\n",
   "modules": [
     {
@@ -33,7 +33,9 @@
       "output": "The application starts an embedded HTTP server, normally on port 8080. Until a controller is added, /hello is not a defined endpoint.",
       "exercise": "Locate the web starter and Spring Boot Maven plugin in pom.xml.",
       "pitfall": "Keep the application class in the parent package learning.demo; sibling packages outside its scan tree are not automatically discovered.",
-      "solution": "The starter is under dependencies; spring-boot-maven-plugin is under build/plugins. Stop the server with Ctrl+C."
+      "solution": "The starter is under dependencies; spring-boot-maven-plugin is under build/plugins. Stop the server with Ctrl+C.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Controllers and JSON responses",
@@ -56,7 +58,9 @@
       "output": "{\"message\":\"Ready to learn Spring Boot\"}",
       "exercise": "Accept an optional name query parameter and include it in the greeting.",
       "pitfall": "Returning a preformatted JSON string bypasses the benefits of a typed response model. Return the object instead.",
-      "solution": "Add @RequestParam(defaultValue = \"Learner\") String name to the method and return new Greeting(\"Hello, \" + name). Import RequestParam."
+      "solution": "Add @RequestParam(defaultValue = \"Learner\") String name to the method and return new Greeting(\"Hello, \" + name). Import RequestParam.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Services and constructor injection",
@@ -85,7 +89,9 @@
       "output": "{\"message\":\"Hello, Learner\"}",
       "exercise": "Instantiate GreetingService directly in a Java test and call greet.",
       "pitfall": "Using new GreetingService() throughout controllers bypasses Spring-managed dependency composition.",
-      "solution": "A plain test can call new GreetingService().greet(\"Ada\") and expect Hello, Ada."
+      "solution": "A plain test can call new GreetingService().greet(\"Ada\") and expect Hello, Ada.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Data models and application modules",
@@ -120,7 +126,9 @@
       "output": "[{\"id\":1,\"title\":\"Dependency injection\",\"done\":false}]",
       "exercise": "Add another fixed lesson to the service response.",
       "pitfall": "A record is shallowly immutable. A record field containing a mutable list would still need defensive handling.",
-      "solution": "Return List.of(new Lesson(1, \"Dependency injection\", false), new Lesson(2, \"Validation\", false))."
+      "solution": "Return List.of(new Lesson(1, \"Dependency injection\", false), new Lesson(2, \"Validation\", false)).",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Request bodies and validation",
@@ -143,7 +151,9 @@
       "output": "A valid request returns HTTP 201 with the lesson. A blank title returns HTTP 400.",
       "exercise": "Send a title over 100 characters and verify it is rejected.",
       "pitfall": "Using javax.validation imports in this project is incorrect; use jakarta.validation with the supplied Spring Boot setup.",
-      "solution": "@Size(max = 100) rejects the longer title before the controller body executes."
+      "solution": "@Size(max = 100) rejects the longer title before the controller body executes.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Configuration and environment values",
@@ -172,7 +182,9 @@
       "output": "{\"message\":\"Keep learning\"} unless STUDY_MESSAGE is set in the process environment.",
       "exercise": "Start the app with STUDY_MESSAGE set to One lesson today.",
       "pitfall": "Changing an environment variable in another terminal does not change the environment of a running JVM. Restart the application.",
-      "solution": "On macOS/Linux run STUDY_MESSAGE=\"One lesson today\" mvn spring-boot:run, then request /message."
+      "solution": "On macOS/Linux run STUDY_MESSAGE=\"One lesson today\" mvn spring-boot:run, then request /message.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Error mapping and isolated tests",
@@ -207,7 +219,9 @@
       "output": "The test passes. To exercise the HTTP mapping, throw new LessonNotFound(7) from a temporary controller endpoint.",
       "exercise": "Add a second assertion for another missing identifier, then inspect the final project’s service tests.",
       "pitfall": "A controller advice is not a reason to catch all exceptions as 404. Map only the failures that actually mean a missing resource.",
-      "solution": "new LessonNotFound(12).getMessage() should be Lesson 12 not found. Leave unrelated exceptions out of this handler."
+      "solution": "new LessonNotFound(12).getMessage() should be Lesson 12 not found. Leave unrelated exceptions out of this handler.",
+      "level": "Foundation",
+      "project": false
     },
     {
       "title": "Project: a layered study service",
@@ -278,7 +292,626 @@
       "output": "Tests pass when dependencies are installed. POST creates an unfinished lesson; PATCH marks it complete; GET returns the completed lesson. A blank title returns 400 and completing id 99 returns 404.",
       "exercise": "Add a service method and endpoint to return a single lesson, with tests for an unknown ID.",
       "pitfall": "ConcurrentHashMap supports concurrent access but does not persist data. A real database requires a repository boundary and transaction decisions.",
-      "solution": "Implement get(long id), throw LessonNotFound when absent, expose GET /lessons/{id}, and assert both the success and missing cases in service tests."
+      "solution": "Implement get(long id), throw LessonNotFound when absent, expose GET /lessons/{id}, and assert both the success and missing cases in service tests.",
+      "level": "Foundation",
+      "project": true
+    },
+    {
+      "title": "Typed configuration, profiles, and validation",
+      "goal": "Bind runtime settings into a validated application contract.",
+      "explanation": "ConfigurationProperties groups related settings into a typed object. Validate required values at startup rather than finding a missing setting deep inside a request. Profiles select deliberate configuration variants, not a substitute for secret management. The Spring advanced lessons share a complete companion project in springBoot/advanced; their source files are assembled there so cross-module dependencies are available.",
+      "blocks": [
+        {
+          "label": "pom.xml",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>4.0.3</version><relativePath/></parent>\n  <groupId>learning</groupId><artifactId>study-advanced</artifactId><version>1.0.0</version>\n  <properties><java.version>21</java.version></properties>\n  <dependencies>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-validation</artifactId></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-jpa</artifactId></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-security</artifactId></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-oauth2-resource-server</artifactId></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-actuator</artifactId></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-cache</artifactId></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-flyway</artifactId></dependency>\n    <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><scope>runtime</scope></dependency>\n    <dependency><groupId>io.micrometer</groupId><artifactId>micrometer-registry-prometheus</artifactId><scope>runtime</scope></dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>\n  </dependencies>\n  <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins></build>\n</project>\n",
+          "language": "xml",
+          "path": "pom.xml",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/AdvancedApplication.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.context.properties.ConfigurationPropertiesScan;\nimport org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;\n@SpringBootApplication\n@ConfigurationPropertiesScan\n@EnableMethodSecurity\npublic class AdvancedApplication {\n    public static void main(String[] args) { SpringApplication.run(AdvancedApplication.class, args); }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/AdvancedApplication.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/StudyProperties.java",
+          "code": "package learning.advanced;\n\nimport jakarta.validation.constraints.Min;\nimport jakarta.validation.constraints.NotBlank;\nimport org.springframework.boot.context.properties.ConfigurationProperties;\nimport org.springframework.validation.annotation.Validated;\n@Validated\n@ConfigurationProperties(\"study\")\npublic record StudyProperties(@NotBlank String defaultCategory, @Min(1) int pageSize) {}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/StudyProperties.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/resources/application.properties",
+          "code": "server.port=8081\nserver.address=127.0.0.1\nstudy.default-category=backend\nstudy.page-size=10\nspring.datasource.url=jdbc:h2:mem:study_advanced;DB_CLOSE_DELAY=-1\nspring.datasource.username=sa\nspring.datasource.password=\nspring.jpa.hibernate.ddl-auto=validate\nspring.jpa.open-in-view=false\nspring.security.user.name=learner\nspring.security.user.password=${STUDY_PASSWORD}\nmanagement.endpoints.web.exposure.include=health,info,metrics,prometheus\nmanagement.endpoint.health.probes.enabled=true\nmanagement.endpoint.health.show-details=never\n",
+          "language": "properties",
+          "path": "src/main/resources/application.properties",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "ConfigurationPropertiesScan discovers the typed record.",
+        "Validation prevents an empty category or nonpositive page size.",
+        "The companion project uses an in-memory practice database and requires an environment password for local Basic authentication."
+      ],
+      "run": "Use the complete springBoot/advanced companion, not only these files: cd springBoot/advanced; mvn test. To run it, supply STUDY_PASSWORD through the environment and use mvn spring-boot:run.",
+      "output": "The full companion starts on loopback port 8081 with validated properties; its tests provide separate test credentials.",
+      "exercise": "Set study.page-size to zero and inspect startup validation.",
+      "solution": "Supply STUDY_PAGE_SIZE=0 and confirm startup fails before accepting requests. Restore a valid value afterward.",
+      "pitfall": "The H2 database is a lab convenience and resets with its JVM. A production database, migration plan, and credential provider must be configured separately.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "DTOs, ProblemDetail, and validation errors",
+      "goal": "Keep persistence types out of the public response contract.",
+      "explanation": "Request and response DTOs define the web contract separately from entities. ProblemDetail provides a structured error representation. Handle expected validation and missing-resource failures deliberately, and avoid returning raw exception internals. This advice belongs to the companion package and is shared by its controllers.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/LessonView.java",
+          "code": "package learning.advanced;\n\npublic record LessonView(long id, String title, boolean done, long version) {\n    public static LessonView from(StudyLessonEntity entity) {\n        return new LessonView(entity.getId(), entity.getTitle(), entity.isDone(), entity.getVersion());\n    }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/LessonView.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/LessonMissing.java",
+          "code": "package learning.advanced;\n\npublic class LessonMissing extends RuntimeException {\n    public LessonMissing(long id) { super(\"Lesson \" + id + \" not found\"); }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/LessonMissing.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/AdvancedErrors.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\nimport org.springframework.web.bind.annotation.*;\n@RestControllerAdvice\npublic class AdvancedErrors {\n    @ExceptionHandler(LessonMissing.class)\n    public ProblemDetail missing(LessonMissing error) {\n        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, error.getMessage());\n    }\n    @ExceptionHandler({MethodArgumentNotValidException.class, IllegalArgumentException.class})\n    public ProblemDetail invalid(Exception error) {\n        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, \"The request does not meet the lesson input contract\");\n    }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/AdvancedErrors.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The response record copies selected entity values before serialization.",
+        "Missing resources and invalid inputs produce distinct status codes.",
+        "Expected public errors do not include stack traces or database messages."
+      ],
+      "run": "Run the complete companion project and its tests. Request a nonexistent lesson with valid authentication: GET /advanced/lessons/999.",
+      "output": "The missing lesson response is HTTP 404 with a structured problem detail after authentication succeeds.",
+      "exercise": "Add field-level validation errors without echoing sensitive rejected values.",
+      "solution": "Extract safe field names and user-facing constraint messages from validation results and attach them as a bounded ProblemDetail property.",
+      "pitfall": "Do not return JPA entities directly to avoid writing DTOs. Lazy relationships, cycles, and internal fields then become accidental web contracts.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "JPA entities, repositories, and optimistic versions",
+      "goal": "Map a persistent model and let the repository own database access.",
+      "explanation": "An entity has persistence identity and lifecycle rules that differ from a DTO or immutable value record. JPA needs a usable no-argument constructor. A version column enables optimistic locking for concurrent updates. Spring Data generates repository behavior from its interfaces; that removes boilerplate, not the need to inspect queries and transaction boundaries.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/StudyLessonEntity.java",
+          "code": "package learning.advanced;\n\nimport jakarta.persistence.*;\n@Entity\n@Table(name = \"advanced_lessons\")\npublic class StudyLessonEntity {\n    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;\n    @Column(nullable = false, length = 100) private String title;\n    @Column(nullable = false) private boolean done;\n    @Version private long version;\n    protected StudyLessonEntity() {}\n    public StudyLessonEntity(String title) { this.title = title; }\n    public Long getId() { return id; }\n    public String getTitle() { return title; }\n    public boolean isDone() { return done; }\n    public long getVersion() { return version; }\n    public void complete() { done = true; }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/StudyLessonEntity.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/StudyLessonRepository.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.jpa.repository.JpaRepository;\npublic interface StudyLessonRepository extends JpaRepository<StudyLessonEntity, Long> {\n    Page<StudyLessonEntity> findByDone(boolean done, Pageable pageable);\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/StudyLessonRepository.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The ID generation strategy matches the companion migration’s identity column.",
+        "The version is maintained by the persistence provider rather than supplied by a client.",
+        "The derived repository query binds its boolean argument through the data framework."
+      ],
+      "run": "Use the complete companion and run mvn test. Schema creation is owned by the migration in lesson 15; Hibernate validates it rather than silently updating it.",
+      "output": "Entities can be created, retrieved, and completed through the tested service with optimistic version metadata.",
+      "exercise": "Write a test where two transactions update the same version.",
+      "solution": "Load the same entity into two independent persistence contexts, commit one update, and assert the second receives an optimistic-lock failure that the application maps appropriately.",
+      "pitfall": "Optimistic locking prevents a class of lost updates; it does not decide the user-facing conflict resolution policy.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Relationships, lazy loading, and N+1 queries",
+      "goal": "Load the graph a use case needs rather than traversing lazily during serialization.",
+      "explanation": "A lazy relationship defers loading, but repeated traversal can create one query per row. Entity graphs can request a needed relationship set for a particular repository method. Keep open-in-view disabled in the companion so accidental database work does not leak into web serialization. Map to DTOs within a deliberate data-access boundary.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/StudyCourseEntity.java",
+          "code": "package learning.advanced;\n\nimport jakarta.persistence.*;\n@Entity @Table(name = \"advanced_courses\")\npublic class StudyCourseEntity {\n    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;\n    @Column(nullable = false, length = 100) private String title;\n    protected StudyCourseEntity() {}\n    public StudyCourseEntity(String title) { this.title = title; }\n    public Long getId() { return id; }\n    public String getTitle() { return title; }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/StudyCourseEntity.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/EnrollmentEntity.java",
+          "code": "package learning.advanced;\n\nimport jakarta.persistence.*;\n@Entity @Table(name = \"advanced_enrollments\")\npublic class EnrollmentEntity {\n    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;\n    @ManyToOne(fetch = FetchType.LAZY, optional = false) @JoinColumn(name = \"course_id\") private StudyCourseEntity course;\n    @ManyToOne(fetch = FetchType.LAZY, optional = false) @JoinColumn(name = \"lesson_id\") private StudyLessonEntity lesson;\n    protected EnrollmentEntity() {}\n    public EnrollmentEntity(StudyCourseEntity course, StudyLessonEntity lesson) { this.course = course; this.lesson = lesson; }\n    public StudyCourseEntity getCourse() { return course; }\n    public StudyLessonEntity getLesson() { return lesson; }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/EnrollmentEntity.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/EnrollmentRepository.java",
+          "code": "package learning.advanced;\n\nimport java.util.List;\nimport org.springframework.data.jpa.repository.EntityGraph;\nimport org.springframework.data.jpa.repository.JpaRepository;\npublic interface EnrollmentRepository extends JpaRepository<EnrollmentEntity, Long> {\n    @EntityGraph(attributePaths = {\"course\", \"lesson\"})\n    List<EnrollmentEntity> findByCourse_Id(Long courseId);\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/EnrollmentRepository.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The relationship fields are lazy by default in this declared mapping.",
+        "The repository method requests course and lesson together for this use case.",
+        "The entity graph controls a query fetch plan rather than changing every query globally."
+      ],
+      "run": "Compile and run the complete companion. Add integration fixtures for a course, two lessons, and enrollments, then inspect SQL for findByCourse_Id within a transaction.",
+      "output": "The schema and repository compile; the graph can load the requested relationships without a per-row lazy query pattern for that method.",
+      "exercise": "Create a DTO projection for the enrollment report and measure its SQL.",
+      "solution": "Return exactly course title and lesson title through a tested query/projection, and compare rows, joins, and statement count with the entity-graph approach.",
+      "pitfall": "Collection fetch joins combined with pagination need special care. Do not assume one graph annotation makes every paging query efficient.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Service transactions and an outbox write boundary",
+      "goal": "Keep related state changes under one database commit.",
+      "explanation": "A service transaction should own the business unit of work. The companion creates a lesson and an outbox fact in the same transaction, then publishes an in-process event whose listener is defined later. This keeps the database fact atomic while making the external-delivery gap visible. Proxy-based transactions must be entered through the managed service boundary.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/AdvancedStudyService.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.context.ApplicationEventPublisher;\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n@Service\npublic class AdvancedStudyService {\n    private final StudyLessonRepository lessons;\n    private final OutboxRepository outbox;\n    private final ApplicationEventPublisher events;\n    public AdvancedStudyService(StudyLessonRepository lessons, OutboxRepository outbox, ApplicationEventPublisher events) {\n        this.lessons = lessons; this.outbox = outbox; this.events = events;\n    }\n    @Transactional\n    public LessonView create(String title) {\n        if (title == null || title.isBlank() || title.length() > 100) throw new IllegalArgumentException(\"Invalid title\");\n        var lesson = lessons.save(new StudyLessonEntity(title.trim()));\n        outbox.save(new OutboxEventEntity(lesson.getId(), \"lesson.created\"));\n        events.publishEvent(new LessonCreated(lesson.getId()));\n        return LessonView.from(lesson);\n    }\n    @Transactional\n    public LessonView complete(long id) {\n        var lesson = lessons.findById(id).orElseThrow(() -> new LessonMissing(id));\n        lesson.complete();\n        lessons.flush();\n        return LessonView.from(lesson);\n    }\n    @Transactional(readOnly = true)\n    public LessonView get(long id) { return LessonView.from(lessons.findById(id).orElseThrow(() -> new LessonMissing(id))); }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/AdvancedStudyService.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The service constructor exposes its database and event dependencies.",
+        "The lesson and outbox inserts share the same transaction manager and connection context.",
+        "The returned DTO avoids lazy entity access in the web layer."
+      ],
+      "run": "Run the complete companion tests. The outbox classes used here are supplied by lesson 21 in the same advanced project.",
+      "output": "Creating a valid lesson inserts a lesson and an outbox event together. An exception before commit rolls back both.",
+      "exercise": "Force the outbox insert to fail in an integration test and verify no lesson commits.",
+      "solution": "Use a controlled failing repository or a real constraint violation in a disposable test transaction, then verify from a fresh transaction after rollback.",
+      "pitfall": "Self-invocation bypasses normal proxy interception. Calling another @Transactional method on this inside the same object does not establish a new proxy boundary.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Pagination, sorting, and bounded API responses",
+      "goal": "Expose a stable DTO page rather than the framework’s internal Page JSON.",
+      "explanation": "A database page needs bounded size and a deterministic order. Restrict sort choices and use a stable ID tie-breaker. Return your own response DTO so framework serialization changes do not become API changes. A Page can require a count query; a Slice or cursor model may fit a large feed better.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/AdvancedLessonController.java",
+          "code": "package learning.advanced;\n\nimport java.util.List;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport org.springframework.data.domain.*;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.HttpStatus;\n@RestController\n@RequestMapping(\"/advanced/lessons\")\npublic class AdvancedLessonController {\n    public record CreateLesson(@NotBlank @Size(max = 100) String title) {}\n    public record LessonPage(List<LessonView> items, int page, int size, long total) {}\n    private final StudyLessonRepository lessons;\n    private final AdvancedStudyService service;\n    public AdvancedLessonController(StudyLessonRepository lessons, AdvancedStudyService service) { this.lessons = lessons; this.service = service; }\n    @GetMapping\n    public LessonPage list(@RequestParam(defaultValue = \"0\") int page, @RequestParam(defaultValue = \"10\") int size) {\n        if (page < 0 || size < 1 || size > 50) throw new IllegalArgumentException(\"Invalid page\");\n        var result = lessons.findAll(PageRequest.of(page, size, Sort.by(\"id\")));\n        return new LessonPage(result.map(LessonView::from).getContent(), page, size, result.getTotalElements());\n    }\n    @GetMapping(\"/{id}\") public LessonView get(@PathVariable(\"id\") long id) { return service.get(id); }\n    @PostMapping @ResponseStatus(HttpStatus.CREATED)\n    public LessonView create(@Valid @RequestBody CreateLesson request) { return service.create(request.title()); }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/AdvancedLessonController.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The controller accepts only a bounded numeric page and size.",
+        "The response shape is a named record with stable fields.",
+        "Create delegates to the transactional service instead of writing through the repository directly."
+      ],
+      "run": "Run the full companion with STUDY_PASSWORD configured. Request /advanced/lessons?page=0&size=5 with Basic credentials. Mutation requests in the default browser-compatible security profile require CSRF protection as described in lesson 17.",
+      "output": "An authenticated GET returns items, page, size, and total. An oversized size is rejected with a validation problem response.",
+      "exercise": "Add a done filter through the repository’s findByDone method.",
+      "solution": "Validate the optional boolean, choose the appropriate query, retain the same page ordering, and test empty and final pages.",
+      "pitfall": "Do not accept an arbitrary client field name as an unrestricted sort expression.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Flyway migrations and schema ownership",
+      "goal": "Create the schema with versioned SQL and validate entity mappings.",
+      "explanation": "One tool should own production schema evolution. The companion uses Flyway migrations and Hibernate validation rather than automatic schema updates. Applied migration checksums detect unexpected edits; add a new migration for a change instead of rewriting history. The SQL below targets the embedded H2 lab, so adapt and test a separate migration for MySQL or another production dialect.",
+      "blocks": [
+        {
+          "label": "src/main/resources/db/migration/V1__advanced_schema.sql",
+          "code": "CREATE TABLE advanced_lessons (\n  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,\n  title VARCHAR(100) NOT NULL, done BOOLEAN NOT NULL DEFAULT FALSE, version BIGINT NOT NULL DEFAULT 0\n);\nCREATE TABLE advanced_courses (\n  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, title VARCHAR(100) NOT NULL\n);\nCREATE TABLE advanced_enrollments (\n  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,\n  course_id BIGINT NOT NULL REFERENCES advanced_courses(id),\n  lesson_id BIGINT NOT NULL REFERENCES advanced_lessons(id),\n  UNIQUE(course_id, lesson_id)\n);\nCREATE TABLE advanced_outbox (\n  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,\n  lesson_id BIGINT NOT NULL, event_type VARCHAR(100) NOT NULL, delivered BOOLEAN NOT NULL DEFAULT FALSE\n);\nCREATE INDEX advanced_done_id ON advanced_lessons(done, id);\n",
+          "language": "sql",
+          "path": "src/main/resources/db/migration/V1__advanced_schema.sql",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The migration creates tables before Hibernate validates mappings.",
+        "The lesson version column matches optimistic locking metadata.",
+        "The outbox fact is stored in a normal database table, not an in-memory event queue."
+      ],
+      "run": "Run mvn test in springBoot/advanced. The configured migration location is the standard classpath:db/migration and the full pom includes the Boot Flyway starter.",
+      "output": "Flyway applies the initial migration and Hibernate schema validation succeeds for the companion mappings.",
+      "exercise": "Add V2__lesson_category.sql as an expand-only migration and test an upgrade from V1.",
+      "solution": "Add a nullable field first, update compatible code, backfill, and verify before a later constraint-tightening migration.",
+      "pitfall": "Do not use ddl-auto=update as a replacement for reviewable migrations. Test the real target database dialect before deployment.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Database integration tests and real HTTP authorization checks",
+      "goal": "Prove persistence behavior and a public access boundary.",
+      "explanation": "The companion tests run a real application context, migration, and embedded practice database. A transaction-scoped persistence test rolls back its fixtures. A separate HTTP test checks unauthenticated and authenticated reads using an actual random-port server. H2 is useful for a fast lab but does not prove behavior specific to MySQL; production code should also run target-database tests.",
+      "blocks": [
+        {
+          "label": "src/test/java/learning/advanced/AdvancedApplicationTest.java",
+          "code": "package learning.advanced;\nimport java.net.URI;\nimport java.net.http.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Base64;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.transaction.annotation.Transactional;\nimport static org.junit.jupiter.api.Assertions.*;\n@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {\n  \"spring.security.user.name=tester\", \"spring.security.user.password=practice-test-only\",\n  \"spring.datasource.url=jdbc:h2:mem:advanced_test;DB_CLOSE_DELAY=-1\"\n})\nclass AdvancedApplicationTest {\n    @Autowired AdvancedStudyService service;\n    @Autowired StudyLessonRepository lessons;\n    @Value(\"${local.server.port}\") int port;\n    @Test @Transactional\n    void persistsAndCompletesALesson() {\n        var created = service.create(\" Transactions \");\n        assertEquals(\"Transactions\", created.title());\n        service.complete(created.id());\n        assertTrue(lessons.findById(created.id()).orElseThrow().isDone());\n        assertThrows(IllegalArgumentException.class, () -> service.create(\"  \"));\n    }\n    @Test\n    void requiresAuthenticationForTheReadApi() throws Exception {\n        var client = HttpClient.newHttpClient();\n        var uri = URI.create(\"http://127.0.0.1:\" + port + \"/advanced/lessons\");\n        assertEquals(401, client.send(HttpRequest.newBuilder(uri).GET().build(), HttpResponse.BodyHandlers.discarding()).statusCode());\n        var token = Base64.getEncoder().encodeToString(\"tester:practice-test-only\".getBytes(StandardCharsets.UTF_8));\n        var request = HttpRequest.newBuilder(uri).header(\"Authorization\", \"Basic \" + token).GET().build();\n        assertEquals(200, client.send(request, HttpResponse.BodyHandlers.discarding()).statusCode());\n    }\n}\n",
+          "language": "java",
+          "path": "src/test/java/learning/advanced/AdvancedApplicationTest.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The random port prevents collision with another practice service.",
+        "The persistence test uses the managed service and real migration-created tables.",
+        "The request test proves that the actual filter chain protects the actual controller path."
+      ],
+      "run": "JDK 21+ and Maven 3.9+: cd springBoot/advanced, then mvn test. The test supplies local test credentials; do not reuse them for a deployed account.",
+      "output": "Two integration tests pass when the complete companion is configured correctly and localhost sockets are permitted.",
+      "exercise": "Run equivalent tests with a disposable container of your actual production database.",
+      "solution": "Use Testcontainers or an isolated CI database matching the target engine/version, apply the same migrations, and test locking, constraints, and query behavior.",
+      "pitfall": "A passing in-memory test is not evidence of production SQL compatibility, transaction isolation, or container networking.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Intermediate",
+      "project": false
+    },
+    {
+      "title": "Security filter chains, CSRF, and method boundaries",
+      "goal": "Protect the whole application with a deliberate default policy.",
+      "explanation": "A SecurityFilterChain matches and authorizes requests before controller code runs. Keep an explicit default rule so unmatched application routes do not silently become public. The companion’s default local profile uses Basic authentication and retains CSRF protection for unsafe requests. Basic credentials are only encoded, so use HTTPS in any real deployment.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/BasicSecurityConfig.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.context.annotation.*;\nimport org.springframework.security.config.Customizer;\nimport org.springframework.security.config.annotation.web.builders.HttpSecurity;\nimport org.springframework.security.web.SecurityFilterChain;\n@Configuration\n@Profile(\"!jwt\")\npublic class BasicSecurityConfig {\n    @Bean\n    SecurityFilterChain basicSecurity(HttpSecurity http) throws Exception {\n        return http.authorizeHttpRequests(auth -> auth\n            .requestMatchers(\"/actuator/health\", \"/actuator/health/**\").permitAll()\n            .requestMatchers(\"/advanced/admin/**\").hasRole(\"ADMIN\")\n            .anyRequest().authenticated())\n            .httpBasic(Customizer.withDefaults()).build();\n    }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/BasicSecurityConfig.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The profile prevents two competing chains when the JWT lab profile is selected.",
+        "Only the explicit health paths are public.",
+        "No global csrf.disable shortcut is used for a browser-compatible authentication mode."
+      ],
+      "run": "Run the full companion and compare unauthenticated /actuator/health with /advanced/lessons. Then request the lesson API with the configured Basic user.",
+      "output": "Health can be read without authentication; the lesson API returns 401 without credentials and 200 with valid credentials.",
+      "exercise": "Write a request test showing an unsafe authenticated request still needs a valid CSRF token in this profile.",
+      "solution": "Use Spring Security’s supported test helpers or a real token-bearing browser flow, assert rejection without the token, then success only with the correct token and permission.",
+      "pitfall": "Do not remove CSRF protection merely because an endpoint returns JSON. The relevant question is how browsers attach authentication credentials.",
+      "references": [
+        [
+          "Spring Security authorization",
+          "https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "OAuth2 resource servers and scoped authorization",
+      "goal": "Verify bearer tokens through a trusted issuer and enforce permissions.",
+      "explanation": "A resource server validates bearer tokens; it does not implement a login provider. Configure an actual issuer and validate claims through Spring Security. The companion JWT profile accepts only bearer authentication for its API and uses method security for the write scope. CSRF is ignored only for the stateless bearer API path, not for arbitrary session-based pages.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/JwtSecurityConfig.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.context.annotation.*;\nimport org.springframework.security.config.Customizer;\nimport org.springframework.security.config.annotation.web.builders.HttpSecurity;\nimport org.springframework.security.config.http.SessionCreationPolicy;\nimport org.springframework.security.web.SecurityFilterChain;\n@Configuration @Profile(\"jwt\")\npublic class JwtSecurityConfig {\n    @Bean\n    SecurityFilterChain jwtSecurity(HttpSecurity http) throws Exception {\n        return http.authorizeHttpRequests(auth -> auth\n            .requestMatchers(\"/actuator/health\", \"/actuator/health/**\").permitAll()\n            .anyRequest().authenticated())\n            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))\n            .csrf(csrf -> csrf.ignoringRequestMatchers(\"/advanced/**\"))\n            .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults())).build();\n    }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/JwtSecurityConfig.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/ScopedStudyOperations.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.security.access.prepost.PreAuthorize;\nimport org.springframework.stereotype.Service;\n@Service\npublic class ScopedStudyOperations {\n    private final AdvancedStudyService service;\n    public ScopedStudyOperations(AdvancedStudyService service) { this.service = service; }\n    @PreAuthorize(\"hasAuthority('SCOPE_lessons.write')\")\n    public LessonView complete(long id) { return service.complete(id); }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/ScopedStudyOperations.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/resources/application-jwt.properties",
+          "code": "spring.security.oauth2.resourceserver.jwt.issuer-uri=${STUDY_ISSUER}\n",
+          "language": "properties",
+          "path": "src/main/resources/application-jwt.properties",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The JWT profile selects a separate stateless authentication policy.",
+        "The issuer configuration allows key discovery and issuer verification through the security framework.",
+        "The method requires a specific granted authority rather than trusting a request field named role."
+      ],
+      "run": "The default companion tests use the non-JWT profile. To exercise JWT, use an authorized test issuer, set STUDY_ISSUER and STUDY_PASSWORD, and activate the jwt profile. Obtain a real test token from that issuer; do not fabricate an unsigned token.",
+      "output": "Anonymous API calls are rejected. Tokens must pass the configured resource-server verification, and the scoped service rejects identities without lessons.write.",
+      "exercise": "Add audience validation matching this API’s registered resource identifier.",
+      "solution": "Configure an additional supported token validator and test correct issuer/wrong audience, expired tokens, and missing scope separately.",
+      "pitfall": "Issuer and signature validation alone do not prove that every token is intended for this API. Configure audience and business authorization explicitly.",
+      "references": [
+        [
+          "JWT resource servers",
+          "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Async work, scheduling, and bounded executors",
+      "goal": "Give background tasks their own capacity and lifecycle.",
+      "explanation": "@Async dispatches managed calls through an executor; @Scheduled owns periodic execution independently of an HTTP request. Use bounded queues and define rejection, timeout, and shutdown behavior. Thread-bound transaction and security context do not automatically become a safe asynchronous workflow. A durable job belongs in persistent job infrastructure when it must survive process failure.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/WorkConfig.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.context.annotation.*;\nimport org.springframework.scheduling.annotation.*;\nimport org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;\n@Configuration @EnableAsync @EnableScheduling\npublic class WorkConfig {\n    @Bean(\"studyExecutor\")\n    public ThreadPoolTaskExecutor studyExecutor() {\n        var executor = new ThreadPoolTaskExecutor();\n        executor.setCorePoolSize(2); executor.setMaxPoolSize(4); executor.setQueueCapacity(20);\n        executor.setThreadNamePrefix(\"study-work-\");\n        executor.setWaitForTasksToCompleteOnShutdown(true);\n        executor.setAwaitTerminationSeconds(5);\n        return executor;\n    }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/WorkConfig.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/BackgroundStudyReport.java",
+          "code": "package learning.advanced;\n\nimport java.util.concurrent.CompletableFuture;\nimport org.springframework.scheduling.annotation.*;\nimport org.springframework.stereotype.Service;\n@Service\npublic class BackgroundStudyReport {\n    private final StudyLessonRepository lessons;\n    public BackgroundStudyReport(StudyLessonRepository lessons) { this.lessons = lessons; }\n    @Async(\"studyExecutor\")\n    public CompletableFuture<Long> countAsync() { return CompletableFuture.completedFuture(lessons.count()); }\n    @Scheduled(fixedDelayString = \"${study.report-delay-ms:60000}\")\n    public void logCount() { System.out.println(\"study.lesson_count=\" + lessons.count()); }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/BackgroundStudyReport.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The executor bounds active workers and queued tasks.",
+        "The async method must be called through the managed bean to dispatch onto the executor.",
+        "Fixed delay measures from the end of one scheduled run to the next start."
+      ],
+      "run": "Run the full companion and inspect its bounded executor configuration and periodic count log. Call countAsync through an injected BackgroundStudyReport bean in an integration test.",
+      "output": "The async result completes with the current count and the scheduled job logs periodically.",
+      "exercise": "Define what should happen when the task queue is full.",
+      "solution": "Choose a tested rejection policy and surface a bounded retry or failure response. Avoid silently creating more threads to hide overload.",
+      "pitfall": "An in-process scheduled task runs in every application instance unless coordinated. Do not assume a singleton schedule across a cluster.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Caching and explicit invalidation",
+      "goal": "Keep cache semantics aligned with the data owner.",
+      "explanation": "Caching can reduce repeated read cost, but invalidation and identity scope are part of correctness. Cache only values whose consistency policy is understood. The companion caches a selected title value rather than an entity graph. Proxy interception rules apply to both caching and invalidation, so an internal self-call can bypass the expected behavior.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/StudyCacheConfig.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.cache.annotation.EnableCaching;\n@Configuration @EnableCaching\npublic class StudyCacheConfig {}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/StudyCacheConfig.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/CachedLessonTitles.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.cache.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n@Service\npublic class CachedLessonTitles {\n    private final StudyLessonRepository lessons;\n    public CachedLessonTitles(StudyLessonRepository lessons) { this.lessons = lessons; }\n    @Cacheable(cacheNames = \"lessonTitles\", key = \"#id\")\n    @Transactional(readOnly = true)\n    public String title(long id) { return lessons.findById(id).orElseThrow(() -> new LessonMissing(id)).getTitle(); }\n    @CacheEvict(cacheNames = \"lessonTitles\", key = \"#id\")\n    public void forget(long id) {}\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/CachedLessonTitles.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The cache key identifies the requested resource.",
+        "The cached result is a simple scalar with no lazy persistence context.",
+        "The explicit eviction method is called through the managed bean after a relevant title change."
+      ],
+      "run": "Run the full companion. In a managed integration test, create a lesson, call title twice, inspect query counts, call forget, then read again.",
+      "output": "Repeated reads can use the configured cache; eviction causes a later read to load again.",
+      "exercise": "Choose a bounded production cache and test cross-instance invalidation requirements.",
+      "solution": "Use a maintained provider with a measured size/expiry policy and decide whether updates need shared invalidation, versioned keys, or a deliberately stale window.",
+      "pitfall": "The default simple cache is an in-process teaching store. It is not a distributed cache or an automatic data-consistency solution.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Transactional events and the outbox delivery gap",
+      "goal": "Distinguish after-commit notification from durable external delivery.",
+      "explanation": "A transactional listener can run after a successful commit, avoiding a notification for a rolled-back write. It still runs in the same process and can be lost if the process fails at the wrong time. An outbox row written with the business transaction provides a durable fact for a separate retryable publisher. The companion stores that fact but deliberately does not pretend its logging listener is a complete publisher.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/OutboxEventEntity.java",
+          "code": "package learning.advanced;\n\nimport jakarta.persistence.*;\n@Entity @Table(name = \"advanced_outbox\")\npublic class OutboxEventEntity {\n    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;\n    @Column(name = \"lesson_id\", nullable = false) private long lessonId;\n    @Column(name = \"event_type\", nullable = false, length = 100) private String eventType;\n    @Column(nullable = false) private boolean delivered;\n    protected OutboxEventEntity() {}\n    public OutboxEventEntity(long lessonId, String eventType) { this.lessonId = lessonId; this.eventType = eventType; }\n    public Long getId() { return id; }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/OutboxEventEntity.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/OutboxRepository.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.data.jpa.repository.JpaRepository;\npublic interface OutboxRepository extends JpaRepository<OutboxEventEntity, Long> {}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/OutboxRepository.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/LessonCreated.java",
+          "code": "package learning.advanced;\n\npublic record LessonCreated(long lessonId) {}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/LessonCreated.java",
+          "integration": "spring-advanced"
+        },
+        {
+          "label": "src/main/java/learning/advanced/LessonCreatedListener.java",
+          "code": "package learning.advanced;\n\nimport org.springframework.stereotype.Component;\nimport org.springframework.transaction.event.*;\n@Component\npublic class LessonCreatedListener {\n    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)\n    public void created(LessonCreated event) { System.out.println(\"study.lesson_created=\" + event.lessonId()); }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/LessonCreatedListener.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The outbox table participates in the same local database transaction as lesson creation.",
+        "The event record carries only the small domain fact needed by a listener.",
+        "The listener’s log occurs after commit, while the outbox remains available for a real delivery workflow."
+      ],
+      "run": "Run the full companion and its service integration test. Add a committed service invocation in a separate test to observe the after-commit listener.",
+      "output": "Successful committed creation leaves both the lesson and outbox fact; a rolled-back test does not trigger the after-commit log.",
+      "exercise": "Design a publisher that claims pending rows and makes duplicate delivery safe.",
+      "solution": "Give every event an idempotency identity, use bounded batches, persist delivery state/retry evidence, and test crash points before and after external acknowledgement.",
+      "pitfall": "After-commit listeners are not exactly-once delivery. Database persistence and an external message broker cannot be assumed to share one atomic commit.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "HTTP client deadlines and failure isolation",
+      "goal": "Bound downstream calls before adding retry behavior.",
+      "explanation": "RestClient provides a synchronous web client. Configure connection and response-read timeouts on its underlying request factory. Inspect status handling and keep remote DTOs separate from local entities. Retry only when the operation and failure mode permit it; a timeout after sending a mutation does not prove the remote side did nothing.",
+      "blocks": [
+        {
+          "label": "src/main/java/learning/advanced/RemoteCatalogClient.java",
+          "code": "package learning.advanced;\n\nimport java.net.http.HttpClient;\nimport java.time.Duration;\nimport org.springframework.http.client.JdkClientHttpRequestFactory;\nimport org.springframework.stereotype.Component;\nimport org.springframework.web.client.RestClient;\n@Component\npublic class RemoteCatalogClient {\n    private final RestClient client;\n    public RemoteCatalogClient() {\n        var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();\n        var factory = new JdkClientHttpRequestFactory(http);\n        factory.setReadTimeout(Duration.ofSeconds(3));\n        client = RestClient.builder().requestFactory(factory).baseUrl(\"http://127.0.0.1:3000\").build();\n    }\n    public String lessons() { return client.get().uri(\"/lessons\").retrieve().body(String.class); }\n}\n",
+          "language": "java",
+          "path": "src/main/java/learning/advanced/RemoteCatalogClient.java",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "The connection establishment and response-read deadlines are configured separately.",
+        "The client is constructed once per component rather than on every method call.",
+        "The remote endpoint remains a local practice dependency until explicitly configured for a real deployment."
+      ],
+      "run": "Run the Node.js foundation project on port 3000. Call RemoteCatalogClient.lessons from a managed companion integration test or a temporary authorized service path.",
+      "output": "The client returns the Node project’s JSON lesson list; an unavailable or slow remote service produces a bounded failure.",
+      "exercise": "Inject the base URL from typed properties and test a slow stub server.",
+      "solution": "Add a validated URI setting, use it in construction, and verify response timeouts with a controlled local stub.",
+      "pitfall": "Retries, circuit breakers, and bulkheads require a workload policy and evidence. Do not add an infinite retry around this method.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Actuator, metrics, and health exposure",
+      "goal": "Expose operational evidence under an explicit access policy.",
+      "explanation": "Actuator can report health and metrics, while a registry exports metrics in a monitoring backend format. The companion exposes selected endpoints but makes only health paths public in its custom security chain. Liveness and readiness have different meanings: a downstream database outage should not automatically become a restart instruction for every application instance.",
+      "blocks": [
+        {
+          "label": "src/main/resources/application-observe.properties",
+          "code": "management.endpoints.web.exposure.include=health,info,metrics,prometheus\nmanagement.endpoint.health.probes.enabled=true\nmanagement.endpoint.health.show-details=never\nmanagement.info.env.enabled=false\nserver.shutdown=graceful\nspring.lifecycle.timeout-per-shutdown-phase=10s\n",
+          "language": "properties",
+          "path": "src/main/resources/application-observe.properties",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "Exposure configuration decides which HTTP endpoints exist, while the security chain decides who can call them.",
+        "Detailed health data is not disclosed publicly.",
+        "The shutdown timeout bounds the framework-managed graceful phase."
+      ],
+      "run": "Run the full companion with the observe profile and configured STUDY_PASSWORD. Request /actuator/health publicly, then /actuator/prometheus with and without valid authentication.",
+      "output": "Health is available without details. The metrics export requires authentication under the companion policy.",
+      "exercise": "Add a custom domain metric without using user ID or lesson title as a metric label.",
+      "solution": "Record a bounded operation/result label set, and keep high-cardinality request identifiers in logs or traces.",
+      "pitfall": "Exposing every Actuator endpoint is not a safe default. Some endpoints reveal sensitive data or allow operational changes.",
+      "references": [
+        [
+          "Actuator endpoints",
+          "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
+    },
+    {
+      "title": "Production packaging and upgrade verification",
+      "goal": "Verify the built artifact and configuration, not only the IDE run.",
+      "explanation": "An executable Boot JAR packages the application and its runtime dependencies. Test the artifact with the intended runtime settings, database engine, migration history, security mode, health endpoints, and shutdown process. The companion’s embedded database is intentionally disposable; a production profile must provide a supported durable datasource and compatible migrations.",
+      "blocks": [
+        {
+          "label": "src/main/resources/application-production.properties",
+          "code": "server.address=${SERVER_ADDRESS:127.0.0.1}\nserver.shutdown=graceful\nspring.lifecycle.timeout-per-shutdown-phase=10s\nspring.jpa.hibernate.ddl-auto=validate\nspring.jpa.open-in-view=false\nmanagement.endpoint.health.show-details=never\n",
+          "language": "properties",
+          "path": "src/main/resources/application-production.properties",
+          "integration": "spring-advanced"
+        }
+      ],
+      "walkthrough": [
+        "Production settings preserve schema validation instead of silent schema mutation.",
+        "The bind address is explicit and defaults to loopback for this local exercise.",
+        "Graceful shutdown behavior is configured in the artifact’s runtime profile."
+      ],
+      "run": "From springBoot/advanced run mvn verify. Set STUDY_PASSWORD through the environment, then run java -jar target/study-advanced-1.0.0.jar --spring.profiles.active=production. Inspect health and authenticated GET /advanced/lessons, then stop gracefully.",
+      "output": "The verified local artifact starts with the selected profile, serves its protected read API, and shuts down through the configured lifecycle.",
+      "exercise": "Create an upgrade test from the previous schema migration on the real target database.",
+      "solution": "Start from a known old schema snapshot, apply only forward migrations, start the new artifact, and verify both old-compatible reads and new behavior before a rollout.",
+      "pitfall": "This production-named profile is a local packaging exercise, not a complete deployment configuration. It does not automatically provision TLS, durable storage, issuer policy, secret rotation, backups, or infrastructure.",
+      "references": [
+        [
+          "Spring Boot tutorial",
+          "https://docs.spring.io/spring-boot/tutorial/first-application/"
+        ]
+      ],
+      "level": "Advanced",
+      "project": false
     }
   ],
   "sources": [
@@ -304,7 +937,9 @@
     ]
   ],
   "next_steps": [
-    "Add a repository backed by a practice database and test persistence boundaries.",
-    "Learn request integration tests, authorization, and configuration profiles before deploying."
-  ]
+    "Extend the foundation project with two advanced modules and define observable acceptance checks before coding.",
+    "Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.",
+    "Use the linked official references to deepen specialized topics and check compatibility before applying a new version."
+  ],
+  "project_lesson": 8
 }

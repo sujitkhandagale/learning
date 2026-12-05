@@ -4,7 +4,7 @@ Build a responsive learning-card page. main.scss composes modules; the card part
 
 ## Requirements
 
-SCSS is a Sass syntax that compiles to CSS; browsers load the generated CSS. Use Node.js 22.12+ and Dart Sass through the sass npm package. Run npm init -y and npm install --save-dev sass in a scratch folder before the lessons.
+SCSS is a Sass syntax that compiles to CSS; browsers load the generated CSS. Use Node.js 22.12+ and Dart Sass through the sass npm package. Run npm init -y and npm install --save-dev sass in a scratch folder before the lessons. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.
 
 ## Run
 

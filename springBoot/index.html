@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Create a Java REST service with controllers, constructor injection, validation, configuration, error handling, and tests.">
+  <meta name="description" content="Learn Java REST services, then build a tested companion with JPA, migrations, transactions, security, async work, caching, an outbox, metrics, and packaging.">
   <meta name="color-scheme" content="light">
   <title>Spring Boot tutorial · Learning Fieldnotes</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,21 +19,21 @@
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/springBoot.svg" alt="" width="32" height="32"></span><div><strong>Spring Boot</strong><span>Framework · 8 lessons</span></div></div>
-    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/springBoot.svg" alt="" width="32" height="32"></span><div><strong>Spring Boot</strong><span>Framework · 24 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/24</span></label><progress id="course-progress" value="0" max="24">0 of 24</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
-      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Create and run an application</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Controllers and JSON responses</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Services and constructor injection</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Data models and application modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Request bodies and validation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Configuration and environment values</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Error mapping and isolated tests</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a layered study service</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+      <ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01" data-toc="1" data-level="Foundation"><span class="toc-number">01</span><span>Create and run an application</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2" data-level="Foundation"><span class="toc-number">02</span><span>Controllers and JSON responses</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3" data-level="Foundation"><span class="toc-number">03</span><span>Services and constructor injection</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4" data-level="Foundation"><span class="toc-number">04</span><span>Data models and application modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5" data-level="Foundation"><span class="toc-number">05</span><span>Request bodies and validation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6" data-level="Foundation"><span class="toc-number">06</span><span>Configuration and environment values</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7" data-level="Foundation"><span class="toc-number">07</span><span>Error mapping and isolated tests</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8" data-level="Foundation"><span class="toc-number">08</span><span>Project: a layered study service</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09" data-toc="9" data-level="Intermediate"><span class="toc-number">09</span><span>Typed configuration, profiles, and validation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-10" data-toc="10" data-level="Intermediate"><span class="toc-number">10</span><span>DTOs, ProblemDetail, and validation errors</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-11" data-toc="11" data-level="Intermediate"><span class="toc-number">11</span><span>JPA entities, repositories, and optimistic versions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-12" data-toc="12" data-level="Intermediate"><span class="toc-number">12</span><span>Relationships, lazy loading, and N+1 queries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-13" data-toc="13" data-level="Intermediate"><span class="toc-number">13</span><span>Service transactions and an outbox write boundary</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-14" data-toc="14" data-level="Intermediate"><span class="toc-number">14</span><span>Pagination, sorting, and bounded API responses</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-15" data-toc="15" data-level="Intermediate"><span class="toc-number">15</span><span>Flyway migrations and schema ownership</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-16" data-toc="16" data-level="Intermediate"><span class="toc-number">16</span><span>Database integration tests and real HTTP authorization checks</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17" data-toc="17" data-level="Advanced"><span class="toc-number">17</span><span>Security filter chains, CSRF, and method boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-18" data-toc="18" data-level="Advanced"><span class="toc-number">18</span><span>OAuth2 resource servers and scoped authorization</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-19" data-toc="19" data-level="Advanced"><span class="toc-number">19</span><span>Async work, scheduling, and bounded executors</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-20" data-toc="20" data-level="Advanced"><span class="toc-number">20</span><span>Caching and explicit invalidation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-21" data-toc="21" data-level="Advanced"><span class="toc-number">21</span><span>Transactional events and the outbox delivery gap</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-22" data-toc="22" data-level="Advanced"><span class="toc-number">22</span><span>HTTP client deadlines and failure isolation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-23" data-toc="23" data-level="Advanced"><span class="toc-number">23</span><span>Actuator, metrics, and health exposure</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-24" data-toc="24" data-level="Advanced"><span class="toc-number">24</span><span>Production packaging and upgrade verification</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
     </details>
     <a class="sidebar-resource" href="#project-files">Project source files</a>
     <a class="sidebar-resource" href="#references">Official documentation</a>
   </aside>
   <main id="main" class="course-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>Spring Boot</span></nav>
-    <header class="course-hero"><p class="eyebrow">Framework / step-by-step tutorial</p><h1>Spring Boot<span class="title-dot">.</span></h1><p class="lead">Create a Java REST service with controllers, constructor injection, validation, configuration, error handling, and tests.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
-    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete Java classes, records, packages, collections, and exceptions.</li><li>Understand JSON and HTTP methods/status codes.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use JDK 21+ and Maven 3.9+. The supplied project pins Spring Boot 4.0.3 and uses the webmvc and validation starters. For lessons 01–07 use a separate practice project, or inspect the corresponding final-project files. Java files belong under src/main/java/learning/demo/.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
-    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Create and run an application</strong><small>Understand the starter, entry point, and embedded server.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Controllers and JSON responses</strong><small>Map an HTTP path to a Java method.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Services and constructor injection</strong><small>Move reusable behavior outside the web layer.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Data models and application modules</strong><small>Separate the resource model from storage operations.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Request bodies and validation</strong><small>Validate a create request before it reaches storage.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Configuration and environment values</strong><small>Separate runtime settings from Java code.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Error mapping and isolated tests</strong><small>Translate an application failure into an HTTP response.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a layered study service</strong><small>Create, list, complete, and validate lessons.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
-    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <header class="course-hero"><p class="eyebrow">Framework / step-by-step tutorial</p><h1>Spring Boot<span class="title-dot">.</span></h1><p class="lead">Learn Java REST services, then build a tested companion with JPA, migrations, transactions, security, async work, caching, an outbox, metrics, and packaging.</p><div class="course-meta"><span>Foundation to advanced</span><span>24 numbered lessons</span><span>2 practice projects</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a><nav class="stage-links" aria-label="Curriculum stages"><a href="#stage-foundation"><strong>Foundation</strong><span>01–08</span></a><a href="#stage-intermediate"><strong>Intermediate</strong><span>09–16</span></a><a href="#stage-advanced"><strong>Advanced</strong><span>17–24</span></a></nav></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete Java classes, records, packages, collections, and exceptions.</li><li>Understand JSON and HTTP methods/status codes.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use JDK 21+ and Maven 3.9+. The supplied project pins Spring Boot 4.0.3 and uses the webmvc and validation starters. For lessons 01–07 use a separate practice project, or inspect the corresponding final-project files. Java files belong under src/main/java/learning/demo/. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the foundation project has its own <code>examples/</code> directory and later lessons have separate <code>labs/</code>. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Create and run an application</strong><small>Understand the starter, entry point, and embedded server.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Controllers and JSON responses</strong><small>Map an HTTP path to a Java method.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Services and constructor injection</strong><small>Move reusable behavior outside the web layer.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Data models and application modules</strong><small>Separate the resource model from storage operations.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Request bodies and validation</strong><small>Validate a create request before it reaches storage.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Configuration and environment values</strong><small>Separate runtime settings from Java code.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Error mapping and isolated tests</strong><small>Translate an application failure into an HTTP response.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a layered study service</strong><small>Create, list, complete, and validate lessons.</small></span><span class="lesson-kind">Project</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09"><span class="curriculum-number">09</span><span><strong>Typed configuration, profiles, and validation</strong><small>Bind runtime settings into a validated application contract.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-10"><span class="curriculum-number">10</span><span><strong>DTOs, ProblemDetail, and validation errors</strong><small>Keep persistence types out of the public response contract.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-11"><span class="curriculum-number">11</span><span><strong>JPA entities, repositories, and optimistic versions</strong><small>Map a persistent model and let the repository own database access.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-12"><span class="curriculum-number">12</span><span><strong>Relationships, lazy loading, and N+1 queries</strong><small>Load the graph a use case needs rather than traversing lazily during serialization.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-13"><span class="curriculum-number">13</span><span><strong>Service transactions and an outbox write boundary</strong><small>Keep related state changes under one database commit.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-14"><span class="curriculum-number">14</span><span><strong>Pagination, sorting, and bounded API responses</strong><small>Expose a stable DTO page rather than the framework’s internal Page JSON.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-15"><span class="curriculum-number">15</span><span><strong>Flyway migrations and schema ownership</strong><small>Create the schema with versioned SQL and validate entity mappings.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-16"><span class="curriculum-number">16</span><span><strong>Database integration tests and real HTTP authorization checks</strong><small>Prove persistence behavior and a public access boundary.</small></span><span class="lesson-kind">Intermediate</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17"><span class="curriculum-number">17</span><span><strong>Security filter chains, CSRF, and method boundaries</strong><small>Protect the whole application with a deliberate default policy.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-18"><span class="curriculum-number">18</span><span><strong>OAuth2 resource servers and scoped authorization</strong><small>Verify bearer tokens through a trusted issuer and enforce permissions.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-19"><span class="curriculum-number">19</span><span><strong>Async work, scheduling, and bounded executors</strong><small>Give background tasks their own capacity and lifecycle.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-20"><span class="curriculum-number">20</span><span><strong>Caching and explicit invalidation</strong><small>Keep cache semantics aligned with the data owner.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-21"><span class="curriculum-number">21</span><span><strong>Transactional events and the outbox delivery gap</strong><small>Distinguish after-commit notification from durable external delivery.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-22"><span class="curriculum-number">22</span><span><strong>HTTP client deadlines and failure isolation</strong><small>Bound downstream calls before adding retry behavior.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-23"><span class="curriculum-number">23</span><span><strong>Actuator, metrics, and health exposure</strong><small>Expose operational evidence under an explicit access policy.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-24"><span class="curriculum-number">24</span><span><strong>Production packaging and upgrade verification</strong><small>Verify the built artifact and configuration, not only the IDE run.</small></span><span class="lesson-kind">Advanced</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. The foundation project is in lesson 08; later lessons add focused intermediate and advanced labs.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
     <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
     <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-service/
   pom.xml                          # Maven dependencies and plugins
@@ -45,8 +45,8 @@
     ApiErrors.java                 # HTTP error mapping
   src/main/resources/application.properties
   src/test/java/learning/demo/LessonServiceTest.java</code></pre></div></section>
-    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
-  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Create and run an application</h2></div></div>
+    <div class="stage-heading" id="stage-foundation"><p class="eyebrow">Foundation stage</p><h2>Foundation modules</h2></div><section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 24 · Foundation</p><h2 id="lesson-01-title">Create and run an application</h2></div></div>
   <p class="lesson-goal">Understand the starter, entry point, and embedded server.</p>
   <p>Spring Boot configures a Spring application based on the dependencies and configuration you provide. A web starter supplies the web stack and an embedded server. Use Spring Initializr for a scratch Maven / Java project with group learning, artifact demo, Java 21, Spring Web, and Validation. The final example also includes a complete pom.xml.</p>
   <div class="code-block"><div class="code-label"><span>StudyApplication.java</span>
@@ -61,6 +61,7 @@ public class StudyApplication {
         SpringApplication.run(StudyApplication.class, args);
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>SpringApplication.run creates the application context and starts configured infrastructure.</li><li>@SpringBootApplication enables configuration and component scanning from this package downward.</li><li>A Maven starter brings a coordinated set of dependencies rather than one isolated JAR.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -69,9 +70,10 @@ mvn spring-boot:run</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>The application starts an embedded HTTP server, normally on port 8080. Until a controller is added, /hello is not a defined endpoint.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Keep the application class in the parent package learning.demo; sibling packages outside its scan tree are not automatically discovered.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Locate the web starter and Spring Boot Maven plugin in pom.xml.</p><details class="solution"><summary>Check your approach</summary><p>The starter is under dependencies; spring-boot-maven-plugin is under build/plugins. Stop the server with Ctrl+C.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Controllers and JSON responses</a></nav></div>
 </section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
-  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Controllers and JSON responses</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 24 · Foundation</p><h2 id="lesson-02-title">Controllers and JSON responses</h2></div></div>
   <p class="lesson-goal">Map an HTTP path to a Java method.</p>
   <p>@RestController marks a web component whose return values become response bodies. @GetMapping maps a GET path to a method. A Java record makes a compact response model with named fields. The web stack serializes it as JSON.</p>
   <div class="code-block"><div class="code-label"><span>HelloController.java</span>
@@ -88,6 +90,7 @@ public class HelloController {
         return new Greeting(&quot;Ready to learn Spring Boot&quot;);
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The controller lives below the application scan root.</li><li>@GetMapping(&quot;/hello&quot;) connects the URL to hello().</li><li>The Greeting record exposes a message property for JSON serialization.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -96,9 +99,10 @@ curl http://localhost:8080/hello</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>{&quot;message&quot;:&quot;Ready to learn Spring Boot&quot;}</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Returning a preformatted JSON string bypasses the benefits of a typed response model. Return the object instead.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Accept an optional name query parameter and include it in the greeting.</p><details class="solution"><summary>Check your approach</summary><p>Add @RequestParam(defaultValue = &quot;Learner&quot;) String name to the method and return new Greeting(&quot;Hello, &quot; + name). Import RequestParam.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Services and constructor injection</a></nav></div>
 </section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
-  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Services and constructor injection</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 24 · Foundation</p><h2 id="lesson-03-title">Services and constructor injection</h2></div></div>
   <p class="lesson-goal">Move reusable behavior outside the web layer.</p>
   <p>A service owns application behavior. Spring creates objects marked as components and can supply their dependencies through a constructor. With one constructor, an explicit @Autowired is unnecessary. Constructor injection makes required dependencies visible and allows ordinary Java construction in tests.</p>
   <div class="code-block"><div class="code-label"><span>GreetingService.java</span>
@@ -127,6 +131,7 @@ public class HelloController {
         return Map.of(&quot;message&quot;, service.greet(&quot;Learner&quot;));
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>@Service lets component scanning discover GreetingService.</li><li>The final field is assigned once through the controller constructor.</li><li>The controller handles HTTP; the service can be called without any HTTP objects.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -134,9 +139,10 @@ public class HelloController {
   <div class="expected"><h3>Expected result</h3><pre>{&quot;message&quot;:&quot;Hello, Learner&quot;}</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Using new GreetingService() throughout controllers bypasses Spring-managed dependency composition.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Instantiate GreetingService directly in a Java test and call greet.</p><details class="solution"><summary>Check your approach</summary><p>A plain test can call new GreetingService().greet(&quot;Ada&quot;) and expect Hello, Ada.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Data models and application modules</a></nav></div>
 </section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
-  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Data models and application modules</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 24 · Foundation</p><h2 id="lesson-04-title">Data models and application modules</h2></div></div>
   <p class="lesson-goal">Separate the resource model from storage operations.</p>
   <p>A record can model a read-only resource value. A service can create replacement records when state changes. This practice service starts with fixed data; the project later adds thread-safe mutable storage. Packages group related classes, while Maven dependencies declare external modules used by the application.</p>
   <div class="code-block"><div class="code-label"><span>Lesson.java</span>
@@ -165,6 +171,7 @@ public class LessonController {
     @GetMapping(&quot;/lessons&quot;)
     public List&lt;Lesson&gt; list() { return service.list(); }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>Lesson contains data, independent of web annotations.</li><li>The service owns how a lesson list is obtained.</li><li>The controller depends on the service contract rather than building the response data inline.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -172,9 +179,10 @@ public class LessonController {
   <div class="expected"><h3>Expected result</h3><pre>[{&quot;id&quot;:1,&quot;title&quot;:&quot;Dependency injection&quot;,&quot;done&quot;:false}]</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A record is shallowly immutable. A record field containing a mutable list would still need defensive handling.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add another fixed lesson to the service response.</p><details class="solution"><summary>Check your approach</summary><p>Return List.of(new Lesson(1, &quot;Dependency injection&quot;, false), new Lesson(2, &quot;Validation&quot;, false)).</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Request bodies and validation</a></nav></div>
 </section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
-  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Request bodies and validation</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 24 · Foundation</p><h2 id="lesson-05-title">Request bodies and validation</h2></div></div>
   <p class="lesson-goal">Validate a create request before it reaches storage.</p>
   <p>@RequestBody reads JSON into a request model. @Valid asks the validation layer to enforce its constraints. Use a dedicated request record so clients cannot set server-owned fields such as id. This focused endpoint echoes a validated creation response; persistent creation is in the project.</p>
   <div class="code-block"><div class="code-label"><span>CreateController.java</span>
@@ -195,6 +203,7 @@ public class CreateController {
         return new Lesson(1, request.title().trim(), false);
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The Validation starter provides implementations of the Jakarta validation constraints.</li><li>@NotBlank rejects null, empty, and whitespace-only titles.</li><li>The controller returns 201 after successful validation. This lesson’s fixed ID is only a demonstration.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -203,9 +212,10 @@ curl -i -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;title&quot
   <div class="expected"><h3>Expected result</h3><pre>A valid request returns HTTP 201 with the lesson. A blank title returns HTTP 400.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Using javax.validation imports in this project is incorrect; use jakarta.validation with the supplied Spring Boot setup.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Send a title over 100 characters and verify it is rejected.</p><details class="solution"><summary>Check your approach</summary><p>@Size(max = 100) rejects the longer title before the controller body executes.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Configuration and environment values</a></nav></div>
 </section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
-  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Configuration and environment values</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 24 · Foundation</p><h2 id="lesson-06-title">Configuration and environment values</h2></div></div>
   <p class="lesson-goal">Separate runtime settings from Java code.</p>
   <p>Spring Boot reads application.properties and other configuration sources. Environment variables can supply deployment-specific values. Keep credentials outside source files. A property placeholder can provide a harmless default for a display value.</p>
   <div class="code-block"><div class="code-label"><span>src/main/resources/application.properties</span>
@@ -228,6 +238,7 @@ public class ConfigController {
     @GetMapping(&quot;/message&quot;)
     public Map&lt;String, String&gt; message() { return Map.of(&quot;message&quot;, message); }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>server.port configures the embedded HTTP port.</li><li>The STUDY_MESSAGE placeholder has a default after the colon.</li><li>Constructor injection works for configured values as well as service objects.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -235,9 +246,10 @@ public class ConfigController {
   <div class="expected"><h3>Expected result</h3><pre>{&quot;message&quot;:&quot;Keep learning&quot;} unless STUDY_MESSAGE is set in the process environment.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Changing an environment variable in another terminal does not change the environment of a running JVM. Restart the application.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Start the app with STUDY_MESSAGE set to One lesson today.</p><details class="solution"><summary>Check your approach</summary><p>On macOS/Linux run STUDY_MESSAGE=&quot;One lesson today&quot; mvn spring-boot:run, then request /message.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Error mapping and isolated tests</a></nav></div>
 </section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
-  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Error mapping and isolated tests</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 24 · Foundation</p><h2 id="lesson-07-title">Error mapping and isolated tests</h2></div></div>
   <p class="lesson-goal">Translate an application failure into an HTTP response.</p>
   <p>An application exception describes a domain failure. A controller advice maps it to an HTTP status and JSON body. Service tests can instantiate the service directly and assert behavior without starting Spring or a web server. The final project includes both error mapping and JUnit Jupiter tests.</p>
   <div class="code-block"><div class="code-label"><span>LessonNotFound.java</span>
@@ -269,6 +281,7 @@ class LessonNotFoundTest {
         assertEquals(&quot;Lesson 7 not found&quot;, new LessonNotFound(7).getMessage());
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>@RestControllerAdvice discovers exception mappings for web controllers.</li><li>ResponseEntity sets the HTTP status and response body together.</li><li>A Jupiter @Test method runs through the Maven test phase when the test starter is present.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -277,9 +290,10 @@ mvn test</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>The test passes. To exercise the HTTP mapping, throw new LessonNotFound(7) from a temporary controller endpoint.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A controller advice is not a reason to catch all exceptions as 404. Map only the failures that actually mean a missing resource.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a second assertion for another missing identifier, then inspect the final project’s service tests.</p><details class="solution"><summary>Check your approach</summary><p>new LessonNotFound(12).getMessage() should be Lesson 12 not found. Leave unrelated exceptions out of this handler.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a layered study service</a></nav></div>
 </section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
-  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a layered study service</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 24 · Foundation</p><h2 id="lesson-08-title">Project: a layered study service</h2></div></div>
   <p class="lesson-goal">Create, list, complete, and validate lessons.</p>
   <p>The final project includes a Maven build, thread-safe in-memory service, REST controller, error advice, and focused service tests. The service validates its own input as well as relying on HTTP validation. Data resets when the process restarts. Use the supplied project rather than merging the scratch controllers.</p>
   <div class="code-block"><div class="code-label"><span>pom.xml</span>
@@ -419,6 +433,7 @@ class LessonServiceTest {
         assertThrows(LessonNotFound.class, () -&gt; new LessonService().complete(99));
     }
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The service owns storage and replaces immutable record values atomically when completing a lesson.</li><li>The controller maps HTTP inputs to service operations and exposes only the creation title.</li><li>The advice maps missing lessons to 404 and invalid titles to 400; service tests check successful and failing paths.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -432,11 +447,698 @@ curl http://localhost:8080/lessons</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Tests pass when dependencies are installed. POST creates an unfinished lesson; PATCH marks it complete; GET returns the completed lesson. A blank title returns 400 and completing id 99 returns 404.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>ConcurrentHashMap supports concurrent access but does not persist data. A real database requires a repository boundary and transaction decisions.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a service method and endpoint to return a single lesson, with tests for an unknown ID.</p><details class="solution"><summary>Check your approach</summary><p>Implement get(long id), throw LessonNotFound when absent, expose GET /lessons/{id}, and assert both the success and missing cases in service tests.</p></details></div>
-  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#lesson-09">Next: Typed configuration, profiles, and validation</a></nav></div>
+</section><div class="stage-heading" id="stage-intermediate"><p class="eyebrow">Intermediate stage</p><h2>Intermediate modules</h2></div><section class="lesson" id="lesson-09" data-lesson="9" aria-labelledby="lesson-09-title">
+  <div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">Lesson 9 of 24 · Intermediate</p><h2 id="lesson-09-title">Typed configuration, profiles, and validation</h2></div></div>
+  <p class="lesson-goal">Bind runtime settings into a validated application contract.</p>
+  <p>ConfigurationProperties groups related settings into a typed object. Validate required values at startup rather than finding a missing setting deep inside a request. Profiles select deliberate configuration variants, not a substitute for secret management. The Spring advanced lessons share a complete companion project in springBoot/advanced; their source files are assembled there so cross-module dependencies are available.</p>
+  <div class="code-block"><div class="code-label"><span>pom.xml</span>
+    <div><a href="labs/lesson-09/pom.xml">View source file</a><span class="code-language">xml</span><button class="copy-button js-only" type="button" aria-label="Copy pom.xml">Copy</button></div></div>
+    <pre tabindex="0" aria-label="pom.xml code"><code class="language-xml">&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;parent&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;&lt;version&gt;4.0.3&lt;/version&gt;&lt;relativePath/&gt;&lt;/parent&gt;
+  &lt;groupId&gt;learning&lt;/groupId&gt;&lt;artifactId&gt;study-advanced&lt;/artifactId&gt;&lt;version&gt;1.0.0&lt;/version&gt;
+  &lt;properties&gt;&lt;java.version&gt;21&lt;/java.version&gt;&lt;/properties&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-webmvc&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-security&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-oauth2-resource-server&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-actuator&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-cache&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-flyway&lt;/artifactId&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;com.h2database&lt;/groupId&gt;&lt;artifactId&gt;h2&lt;/artifactId&gt;&lt;scope&gt;runtime&lt;/scope&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;io.micrometer&lt;/groupId&gt;&lt;artifactId&gt;micrometer-registry-prometheus&lt;/artifactId&gt;&lt;scope&gt;runtime&lt;/scope&gt;&lt;/dependency&gt;
+    &lt;dependency&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;&lt;scope&gt;test&lt;/scope&gt;&lt;/dependency&gt;
+  &lt;/dependencies&gt;
+  &lt;build&gt;&lt;plugins&gt;&lt;plugin&gt;&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;&lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;&lt;/plugin&gt;&lt;/plugins&gt;&lt;/build&gt;
+&lt;/project&gt;</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/AdvancedApplication.java</span>
+    <div><a href="labs/lesson-09/src/main/java/learning/advanced/AdvancedApplication.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/AdvancedApplication.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/AdvancedApplication.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+@SpringBootApplication
+@ConfigurationPropertiesScan
+@EnableMethodSecurity
+public class AdvancedApplication {
+    public static void main(String[] args) { SpringApplication.run(AdvancedApplication.class, args); }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/StudyProperties.java</span>
+    <div><a href="labs/lesson-09/src/main/java/learning/advanced/StudyProperties.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/StudyProperties.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/StudyProperties.java code"><code class="language-java">package learning.advanced;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
+@Validated
+@ConfigurationProperties(&quot;study&quot;)
+public record StudyProperties(@NotBlank String defaultCategory, @Min(1) int pageSize) {}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/resources/application.properties</span>
+    <div><a href="labs/lesson-09/src/main/resources/application.properties">View source file</a><span class="code-language">properties</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/resources/application.properties">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/resources/application.properties code"><code class="language-properties">server.port=8081
+server.address=127.0.0.1
+study.default-category=backend
+study.page-size=10
+spring.datasource.url=jdbc:h2:mem:study_advanced;DB_CLOSE_DELAY=-1
+spring.datasource.username=sa
+spring.datasource.password=
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+spring.security.user.name=learner
+spring.security.user.password=${STUDY_PASSWORD}
+management.endpoints.web.exposure.include=health,info,metrics,prometheus
+management.endpoint.health.probes.enabled=true
+management.endpoint.health.show-details=never</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-09/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>ConfigurationPropertiesScan discovers the typed record.</li><li>Validation prevents an empty category or nonpositive page size.</li><li>The companion project uses an in-memory practice database and requires an environment password for local Basic authentication.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use the complete springBoot/advanced companion, not only these files: cd springBoot/advanced; mvn test. To run it, supply STUDY_PASSWORD through the environment and use mvn spring-boot:run.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The full companion starts on loopback port 8081 with validated properties; its tests provide separate test credentials.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>The H2 database is a lab convenience and resets with its JVM. A production database, migration plan, and credential provider must be configured separately.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Set study.page-size to zero and inspect startup validation.</p><details class="solution"><summary>Check your approach</summary><p>Supply STUDY_PAGE_SIZE=0 and confirm startup fails before accepting requests. Restore a valid value afterward.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="9"> Mark lesson complete</label><nav aria-label="Lesson 9 navigation"><a href="#lesson-08">Previous lesson</a> <a href="#lesson-10">Next: DTOs, ProblemDetail, and validation errors</a></nav></div>
+</section><section class="lesson" id="lesson-10" data-lesson="10" aria-labelledby="lesson-10-title">
+  <div class="lesson-heading"><span class="lesson-number">10</span><div><p class="eyebrow">Lesson 10 of 24 · Intermediate</p><h2 id="lesson-10-title">DTOs, ProblemDetail, and validation errors</h2></div></div>
+  <p class="lesson-goal">Keep persistence types out of the public response contract.</p>
+  <p>Request and response DTOs define the web contract separately from entities. ProblemDetail provides a structured error representation. Handle expected validation and missing-resource failures deliberately, and avoid returning raw exception internals. This advice belongs to the companion package and is shared by its controllers.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/LessonView.java</span>
+    <div><a href="labs/lesson-10/src/main/java/learning/advanced/LessonView.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/LessonView.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/LessonView.java code"><code class="language-java">package learning.advanced;
+
+public record LessonView(long id, String title, boolean done, long version) {
+    public static LessonView from(StudyLessonEntity entity) {
+        return new LessonView(entity.getId(), entity.getTitle(), entity.isDone(), entity.getVersion());
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/LessonMissing.java</span>
+    <div><a href="labs/lesson-10/src/main/java/learning/advanced/LessonMissing.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/LessonMissing.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/LessonMissing.java code"><code class="language-java">package learning.advanced;
+
+public class LessonMissing extends RuntimeException {
+    public LessonMissing(long id) { super(&quot;Lesson &quot; + id + &quot; not found&quot;); }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/AdvancedErrors.java</span>
+    <div><a href="labs/lesson-10/src/main/java/learning/advanced/AdvancedErrors.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/AdvancedErrors.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/AdvancedErrors.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+@RestControllerAdvice
+public class AdvancedErrors {
+    @ExceptionHandler(LessonMissing.class)
+    public ProblemDetail missing(LessonMissing error) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, error.getMessage());
+    }
+    @ExceptionHandler({MethodArgumentNotValidException.class, IllegalArgumentException.class})
+    public ProblemDetail invalid(Exception error) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, &quot;The request does not meet the lesson input contract&quot;);
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-10/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The response record copies selected entity values before serialization.</li><li>Missing resources and invalid inputs produce distinct status codes.</li><li>Expected public errors do not include stack traces or database messages.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the complete companion project and its tests. Request a nonexistent lesson with valid authentication: GET /advanced/lessons/999.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The missing lesson response is HTTP 404 with a structured problem detail after authentication succeeds.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not return JPA entities directly to avoid writing DTOs. Lazy relationships, cycles, and internal fields then become accidental web contracts.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add field-level validation errors without echoing sensitive rejected values.</p><details class="solution"><summary>Check your approach</summary><p>Extract safe field names and user-facing constraint messages from validation results and attach them as a bounded ProblemDetail property.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="10"> Mark lesson complete</label><nav aria-label="Lesson 10 navigation"><a href="#lesson-09">Previous lesson</a> <a href="#lesson-11">Next: JPA entities, repositories, and optimistic versions</a></nav></div>
+</section><section class="lesson" id="lesson-11" data-lesson="11" aria-labelledby="lesson-11-title">
+  <div class="lesson-heading"><span class="lesson-number">11</span><div><p class="eyebrow">Lesson 11 of 24 · Intermediate</p><h2 id="lesson-11-title">JPA entities, repositories, and optimistic versions</h2></div></div>
+  <p class="lesson-goal">Map a persistent model and let the repository own database access.</p>
+  <p>An entity has persistence identity and lifecycle rules that differ from a DTO or immutable value record. JPA needs a usable no-argument constructor. A version column enables optimistic locking for concurrent updates. Spring Data generates repository behavior from its interfaces; that removes boilerplate, not the need to inspect queries and transaction boundaries.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/StudyLessonEntity.java</span>
+    <div><a href="labs/lesson-11/src/main/java/learning/advanced/StudyLessonEntity.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/StudyLessonEntity.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/StudyLessonEntity.java code"><code class="language-java">package learning.advanced;
+
+import jakarta.persistence.*;
+@Entity
+@Table(name = &quot;advanced_lessons&quot;)
+public class StudyLessonEntity {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @Column(nullable = false, length = 100) private String title;
+    @Column(nullable = false) private boolean done;
+    @Version private long version;
+    protected StudyLessonEntity() {}
+    public StudyLessonEntity(String title) { this.title = title; }
+    public Long getId() { return id; }
+    public String getTitle() { return title; }
+    public boolean isDone() { return done; }
+    public long getVersion() { return version; }
+    public void complete() { done = true; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/StudyLessonRepository.java</span>
+    <div><a href="labs/lesson-11/src/main/java/learning/advanced/StudyLessonRepository.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/StudyLessonRepository.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/StudyLessonRepository.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface StudyLessonRepository extends JpaRepository&lt;StudyLessonEntity, Long&gt; {
+    Page&lt;StudyLessonEntity&gt; findByDone(boolean done, Pageable pageable);
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-11/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The ID generation strategy matches the companion migration’s identity column.</li><li>The version is maintained by the persistence provider rather than supplied by a client.</li><li>The derived repository query binds its boolean argument through the data framework.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use the complete companion and run mvn test. Schema creation is owned by the migration in lesson 15; Hibernate validates it rather than silently updating it.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Entities can be created, retrieved, and completed through the tested service with optimistic version metadata.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Optimistic locking prevents a class of lost updates; it does not decide the user-facing conflict resolution policy.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Write a test where two transactions update the same version.</p><details class="solution"><summary>Check your approach</summary><p>Load the same entity into two independent persistence contexts, commit one update, and assert the second receives an optimistic-lock failure that the application maps appropriately.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="11"> Mark lesson complete</label><nav aria-label="Lesson 11 navigation"><a href="#lesson-10">Previous lesson</a> <a href="#lesson-12">Next: Relationships, lazy loading, and N+1 queries</a></nav></div>
+</section><section class="lesson" id="lesson-12" data-lesson="12" aria-labelledby="lesson-12-title">
+  <div class="lesson-heading"><span class="lesson-number">12</span><div><p class="eyebrow">Lesson 12 of 24 · Intermediate</p><h2 id="lesson-12-title">Relationships, lazy loading, and N+1 queries</h2></div></div>
+  <p class="lesson-goal">Load the graph a use case needs rather than traversing lazily during serialization.</p>
+  <p>A lazy relationship defers loading, but repeated traversal can create one query per row. Entity graphs can request a needed relationship set for a particular repository method. Keep open-in-view disabled in the companion so accidental database work does not leak into web serialization. Map to DTOs within a deliberate data-access boundary.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/StudyCourseEntity.java</span>
+    <div><a href="labs/lesson-12/src/main/java/learning/advanced/StudyCourseEntity.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/StudyCourseEntity.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/StudyCourseEntity.java code"><code class="language-java">package learning.advanced;
+
+import jakarta.persistence.*;
+@Entity @Table(name = &quot;advanced_courses&quot;)
+public class StudyCourseEntity {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @Column(nullable = false, length = 100) private String title;
+    protected StudyCourseEntity() {}
+    public StudyCourseEntity(String title) { this.title = title; }
+    public Long getId() { return id; }
+    public String getTitle() { return title; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/EnrollmentEntity.java</span>
+    <div><a href="labs/lesson-12/src/main/java/learning/advanced/EnrollmentEntity.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/EnrollmentEntity.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/EnrollmentEntity.java code"><code class="language-java">package learning.advanced;
+
+import jakarta.persistence.*;
+@Entity @Table(name = &quot;advanced_enrollments&quot;)
+public class EnrollmentEntity {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false) @JoinColumn(name = &quot;course_id&quot;) private StudyCourseEntity course;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false) @JoinColumn(name = &quot;lesson_id&quot;) private StudyLessonEntity lesson;
+    protected EnrollmentEntity() {}
+    public EnrollmentEntity(StudyCourseEntity course, StudyLessonEntity lesson) { this.course = course; this.lesson = lesson; }
+    public StudyCourseEntity getCourse() { return course; }
+    public StudyLessonEntity getLesson() { return lesson; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/EnrollmentRepository.java</span>
+    <div><a href="labs/lesson-12/src/main/java/learning/advanced/EnrollmentRepository.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/EnrollmentRepository.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/EnrollmentRepository.java code"><code class="language-java">package learning.advanced;
+
+import java.util.List;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface EnrollmentRepository extends JpaRepository&lt;EnrollmentEntity, Long&gt; {
+    @EntityGraph(attributePaths = {&quot;course&quot;, &quot;lesson&quot;})
+    List&lt;EnrollmentEntity&gt; findByCourse_Id(Long courseId);
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-12/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The relationship fields are lazy by default in this declared mapping.</li><li>The repository method requests course and lesson together for this use case.</li><li>The entity graph controls a query fetch plan rather than changing every query globally.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Compile and run the complete companion. Add integration fixtures for a course, two lessons, and enrollments, then inspect SQL for findByCourse_Id within a transaction.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The schema and repository compile; the graph can load the requested relationships without a per-row lazy query pattern for that method.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Collection fetch joins combined with pagination need special care. Do not assume one graph annotation makes every paging query efficient.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create a DTO projection for the enrollment report and measure its SQL.</p><details class="solution"><summary>Check your approach</summary><p>Return exactly course title and lesson title through a tested query/projection, and compare rows, joins, and statement count with the entity-graph approach.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="12"> Mark lesson complete</label><nav aria-label="Lesson 12 navigation"><a href="#lesson-11">Previous lesson</a> <a href="#lesson-13">Next: Service transactions and an outbox write boundary</a></nav></div>
+</section><section class="lesson" id="lesson-13" data-lesson="13" aria-labelledby="lesson-13-title">
+  <div class="lesson-heading"><span class="lesson-number">13</span><div><p class="eyebrow">Lesson 13 of 24 · Intermediate</p><h2 id="lesson-13-title">Service transactions and an outbox write boundary</h2></div></div>
+  <p class="lesson-goal">Keep related state changes under one database commit.</p>
+  <p>A service transaction should own the business unit of work. The companion creates a lesson and an outbox fact in the same transaction, then publishes an in-process event whose listener is defined later. This keeps the database fact atomic while making the external-delivery gap visible. Proxy-based transactions must be entered through the managed service boundary.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/AdvancedStudyService.java</span>
+    <div><a href="labs/lesson-13/src/main/java/learning/advanced/AdvancedStudyService.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/AdvancedStudyService.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/AdvancedStudyService.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+@Service
+public class AdvancedStudyService {
+    private final StudyLessonRepository lessons;
+    private final OutboxRepository outbox;
+    private final ApplicationEventPublisher events;
+    public AdvancedStudyService(StudyLessonRepository lessons, OutboxRepository outbox, ApplicationEventPublisher events) {
+        this.lessons = lessons; this.outbox = outbox; this.events = events;
+    }
+    @Transactional
+    public LessonView create(String title) {
+        if (title == null || title.isBlank() || title.length() &gt; 100) throw new IllegalArgumentException(&quot;Invalid title&quot;);
+        var lesson = lessons.save(new StudyLessonEntity(title.trim()));
+        outbox.save(new OutboxEventEntity(lesson.getId(), &quot;lesson.created&quot;));
+        events.publishEvent(new LessonCreated(lesson.getId()));
+        return LessonView.from(lesson);
+    }
+    @Transactional
+    public LessonView complete(long id) {
+        var lesson = lessons.findById(id).orElseThrow(() -&gt; new LessonMissing(id));
+        lesson.complete();
+        lessons.flush();
+        return LessonView.from(lesson);
+    }
+    @Transactional(readOnly = true)
+    public LessonView get(long id) { return LessonView.from(lessons.findById(id).orElseThrow(() -&gt; new LessonMissing(id))); }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-13/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The service constructor exposes its database and event dependencies.</li><li>The lesson and outbox inserts share the same transaction manager and connection context.</li><li>The returned DTO avoids lazy entity access in the web layer.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the complete companion tests. The outbox classes used here are supplied by lesson 21 in the same advanced project.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Creating a valid lesson inserts a lesson and an outbox event together. An exception before commit rolls back both.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Self-invocation bypasses normal proxy interception. Calling another @Transactional method on this inside the same object does not establish a new proxy boundary.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Force the outbox insert to fail in an integration test and verify no lesson commits.</p><details class="solution"><summary>Check your approach</summary><p>Use a controlled failing repository or a real constraint violation in a disposable test transaction, then verify from a fresh transaction after rollback.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="13"> Mark lesson complete</label><nav aria-label="Lesson 13 navigation"><a href="#lesson-12">Previous lesson</a> <a href="#lesson-14">Next: Pagination, sorting, and bounded API responses</a></nav></div>
+</section><section class="lesson" id="lesson-14" data-lesson="14" aria-labelledby="lesson-14-title">
+  <div class="lesson-heading"><span class="lesson-number">14</span><div><p class="eyebrow">Lesson 14 of 24 · Intermediate</p><h2 id="lesson-14-title">Pagination, sorting, and bounded API responses</h2></div></div>
+  <p class="lesson-goal">Expose a stable DTO page rather than the framework’s internal Page JSON.</p>
+  <p>A database page needs bounded size and a deterministic order. Restrict sort choices and use a stable ID tie-breaker. Return your own response DTO so framework serialization changes do not become API changes. A Page can require a count query; a Slice or cursor model may fit a large feed better.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/AdvancedLessonController.java</span>
+    <div><a href="labs/lesson-14/src/main/java/learning/advanced/AdvancedLessonController.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/AdvancedLessonController.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/AdvancedLessonController.java code"><code class="language-java">package learning.advanced;
+
+import java.util.List;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import org.springframework.data.domain.*;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+@RestController
+@RequestMapping(&quot;/advanced/lessons&quot;)
+public class AdvancedLessonController {
+    public record CreateLesson(@NotBlank @Size(max = 100) String title) {}
+    public record LessonPage(List&lt;LessonView&gt; items, int page, int size, long total) {}
+    private final StudyLessonRepository lessons;
+    private final AdvancedStudyService service;
+    public AdvancedLessonController(StudyLessonRepository lessons, AdvancedStudyService service) { this.lessons = lessons; this.service = service; }
+    @GetMapping
+    public LessonPage list(@RequestParam(defaultValue = &quot;0&quot;) int page, @RequestParam(defaultValue = &quot;10&quot;) int size) {
+        if (page &lt; 0 || size &lt; 1 || size &gt; 50) throw new IllegalArgumentException(&quot;Invalid page&quot;);
+        var result = lessons.findAll(PageRequest.of(page, size, Sort.by(&quot;id&quot;)));
+        return new LessonPage(result.map(LessonView::from).getContent(), page, size, result.getTotalElements());
+    }
+    @GetMapping(&quot;/{id}&quot;) public LessonView get(@PathVariable(&quot;id&quot;) long id) { return service.get(id); }
+    @PostMapping @ResponseStatus(HttpStatus.CREATED)
+    public LessonView create(@Valid @RequestBody CreateLesson request) { return service.create(request.title()); }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-14/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The controller accepts only a bounded numeric page and size.</li><li>The response shape is a named record with stable fields.</li><li>Create delegates to the transactional service instead of writing through the repository directly.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the full companion with STUDY_PASSWORD configured. Request /advanced/lessons?page=0&amp;size=5 with Basic credentials. Mutation requests in the default browser-compatible security profile require CSRF protection as described in lesson 17.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>An authenticated GET returns items, page, size, and total. An oversized size is rejected with a validation problem response.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not accept an arbitrary client field name as an unrestricted sort expression.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a done filter through the repository’s findByDone method.</p><details class="solution"><summary>Check your approach</summary><p>Validate the optional boolean, choose the appropriate query, retain the same page ordering, and test empty and final pages.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="14"> Mark lesson complete</label><nav aria-label="Lesson 14 navigation"><a href="#lesson-13">Previous lesson</a> <a href="#lesson-15">Next: Flyway migrations and schema ownership</a></nav></div>
+</section><section class="lesson" id="lesson-15" data-lesson="15" aria-labelledby="lesson-15-title">
+  <div class="lesson-heading"><span class="lesson-number">15</span><div><p class="eyebrow">Lesson 15 of 24 · Intermediate</p><h2 id="lesson-15-title">Flyway migrations and schema ownership</h2></div></div>
+  <p class="lesson-goal">Create the schema with versioned SQL and validate entity mappings.</p>
+  <p>One tool should own production schema evolution. The companion uses Flyway migrations and Hibernate validation rather than automatic schema updates. Applied migration checksums detect unexpected edits; add a new migration for a change instead of rewriting history. The SQL below targets the embedded H2 lab, so adapt and test a separate migration for MySQL or another production dialect.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/resources/db/migration/V1__advanced_schema.sql</span>
+    <div><a href="labs/lesson-15/src/main/resources/db/migration/V1__advanced_schema.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/resources/db/migration/V1__advanced_schema.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/resources/db/migration/V1__advanced_schema.sql code"><code class="language-sql">CREATE TABLE advanced_lessons (
+  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  title VARCHAR(100) NOT NULL, done BOOLEAN NOT NULL DEFAULT FALSE, version BIGINT NOT NULL DEFAULT 0
+);
+CREATE TABLE advanced_courses (
+  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, title VARCHAR(100) NOT NULL
+);
+CREATE TABLE advanced_enrollments (
+  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  course_id BIGINT NOT NULL REFERENCES advanced_courses(id),
+  lesson_id BIGINT NOT NULL REFERENCES advanced_lessons(id),
+  UNIQUE(course_id, lesson_id)
+);
+CREATE TABLE advanced_outbox (
+  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  lesson_id BIGINT NOT NULL, event_type VARCHAR(100) NOT NULL, delivered BOOLEAN NOT NULL DEFAULT FALSE
+);
+CREATE INDEX advanced_done_id ON advanced_lessons(done, id);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-15/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The migration creates tables before Hibernate validates mappings.</li><li>The lesson version column matches optimistic locking metadata.</li><li>The outbox fact is stored in a normal database table, not an in-memory event queue.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run mvn test in springBoot/advanced. The configured migration location is the standard classpath:db/migration and the full pom includes the Boot Flyway starter.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Flyway applies the initial migration and Hibernate schema validation succeeds for the companion mappings.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not use ddl-auto=update as a replacement for reviewable migrations. Test the real target database dialect before deployment.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add V2__lesson_category.sql as an expand-only migration and test an upgrade from V1.</p><details class="solution"><summary>Check your approach</summary><p>Add a nullable field first, update compatible code, backfill, and verify before a later constraint-tightening migration.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="15"> Mark lesson complete</label><nav aria-label="Lesson 15 navigation"><a href="#lesson-14">Previous lesson</a> <a href="#lesson-16">Next: Database integration tests and real HTTP authorization checks</a></nav></div>
+</section><section class="lesson" id="lesson-16" data-lesson="16" aria-labelledby="lesson-16-title">
+  <div class="lesson-heading"><span class="lesson-number">16</span><div><p class="eyebrow">Lesson 16 of 24 · Intermediate</p><h2 id="lesson-16-title">Database integration tests and real HTTP authorization checks</h2></div></div>
+  <p class="lesson-goal">Prove persistence behavior and a public access boundary.</p>
+  <p>The companion tests run a real application context, migration, and embedded practice database. A transaction-scoped persistence test rolls back its fixtures. A separate HTTP test checks unauthenticated and authenticated reads using an actual random-port server. H2 is useful for a fast lab but does not prove behavior specific to MySQL; production code should also run target-database tests.</p>
+  <div class="code-block"><div class="code-label"><span>src/test/java/learning/advanced/AdvancedApplicationTest.java</span>
+    <div><a href="labs/lesson-16/src/test/java/learning/advanced/AdvancedApplicationTest.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/test/java/learning/advanced/AdvancedApplicationTest.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/test/java/learning/advanced/AdvancedApplicationTest.java code"><code class="language-java">package learning.advanced;
+import java.net.URI;
+import java.net.http.*;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.*;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+import static org.junit.jupiter.api.Assertions.*;
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
+  &quot;spring.security.user.name=tester&quot;, &quot;spring.security.user.password=practice-test-only&quot;,
+  &quot;spring.datasource.url=jdbc:h2:mem:advanced_test;DB_CLOSE_DELAY=-1&quot;
+})
+class AdvancedApplicationTest {
+    @Autowired AdvancedStudyService service;
+    @Autowired StudyLessonRepository lessons;
+    @Value(&quot;${local.server.port}&quot;) int port;
+    @Test @Transactional
+    void persistsAndCompletesALesson() {
+        var created = service.create(&quot; Transactions &quot;);
+        assertEquals(&quot;Transactions&quot;, created.title());
+        service.complete(created.id());
+        assertTrue(lessons.findById(created.id()).orElseThrow().isDone());
+        assertThrows(IllegalArgumentException.class, () -&gt; service.create(&quot;  &quot;));
+    }
+    @Test
+    void requiresAuthenticationForTheReadApi() throws Exception {
+        var client = HttpClient.newHttpClient();
+        var uri = URI.create(&quot;http://127.0.0.1:&quot; + port + &quot;/advanced/lessons&quot;);
+        assertEquals(401, client.send(HttpRequest.newBuilder(uri).GET().build(), HttpResponse.BodyHandlers.discarding()).statusCode());
+        var token = Base64.getEncoder().encodeToString(&quot;tester:practice-test-only&quot;.getBytes(StandardCharsets.UTF_8));
+        var request = HttpRequest.newBuilder(uri).header(&quot;Authorization&quot;, &quot;Basic &quot; + token).GET().build();
+        assertEquals(200, client.send(request, HttpResponse.BodyHandlers.discarding()).statusCode());
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-16/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The random port prevents collision with another practice service.</li><li>The persistence test uses the managed service and real migration-created tables.</li><li>The request test proves that the actual filter chain protects the actual controller path.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">JDK 21+ and Maven 3.9+: cd springBoot/advanced, then mvn test. The test supplies local test credentials; do not reuse them for a deployed account.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Two integration tests pass when the complete companion is configured correctly and localhost sockets are permitted.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A passing in-memory test is not evidence of production SQL compatibility, transaction isolation, or container networking.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Run equivalent tests with a disposable container of your actual production database.</p><details class="solution"><summary>Check your approach</summary><p>Use Testcontainers or an isolated CI database matching the target engine/version, apply the same migrations, and test locking, constraints, and query behavior.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="16"> Mark lesson complete</label><nav aria-label="Lesson 16 navigation"><a href="#lesson-15">Previous lesson</a> <a href="#lesson-17">Next: Security filter chains, CSRF, and method boundaries</a></nav></div>
+</section><div class="stage-heading" id="stage-advanced"><p class="eyebrow">Advanced stage</p><h2>Advanced modules</h2></div><section class="lesson" id="lesson-17" data-lesson="17" aria-labelledby="lesson-17-title">
+  <div class="lesson-heading"><span class="lesson-number">17</span><div><p class="eyebrow">Lesson 17 of 24 · Advanced</p><h2 id="lesson-17-title">Security filter chains, CSRF, and method boundaries</h2></div></div>
+  <p class="lesson-goal">Protect the whole application with a deliberate default policy.</p>
+  <p>A SecurityFilterChain matches and authorizes requests before controller code runs. Keep an explicit default rule so unmatched application routes do not silently become public. The companion’s default local profile uses Basic authentication and retains CSRF protection for unsafe requests. Basic credentials are only encoded, so use HTTPS in any real deployment.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/BasicSecurityConfig.java</span>
+    <div><a href="labs/lesson-17/src/main/java/learning/advanced/BasicSecurityConfig.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/BasicSecurityConfig.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/BasicSecurityConfig.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.context.annotation.*;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+@Configuration
+@Profile(&quot;!jwt&quot;)
+public class BasicSecurityConfig {
+    @Bean
+    SecurityFilterChain basicSecurity(HttpSecurity http) throws Exception {
+        return http.authorizeHttpRequests(auth -&gt; auth
+            .requestMatchers(&quot;/actuator/health&quot;, &quot;/actuator/health/**&quot;).permitAll()
+            .requestMatchers(&quot;/advanced/admin/**&quot;).hasRole(&quot;ADMIN&quot;)
+            .anyRequest().authenticated())
+            .httpBasic(Customizer.withDefaults()).build();
+    }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-17/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The profile prevents two competing chains when the JWT lab profile is selected.</li><li>Only the explicit health paths are public.</li><li>No global csrf.disable shortcut is used for a browser-compatible authentication mode.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the full companion and compare unauthenticated /actuator/health with /advanced/lessons. Then request the lesson API with the configured Basic user.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Health can be read without authentication; the lesson API returns 401 without credentials and 200 with valid credentials.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not remove CSRF protection merely because an endpoint returns JSON. The relevant question is how browsers attach authentication credentials.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Write a request test showing an unsafe authenticated request still needs a valid CSRF token in this profile.</p><details class="solution"><summary>Check your approach</summary><p>Use Spring Security’s supported test helpers or a real token-bearing browser flow, assert rejection without the token, then success only with the correct token and permission.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html">Spring Security authorization</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="17"> Mark lesson complete</label><nav aria-label="Lesson 17 navigation"><a href="#lesson-16">Previous lesson</a> <a href="#lesson-18">Next: OAuth2 resource servers and scoped authorization</a></nav></div>
+</section><section class="lesson" id="lesson-18" data-lesson="18" aria-labelledby="lesson-18-title">
+  <div class="lesson-heading"><span class="lesson-number">18</span><div><p class="eyebrow">Lesson 18 of 24 · Advanced</p><h2 id="lesson-18-title">OAuth2 resource servers and scoped authorization</h2></div></div>
+  <p class="lesson-goal">Verify bearer tokens through a trusted issuer and enforce permissions.</p>
+  <p>A resource server validates bearer tokens; it does not implement a login provider. Configure an actual issuer and validate claims through Spring Security. The companion JWT profile accepts only bearer authentication for its API and uses method security for the write scope. CSRF is ignored only for the stateless bearer API path, not for arbitrary session-based pages.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/JwtSecurityConfig.java</span>
+    <div><a href="labs/lesson-18/src/main/java/learning/advanced/JwtSecurityConfig.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/JwtSecurityConfig.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/JwtSecurityConfig.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.context.annotation.*;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+@Configuration @Profile(&quot;jwt&quot;)
+public class JwtSecurityConfig {
+    @Bean
+    SecurityFilterChain jwtSecurity(HttpSecurity http) throws Exception {
+        return http.authorizeHttpRequests(auth -&gt; auth
+            .requestMatchers(&quot;/actuator/health&quot;, &quot;/actuator/health/**&quot;).permitAll()
+            .anyRequest().authenticated())
+            .sessionManagement(session -&gt; session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .csrf(csrf -&gt; csrf.ignoringRequestMatchers(&quot;/advanced/**&quot;))
+            .oauth2ResourceServer(oauth -&gt; oauth.jwt(Customizer.withDefaults())).build();
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/ScopedStudyOperations.java</span>
+    <div><a href="labs/lesson-18/src/main/java/learning/advanced/ScopedStudyOperations.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/ScopedStudyOperations.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/ScopedStudyOperations.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
+@Service
+public class ScopedStudyOperations {
+    private final AdvancedStudyService service;
+    public ScopedStudyOperations(AdvancedStudyService service) { this.service = service; }
+    @PreAuthorize(&quot;hasAuthority(&#x27;SCOPE_lessons.write&#x27;)&quot;)
+    public LessonView complete(long id) { return service.complete(id); }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/resources/application-jwt.properties</span>
+    <div><a href="labs/lesson-18/src/main/resources/application-jwt.properties">View source file</a><span class="code-language">properties</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/resources/application-jwt.properties">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/resources/application-jwt.properties code"><code class="language-properties">spring.security.oauth2.resourceserver.jwt.issuer-uri=${STUDY_ISSUER}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-18/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The JWT profile selects a separate stateless authentication policy.</li><li>The issuer configuration allows key discovery and issuer verification through the security framework.</li><li>The method requires a specific granted authority rather than trusting a request field named role.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">The default companion tests use the non-JWT profile. To exercise JWT, use an authorized test issuer, set STUDY_ISSUER and STUDY_PASSWORD, and activate the jwt profile. Obtain a real test token from that issuer; do not fabricate an unsigned token.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Anonymous API calls are rejected. Tokens must pass the configured resource-server verification, and the scoped service rejects identities without lessons.write.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Issuer and signature validation alone do not prove that every token is intended for this API. Configure audience and business authorization explicitly.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add audience validation matching this API’s registered resource identifier.</p><details class="solution"><summary>Check your approach</summary><p>Configure an additional supported token validator and test correct issuer/wrong audience, expired tokens, and missing scope separately.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html">JWT resource servers</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="18"> Mark lesson complete</label><nav aria-label="Lesson 18 navigation"><a href="#lesson-17">Previous lesson</a> <a href="#lesson-19">Next: Async work, scheduling, and bounded executors</a></nav></div>
+</section><section class="lesson" id="lesson-19" data-lesson="19" aria-labelledby="lesson-19-title">
+  <div class="lesson-heading"><span class="lesson-number">19</span><div><p class="eyebrow">Lesson 19 of 24 · Advanced</p><h2 id="lesson-19-title">Async work, scheduling, and bounded executors</h2></div></div>
+  <p class="lesson-goal">Give background tasks their own capacity and lifecycle.</p>
+  <p>@Async dispatches managed calls through an executor; @Scheduled owns periodic execution independently of an HTTP request. Use bounded queues and define rejection, timeout, and shutdown behavior. Thread-bound transaction and security context do not automatically become a safe asynchronous workflow. A durable job belongs in persistent job infrastructure when it must survive process failure.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/WorkConfig.java</span>
+    <div><a href="labs/lesson-19/src/main/java/learning/advanced/WorkConfig.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/WorkConfig.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/WorkConfig.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.context.annotation.*;
+import org.springframework.scheduling.annotation.*;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+@Configuration @EnableAsync @EnableScheduling
+public class WorkConfig {
+    @Bean(&quot;studyExecutor&quot;)
+    public ThreadPoolTaskExecutor studyExecutor() {
+        var executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(2); executor.setMaxPoolSize(4); executor.setQueueCapacity(20);
+        executor.setThreadNamePrefix(&quot;study-work-&quot;);
+        executor.setWaitForTasksToCompleteOnShutdown(true);
+        executor.setAwaitTerminationSeconds(5);
+        return executor;
+    }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/BackgroundStudyReport.java</span>
+    <div><a href="labs/lesson-19/src/main/java/learning/advanced/BackgroundStudyReport.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/BackgroundStudyReport.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/BackgroundStudyReport.java code"><code class="language-java">package learning.advanced;
+
+import java.util.concurrent.CompletableFuture;
+import org.springframework.scheduling.annotation.*;
+import org.springframework.stereotype.Service;
+@Service
+public class BackgroundStudyReport {
+    private final StudyLessonRepository lessons;
+    public BackgroundStudyReport(StudyLessonRepository lessons) { this.lessons = lessons; }
+    @Async(&quot;studyExecutor&quot;)
+    public CompletableFuture&lt;Long&gt; countAsync() { return CompletableFuture.completedFuture(lessons.count()); }
+    @Scheduled(fixedDelayString = &quot;${study.report-delay-ms:60000}&quot;)
+    public void logCount() { System.out.println(&quot;study.lesson_count=&quot; + lessons.count()); }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-19/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The executor bounds active workers and queued tasks.</li><li>The async method must be called through the managed bean to dispatch onto the executor.</li><li>Fixed delay measures from the end of one scheduled run to the next start.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the full companion and inspect its bounded executor configuration and periodic count log. Call countAsync through an injected BackgroundStudyReport bean in an integration test.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The async result completes with the current count and the scheduled job logs periodically.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>An in-process scheduled task runs in every application instance unless coordinated. Do not assume a singleton schedule across a cluster.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Define what should happen when the task queue is full.</p><details class="solution"><summary>Check your approach</summary><p>Choose a tested rejection policy and surface a bounded retry or failure response. Avoid silently creating more threads to hide overload.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="19"> Mark lesson complete</label><nav aria-label="Lesson 19 navigation"><a href="#lesson-18">Previous lesson</a> <a href="#lesson-20">Next: Caching and explicit invalidation</a></nav></div>
+</section><section class="lesson" id="lesson-20" data-lesson="20" aria-labelledby="lesson-20-title">
+  <div class="lesson-heading"><span class="lesson-number">20</span><div><p class="eyebrow">Lesson 20 of 24 · Advanced</p><h2 id="lesson-20-title">Caching and explicit invalidation</h2></div></div>
+  <p class="lesson-goal">Keep cache semantics aligned with the data owner.</p>
+  <p>Caching can reduce repeated read cost, but invalidation and identity scope are part of correctness. Cache only values whose consistency policy is understood. The companion caches a selected title value rather than an entity graph. Proxy interception rules apply to both caching and invalidation, so an internal self-call can bypass the expected behavior.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/StudyCacheConfig.java</span>
+    <div><a href="labs/lesson-20/src/main/java/learning/advanced/StudyCacheConfig.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/StudyCacheConfig.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/StudyCacheConfig.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.cache.annotation.EnableCaching;
+@Configuration @EnableCaching
+public class StudyCacheConfig {}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/CachedLessonTitles.java</span>
+    <div><a href="labs/lesson-20/src/main/java/learning/advanced/CachedLessonTitles.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/CachedLessonTitles.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/CachedLessonTitles.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.cache.annotation.*;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+@Service
+public class CachedLessonTitles {
+    private final StudyLessonRepository lessons;
+    public CachedLessonTitles(StudyLessonRepository lessons) { this.lessons = lessons; }
+    @Cacheable(cacheNames = &quot;lessonTitles&quot;, key = &quot;#id&quot;)
+    @Transactional(readOnly = true)
+    public String title(long id) { return lessons.findById(id).orElseThrow(() -&gt; new LessonMissing(id)).getTitle(); }
+    @CacheEvict(cacheNames = &quot;lessonTitles&quot;, key = &quot;#id&quot;)
+    public void forget(long id) {}
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-20/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The cache key identifies the requested resource.</li><li>The cached result is a simple scalar with no lazy persistence context.</li><li>The explicit eviction method is called through the managed bean after a relevant title change.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the full companion. In a managed integration test, create a lesson, call title twice, inspect query counts, call forget, then read again.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Repeated reads can use the configured cache; eviction causes a later read to load again.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>The default simple cache is an in-process teaching store. It is not a distributed cache or an automatic data-consistency solution.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Choose a bounded production cache and test cross-instance invalidation requirements.</p><details class="solution"><summary>Check your approach</summary><p>Use a maintained provider with a measured size/expiry policy and decide whether updates need shared invalidation, versioned keys, or a deliberately stale window.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="20"> Mark lesson complete</label><nav aria-label="Lesson 20 navigation"><a href="#lesson-19">Previous lesson</a> <a href="#lesson-21">Next: Transactional events and the outbox delivery gap</a></nav></div>
+</section><section class="lesson" id="lesson-21" data-lesson="21" aria-labelledby="lesson-21-title">
+  <div class="lesson-heading"><span class="lesson-number">21</span><div><p class="eyebrow">Lesson 21 of 24 · Advanced</p><h2 id="lesson-21-title">Transactional events and the outbox delivery gap</h2></div></div>
+  <p class="lesson-goal">Distinguish after-commit notification from durable external delivery.</p>
+  <p>A transactional listener can run after a successful commit, avoiding a notification for a rolled-back write. It still runs in the same process and can be lost if the process fails at the wrong time. An outbox row written with the business transaction provides a durable fact for a separate retryable publisher. The companion stores that fact but deliberately does not pretend its logging listener is a complete publisher.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/OutboxEventEntity.java</span>
+    <div><a href="labs/lesson-21/src/main/java/learning/advanced/OutboxEventEntity.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/OutboxEventEntity.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/OutboxEventEntity.java code"><code class="language-java">package learning.advanced;
+
+import jakarta.persistence.*;
+@Entity @Table(name = &quot;advanced_outbox&quot;)
+public class OutboxEventEntity {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @Column(name = &quot;lesson_id&quot;, nullable = false) private long lessonId;
+    @Column(name = &quot;event_type&quot;, nullable = false, length = 100) private String eventType;
+    @Column(nullable = false) private boolean delivered;
+    protected OutboxEventEntity() {}
+    public OutboxEventEntity(long lessonId, String eventType) { this.lessonId = lessonId; this.eventType = eventType; }
+    public Long getId() { return id; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/OutboxRepository.java</span>
+    <div><a href="labs/lesson-21/src/main/java/learning/advanced/OutboxRepository.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/OutboxRepository.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/OutboxRepository.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface OutboxRepository extends JpaRepository&lt;OutboxEventEntity, Long&gt; {}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/LessonCreated.java</span>
+    <div><a href="labs/lesson-21/src/main/java/learning/advanced/LessonCreated.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/LessonCreated.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/LessonCreated.java code"><code class="language-java">package learning.advanced;
+
+public record LessonCreated(long lessonId) {}</code></pre></div><div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/LessonCreatedListener.java</span>
+    <div><a href="labs/lesson-21/src/main/java/learning/advanced/LessonCreatedListener.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/LessonCreatedListener.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/LessonCreatedListener.java code"><code class="language-java">package learning.advanced;
+
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.event.*;
+@Component
+public class LessonCreatedListener {
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    public void created(LessonCreated event) { System.out.println(&quot;study.lesson_created=&quot; + event.lessonId()); }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-21/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The outbox table participates in the same local database transaction as lesson creation.</li><li>The event record carries only the small domain fact needed by a listener.</li><li>The listener’s log occurs after commit, while the outbox remains available for a real delivery workflow.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the full companion and its service integration test. Add a committed service invocation in a separate test to observe the after-commit listener.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Successful committed creation leaves both the lesson and outbox fact; a rolled-back test does not trigger the after-commit log.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>After-commit listeners are not exactly-once delivery. Database persistence and an external message broker cannot be assumed to share one atomic commit.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Design a publisher that claims pending rows and makes duplicate delivery safe.</p><details class="solution"><summary>Check your approach</summary><p>Give every event an idempotency identity, use bounded batches, persist delivery state/retry evidence, and test crash points before and after external acknowledgement.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="21"> Mark lesson complete</label><nav aria-label="Lesson 21 navigation"><a href="#lesson-20">Previous lesson</a> <a href="#lesson-22">Next: HTTP client deadlines and failure isolation</a></nav></div>
+</section><section class="lesson" id="lesson-22" data-lesson="22" aria-labelledby="lesson-22-title">
+  <div class="lesson-heading"><span class="lesson-number">22</span><div><p class="eyebrow">Lesson 22 of 24 · Advanced</p><h2 id="lesson-22-title">HTTP client deadlines and failure isolation</h2></div></div>
+  <p class="lesson-goal">Bound downstream calls before adding retry behavior.</p>
+  <p>RestClient provides a synchronous web client. Configure connection and response-read timeouts on its underlying request factory. Inspect status handling and keep remote DTOs separate from local entities. Retry only when the operation and failure mode permit it; a timeout after sending a mutation does not prove the remote side did nothing.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/java/learning/advanced/RemoteCatalogClient.java</span>
+    <div><a href="labs/lesson-22/src/main/java/learning/advanced/RemoteCatalogClient.java">View source file</a><span class="code-language">java</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/java/learning/advanced/RemoteCatalogClient.java">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/java/learning/advanced/RemoteCatalogClient.java code"><code class="language-java">package learning.advanced;
+
+import java.net.http.HttpClient;
+import java.time.Duration;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+@Component
+public class RemoteCatalogClient {
+    private final RestClient client;
+    public RemoteCatalogClient() {
+        var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
+        var factory = new JdkClientHttpRequestFactory(http);
+        factory.setReadTimeout(Duration.ofSeconds(3));
+        client = RestClient.builder().requestFactory(factory).baseUrl(&quot;http://127.0.0.1:3000&quot;).build();
+    }
+    public String lessons() { return client.get().uri(&quot;/lessons&quot;).retrieve().body(String.class); }
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-22/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The connection establishment and response-read deadlines are configured separately.</li><li>The client is constructed once per component rather than on every method call.</li><li>The remote endpoint remains a local practice dependency until explicitly configured for a real deployment.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the Node.js foundation project on port 3000. Call RemoteCatalogClient.lessons from a managed companion integration test or a temporary authorized service path.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The client returns the Node project’s JSON lesson list; an unavailable or slow remote service produces a bounded failure.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Retries, circuit breakers, and bulkheads require a workload policy and evidence. Do not add an infinite retry around this method.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Inject the base URL from typed properties and test a slow stub server.</p><details class="solution"><summary>Check your approach</summary><p>Add a validated URI setting, use it in construction, and verify response timeouts with a controlled local stub.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="22"> Mark lesson complete</label><nav aria-label="Lesson 22 navigation"><a href="#lesson-21">Previous lesson</a> <a href="#lesson-23">Next: Actuator, metrics, and health exposure</a></nav></div>
+</section><section class="lesson" id="lesson-23" data-lesson="23" aria-labelledby="lesson-23-title">
+  <div class="lesson-heading"><span class="lesson-number">23</span><div><p class="eyebrow">Lesson 23 of 24 · Advanced</p><h2 id="lesson-23-title">Actuator, metrics, and health exposure</h2></div></div>
+  <p class="lesson-goal">Expose operational evidence under an explicit access policy.</p>
+  <p>Actuator can report health and metrics, while a registry exports metrics in a monitoring backend format. The companion exposes selected endpoints but makes only health paths public in its custom security chain. Liveness and readiness have different meanings: a downstream database outage should not automatically become a restart instruction for every application instance.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/resources/application-observe.properties</span>
+    <div><a href="labs/lesson-23/src/main/resources/application-observe.properties">View source file</a><span class="code-language">properties</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/resources/application-observe.properties">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/resources/application-observe.properties code"><code class="language-properties">management.endpoints.web.exposure.include=health,info,metrics,prometheus
+management.endpoint.health.probes.enabled=true
+management.endpoint.health.show-details=never
+management.info.env.enabled=false
+server.shutdown=graceful
+spring.lifecycle.timeout-per-shutdown-phase=10s</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-23/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Exposure configuration decides which HTTP endpoints exist, while the security chain decides who can call them.</li><li>Detailed health data is not disclosed publicly.</li><li>The shutdown timeout bounds the framework-managed graceful phase.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the full companion with the observe profile and configured STUDY_PASSWORD. Request /actuator/health publicly, then /actuator/prometheus with and without valid authentication.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Health is available without details. The metrics export requires authentication under the companion policy.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Exposing every Actuator endpoint is not a safe default. Some endpoints reveal sensitive data or allow operational changes.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a custom domain metric without using user ID or lesson title as a metric label.</p><details class="solution"><summary>Check your approach</summary><p>Record a bounded operation/result label set, and keep high-cardinality request identifiers in logs or traces.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/reference/actuator/endpoints.html">Actuator endpoints</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="23"> Mark lesson complete</label><nav aria-label="Lesson 23 navigation"><a href="#lesson-22">Previous lesson</a> <a href="#lesson-24">Next: Production packaging and upgrade verification</a></nav></div>
+</section><section class="lesson" id="lesson-24" data-lesson="24" aria-labelledby="lesson-24-title">
+  <div class="lesson-heading"><span class="lesson-number">24</span><div><p class="eyebrow">Lesson 24 of 24 · Advanced</p><h2 id="lesson-24-title">Production packaging and upgrade verification</h2></div></div>
+  <p class="lesson-goal">Verify the built artifact and configuration, not only the IDE run.</p>
+  <p>An executable Boot JAR packages the application and its runtime dependencies. Test the artifact with the intended runtime settings, database engine, migration history, security mode, health endpoints, and shutdown process. The companion’s embedded database is intentionally disposable; a production profile must provide a supported durable datasource and compatible migrations.</p>
+  <div class="code-block"><div class="code-label"><span>src/main/resources/application-production.properties</span>
+    <div><a href="labs/lesson-24/src/main/resources/application-production.properties">View source file</a><span class="code-language">properties</span><button class="copy-button js-only" type="button" aria-label="Copy src/main/resources/application-production.properties">Copy</button></div></div>
+    <pre tabindex="0" aria-label="src/main/resources/application-production.properties code"><code class="language-properties">server.address=${SERVER_ADDRESS:127.0.0.1}
+server.shutdown=graceful
+spring.lifecycle.timeout-per-shutdown-phase=10s
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+management.endpoint.health.show-details=never</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-24/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Production settings preserve schema validation instead of silent schema mutation.</li><li>The bind address is explicit and defaults to loopback for this local exercise.</li><li>Graceful shutdown behavior is configured in the artifact’s runtime profile.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">From springBoot/advanced run mvn verify. Set STUDY_PASSWORD through the environment, then run java -jar target/study-advanced-1.0.0.jar --spring.profiles.active=production. Inspect health and authenticated GET /advanced/lessons, then stop gracefully.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The verified local artifact starts with the selected profile, serves its protected read API, and shuts down through the configured lifecycle.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>This production-named profile is a local packaging exercise, not a complete deployment configuration. It does not automatically provision TLS, durable storage, issuer policy, secret rotation, backups, or infrastructure.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create an upgrade test from the previous schema migration on the real target database.</p><details class="solution"><summary>Check your approach</summary><p>Start from a known old schema snapshot, apply only forward migrations, start the new artifact, and verify both old-compatible reads and new behavior before a rollout.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/">Spring Boot tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="24"> Mark lesson complete</label><nav aria-label="Lesson 24 navigation"><a href="#lesson-23">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
 </section>
-    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/pom.xml">pom.xml</a></li><li><a href="examples/src/main/java/learning/demo/StudyApplication.java">src/main/java/learning/demo/StudyApplication.java</a></li><li><a href="examples/src/main/java/learning/demo/Lesson.java">src/main/java/learning/demo/Lesson.java</a></li><li><a href="examples/src/main/java/learning/demo/LessonNotFound.java">src/main/java/learning/demo/LessonNotFound.java</a></li><li><a href="examples/src/main/java/learning/demo/LessonService.java">src/main/java/learning/demo/LessonService.java</a></li><li><a href="examples/src/main/java/learning/demo/LessonController.java">src/main/java/learning/demo/LessonController.java</a></li><li><a href="examples/src/main/java/learning/demo/ApiErrors.java">src/main/java/learning/demo/ApiErrors.java</a></li><li><a href="examples/src/main/resources/application.properties">src/main/resources/application.properties</a></li><li><a href="examples/src/test/java/learning/demo/LessonServiceTest.java">src/test/java/learning/demo/LessonServiceTest.java</a></li></ul></section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the foundation project. Follow its environment and run instructions before starting the project. Intermediate and advanced examples have separate <a href="labs/README.md">lesson lab guides and source files</a>. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/pom.xml">pom.xml</a></li><li><a href="examples/src/main/java/learning/demo/StudyApplication.java">src/main/java/learning/demo/StudyApplication.java</a></li><li><a href="examples/src/main/java/learning/demo/Lesson.java">src/main/java/learning/demo/Lesson.java</a></li><li><a href="examples/src/main/java/learning/demo/LessonNotFound.java">src/main/java/learning/demo/LessonNotFound.java</a></li><li><a href="examples/src/main/java/learning/demo/LessonService.java">src/main/java/learning/demo/LessonService.java</a></li><li><a href="examples/src/main/java/learning/demo/LessonController.java">src/main/java/learning/demo/LessonController.java</a></li><li><a href="examples/src/main/java/learning/demo/ApiErrors.java">src/main/java/learning/demo/ApiErrors.java</a></li><li><a href="examples/src/main/resources/application.properties">src/main/resources/application.properties</a></li><li><a href="examples/src/test/java/learning/demo/LessonServiceTest.java">src/test/java/learning/demo/LessonServiceTest.java</a></li></ul></section>
     <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://docs.spring.io/spring-boot/tutorial/first-application/" rel="noreferrer">Spring Boot tutorial</a></li><li><a href="https://docs.spring.io/spring-boot/reference/using/spring-beans-and-dependency-injection.html" rel="noreferrer">Dependency injection</a></li><li><a href="https://spring.io/guides/gs/rest-service" rel="noreferrer">REST guide</a></li><li><a href="https://spring.io/guides/gs/validating-form-input" rel="noreferrer">Validation guide</a></li><li><a href="https://docs.junit.org/current/user-guide/" rel="noreferrer">JUnit guide</a></li></ul></section>
-    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Add a repository backed by a practice database and test persistence boundaries.</li><li>Learn request integration tests, authorization, and configuration profiles before deploying.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Extend the foundation project with two advanced modules and define observable acceptance checks before coding.</li><li>Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.</li><li>Use the linked official references to deepen specialized topics and check compatibility before applying a new version.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
     <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   </main>

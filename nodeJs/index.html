@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Move JavaScript beyond the browser: organize modules, read files, handle asynchronous work, and serve an HTTP API.">
+  <meta name="description" content="Build server foundations, then master streams, database pools, workers, cryptography, bounded concurrency, package APIs, diagnostics, and shutdown.">
   <meta name="color-scheme" content="light">
   <title>Node.js tutorial · Learning Fieldnotes</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,29 +19,29 @@
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/nodeJs.svg" alt="" width="32" height="32"></span><div><strong>Node.js</strong><span>Runtime · 8 lessons</span></div></div>
-    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/nodeJs.svg" alt="" width="32" height="32"></span><div><strong>Node.js</strong><span>Runtime · 24 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/24</span></label><progress id="course-progress" value="0" max="24">0 of 24</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
-      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Runtime, process, and the CLI</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Packages, scripts, and ES modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>The event loop and asynchronous work</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Filesystem promises and paths</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Handle errors at useful boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>HTTP requests and responses</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Built-in tests and assertions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a modular lessons API</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+      <ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01" data-toc="1" data-level="Foundation"><span class="toc-number">01</span><span>Runtime, process, and the CLI</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2" data-level="Foundation"><span class="toc-number">02</span><span>Packages, scripts, and ES modules</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3" data-level="Foundation"><span class="toc-number">03</span><span>The event loop and asynchronous work</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4" data-level="Foundation"><span class="toc-number">04</span><span>Filesystem promises and paths</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5" data-level="Foundation"><span class="toc-number">05</span><span>Handle errors at useful boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6" data-level="Foundation"><span class="toc-number">06</span><span>HTTP requests and responses</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7" data-level="Foundation"><span class="toc-number">07</span><span>Built-in tests and assertions</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8" data-level="Foundation"><span class="toc-number">08</span><span>Project: a modular lessons API</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09" data-toc="9" data-level="Intermediate"><span class="toc-number">09</span><span>Buffers, encodings, and binary boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-10" data-toc="10" data-level="Intermediate"><span class="toc-number">10</span><span>Streams, backpressure, and compression</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-11" data-toc="11" data-level="Intermediate"><span class="toc-number">11</span><span>Async iterators and line-oriented processing</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-12" data-toc="12" data-level="Intermediate"><span class="toc-number">12</span><span>EventEmitter contracts and listener lifetimes</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-13" data-toc="13" data-level="Intermediate"><span class="toc-number">13</span><span>Filesystem consistency and atomic replacement</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-14" data-toc="14" data-level="Intermediate"><span class="toc-number">14</span><span>Configuration validation and process boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-15" data-toc="15" data-level="Intermediate"><span class="toc-number">15</span><span>Database drivers, pools, and prepared queries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-16" data-toc="16" data-level="Intermediate"><span class="toc-number">16</span><span>Integration tests and asynchronous teardown</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17" data-toc="17" data-level="Advanced"><span class="toc-number">17</span><span>Worker threads for CPU-bound work</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-18" data-toc="18" data-level="Advanced"><span class="toc-number">18</span><span>Child processes without shell interpolation</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-19" data-toc="19" data-level="Advanced"><span class="toc-number">19</span><span>Cryptographic password derivation and verification</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-20" data-toc="20" data-level="Advanced"><span class="toc-number">20</span><span>AsyncLocalStorage and request context</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-21" data-toc="21" data-level="Advanced"><span class="toc-number">21</span><span>Bounded concurrency and failure policy</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-22" data-toc="22" data-level="Advanced"><span class="toc-number">22</span><span>Package exports and CommonJS interoperability</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-23" data-toc="23" data-level="Advanced"><span class="toc-number">23</span><span>Graceful shutdown and readiness</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-24" data-toc="24" data-level="Advanced"><span class="toc-number">24</span><span>Diagnostics, profiling, and deployment budgets</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
     </details>
     <a class="sidebar-resource" href="#project-files">Project source files</a>
     <a class="sidebar-resource" href="#references">Official documentation</a>
   </aside>
   <main id="main" class="course-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>Node.js</span></nav>
-    <header class="course-hero"><p class="eyebrow">Runtime / step-by-step tutorial</p><h1>Node.js<span class="title-dot">.</span></h1><p class="lead">Move JavaScript beyond the browser: organize modules, read files, handle asynchronous work, and serve an HTTP API.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
-    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete JavaScript functions, arrays, ES modules, and promises first.</li><li>Know how to use a terminal and change directories.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Install a currently supported Node.js LTS release with npm. These examples target Node.js 22 or newer. Use .mjs for scratch lessons; the final project declares type: module.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
-    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Runtime, process, and the CLI</strong><small>Run a script and read command-line input.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Packages, scripts, and ES modules</strong><small>Define a repeatable entry point and import a local module.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>The event loop and asynchronous work</strong><small>Predict the order of synchronous and asynchronous code.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Filesystem promises and paths</strong><small>Write and read structured data relative to a module.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Handle errors at useful boundaries</strong><small>Distinguish a missing file from an unexpected failure.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>HTTP requests and responses</strong><small>Serve a JSON resource with explicit routing and status codes.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Built-in tests and assertions</strong><small>Prove pure behavior independently of the HTTP server.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a modular lessons API</strong><small>Connect a data module, an HTTP boundary, and a test.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
-    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <header class="course-hero"><p class="eyebrow">Runtime / step-by-step tutorial</p><h1>Node.js<span class="title-dot">.</span></h1><p class="lead">Build server foundations, then master streams, database pools, workers, cryptography, bounded concurrency, package APIs, diagnostics, and shutdown.</p><div class="course-meta"><span>Foundation to advanced</span><span>24 numbered lessons</span><span>1 practice project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a><nav class="stage-links" aria-label="Curriculum stages"><a href="#stage-foundation"><strong>Foundation</strong><span>01–08</span></a><a href="#stage-intermediate"><strong>Intermediate</strong><span>09–16</span></a><a href="#stage-advanced"><strong>Advanced</strong><span>17–24</span></a></nav></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Complete JavaScript functions, arrays, ES modules, and promises first.</li><li>Know how to use a terminal and change directories.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Install a currently supported Node.js LTS release with npm. These examples target Node.js 22 or newer. Use .mjs for scratch lessons; the final project declares type: module. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the foundation project has its own <code>examples/</code> directory and later lessons have separate <code>labs/</code>. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Runtime, process, and the CLI</strong><small>Run a script and read command-line input.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Packages, scripts, and ES modules</strong><small>Define a repeatable entry point and import a local module.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>The event loop and asynchronous work</strong><small>Predict the order of synchronous and asynchronous code.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Filesystem promises and paths</strong><small>Write and read structured data relative to a module.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Handle errors at useful boundaries</strong><small>Distinguish a missing file from an unexpected failure.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>HTTP requests and responses</strong><small>Serve a JSON resource with explicit routing and status codes.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Built-in tests and assertions</strong><small>Prove pure behavior independently of the HTTP server.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a modular lessons API</strong><small>Connect a data module, an HTTP boundary, and a test.</small></span><span class="lesson-kind">Project</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09"><span class="curriculum-number">09</span><span><strong>Buffers, encodings, and binary boundaries</strong><small>Convert text and bytes without assuming one byte per character.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-10"><span class="curriculum-number">10</span><span><strong>Streams, backpressure, and compression</strong><small>Process a flow without loading it all into memory.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-11"><span class="curriculum-number">11</span><span><strong>Async iterators and line-oriented processing</strong><small>Read a stream one record at a time.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-12"><span class="curriculum-number">12</span><span><strong>EventEmitter contracts and listener lifetimes</strong><small>Use events for notifications with explicit cleanup.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-13"><span class="curriculum-number">13</span><span><strong>Filesystem consistency and atomic replacement</strong><small>Avoid partially written application snapshots.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-14"><span class="curriculum-number">14</span><span><strong>Configuration validation and process boundaries</strong><small>Fail early on invalid runtime settings.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-15"><span class="curriculum-number">15</span><span><strong>Database drivers, pools, and prepared queries</strong><small>Reuse connections and bind parameters safely.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-16"><span class="curriculum-number">16</span><span><strong>Integration tests and asynchronous teardown</strong><small>Test a real HTTP boundary on an isolated port.</small></span><span class="lesson-kind">Intermediate</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17"><span class="curriculum-number">17</span><span><strong>Worker threads for CPU-bound work</strong><small>Keep expensive computation off the event-loop thread.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-18"><span class="curriculum-number">18</span><span><strong>Child processes without shell interpolation</strong><small>Run a trusted executable with separate arguments.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-19"><span class="curriculum-number">19</span><span><strong>Cryptographic password derivation and verification</strong><small>Store a salted derivation rather than a plaintext password.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-20"><span class="curriculum-number">20</span><span><strong>AsyncLocalStorage and request context</strong><small>Carry a request identifier through asynchronous calls.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-21"><span class="curriculum-number">21</span><span><strong>Bounded concurrency and failure policy</strong><small>Keep simultaneous work within a declared capacity.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-22"><span class="curriculum-number">22</span><span><strong>Package exports and CommonJS interoperability</strong><small>Define the supported import surface of a package.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-23"><span class="curriculum-number">23</span><span><strong>Graceful shutdown and readiness</strong><small>Stop accepting work before closing dependencies.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-24"><span class="curriculum-number">24</span><span><strong>Diagnostics, profiling, and deployment budgets</strong><small>Observe event-loop cost before tuning process limits.</small></span><span class="lesson-kind">Advanced</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. The foundation project is in lesson 08; later lessons add focused intermediate and advanced labs.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
     <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
     <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">study-api/
   package.json           # scripts and module format
   src/catalog.js         # data access
   src/server.js          # HTTP boundary
   test/catalog.test.js   # focused behavior checks</code></pre></div></section>
-    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
-  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Runtime, process, and the CLI</h2></div></div>
+    <div class="stage-heading" id="stage-foundation"><p class="eyebrow">Foundation stage</p><h2>Foundation modules</h2></div><section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 24 · Foundation</p><h2 id="lesson-01-title">Runtime, process, and the CLI</h2></div></div>
   <p class="lesson-goal">Run a script and read command-line input.</p>
   <p>Node.js runs JavaScript with server and operating-system APIs. There is no browser document object. The process object provides arguments and environment variables. The first two process.argv values are the executable and script path, so user arguments begin at index 2.</p>
   <div class="code-block"><div class="code-label"><span>hello.mjs</span>
@@ -49,6 +49,7 @@
     <pre tabindex="0" aria-label="hello.mjs code"><code class="language-javascript">const name = process.argv[2] ?? &quot;Learner&quot;;
 console.log(`Hello, ${name}`);
 console.log(`Mode: ${process.env.NODE_ENV ?? &quot;development&quot;}`);</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>?? supplies a default only for null or undefined.</li><li>process.argv[2] is the first argument after the script filename.</li><li>Environment variables are strings; convert and validate numeric settings before using them.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -59,9 +60,10 @@ node hello.mjs Ada</code></pre></div>
 Mode: development (unless NODE_ENV is already set)</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Browser globals such as window and document are unavailable in Node.js.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Run the program without Ada and compare the output.</p><details class="solution"><summary>Check your approach</summary><p>node hello.mjs prints Hello, Learner because the missing argument is undefined.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Packages, scripts, and ES modules</a></nav></div>
 </section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
-  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Packages, scripts, and ES modules</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 24 · Foundation</p><h2 id="lesson-02-title">Packages, scripts, and ES modules</h2></div></div>
   <p class="lesson-goal">Define a repeatable entry point and import a local module.</p>
   <p>package.json describes a package and its scripts. type: module makes .js files in that package ES modules. Built-in modules use the node: prefix; local imports use relative paths including extensions. npm install records dependencies and a lockfile when a project needs packages.</p>
   <div class="code-block"><div class="code-label"><span>package.json</span>
@@ -77,6 +79,7 @@ Mode: development (unless NODE_ENV is already set)</pre></div>
     <div><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy app.js">Copy</button></div></div>
     <pre tabindex="0" aria-label="app.js code"><code class="language-javascript">import { remaining } from &quot;./math.js&quot;;
 console.log(`${remaining(3, 8)} lessons remaining`);</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>private: true prevents accidental npm publication.</li><li>npm start invokes the start script from the package directory.</li><li>This example needs no dependencies because it only uses local JavaScript.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -85,9 +88,10 @@ npm start</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>5 lessons remaining</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>require and module.exports belong to CommonJS. Keep one module format consistent unless you deliberately use an interoperability boundary.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a check script that runs node --check app.js.</p><details class="solution"><summary>Check your approach</summary><p>Add &quot;check&quot;: &quot;node --check app.js&quot; to scripts and run npm run check.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: The event loop and asynchronous work</a></nav></div>
 </section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
-  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">The event loop and asynchronous work</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 24 · Foundation</p><h2 id="lesson-03-title">The event loop and asynchronous work</h2></div></div>
   <p class="lesson-goal">Predict the order of synchronous and asynchronous code.</p>
   <p>Node can continue running JavaScript while many I/O operations are waiting. Promise callbacks run after the current synchronous work completes. CPU-heavy synchronous loops still block that thread; using async by itself does not move calculations to another thread.</p>
   <div class="code-block"><div class="code-label"><span>order.mjs</span>
@@ -99,6 +103,7 @@ const task = delay(10).then(() =&gt; console.log(&quot;C: timer&quot;));
 console.log(&quot;B: scheduled&quot;);
 await task;
 console.log(&quot;D: finished&quot;);</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>delay returns a promise without blocking the following log statement.</li><li>The .then callback executes after the timer promise resolves.</li><li>Top-level await works in this ES module and waits for task before the last log.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -109,9 +114,10 @@ C: timer
 D: finished</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A timer delay is a minimum scheduling delay, not a guarantee of exact execution time.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create two delay promises and wait for both with Promise.all.</p><details class="solution"><summary>Check your approach</summary><p>await Promise.all([delay(10), delay(20)]); waits until both settle successfully.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Filesystem promises and paths</a></nav></div>
 </section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
-  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Filesystem promises and paths</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 24 · Foundation</p><h2 id="lesson-04-title">Filesystem promises and paths</h2></div></div>
   <p class="lesson-goal">Write and read structured data relative to a module.</p>
   <p>The filesystem promise API supports await. Pass utf8 when you want text rather than a Buffer. A URL resolved against import.meta.url points to a file beside the current module, independent of the directory from which you launch Node.</p>
   <div class="code-block"><div class="code-label"><span>files.mjs</span>
@@ -124,6 +130,7 @@ await writeFile(file, JSON.stringify(lessons, null, 2), &quot;utf8&quot;);
 const text = await readFile(file, &quot;utf8&quot;);
 const saved = JSON.parse(text);
 console.log(saved[0].title);</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>new URL keeps the data path relative to files.mjs.</li><li>JSON.stringify serializes data; null, 2 adds readable indentation.</li><li>JSON.parse reconstructs data and throws if the text is not valid JSON.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -131,9 +138,10 @@ console.log(saved[0].title);</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Files; a practice-lessons.json file is created beside the script.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>writeFile replaces an existing file. Use a dedicated scratch file; concurrent read-modify-write operations need coordination.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a second lesson and print the saved array length.</p><details class="solution"><summary>Check your approach</summary><p>Push another object before writeFile, then console.log(saved.length) prints 2.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Handle errors at useful boundaries</a></nav></div>
 </section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
-  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Handle errors at useful boundaries</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 24 · Foundation</p><h2 id="lesson-05-title">Handle errors at useful boundaries</h2></div></div>
   <p class="lesson-goal">Distinguish a missing file from an unexpected failure.</p>
   <p>A rejected filesystem promise throws at await. Handle the errors that have a meaningful fallback and let other failures reach the caller. Error codes are more reliable for branching than matching human-readable messages.</p>
   <div class="code-block"><div class="code-label"><span>load.mjs</span>
@@ -155,6 +163,7 @@ try {
   console.error(error.message);
   process.exitCode = 1;
 }</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>ENOENT means the requested file path does not exist.</li><li>Invalid JSON is not treated as an empty file; it is rethrown.</li><li>Setting process.exitCode allows normal cleanup before the process ends.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -163,9 +172,10 @@ node load.mjs</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Loaded 0 lessons</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>A catch block that always returns [] can hide corrupted data and permission failures.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Create not-created.json containing invalid JSON and run again.</p><details class="solution"><summary>Check your approach</summary><p>Write the text broken into the file. JSON.parse throws, the outer catch logs the parse error, and the exit code becomes 1.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: HTTP requests and responses</a></nav></div>
 </section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
-  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">HTTP requests and responses</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 24 · Foundation</p><h2 id="lesson-06-title">HTTP requests and responses</h2></div></div>
   <p class="lesson-goal">Serve a JSON resource with explicit routing and status codes.</p>
   <p>An HTTP server receives a request and writes one response. The method describes the action, the URL identifies a resource, and a status code describes the result. Always end the response. Parse paths instead of comparing the raw URL, which may contain a query string.</p>
   <div class="code-block"><div class="code-label"><span>server.mjs</span>
@@ -184,6 +194,7 @@ const server = createServer((req, res) =&gt; {
   res.end(JSON.stringify({ error: &quot;Not found&quot; }));
 });
 server.listen(3000, &quot;127.0.0.1&quot;, () =&gt; console.log(&quot;http://127.0.0.1:3000&quot;));</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>createServer registers a callback for incoming requests.</li><li>The content type tells clients to interpret the body as JSON.</li><li>The early return prevents the handler from writing a second response.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -193,9 +204,10 @@ curl -i http://127.0.0.1:3000/health</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>HTTP 200 with {&quot;status&quot;:&quot;ok&quot;}. An unknown path returns HTTP 404.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>If port 3000 is already in use, stop your earlier practice server or select another port. Ctrl+C stops this server.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a GET /lessons route returning an array.</p><details class="solution"><summary>Check your approach</summary><p>Before the 404 branch, check for GET and /lessons, end with JSON.stringify([{ id: 1, title: &quot;HTTP&quot; }]), then return.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Built-in tests and assertions</a></nav></div>
 </section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
-  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Built-in tests and assertions</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 24 · Foundation</p><h2 id="lesson-07-title">Built-in tests and assertions</h2></div></div>
   <p class="lesson-goal">Prove pure behavior independently of the HTTP server.</p>
   <p>Tests compare actual results with expected behavior. node:test supplies a test runner and node:assert/strict supplies assertions. Keep reusable code separate from the process entry point so importing it does not start a server.</p>
   <div class="code-block"><div class="code-label"><span>progress.mjs</span>
@@ -214,6 +226,7 @@ test(&quot;counts completed lessons&quot;, () =&gt; {
 test(&quot;an empty list has zero completed lessons&quot;, () =&gt; {
   assert.equal(completed([]), 0);
 });</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>test registers a named behavior check.</li><li>assert.equal uses strict equality and fails when the result is unexpected.</li><li>The empty-input case establishes behavior for a common boundary.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -221,9 +234,10 @@ test(&quot;an empty list has zero completed lessons&quot;, () =&gt; {
   <div class="expected"><h3>Expected result</h3><pre>Both tests pass; timing and test-runner formatting vary by Node version.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Testing only that a function exists does not establish what it does. Assert useful observable results.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a case where every lesson is complete.</p><details class="solution"><summary>Check your approach</summary><p>Add a test asserting completed([{ done: true }, { done: true }]) equals 2.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a modular lessons API</a></nav></div>
 </section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
-  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a modular lessons API</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 24 · Foundation</p><h2 id="lesson-08-title">Project: a modular lessons API</h2></div></div>
   <p class="lesson-goal">Connect a data module, an HTTP boundary, and a test.</p>
   <p>Build a read-only API with a completed filter. The catalog module owns the data operation, the server owns HTTP parsing, and a test checks filtering without opening a port. The API uses in-memory sample data and intentionally does not persist changes.</p>
   <div class="code-block"><div class="code-label"><span>package.json</span>
@@ -272,6 +286,7 @@ test(&quot;returned data does not expose internal objects&quot;, () =&gt; {
   copy[0].title = &quot;Changed&quot;;
   assert.equal(listLessons()[0].title, &quot;Modules&quot;);
 });</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>listLessons returns shallow copies so a caller cannot modify the internal lesson objects.</li><li>URLSearchParams reads the done query value, which is a string.</li><li>The server module is not imported by the tests, so tests terminate without a listening server.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -283,11 +298,498 @@ curl &quot;http://127.0.0.1:3000/lessons?done=true&quot;</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>[{&quot;id&quot;:1,&quot;title&quot;:&quot;Modules&quot;,&quot;done&quot;:true}]</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>This project does not require npm install: it uses only built-in modules. Stop earlier servers before npm start.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an optional title search parameter and a test for matching titles.</p><details class="solution"><summary>Check your approach</summary><p>Accept a search argument in listLessons, filter with title.toLowerCase().includes(search.toLowerCase()), then pass url.searchParams.get(&quot;search&quot;) ?? &quot;&quot;.</p></details></div>
-  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#lesson-09">Next: Buffers, encodings, and binary boundaries</a></nav></div>
+</section><div class="stage-heading" id="stage-intermediate"><p class="eyebrow">Intermediate stage</p><h2>Intermediate modules</h2></div><section class="lesson" id="lesson-09" data-lesson="9" aria-labelledby="lesson-09-title">
+  <div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">Lesson 9 of 24 · Intermediate</p><h2 id="lesson-09-title">Buffers, encodings, and binary boundaries</h2></div></div>
+  <p class="lesson-goal">Convert text and bytes without assuming one byte per character.</p>
+  <p>Buffer represents bytes in Node.js. An encoding defines how those bytes map to text. UTF-8 characters can use multiple bytes, so string length and byte length are different measures. Allocate initialized storage when handling untrusted or sensitive data, and validate binary lengths before interpreting fields.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-09/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">const text = &quot;café&quot;;
+const bytes = Buffer.from(text, &quot;utf8&quot;);
+console.log(text.length, bytes.length);
+console.log(bytes.toString(&quot;hex&quot;));
+const header = Buffer.alloc(4);
+header.writeUInt32BE(24, 0);
+console.log(header.readUInt32BE(0));
+console.log(Buffer.from(bytes.toString(&quot;base64&quot;), &quot;base64&quot;).equals(bytes));</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-09/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Buffer.from encodes the text into UTF-8 bytes.</li><li>The integer header uses a defined four-byte big-endian layout.</li><li>Base64 changes representation and does not encrypt the data.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Node.js 22+: node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>4 5
+636166c3a9
+24
+true</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Buffer.allocUnsafe can expose previously used memory until every byte is overwritten. Prefer Buffer.alloc unless the performance need is established.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Try an emoji and compare JavaScript string length with Buffer.byteLength.</p><details class="solution"><summary>Check your approach</summary><p>Buffer.byteLength(&quot;😀&quot;, &quot;utf8&quot;) is 4, while &quot;😀&quot;.length is 2 UTF-16 code units.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="9"> Mark lesson complete</label><nav aria-label="Lesson 9 navigation"><a href="#lesson-08">Previous lesson</a> <a href="#lesson-10">Next: Streams, backpressure, and compression</a></nav></div>
+</section><section class="lesson" id="lesson-10" data-lesson="10" aria-labelledby="lesson-10-title">
+  <div class="lesson-heading"><span class="lesson-number">10</span><div><p class="eyebrow">Lesson 10 of 24 · Intermediate</p><h2 id="lesson-10-title">Streams, backpressure, and compression</h2></div></div>
+  <p class="lesson-goal">Process a flow without loading it all into memory.</p>
+  <p>Streams let producers and consumers exchange chunks. Backpressure slows the producer when the consumer cannot keep up. pipeline connects stages and forwards failures while handling cleanup. A high-water mark is a buffering threshold, not a global memory cap. Use a bounded transform rather than collecting every chunk into an array.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-10/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { Readable, Writable } from &quot;node:stream&quot;;
+import { pipeline } from &quot;node:stream/promises&quot;;
+import { createGzip, createGunzip } from &quot;node:zlib&quot;;
+let output = &quot;&quot;;
+await pipeline(
+  Readable.from([&quot;modules\n&quot;, &quot;streams\n&quot;]),
+  createGzip(),
+  createGunzip(),
+  new Writable({ write(chunk, encoding, callback) { output += chunk.toString(); callback(); } })
+);
+console.log(output.trim());</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-10/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Readable supplies a sequence of chunks.</li><li>Compression and decompression are composable transform streams.</li><li>The sink callback signals completion of a chunk so flow control can proceed.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>modules
+streams</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>This small lab collects only two strings for inspection. Accumulating unbounded output defeats the point of streaming.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Replace the final sink with createWriteStream for a large-output experiment.</p><details class="solution"><summary>Check your approach</summary><p>Import createWriteStream from node:fs and pass it as the final stage. In that version, do not accumulate output in a string.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="10"> Mark lesson complete</label><nav aria-label="Lesson 10 navigation"><a href="#lesson-09">Previous lesson</a> <a href="#lesson-11">Next: Async iterators and line-oriented processing</a></nav></div>
+</section><section class="lesson" id="lesson-11" data-lesson="11" aria-labelledby="lesson-11-title">
+  <div class="lesson-heading"><span class="lesson-number">11</span><div><p class="eyebrow">Lesson 11 of 24 · Intermediate</p><h2 id="lesson-11-title">Async iterators and line-oriented processing</h2></div></div>
+  <p class="lesson-goal">Read a stream one record at a time.</p>
+  <p>for await...of consumes an asynchronous iterable. readline can turn a readable stream into a sequence of lines, keeping parsing separate from transport. Define what counts as an empty record and ensure the owner closes resources when exiting early. An iterator loop can await work per line to preserve ordering.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-11/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { Readable } from &quot;node:stream&quot;;
+import { createInterface } from &quot;node:readline&quot;;
+const input = Readable.from([&quot;Modules\n\nStreams\n&quot;]);
+const lines = createInterface({ input, crlfDelay: Infinity });
+try {
+  let count = 0;
+  for await (const line of lines) {
+    if (!line.trim()) continue;
+    count += 1;
+    console.log(`${count}: ${line}`);
+  }
+} finally {
+  lines.close();
+  input.destroy();
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-11/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>crlfDelay handles CRLF sequences as line endings.</li><li>The asynchronous loop waits for each next line.</li><li>Both the line interface and the owned source are cleaned up at the boundary.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>1: Modules
+2: Streams</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A line can itself be enormous. Streaming by line does not automatically enforce a maximum record size.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Stop after the first nonblank line and confirm cleanup still occurs.</p><details class="solution"><summary>Check your approach</summary><p>Break from the loop after logging the first record. The finally block still closes the interface and destroys the source.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="11"> Mark lesson complete</label><nav aria-label="Lesson 11 navigation"><a href="#lesson-10">Previous lesson</a> <a href="#lesson-12">Next: EventEmitter contracts and listener lifetimes</a></nav></div>
+</section><section class="lesson" id="lesson-12" data-lesson="12" aria-labelledby="lesson-12-title">
+  <div class="lesson-heading"><span class="lesson-number">12</span><div><p class="eyebrow">Lesson 12 of 24 · Intermediate</p><h2 id="lesson-12-title">EventEmitter contracts and listener lifetimes</h2></div></div>
+  <p class="lesson-goal">Use events for notifications with explicit cleanup.</p>
+  <p>EventEmitter dispatches listeners synchronously in registration order. once removes a listener after its first notification. An unhandled error event has special failure behavior, so an owner should define the error path. Events announce an occurrence; they are not a durable queue or an acknowledgement protocol.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-12/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { EventEmitter } from &quot;node:events&quot;;
+const catalog = new EventEmitter();
+const listener = (lesson) =&gt; console.log(`Added ${lesson.title}`);
+catalog.on(&quot;added&quot;, listener);
+catalog.once(&quot;added&quot;, () =&gt; console.log(&quot;First addition&quot;));
+catalog.on(&quot;error&quot;, (error) =&gt; console.error(error.message));
+catalog.emit(&quot;added&quot;, { title: &quot;Events&quot; });
+catalog.off(&quot;added&quot;, listener);
+catalog.emit(&quot;added&quot;, { title: &quot;Cleanup&quot; });
+console.log(catalog.listenerCount(&quot;added&quot;));</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-12/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The normal listener runs before the once listener because it was registered first.</li><li>The once listener unregisters itself after the first event.</li><li>off removes the exact listener reference used during registration.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Added Events
+First addition
+0</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>An async event listener returns a promise that a normal emit call does not await. Handle rejected asynchronous work explicitly.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Return a dispose function from a subscribe helper.</p><details class="solution"><summary>Check your approach</summary><p>Have subscribe call emitter.on and return () =&gt; emitter.off(eventName, listener); keep the listener reference in the closure.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="12"> Mark lesson complete</label><nav aria-label="Lesson 12 navigation"><a href="#lesson-11">Previous lesson</a> <a href="#lesson-13">Next: Filesystem consistency and atomic replacement</a></nav></div>
+</section><section class="lesson" id="lesson-13" data-lesson="13" aria-labelledby="lesson-13-title">
+  <div class="lesson-heading"><span class="lesson-number">13</span><div><p class="eyebrow">Lesson 13 of 24 · Intermediate</p><h2 id="lesson-13-title">Filesystem consistency and atomic replacement</h2></div></div>
+  <p class="lesson-goal">Avoid partially written application snapshots.</p>
+  <p>Writing a new file and renaming it into place can reduce the chance that readers see a partial snapshot. Put the temporary file on the same filesystem and serialize competing writers. Atomic replacement is not the same as crash durability: durability can also require syncing files and directory metadata and varies by platform.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-13/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { mkdtemp, writeFile, rename, readFile, rm } from &quot;node:fs/promises&quot;;
+import { tmpdir } from &quot;node:os&quot;;
+import { join } from &quot;node:path&quot;;
+const directory = await mkdtemp(join(tmpdir(), &quot;study-snapshot-&quot;));
+try {
+  const target = join(directory, &quot;state.json&quot;);
+  const temporary = join(directory, &quot;state.next.json&quot;);
+  await writeFile(temporary, JSON.stringify({ completed: 12 }), { encoding: &quot;utf8&quot;, flag: &quot;wx&quot; });
+  await rename(temporary, target);
+  console.log(JSON.parse(await readFile(target, &quot;utf8&quot;)).completed);
+} finally {
+  await rm(directory, { recursive: true, force: true });
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-13/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>A unique scratch directory keeps the example isolated.</li><li>wx prevents accidentally overwriting an existing temporary file.</li><li>The rename happens only after the complete serialized content has been written.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>12</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not treat this demonstration as a cross-platform durable database. Test replacement and failure semantics on the target filesystem.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Explain how two simultaneous writers could overwrite each other despite using rename.</p><details class="solution"><summary>Check your approach</summary><p>Each writer can create a full snapshot from an old version; the final rename wins. Serialize writes or use a database with concurrency control.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="13"> Mark lesson complete</label><nav aria-label="Lesson 13 navigation"><a href="#lesson-12">Previous lesson</a> <a href="#lesson-14">Next: Configuration validation and process boundaries</a></nav></div>
+</section><section class="lesson" id="lesson-14" data-lesson="14" aria-labelledby="lesson-14-title">
+  <div class="lesson-heading"><span class="lesson-number">14</span><div><p class="eyebrow">Lesson 14 of 24 · Intermediate</p><h2 id="lesson-14-title">Configuration validation and process boundaries</h2></div></div>
+  <p class="lesson-goal">Fail early on invalid runtime settings.</p>
+  <p>Environment variables are text and may be missing or malformed. Parse them once at startup, apply explicit defaults only where valid, and pass a typed configuration object to modules. Avoid reading mutable global environment state throughout business logic. Secrets should be supplied by the runtime and excluded from logs.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-14/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">function readConfig(env) {
+  const raw = env.PORT ?? &quot;3000&quot;;
+  if (!/^\d+$/.test(raw)) throw new Error(&quot;PORT must contain digits&quot;);
+  const port = Number(raw);
+  if (!Number.isSafeInteger(port) || port &lt; 1 || port &gt; 65535) throw new Error(&quot;Invalid PORT&quot;);
+  return Object.freeze({ port, mode: env.NODE_ENV ?? &quot;development&quot; });
+}
+const config = readConfig(process.env);
+console.log(`Listening configuration: ${config.port}`);
+console.log(readConfig({ PORT: &quot;4000&quot; }).port);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-14/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The parser rejects partial values such as 3000abc.</li><li>The numeric range matches valid nonzero TCP port configuration.</li><li>Object.freeze protects these top-level configuration fields from reassignment.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Listening configuration: 3000 (unless PORT is set)
+4000</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A production application should validate permitted mode values too. Do not print an entire environment object to debug one setting.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Test PORT=&quot;&quot;, PORT=&quot;-1&quot;, and PORT=&quot;65536&quot;.</p><details class="solution"><summary>Check your approach</summary><p>All three inputs fail validation; add independent assertions in node:test rather than silently falling back to 3000.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="14"> Mark lesson complete</label><nav aria-label="Lesson 14 navigation"><a href="#lesson-13">Previous lesson</a> <a href="#lesson-15">Next: Database drivers, pools, and prepared queries</a></nav></div>
+</section><section class="lesson" id="lesson-15" data-lesson="15" aria-labelledby="lesson-15-title">
+  <div class="lesson-heading"><span class="lesson-number">15</span><div><p class="eyebrow">Lesson 15 of 24 · Intermediate</p><h2 id="lesson-15-title">Database drivers, pools, and prepared queries</h2></div></div>
+  <p class="lesson-goal">Reuse connections and bind parameters safely.</p>
+  <p>A connection pool limits and reuses database connections. Create it at application startup rather than once per request, and close it during shutdown. Prepared execution binds values separately from SQL. This lab uses mysql2 and the tables from the MySQL foundation lessons; it requires a practice account and a reachable MySQL server.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-15/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import mysql from &quot;mysql2/promise&quot;;
+import { readFile } from &quot;node:fs/promises&quot;;
+const port = Number(process.env.DB_PORT ?? 3306);
+if (!Number.isInteger(port) || port &lt; 1 || port &gt; 65535) throw new Error(&quot;Invalid DB_PORT&quot;);
+if (!process.env.DB_USER) throw new Error(&quot;Set DB_USER for your practice account&quot;);
+const ca = process.env.DB_CA_FILE ? await readFile(process.env.DB_CA_FILE) : undefined;
+const serverPublicKey = process.env.DB_SERVER_PUBLIC_KEY_FILE
+  ? await readFile(process.env.DB_SERVER_PUBLIC_KEY_FILE) : undefined;
+const pool = mysql.createPool({
+  host: process.env.DB_HOST ?? &quot;127.0.0.1&quot;,
+  port,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: &quot;learning_tutorial_mysql&quot;,
+  ...(ca ? { ssl: { ca } } : {}),
+  ...(serverPublicKey ? { serverPublicKey } : {}),
+  connectionLimit: 4,
+  waitForConnections: true,
+  queueLimit: 20
+});
+try {
+  const [rows] = await pool.execute(&quot;SELECT id, title FROM lessons WHERE course_id = ? ORDER BY id&quot;, [1]);
+  console.log(rows.map((row) =&gt; row.title).join(&quot;, &quot;));
+} finally {
+  await pool.end();
+}</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-15/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The pool caps live database connections and limits queued acquisition requests.</li><li>DB_PORT supports a separately exposed practice server. DB_CA_FILE enables TLS with a trusted CA; for a local unencrypted practice connection, DB_SERVER_PUBLIC_KEY_FILE pins a trusted server RSA public key for password exchange.</li><li>The course ID is a bound value rather than concatenated SQL.</li><li>The short script owns the pool and closes it in finally; a long-running service keeps it until shutdown.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">In this separate lab run npm init -y and npm install mysql2. Supply DB_USER and DB_PASSWORD through your environment, optionally DB_HOST and DB_PORT, seed the MySQL foundation dataset, then run node main.mjs. For TLS set DB_CA_FILE to your trusted CA PEM. A local practice server requiring RSA authentication can instead use DB_SERVER_PUBLIC_KEY_FILE, obtained through a trusted administrator or local server filesystem.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Modules, Promises with the unchanged practice seed.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Parameterized values do not parameterize table names or sort directions. Choose those from a server-controlled allowlist. Current mysql2 blocks untrusted RSA key retrieval by default. A pinned RSA key protects password exchange only; use TLS for remote connections to protect queries and results too. Never disable certificate verification. Parameterized values do not configure transport security.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Request course 2 and inspect the returned rows.</p><details class="solution"><summary>Check your approach</summary><p>Bind [2] instead of [1]; the unchanged seed returns Collections.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://sidorares.github.io/node-mysql2/docs">mysql2 promise pools</a></li><li><a href="https://sidorares.github.io/node-mysql2/docs/documentation/authentication-switch">mysql2 authentication and trusted keys</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="15"> Mark lesson complete</label><nav aria-label="Lesson 15 navigation"><a href="#lesson-14">Previous lesson</a> <a href="#lesson-16">Next: Integration tests and asynchronous teardown</a></nav></div>
+</section><section class="lesson" id="lesson-16" data-lesson="16" aria-labelledby="lesson-16-title">
+  <div class="lesson-heading"><span class="lesson-number">16</span><div><p class="eyebrow">Lesson 16 of 24 · Intermediate</p><h2 id="lesson-16-title">Integration tests and asynchronous teardown</h2></div></div>
+  <p class="lesson-goal">Test a real HTTP boundary on an isolated port.</p>
+  <p>A useful integration test crosses a boundary such as HTTP and checks the public response. Let the operating system choose a free port so tests avoid fixed-port collisions. Await startup before requesting and await shutdown afterward. Keep such tests separate from unit tests that require no sockets.</p>
+  <div class="code-block"><div class="code-label"><span>http.test.mjs</span>
+    <div><a href="labs/lesson-16/http.test.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy http.test.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="http.test.mjs code"><code class="language-javascript">import test from &quot;node:test&quot;;
+import assert from &quot;node:assert/strict&quot;;
+import { createServer } from &quot;node:http&quot;;
+import { once } from &quot;node:events&quot;;
+test(&quot;serves a JSON health result&quot;, async () =&gt; {
+  const server = createServer((req, res) =&gt; {
+    res.writeHead(200, { &quot;Content-Type&quot;: &quot;application/json&quot; });
+    res.end(JSON.stringify({ status: &quot;ok&quot; }));
+  });
+  server.listen(0, &quot;127.0.0.1&quot;);
+  await once(server, &quot;listening&quot;);
+  try {
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/health`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { status: &quot;ok&quot; });
+  } finally {
+    server.close();
+    await once(server, &quot;close&quot;);
+  }
+});</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-16/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Port zero requests a free ephemeral port.</li><li>The assertion checks both the HTTP status and parsed response body.</li><li>The finally block closes the server even when an assertion fails.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node --test http.test.mjs (requires permission to bind localhost).</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>One integration test passes and the process exits cleanly.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>An open server or timer can keep a test process running after assertions pass. Teardown is part of the test contract.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a 404 branch and a second assertion for an unknown path.</p><details class="solution"><summary>Check your approach</summary><p>Check req.url before replying; request /missing and assert status 404 plus the error body.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="16"> Mark lesson complete</label><nav aria-label="Lesson 16 navigation"><a href="#lesson-15">Previous lesson</a> <a href="#lesson-17">Next: Worker threads for CPU-bound work</a></nav></div>
+</section><div class="stage-heading" id="stage-advanced"><p class="eyebrow">Advanced stage</p><h2>Advanced modules</h2></div><section class="lesson" id="lesson-17" data-lesson="17" aria-labelledby="lesson-17-title">
+  <div class="lesson-heading"><span class="lesson-number">17</span><div><p class="eyebrow">Lesson 17 of 24 · Advanced</p><h2 id="lesson-17-title">Worker threads for CPU-bound work</h2></div></div>
+  <p class="lesson-goal">Keep expensive computation off the event-loop thread.</p>
+  <p>Worker threads execute JavaScript in separate V8 isolates inside one process. Use them for CPU-heavy work, while asynchronous I/O usually needs no worker. Messages copy or transfer data. A production workload normally reuses a bounded worker pool instead of creating a worker for every tiny request.</p>
+  <div class="code-block"><div class="code-label"><span>worker.mjs</span>
+    <div><a href="labs/lesson-17/worker.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy worker.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="worker.mjs code"><code class="language-javascript">import { parentPort, workerData } from &quot;node:worker_threads&quot;;
+let total = 0;
+for (let value = 1; value &lt;= workerData.limit; value++) total += value;
+parentPort.postMessage(total);</code></pre></div><div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-17/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { Worker } from &quot;node:worker_threads&quot;;
+const result = await new Promise((resolve, reject) =&gt; {
+  const worker = new Worker(new URL(&quot;./worker.mjs&quot;, import.meta.url), { workerData: { limit: 100000 } });
+  worker.once(&quot;message&quot;, resolve);
+  worker.once(&quot;error&quot;, reject);
+  worker.once(&quot;exit&quot;, (code) =&gt; { if (code !== 0) reject(new Error(`Worker exited ${code}`)); });
+});
+console.log(result);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-17/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>workerData supplies cloneable inputs during construction.</li><li>The worker owns the calculation and reports a result through parentPort.</li><li>The parent handles both computation output and worker failure.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save both files together. Run node main.mjs.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>5000050000</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Messages themselves have cost. Sending a huge object graph repeatedly can remove the benefit of moving computation.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add cancellation for a job that exceeds a deadline.</p><details class="solution"><summary>Check your approach</summary><p>Start a timeout that calls worker.terminate(), reject the pending job, and clear the timeout when the job settles.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="17"> Mark lesson complete</label><nav aria-label="Lesson 17 navigation"><a href="#lesson-16">Previous lesson</a> <a href="#lesson-18">Next: Child processes without shell interpolation</a></nav></div>
+</section><section class="lesson" id="lesson-18" data-lesson="18" aria-labelledby="lesson-18-title">
+  <div class="lesson-heading"><span class="lesson-number">18</span><div><p class="eyebrow">Lesson 18 of 24 · Advanced</p><h2 id="lesson-18-title">Child processes without shell interpolation</h2></div></div>
+  <p class="lesson-goal">Run a trusted executable with separate arguments.</p>
+  <p>A child process has a separate operating-system process boundary. spawn streams its output and accepts an argument array. Keep shell mode disabled when arguments can contain user data. Handle process-start failure and nonzero exit status separately. Worker threads and child processes have different memory and isolation costs.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-18/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { spawn } from &quot;node:child_process&quot;;
+const child = spawn(process.execPath, [&quot;-e&quot;, &quot;console.log(process.argv[1])&quot;, &quot;modules; not a shell command&quot;], {
+  shell: false,
+  stdio: [&quot;ignore&quot;, &quot;pipe&quot;, &quot;inherit&quot;]
+});
+child.stdout.setEncoding(&quot;utf8&quot;);
+child.stdout.on(&quot;data&quot;, (chunk) =&gt; process.stdout.write(chunk));
+await new Promise((resolve, reject) =&gt; {
+  child.once(&quot;error&quot;, reject);
+  child.once(&quot;close&quot;, (code) =&gt; code === 0 ? resolve() : reject(new Error(`Exit ${code}`)));
+});</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-18/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>process.execPath selects the current trusted Node executable.</li><li>The semicolon remains inside a data argument because no shell parses it.</li><li>close indicates the process has ended and its stdio streams have closed.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>modules; not a shell command</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>shell: false avoids shell syntax parsing, but it does not validate the target tool’s own flags. Allowlist commands and constrain their arguments.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Run a child that exits with code 2 and observe the rejected promise.</p><details class="solution"><summary>Check your approach</summary><p>Change the child code to process.exit(2); the wrapper rejects with Exit 2.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="18"> Mark lesson complete</label><nav aria-label="Lesson 18 navigation"><a href="#lesson-17">Previous lesson</a> <a href="#lesson-19">Next: Cryptographic password derivation and verification</a></nav></div>
+</section><section class="lesson" id="lesson-19" data-lesson="19" aria-labelledby="lesson-19-title">
+  <div class="lesson-heading"><span class="lesson-number">19</span><div><p class="eyebrow">Lesson 19 of 24 · Advanced</p><h2 id="lesson-19-title">Cryptographic password derivation and verification</h2></div></div>
+  <p class="lesson-goal">Store a salted derivation rather than a plaintext password.</p>
+  <p>A password verifier should derive a value with a password-specific function and a unique random salt. Compare equal-length derived buffers with timingSafeEqual. Store the salt and chosen work parameters with the hash. This isolated exercise demonstrates the mechanism; a login system also needs rate limits, account recovery, secure sessions, and an operational password policy.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-19/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { randomBytes, scrypt, timingSafeEqual } from &quot;node:crypto&quot;;
+import { promisify } from &quot;node:util&quot;;
+const derive = promisify(scrypt);
+const salt = randomBytes(16);
+const options = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
+const expected = await derive(&quot;practice-only-password&quot;, salt, 64, options);
+async function verify(candidate) {
+  const actual = await derive(candidate, salt, expected.length, options);
+  return timingSafeEqual(actual, expected);
+}
+console.log(await verify(&quot;practice-only-password&quot;));
+console.log(await verify(&quot;wrong&quot;));</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-19/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The random salt prevents identical passwords from producing identical stored values across accounts.</li><li>The asynchronous derivation avoids a synchronous event-loop block, although it still consumes bounded worker resources.</li><li>Both derived values have the same length before the constant-time comparison.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>true
+false</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not copy these teaching work parameters as a universal production policy. Benchmark a maintained password-hashing policy on your deployment hardware.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Serialize the salt and hash to a record with a format version and explicit parameters.</p><details class="solution"><summary>Check your approach</summary><p>Encode the buffers as hex or base64, store N/r/p/key length and a version, and validate all decoded lengths before verification.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="19"> Mark lesson complete</label><nav aria-label="Lesson 19 navigation"><a href="#lesson-18">Previous lesson</a> <a href="#lesson-20">Next: AsyncLocalStorage and request context</a></nav></div>
+</section><section class="lesson" id="lesson-20" data-lesson="20" aria-labelledby="lesson-20-title">
+  <div class="lesson-heading"><span class="lesson-number">20</span><div><p class="eyebrow">Lesson 20 of 24 · Advanced</p><h2 id="lesson-20-title">AsyncLocalStorage and request context</h2></div></div>
+  <p class="lesson-goal">Carry a request identifier through asynchronous calls.</p>
+  <p>Passing a request ID explicitly is often simplest. AsyncLocalStorage is useful when cross-cutting logging needs context across many asynchronous layers. run creates an asynchronous context, and getStore reads the current value. Keep the stored object small and avoid placing large request bodies or secrets in it.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-20/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { AsyncLocalStorage } from &quot;node:async_hooks&quot;;
+import { setTimeout as delay } from &quot;node:timers/promises&quot;;
+const context = new AsyncLocalStorage();
+async function job(id, milliseconds) {
+  return context.run({ id }, async () =&gt; {
+    await delay(milliseconds);
+    return context.getStore().id;
+  });
+}
+const results = await Promise.all([job(&quot;request-a&quot;, 10), job(&quot;request-b&quot;, 1)]);
+console.log(results.join(&quot;, &quot;));
+console.log(context.getStore());</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-20/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Each run establishes an independent context for its asynchronous chain.</li><li>The shorter job completes first, but Promise.all returns results in input order.</li><li>There is no current store outside the run contexts.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>request-a, request-b
+undefined</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Context propagation is not authorization. Never accept a logging context as proof of an authenticated identity.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a logger function reading getStore and call it from a nested async helper.</p><details class="solution"><summary>Check your approach</summary><p>Read context.getStore()?.id ?? &quot;background&quot; in the logger. Each helper invoked within a job retains its owning ID.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="20"> Mark lesson complete</label><nav aria-label="Lesson 20 navigation"><a href="#lesson-19">Previous lesson</a> <a href="#lesson-21">Next: Bounded concurrency and failure policy</a></nav></div>
+</section><section class="lesson" id="lesson-21" data-lesson="21" aria-labelledby="lesson-21-title">
+  <div class="lesson-heading"><span class="lesson-number">21</span><div><p class="eyebrow">Lesson 21 of 24 · Advanced</p><h2 id="lesson-21-title">Bounded concurrency and failure policy</h2></div></div>
+  <p class="lesson-goal">Keep simultaneous work within a declared capacity.</p>
+  <p>Promise.all starts no work by itself, but mapping an async function over a large array can eagerly start too many operations. A bounded worker loop starts at most a chosen number. Decide separately whether a failure stops new work, collects per-item errors, or triggers cancellation. In-flight tasks may still finish after one task fails.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-21/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">async function mapLimit(items, limit, task) {
+  if (!Number.isInteger(limit) || limit &lt; 1) throw new RangeError(&quot;Invalid limit&quot;);
+  const results = new Array(items.length);
+  let next = 0;
+  async function worker() {
+    while (next &lt; items.length) {
+      const index = next++;
+      results[index] = await task(items[index]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
+console.log(await mapLimit([1, 2, 3, 4], 2, async (value) =&gt; value * 2));</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-21/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Each worker claims an index synchronously before awaiting the operation.</li><li>Only the fixed worker count can have operations in flight.</li><li>Results are placed by index so output order matches input order.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>[ 2, 4, 6, 8 ]</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>This teaching helper rejects on a worker failure but does not cancel remaining workers. Add an explicit shared stop signal when stop-on-first-error is required.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Instrument active and peak counts around a delayed task and assert peak never exceeds two.</p><details class="solution"><summary>Check your approach</summary><p>Increment active before awaiting, update peak, decrement in finally, and check the observed peak after mapLimit finishes.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="21"> Mark lesson complete</label><nav aria-label="Lesson 21 navigation"><a href="#lesson-20">Previous lesson</a> <a href="#lesson-22">Next: Package exports and CommonJS interoperability</a></nav></div>
+</section><section class="lesson" id="lesson-22" data-lesson="22" aria-labelledby="lesson-22-title">
+  <div class="lesson-heading"><span class="lesson-number">22</span><div><p class="eyebrow">Lesson 22 of 24 · Advanced</p><h2 id="lesson-22-title">Package exports and CommonJS interoperability</h2></div></div>
+  <p class="lesson-goal">Define the supported import surface of a package.</p>
+  <p>The exports field describes which package entry points consumers can import by package name. It also supports conditions for distinct module formats. File extensions still identify explicit formats: .mjs is ESM and .cjs is CommonJS. Keep one shared implementation where practical to avoid duplicate singleton state in dual-package designs.</p>
+  <div class="code-block"><div class="code-label"><span>package.json</span>
+    <div><a href="labs/lesson-22/package.json">View source file</a><span class="code-language">json</span><button class="copy-button js-only" type="button" aria-label="Copy package.json">Copy</button></div></div>
+    <pre tabindex="0" aria-label="package.json code"><code class="language-json">{
+  &quot;name&quot;: &quot;study-tools&quot;,
+  &quot;private&quot;: true,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;exports&quot;: { &quot;.&quot;: &quot;./index.js&quot;, &quot;./progress&quot;: &quot;./progress.js&quot; }
+}</code></pre></div><div class="code-block"><div class="code-label"><span>progress.js</span>
+    <div><a href="labs/lesson-22/progress.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy progress.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="progress.js code"><code class="language-javascript">export const percent = (done, total) =&gt; total &gt; 0 ? Math.round(done / total * 100) : 0;</code></pre></div><div class="code-block"><div class="code-label"><span>index.js</span>
+    <div><a href="labs/lesson-22/index.js">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy index.js">Copy</button></div></div>
+    <pre tabindex="0" aria-label="index.js code"><code class="language-javascript">export { percent } from &quot;./progress.js&quot;;</code></pre></div><div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-22/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { percent } from &quot;study-tools/progress&quot;;
+console.log(percent(6, 24));</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-22/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>A package can self-reference its name when its exports are defined.</li><li>Only the declared progress subpath is part of this public import surface.</li><li>Re-exporting from one implementation keeps the calculation owned in one place.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Save all files together in a fresh directory. Run node main.mjs.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>25</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>exports controls package resolution, not a security sandbox. It does not prevent someone with filesystem access from reading a file.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an internal.js file and attempt to import study-tools/internal.js.</p><details class="solution"><summary>Check your approach</summary><p>The package-name import fails because the path is not exported. A relative import within the package is a separate mechanism.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="22"> Mark lesson complete</label><nav aria-label="Lesson 22 navigation"><a href="#lesson-21">Previous lesson</a> <a href="#lesson-23">Next: Graceful shutdown and readiness</a></nav></div>
+</section><section class="lesson" id="lesson-23" data-lesson="23" aria-labelledby="lesson-23-title">
+  <div class="lesson-heading"><span class="lesson-number">23</span><div><p class="eyebrow">Lesson 23 of 24 · Advanced</p><h2 id="lesson-23-title">Graceful shutdown and readiness</h2></div></div>
+  <p class="lesson-goal">Stop accepting work before closing dependencies.</p>
+  <p>A shutdown signal should move the process out of readiness, stop new requests, allow active work a deadline, then close owned resources. A forced deadline is a fallback rather than the primary cleanup path. Real services should also drain background work, finish telemetry, and close connection pools in the correct order.</p>
+  <div class="code-block"><div class="code-label"><span>server.mjs</span>
+    <div><a href="labs/lesson-23/server.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy server.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="server.mjs code"><code class="language-javascript">import { createServer } from &quot;node:http&quot;;
+let ready = true;
+let closing = false;
+const server = createServer((req, res) =&gt; {
+  res.writeHead(ready ? 200 : 503, { &quot;Content-Type&quot;: &quot;application/json&quot; });
+  res.end(JSON.stringify({ ready }));
+});
+server.listen(3000, &quot;127.0.0.1&quot;);
+function shutdown() {
+  if (closing) return;
+  closing = true;
+  ready = false;
+  const deadline = setTimeout(() =&gt; { server.closeAllConnections(); process.exitCode = 1; }, 5000);
+  deadline.unref();
+  server.close(() =&gt; { clearTimeout(deadline); console.log(&quot;Drained&quot;); });
+}
+process.on(&quot;SIGTERM&quot;, shutdown);
+process.on(&quot;SIGINT&quot;, shutdown);</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-23/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The idempotent guard prevents duplicate shutdown sequences.</li><li>server.close stops accepting connections and waits for active responses.</li><li>The unreferenced deadline does not keep an otherwise drained process alive.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node server.mjs
+# In another terminal: curl http://127.0.0.1:3000/
+# Press Ctrl+C in the server terminal.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The health response reports ready: true. Shutdown logs Drained and the process exits.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>The small server replies immediately. Long-lived streams and upgraded connections need explicit ownership and termination rules.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an asynchronous resource close after the HTTP server drains.</p><details class="solution"><summary>Check your approach</summary><p>Move the close callback into an async cleanup path, await the pool or worker shutdown, then clear the shared deadline.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="23"> Mark lesson complete</label><nav aria-label="Lesson 23 navigation"><a href="#lesson-22">Previous lesson</a> <a href="#lesson-24">Next: Diagnostics, profiling, and deployment budgets</a></nav></div>
+</section><section class="lesson" id="lesson-24" data-lesson="24" aria-labelledby="lesson-24-title">
+  <div class="lesson-heading"><span class="lesson-number">24</span><div><p class="eyebrow">Lesson 24 of 24 · Advanced</p><h2 id="lesson-24-title">Diagnostics, profiling, and deployment budgets</h2></div></div>
+  <p class="lesson-goal">Observe event-loop cost before tuning process limits.</p>
+  <p>A process needs measurable latency, error rate, memory, and readiness signals. perf_hooks provides high-resolution timing; process.memoryUsage provides memory categories. Use the inspector or CPU profiles for diagnosis and choose memory limits from measured load. Process flags do not replace bounded queues or downstream deadlines.</p>
+  <div class="code-block"><div class="code-label"><span>main.mjs</span>
+    <div><a href="labs/lesson-24/main.mjs">View source file</a><span class="code-language">javascript</span><button class="copy-button js-only" type="button" aria-label="Copy main.mjs">Copy</button></div></div>
+    <pre tabindex="0" aria-label="main.mjs code"><code class="language-javascript">import { performance } from &quot;node:perf_hooks&quot;;
+const started = performance.now();
+let checksum = 0;
+for (let value = 0; value &lt; 100000; value++) checksum += value;
+const elapsed = performance.now() - started;
+console.log(JSON.stringify({ event: &quot;batch.complete&quot;, checksum, elapsedMs: Number(elapsed.toFixed(2)) }));
+const memory = process.memoryUsage();
+console.log(JSON.stringify({ event: &quot;memory&quot;, heapUsed: memory.heapUsed, rss: memory.rss }));</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-24/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The monotonic timer measures elapsed duration rather than wall-clock timestamps.</li><li>Structured events can be aggregated without parsing ad hoc prose.</li><li>Heap usage and RSS describe different memory boundaries and should not be treated as interchangeable.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">node main.mjs
+# To write a CPU profile for inspection:
+node --cpu-prof main.mjs
+# To debug a scratch process locally:
+node --inspect=127.0.0.1:9229 main.mjs</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>A batch event reports checksum 4999950000, followed by memory measurements. Timing and memory vary by machine.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Keep the debugger bound to loopback. A debugger endpoint permits powerful process access and must not be exposed publicly.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a workload with a bounded cache and compare retained memory after repeated batches.</p><details class="solution"><summary>Check your approach</summary><p>Limit cache entries explicitly, measure after a representative warmup, and inspect a heap profile if retained objects continue to grow.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://nodejs.org/en/learn">Node.js learning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="24"> Mark lesson complete</label><nav aria-label="Lesson 24 navigation"><a href="#lesson-23">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
 </section>
-    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/src/catalog.js">src/catalog.js</a></li><li><a href="examples/src/server.js">src/server.js</a></li><li><a href="examples/test/catalog.test.js">test/catalog.test.js</a></li></ul></section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the foundation project. Follow its environment and run instructions before starting the project. Intermediate and advanced examples have separate <a href="labs/README.md">lesson lab guides and source files</a>. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/package.json">package.json</a></li><li><a href="examples/src/catalog.js">src/catalog.js</a></li><li><a href="examples/src/server.js">src/server.js</a></li><li><a href="examples/test/catalog.test.js">test/catalog.test.js</a></li></ul></section>
     <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://nodejs.org/en/learn" rel="noreferrer">Node.js learning</a></li><li><a href="https://nodejs.org/api/esm.html" rel="noreferrer">ES modules</a></li><li><a href="https://nodejs.org/api/http.html" rel="noreferrer">HTTP API</a></li><li><a href="https://nodejs.org/api/test.html" rel="noreferrer">Test runner</a></li></ul></section>
-    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Learn streams, backpressure, and worker threads when handling larger workloads.</li><li>Continue to Express for reusable routing and middleware.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Extend the foundation project with two advanced modules and define observable acceptance checks before coding.</li><li>Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.</li><li>Use the linked official references to deepen specialized topics and check compatibility before applying a new version.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
     <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   </main>

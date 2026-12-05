@@ -2,6 +2,7 @@
 """Validate lesson coverage, generated sources, local links, and index anchors."""
 import json
 import re
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -74,10 +75,15 @@ def main():
         folder = path.parent
         modules = course['modules']
         total += len(modules)
-        assert len(modules) == 8, f'{folder.name}: expected eight ordered lessons'
+        assert len(modules) >= 24, f'{folder.name}: expected a foundation-to-advanced curriculum'
+        expected = list(range(1, len(modules) + 1))
+        levels = Counter(module.get('level') for module in modules)
+        assert all(levels[level] >= 8 for level in ('Foundation', 'Intermediate', 'Advanced')), f'{folder.name}: incomplete curriculum stages'
         page = pages[(folder/'index.html').resolve()]
-        assert page.lessons == list(range(1, 9)), f'{folder.name}: missing or unordered lesson sections'
-        assert page.toc == list(range(1, 9)), f'{folder.name}: index does not match lessons'
+        assert page.lessons == expected, f'{folder.name}: missing or unordered lesson sections'
+        assert page.toc == expected, f'{folder.name}: index does not match lessons'
+        assert all(f'stage-{level.lower()}' in page.ids for level in levels), f'{folder.name}: missing stage jumps'
+        assert course['modules'][course['project_lesson'] - 1]['project'], f'{folder.name}: project guide points at the wrong lesson'
         assert (folder/'style.css').exists(), f'{folder.name}: missing local stylesheet'
         assert (folder/'examples/README.md').exists(), f'{folder.name}: missing project run guide'
         assert course['sources'], f'{folder.name}: missing official references'
@@ -91,10 +97,17 @@ def main():
                 if block.get('file'):
                     source = folder/'examples'/block['file']
                     assert source.read_text() == block['code'], f'{source}: generated source differs from lesson'
+                if block.get('path'):
+                    source = folder/'labs'/f'lesson-{number:02d}'/block['path']
+                    assert source.read_text() == block['code'], f'{source}: generated lab differs from lesson'
+                    assert (source.parents[len(Path(block['path']).parts) - 1]/'README.md').exists(), f'{source}: lab run guide missing'
+                if block.get('integration') == 'spring-advanced':
+                    source = folder/'advanced'/block['path']
+                    assert source.read_text() == block['code'], f'{source}: advanced companion differs from lesson'
     for css in [ROOT/'style.css', *(p.parent/'style.css' for p in courses)]:
         for reference in re.findall(r'@import url\("([^\"]+)"\)', css.read_text()):
             assert (css.parent/reference).exists(), f'{css}: missing CSS import'
-    assert total == 80
+    assert total >= 240
     if errors:
         raise SystemExit('\n'.join(errors))
     print(f'PASS: {len(courses)} tutorials, {total} lessons, all lesson indexes, source files, local links and anchors, and offline assets.')

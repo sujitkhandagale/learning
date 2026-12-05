@@ -1,0 +1,6 @@
+@layer reset, base, components, utilities;
+@layer base { button { font: inherit; } }
+@layer components {
+  .button { color: white; background: #315dba; padding: .6rem 1rem; }
+}
+@layer utilities { .text-dark { color: #172333; } }

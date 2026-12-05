@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Design related tables, query with joins, summarize data, use transactions, and inspect indexes with SQL.">
+  <meta name="description" content="Learn relational SQL, then use CTEs, windows, routines, triggers, JSON, query plans, locking, migration strategies, partitioning, and recovery.">
   <meta name="color-scheme" content="light">
   <title>MySQL tutorial · Learning Fieldnotes</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,28 +19,28 @@
 <div class="course-layout">
   <aside class="sidebar" aria-label="Course index">
     <a class="back-link" href="../index.html#courses">All tutorials</a>
-    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/mysql.svg" alt="" width="32" height="32"></span><div><strong>MySQL</strong><span>Database · 8 lessons</span></div></div>
-    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/8</span></label><progress id="course-progress" value="0" max="8">0 of 8</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
+    <div class="sidebar-title"><span class="course-mark small" aria-hidden="true"><img src="../assets/icons/mysql.svg" alt="" width="32" height="32"></span><div><strong>MySQL</strong><span>Database · 24 lessons</span></div></div>
+    <div class="course-progress js-only"><label for="course-progress">Your progress <span data-progress-label>0/24</span></label><progress id="course-progress" value="0" max="24">0 of 24</progress><p class="progress-note">Saved in this browser when storage is available.</p></div>
     <details class="toc" open><summary>Lesson index</summary>
       <div class="toc-search js-only"><label for="lesson-search" class="sr-only">Find a lesson in the index</label><input id="lesson-search" type="search" placeholder="Find a lesson…" autocomplete="off"></div>
-      <ol><li><a href="#lesson-01" data-toc="1"><span class="toc-number">01</span><span>Connect and understand relational storage</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2"><span class="toc-number">02</span><span>Define tables and insert seed data</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3"><span class="toc-number">03</span><span>Select, filter, sort, and paginate</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4"><span class="toc-number">04</span><span>Update and delete with narrow predicates</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5"><span class="toc-number">05</span><span>Inner and left joins</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6"><span class="toc-number">06</span><span>Aggregation and grouping</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7"><span class="toc-number">07</span><span>Transactions, indexes, and query plans</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8"><span class="toc-number">08</span><span>Project: a course progress report</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
+      <ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01" data-toc="1" data-level="Foundation"><span class="toc-number">01</span><span>Connect and understand relational storage</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-02" data-toc="2" data-level="Foundation"><span class="toc-number">02</span><span>Define tables and insert seed data</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-03" data-toc="3" data-level="Foundation"><span class="toc-number">03</span><span>Select, filter, sort, and paginate</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-04" data-toc="4" data-level="Foundation"><span class="toc-number">04</span><span>Update and delete with narrow predicates</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-05" data-toc="5" data-level="Foundation"><span class="toc-number">05</span><span>Inner and left joins</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-06" data-toc="6" data-level="Foundation"><span class="toc-number">06</span><span>Aggregation and grouping</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-07" data-toc="7" data-level="Foundation"><span class="toc-number">07</span><span>Transactions, indexes, and query plans</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-08" data-toc="8" data-level="Foundation"><span class="toc-number">08</span><span>Project: a course progress report</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09" data-toc="9" data-level="Intermediate"><span class="toc-number">09</span><span>Normalization, types, and relationship modeling</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-10" data-toc="10" data-level="Intermediate"><span class="toc-number">10</span><span>CTEs and recursive traversal</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-11" data-toc="11" data-level="Intermediate"><span class="toc-number">11</span><span>Window functions and running totals</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-12" data-toc="12" data-level="Intermediate"><span class="toc-number">12</span><span>Views and stable read models</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-13" data-toc="13" data-level="Intermediate"><span class="toc-number">13</span><span>Stored procedures and declared error contracts</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-14" data-toc="14" data-level="Intermediate"><span class="toc-number">14</span><span>Triggers and audit records</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-15" data-toc="15" data-level="Intermediate"><span class="toc-number">15</span><span>JSON columns and indexed generated values</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-16" data-toc="16" data-level="Intermediate"><span class="toc-number">16</span><span>Composite indexes, covering plans, and EXPLAIN ANALYZE</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17" data-toc="17" data-level="Advanced"><span class="toc-number">17</span><span>Isolation levels and locking reads</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-18" data-toc="18" data-level="Advanced"><span class="toc-number">18</span><span>Deadlocks, lock order, and transaction retries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-19" data-toc="19" data-level="Advanced"><span class="toc-number">19</span><span>Prepared statements and safe dynamic choices</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-20" data-toc="20" data-level="Advanced"><span class="toc-number">20</span><span>Roles, least privilege, and account boundaries</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-21" data-toc="21" data-level="Advanced"><span class="toc-number">21</span><span>Backups, restoration drills, and recovery points</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-22" data-toc="22" data-level="Advanced"><span class="toc-number">22</span><span>Schema migrations and compatibility windows</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-23" data-toc="23" data-level="Advanced"><span class="toc-number">23</span><span>Partitioning and pruning</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li><li><a href="#lesson-24" data-toc="24" data-level="Advanced"><span class="toc-number">24</span><span>Replication, lag, and production query monitoring</span><span class="toc-done" aria-label="Completed" hidden>✓</span></a></li></ol><p class="toc-empty" hidden>No matching lessons. Try another term.</p>
     </details>
     <a class="sidebar-resource" href="#project-files">Project source files</a>
     <a class="sidebar-resource" href="#references">Official documentation</a>
   </aside>
   <main id="main" class="course-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Library</a><span aria-hidden="true">/</span><span>MySQL</span></nav>
-    <header class="course-hero"><p class="eyebrow">Database / step-by-step tutorial</p><h1>MySQL<span class="title-dot">.</span></h1><p class="lead">Design related tables, query with joins, summarize data, use transactions, and inspect indexes with SQL.</p><div class="course-meta"><span>Beginner foundations</span><span>8 numbered lessons</span><span>1 complete project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a></header>
-    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Basic terminal skills. No SQL experience required.</li><li>A dedicated local MySQL server and a practice account with database creation rights.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use MySQL 8.4+ and the mysql command-line client or an IDE SQL console. Lessons 02–07 build on the learning_tutorial_mysql database. The independent final project uses learning_project_mysql. SQL statements run in a database client, not a JavaScript console.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the final project has its own <code>examples/</code> directory. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
-    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Connect and understand relational storage</strong><small>Distinguish tables, rows, columns, and keys.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Define tables and insert seed data</strong><small>Model courses and lessons with a foreign key.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Select, filter, sort, and paginate</strong><small>Ask for a precise ordered result.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Update and delete with narrow predicates</strong><small>Change data while preserving unrelated rows.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Inner and left joins</strong><small>Combine parent and child tables without losing empty parents.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Aggregation and grouping</strong><small>Build one summary row per course.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Transactions, indexes, and query plans</strong><small>Group writes and inspect query access paths.</small></span><span class="lesson-kind">Lesson</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a course progress report</strong><small>Build a separate schema and generate a joined summary.</small></span><span class="lesson-kind">Project</span></a></li></ol></section>
-    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. Build the complete example in the final lesson.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
+    <header class="course-hero"><p class="eyebrow">Database / step-by-step tutorial</p><h1>MySQL<span class="title-dot">.</span></h1><p class="lead">Learn relational SQL, then use CTEs, windows, routines, triggers, JSON, query plans, locking, migration strategies, partitioning, and recovery.</p><div class="course-meta"><span>Foundation to advanced</span><span>24 numbered lessons</span><span>1 practice project</span></div><a class="button primary" href="#lesson-01">Start lesson 01</a><nav class="stage-links" aria-label="Curriculum stages"><a href="#stage-foundation"><strong>Foundation</strong><span>01–08</span></a><a href="#stage-intermediate"><strong>Intermediate</strong><span>09–16</span></a><a href="#stage-advanced"><strong>Advanced</strong><span>17–24</span></a></nav></header>
+    <section class="getting-started" id="before-you-start" aria-labelledby="setup-title"><div><p class="eyebrow">Before you start</p><h2 id="setup-title">Set yourself up</h2><h3>Prerequisites</h3><ul><li>Basic terminal skills. No SQL experience required.</li><li>A dedicated local MySQL server and a practice account with database creation rights.</li></ul></div><div class="environment"><h3>Your environment</h3><p>Use MySQL 8.4+ and the mysql command-line client or an IDE SQL console. Lessons 02–07 build on the learning_tutorial_mysql database. The independent final project uses learning_project_mysql. SQL statements run in a database client, not a JavaScript console. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.</p><p>Follow lessons in order. Use a separate scratch directory for lesson snippets; the foundation project has its own <code>examples/</code> directory and later lessons have separate <code>labs/</code>. Commands beginning with a course folder assume your terminal starts at the repository root.</p></div></section>
+    <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title"><p class="eyebrow">The learning sequence</p><h2 id="curriculum-title">From the first line to a working project</h2><ol><li class="index-stage" data-index-stage="Foundation">Foundation</li><li><a href="#lesson-01"><span class="curriculum-number">01</span><span><strong>Connect and understand relational storage</strong><small>Distinguish tables, rows, columns, and keys.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-02"><span class="curriculum-number">02</span><span><strong>Define tables and insert seed data</strong><small>Model courses and lessons with a foreign key.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-03"><span class="curriculum-number">03</span><span><strong>Select, filter, sort, and paginate</strong><small>Ask for a precise ordered result.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-04"><span class="curriculum-number">04</span><span><strong>Update and delete with narrow predicates</strong><small>Change data while preserving unrelated rows.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-05"><span class="curriculum-number">05</span><span><strong>Inner and left joins</strong><small>Combine parent and child tables without losing empty parents.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-06"><span class="curriculum-number">06</span><span><strong>Aggregation and grouping</strong><small>Build one summary row per course.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-07"><span class="curriculum-number">07</span><span><strong>Transactions, indexes, and query plans</strong><small>Group writes and inspect query access paths.</small></span><span class="lesson-kind">Foundation</span></a></li><li><a href="#lesson-08"><span class="curriculum-number">08</span><span><strong>Project: a course progress report</strong><small>Build a separate schema and generate a joined summary.</small></span><span class="lesson-kind">Project</span></a></li><li class="index-stage" data-index-stage="Intermediate">Intermediate</li><li><a href="#lesson-09"><span class="curriculum-number">09</span><span><strong>Normalization, types, and relationship modeling</strong><small>Keep each fact owned by the right table.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-10"><span class="curriculum-number">10</span><span><strong>CTEs and recursive traversal</strong><small>Name query steps and bound a recursive expansion.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-11"><span class="curriculum-number">11</span><span><strong>Window functions and running totals</strong><small>Compute per-row analytics without collapsing detail rows.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-12"><span class="curriculum-number">12</span><span><strong>Views and stable read models</strong><small>Publish a query interface without copying its rows.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-13"><span class="curriculum-number">13</span><span><strong>Stored procedures and declared error contracts</strong><small>Encapsulate a database-side operation with validated inputs.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-14"><span class="curriculum-number">14</span><span><strong>Triggers and audit records</strong><small>Keep a narrow database side effect visible and bounded.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-15"><span class="curriculum-number">15</span><span><strong>JSON columns and indexed generated values</strong><small>Keep flexible fields queryable without abandoning a data contract.</small></span><span class="lesson-kind">Intermediate</span></a></li><li><a href="#lesson-16"><span class="curriculum-number">16</span><span><strong>Composite indexes, covering plans, and EXPLAIN ANALYZE</strong><small>Evaluate the real access pattern and its execution cost.</small></span><span class="lesson-kind">Intermediate</span></a></li><li class="index-stage" data-index-stage="Advanced">Advanced</li><li><a href="#lesson-17"><span class="curriculum-number">17</span><span><strong>Isolation levels and locking reads</strong><small>Separate a consistent snapshot from a lock protecting a mutation.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-18"><span class="curriculum-number">18</span><span><strong>Deadlocks, lock order, and transaction retries</strong><small>Expect an entire transaction to need a retry.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-19"><span class="curriculum-number">19</span><span><strong>Prepared statements and safe dynamic choices</strong><small>Keep data values separate from SQL structure.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-20"><span class="curriculum-number">20</span><span><strong>Roles, least privilege, and account boundaries</strong><small>Grant only the permissions a workload needs.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-21"><span class="curriculum-number">21</span><span><strong>Backups, restoration drills, and recovery points</strong><small>Prove a backup by restoring it into an isolated database.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-22"><span class="curriculum-number">22</span><span><strong>Schema migrations and compatibility windows</strong><small>Expand a schema before making new fields mandatory.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-23"><span class="curriculum-number">23</span><span><strong>Partitioning and pruning</strong><small>Partition for a measured data lifecycle or access requirement.</small></span><span class="lesson-kind">Advanced</span></a></li><li><a href="#lesson-24"><span class="curriculum-number">24</span><span><strong>Replication, lag, and production query monitoring</strong><small>Read topology and workload evidence before operational changes.</small></span><span class="lesson-kind">Advanced</span></a></li></ol></section>
+    <section class="structure-section" aria-labelledby="structure-title"><h2 id="structure-title">How the project is organized</h2><p>Use the file boundaries below to see which module owns each responsibility. The foundation project is in lesson 08; later lessons add focused intermediate and advanced labs.</p><div class="code-block"><div class="code-label"><span>Final project structure</span>
     <div><span class="code-language">directory</span><button class="copy-button js-only" type="button" aria-label="Copy Final project structure">Copy</button></div></div>
     <pre tabindex="0" aria-label="Final project structure code"><code class="language-directory">learning_tutorial_mysql/
   courses           # one row per course
   lessons           # child rows referencing courses.id
 examples/study.sql   # independent project schema, seed, report</code></pre></div></section>
-    <section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
-  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 8</p><h2 id="lesson-01-title">Connect and understand relational storage</h2></div></div>
+    <div class="stage-heading" id="stage-foundation"><p class="eyebrow">Foundation stage</p><h2>Foundation modules</h2></div><section class="lesson" id="lesson-01" data-lesson="1" aria-labelledby="lesson-01-title">
+  <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">Lesson 1 of 24 · Foundation</p><h2 id="lesson-01-title">Connect and understand relational storage</h2></div></div>
   <p class="lesson-goal">Distinguish tables, rows, columns, and keys.</p>
   <p>A relational database stores rows in tables with declared column types. A primary key identifies one row. A foreign key relates a row to another table and can enforce that the referenced parent exists. SQL statements end with a semicolon in the interactive client.</p>
   <div class="code-block"><div class="code-label"><span>Terminal — substitute your local account name</span>
@@ -51,6 +51,7 @@ examples/study.sql   # independent project schema, seed, report</code></pre></di
 CREATE DATABASE IF NOT EXISTS learning_tutorial_mysql CHARACTER SET utf8mb4;
 USE learning_tutorial_mysql;
 SELECT DATABASE();</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>-p prompts for a password rather than putting it into the command.</li><li>CREATE DATABASE makes a separate practice namespace.</li><li>USE selects the database for later unqualified table names.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -58,9 +59,10 @@ SELECT DATABASE();</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>VERSION reports the installed server version. DATABASE returns learning_tutorial_mysql.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>The mysql client and the MySQL server are separate programs. A connection error can mean the server is not running.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Run SHOW TABLES before creating any tables.</p><details class="solution"><summary>Check your approach</summary><p>SHOW TABLES; returns an empty set for a new practice database.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="1"> Mark lesson complete</label><nav aria-label="Lesson 1 navigation"><a href="#lesson-02">Next: Define tables and insert seed data</a></nav></div>
 </section><section class="lesson" id="lesson-02" data-lesson="2" aria-labelledby="lesson-02-title">
-  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 8</p><h2 id="lesson-02-title">Define tables and insert seed data</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">Lesson 2 of 24 · Foundation</p><h2 id="lesson-02-title">Define tables and insert seed data</h2></div></div>
   <p class="lesson-goal">Model courses and lessons with a foreign key.</p>
   <p>Choose column types based on meaning. NOT NULL requires a value and a primary key enforces uniqueness. InnoDB supports the transactional behavior used later. The foreign key means every lesson course_id must refer to a row in courses.</p>
   <div class="code-block"><div class="code-label"><span>SQL — run once after lesson 01</span>
@@ -83,6 +85,7 @@ INSERT INTO lessons (id, course_id, title, minutes, done) VALUES
   (1, 1, &#x27;Modules&#x27;, 30, TRUE),
   (2, 1, &#x27;Promises&#x27;, 40, FALSE),
   (3, 2, &#x27;Collections&#x27;, 45, FALSE);</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The parent courses table must exist before the foreign key can refer to it.</li><li>The CHECK constraint rejects zero or negative minutes.</li><li>Column lists make the mapping from inserted values to fields explicit.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -90,9 +93,10 @@ INSERT INTO lessons (id, course_id, title, minutes, done) VALUES
   <div class="expected"><h3>Expected result</h3><pre>There are 3 courses and 3 lessons. SCSS has no lessons yet.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>MySQL BOOLEAN is an alias for a small integer type; application validation or an extra CHECK is needed to restrict it strictly to 0 and 1.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Attempt to insert a lesson referencing course_id 999.</p><details class="solution"><summary>Check your approach</summary><p>An INSERT with course_id 999 fails because no matching courses.id exists.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="2"> Mark lesson complete</label><nav aria-label="Lesson 2 navigation"><a href="#lesson-01">Previous lesson</a> <a href="#lesson-03">Next: Select, filter, sort, and paginate</a></nav></div>
 </section><section class="lesson" id="lesson-03" data-lesson="3" aria-labelledby="lesson-03-title">
-  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 8</p><h2 id="lesson-03-title">Select, filter, sort, and paginate</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">Lesson 3 of 24 · Foundation</p><h2 id="lesson-03-title">Select, filter, sort, and paginate</h2></div></div>
   <p class="lesson-goal">Ask for a precise ordered result.</p>
   <p>SELECT chooses columns, WHERE filters rows, ORDER BY controls result order, and LIMIT bounds the result. SQL text literals use single quotes. Use IS NULL for missing values rather than = NULL. A deterministic tie-breaker makes paginated results more predictable.</p>
   <div class="code-block"><div class="code-label"><span>SQL</span>
@@ -104,6 +108,7 @@ ORDER BY minutes DESC, id ASC
 LIMIT 10;
 
 SELECT id, title FROM lessons WHERE title LIKE &#x27;M%&#x27; ORDER BY id;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The first filter combines both conditions with AND.</li><li>The sort returns the largest minute value first.</li><li>LIKE uses % for any sequence of characters; case sensitivity depends on the selected collation.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -111,9 +116,10 @@ SELECT id, title FROM lessons WHERE title LIKE &#x27;M%&#x27; ORDER BY id;</code
   <div class="expected"><h3>Expected result</h3><pre>First query: Collections (45), Promises (40). Second query: Modules (id 1).</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>SQL does not guarantee row order without ORDER BY. Natural storage order is not an API contract.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Select lessons whose minutes lie between 30 and 40 inclusive.</p><details class="solution"><summary>Check your approach</summary><p>SELECT title FROM lessons WHERE minutes BETWEEN 30 AND 40 ORDER BY id; returns Modules then Promises.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="3"> Mark lesson complete</label><nav aria-label="Lesson 3 navigation"><a href="#lesson-02">Previous lesson</a> <a href="#lesson-04">Next: Update and delete with narrow predicates</a></nav></div>
 </section><section class="lesson" id="lesson-04" data-lesson="4" aria-labelledby="lesson-04-title">
-  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 8</p><h2 id="lesson-04-title">Update and delete with narrow predicates</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">Lesson 4 of 24 · Foundation</p><h2 id="lesson-04-title">Update and delete with narrow predicates</h2></div></div>
   <p class="lesson-goal">Change data while preserving unrelated rows.</p>
   <p>UPDATE modifies matching rows and DELETE removes them. Inspect the target with SELECT first. A transaction lets you undo this practice change. These statements operate on data; schema statements such as CREATE TABLE have different commit behavior.</p>
   <div class="code-block"><div class="code-label"><span>SQL</span>
@@ -128,6 +134,7 @@ START TRANSACTION;
 DELETE FROM lessons WHERE id = 3;
 SELECT COUNT(*) AS remaining FROM lessons;
 ROLLBACK;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>Both mutations use a primary-key filter, so the target is explicit.</li><li>The second SELECT sees the update within the current transaction.</li><li>ROLLBACK restores the initial data for later lessons.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -135,9 +142,10 @@ ROLLBACK;</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>Promises temporarily has done = 1, then is restored. The temporary delete leaves 2 rows before rollback restores all 3.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Leaving out WHERE can update or delete every row. A transaction does not make an unintended COMMIT harmless.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Update minutes for id 1 to 35 inside a transaction, inspect it, and roll back.</p><details class="solution"><summary>Check your approach</summary><p>START TRANSACTION; UPDATE lessons SET minutes = 35 WHERE id = 1; SELECT minutes FROM lessons WHERE id = 1; ROLLBACK;</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="4"> Mark lesson complete</label><nav aria-label="Lesson 4 navigation"><a href="#lesson-03">Previous lesson</a> <a href="#lesson-05">Next: Inner and left joins</a></nav></div>
 </section><section class="lesson" id="lesson-05" data-lesson="5" aria-labelledby="lesson-05-title">
-  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 8</p><h2 id="lesson-05-title">Inner and left joins</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">Lesson 5 of 24 · Foundation</p><h2 id="lesson-05-title">Inner and left joins</h2></div></div>
   <p class="lesson-goal">Combine parent and child tables without losing empty parents.</p>
   <p>A JOIN combines rows using a relationship. INNER JOIN returns matching pairs. LEFT JOIN also keeps rows from the left table when no child matches, filling child columns with NULL. Table aliases shorten qualified column names and remove ambiguity.</p>
   <div class="code-block"><div class="code-label"><span>SQL</span>
@@ -151,6 +159,7 @@ SELECT c.title AS course, l.title AS lesson
 FROM courses AS c
 LEFT JOIN lessons AS l ON l.course_id = c.id
 ORDER BY c.id, l.id;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The ON clause follows the foreign-key relationship.</li><li>The inner join produces one row for each lesson with its course.</li><li>The left join adds SCSS with a NULL lesson because it has no child rows.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -158,9 +167,10 @@ ORDER BY c.id, l.id;</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>INNER JOIN returns 3 rows. LEFT JOIN returns 4 rows, including SCSS / NULL.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Filtering a child field in WHERE after a LEFT JOIN can remove the NULL rows and change the intended result.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Return only courses that have no lessons.</p><details class="solution"><summary>Check your approach</summary><p>Use the LEFT JOIN and add WHERE l.id IS NULL before ORDER BY. Only SCSS is returned.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="5"> Mark lesson complete</label><nav aria-label="Lesson 5 navigation"><a href="#lesson-04">Previous lesson</a> <a href="#lesson-06">Next: Aggregation and grouping</a></nav></div>
 </section><section class="lesson" id="lesson-06" data-lesson="6" aria-labelledby="lesson-06-title">
-  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 8</p><h2 id="lesson-06-title">Aggregation and grouping</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">Lesson 6 of 24 · Foundation</p><h2 id="lesson-06-title">Aggregation and grouping</h2></div></div>
   <p class="lesson-goal">Build one summary row per course.</p>
   <p>Aggregate functions combine multiple rows. GROUP BY defines the groups, while HAVING filters after aggregation. With a LEFT JOIN, COUNT(child.id) counts actual child rows while COUNT(*) also counts the placeholder row for an empty parent.</p>
   <div class="code-block"><div class="code-label"><span>SQL</span>
@@ -172,6 +182,7 @@ FROM courses AS c
 LEFT JOIN lessons AS l ON l.course_id = c.id
 GROUP BY c.id, c.title
 ORDER BY c.id;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>Grouping by both selected course columns makes the grouping explicit.</li><li>COUNT(l.id) produces zero for SCSS because the unmatched child ID is NULL.</li><li>COALESCE turns a NULL sum for an empty course into zero.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -179,9 +190,10 @@ ORDER BY c.id;</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>JavaScript: 2 lessons / 70 minutes; Java: 1 / 45; SCSS: 0 / 0.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>WHERE filters input rows; HAVING filters grouped results. An aggregate condition belongs in HAVING.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Show only courses with at least two lessons.</p><details class="solution"><summary>Check your approach</summary><p>Add HAVING COUNT(l.id) &gt;= 2 between GROUP BY and ORDER BY. Only JavaScript remains.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="6"> Mark lesson complete</label><nav aria-label="Lesson 6 navigation"><a href="#lesson-05">Previous lesson</a> <a href="#lesson-07">Next: Transactions, indexes, and query plans</a></nav></div>
 </section><section class="lesson" id="lesson-07" data-lesson="7" aria-labelledby="lesson-07-title">
-  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 8</p><h2 id="lesson-07-title">Transactions, indexes, and query plans</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">Lesson 7 of 24 · Foundation</p><h2 id="lesson-07-title">Transactions, indexes, and query plans</h2></div></div>
   <p class="lesson-goal">Group writes and inspect query access paths.</p>
   <p>A transaction groups supported data changes into a unit that can be committed or rolled back. An index may speed selected lookups and sorts but costs storage and write work. Keep DDL separate: many MySQL schema statements implicitly commit. Parameterize application SQL rather than concatenating user input.</p>
   <div class="code-block"><div class="code-label"><span>SQL</span>
@@ -194,6 +206,7 @@ ROLLBACK;
 
 CREATE INDEX idx_course_done ON lessons(course_id, done);
 EXPLAIN SELECT id, title FROM lessons WHERE course_id = 1 AND done = FALSE;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The grouped updates are visible to the current transaction and undone by ROLLBACK.</li><li>The index follows the course and completion filter pattern.</li><li>EXPLAIN shows the optimizer plan; it may still choose a table scan for only three rows.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -201,9 +214,10 @@ EXPLAIN SELECT id, title FROM lessons WHERE course_id = 1 AND done = FALSE;</cod
   <div class="expected"><h3>Expected result</h3><pre>The transaction sees 2 completed lessons before rollback. EXPLAIN returns plan rows; exact values vary.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>Do not place CREATE TABLE or CREATE INDEX inside a practice transaction expecting ROLLBACK to undo it.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Use SHOW INDEX FROM lessons to inspect the created index.</p><details class="solution"><summary>Check your approach</summary><p>SHOW INDEX FROM lessons; includes idx_course_done with sequence positions for course_id and done.</p></details></div>
+
   <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="7"> Mark lesson complete</label><nav aria-label="Lesson 7 navigation"><a href="#lesson-06">Previous lesson</a> <a href="#lesson-08">Next: Project: a course progress report</a></nav></div>
 </section><section class="lesson" id="lesson-08" data-lesson="8" aria-labelledby="lesson-08-title">
-  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 8</p><h2 id="lesson-08-title">Project: a course progress report</h2></div></div>
+  <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">Lesson 8 of 24 · Foundation</p><h2 id="lesson-08-title">Project: a course progress report</h2></div></div>
   <p class="lesson-goal">Build a separate schema and generate a joined summary.</p>
   <p>The final script uses its own practice database and prefixed tables. It creates missing tables and inserts known seed IDs, using a no-op update when an ID already exists. Rerunning preserves existing project progress. The final query reports all courses, including those with no lessons.</p>
   <div class="code-block"><div class="code-label"><span>study.sql</span>
@@ -240,6 +254,7 @@ FROM study_courses AS c
 LEFT JOIN study_lessons AS l ON l.course_id = c.id
 GROUP BY c.id, c.title
 ORDER BY c.id;</code></pre></div>
+
   <h3>How the code works</h3><ol class="walkthrough"><li>The schema is created before the data transaction.</li><li>ON DUPLICATE KEY UPDATE id = id leaves stored values unchanged for an existing primary key, preserving project progress during reruns.</li><li>NULLIF prevents division by zero for an empty course, and COALESCE displays zero percent.</li></ol>
   <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
     <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
@@ -248,11 +263,416 @@ mysql -u YOUR_USER -p &lt; mysql/examples/study.sql</code></pre></div>
   <div class="expected"><h3>Expected result</h3><pre>On a fresh practice database: JavaScript total 2 / completed 1 / 50.0%; Java 1 / 1 / 100.0%; SCSS 0 / 0 / 0.0%.</pre></div>
   <aside class="pitfall"><strong>Watch for this</strong><p>CREATE TABLE IF NOT EXISTS does not update an existing table definition. Schema changes require a separate migration.</p></aside>
   <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Mark lesson id 2 complete in learning_project_mysql, then rerun the report.</p><details class="solution"><summary>Check your approach</summary><p>UPDATE study_lessons SET done = TRUE WHERE id = 2; changes JavaScript to 2 completed and 100.0%. Rerunning the script preserves it.</p></details></div>
-  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
+
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="8"> Mark lesson complete</label><nav aria-label="Lesson 8 navigation"><a href="#lesson-07">Previous lesson</a> <a href="#lesson-09">Next: Normalization, types, and relationship modeling</a></nav></div>
+</section><div class="stage-heading" id="stage-intermediate"><p class="eyebrow">Intermediate stage</p><h2>Intermediate modules</h2></div><section class="lesson" id="lesson-09" data-lesson="9" aria-labelledby="lesson-09-title">
+  <div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">Lesson 9 of 24 · Intermediate</p><h2 id="lesson-09-title">Normalization, types, and relationship modeling</h2></div></div>
+  <p class="lesson-goal">Keep each fact owned by the right table.</p>
+  <p>Normalization reduces duplication by giving independent facts one owner. A many-to-many relationship uses a junction table with a key over both references. Choose types from the domain: exact decimal values need DECIMAL, text needs a deliberate character set and collation, and absent data needs an explicit NULL policy. Denormalize only for a measured access pattern and define how copies stay consistent.</p>
+  <div class="code-block"><div class="code-label"><span>model.sql</span>
+    <div><a href="labs/lesson-09/model.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy model.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="model.sql code"><code class="language-sql">CREATE DATABASE IF NOT EXISTS learning_advanced_mysql CHARACTER SET utf8mb4;
+USE learning_advanced_mysql;
+CREATE TABLE adv_topics (id INT PRIMARY KEY, title VARCHAR(100) NOT NULL UNIQUE) ENGINE=InnoDB;
+CREATE TABLE adv_tags (id INT PRIMARY KEY, name VARCHAR(50) NOT NULL UNIQUE) ENGINE=InnoDB;
+CREATE TABLE adv_topic_tags (
+  topic_id INT NOT NULL, tag_id INT NOT NULL,
+  PRIMARY KEY (topic_id, tag_id),
+  FOREIGN KEY (topic_id) REFERENCES adv_topics(id),
+  FOREIGN KEY (tag_id) REFERENCES adv_tags(id)
+) ENGINE=InnoDB;
+INSERT INTO adv_topics VALUES (1, &#x27;SQL modeling&#x27;);
+INSERT INTO adv_tags VALUES (1, &#x27;database&#x27;), (2, &#x27;backend&#x27;);
+INSERT INTO adv_topic_tags VALUES (1, 1), (1, 2);
+SELECT t.title, g.name FROM adv_topics t
+JOIN adv_topic_tags x ON x.topic_id = t.id JOIN adv_tags g ON g.id = x.tag_id ORDER BY g.name;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-09/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Topics and tag names are independent facts in separate tables.</li><li>The junction primary key rejects assigning the same tag twice.</li><li>Foreign keys prevent a junction row referring to a nonexistent parent.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run model.sql once in a MySQL 8.4+ practice server. It creates a dedicated advanced database; subsequent advanced examples state which database they use.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>SQL modeling appears with backend and database tags.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Normalization is not simply creating more tables. Start from ownership, dependencies, access patterns, and integrity requirements.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a third topic sharing an existing tag without duplicating the tag row.</p><details class="solution"><summary>Check your approach</summary><p>Insert one new adv_topics row and one junction row referencing the existing adv_tags ID.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="9"> Mark lesson complete</label><nav aria-label="Lesson 9 navigation"><a href="#lesson-08">Previous lesson</a> <a href="#lesson-10">Next: CTEs and recursive traversal</a></nav></div>
+</section><section class="lesson" id="lesson-10" data-lesson="10" aria-labelledby="lesson-10-title">
+  <div class="lesson-heading"><span class="lesson-number">10</span><div><p class="eyebrow">Lesson 10 of 24 · Intermediate</p><h2 id="lesson-10-title">CTEs and recursive traversal</h2></div></div>
+  <p class="lesson-goal">Name query steps and bound a recursive expansion.</p>
+  <p>A common table expression gives a name to a query result within one statement. A recursive CTE combines an initial row with a recursive member until the termination condition fails. Recursive traversal needs explicit bounds or cycle handling. The first member also influences column types, so longer recursive strings may need an explicit cast.</p>
+  <div class="code-block"><div class="code-label"><span>cte.sql</span>
+    <div><a href="labs/lesson-10/cte.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy cte.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="cte.sql code"><code class="language-sql">WITH RECURSIVE lesson_numbers AS (
+  SELECT 1 AS number
+  UNION ALL
+  SELECT number + 1 FROM lesson_numbers WHERE number &lt; 6
+)
+SELECT number, CONCAT(&#x27;Lesson &#x27;, number) AS title
+FROM lesson_numbers ORDER BY number;
+
+WITH totals AS (
+  SELECT course_id, COUNT(*) AS lesson_count
+  FROM learning_tutorial_mysql.lessons GROUP BY course_id
+)
+SELECT course_id, lesson_count FROM totals WHERE lesson_count &gt;= 2;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-10/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The anchor produces number 1.</li><li>The recursive branch stops after producing number 6.</li><li>The second CTE names an aggregation for a readable outer filter.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run after the MySQL foundation seed. The sequence query needs no stored tables.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The first query returns lessons 1–6; the second returns course 1 with count 2 for the unchanged seed.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>The server recursion limit is a failure backstop, not a substitute for a correct termination condition.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Traverse a parent-child topic table and add a maximum depth column.</p><details class="solution"><summary>Check your approach</summary><p>Carry depth through the recursive member and require depth &lt; your chosen bound; track visited IDs when cycles are possible.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/with.html">MySQL CTEs</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="10"> Mark lesson complete</label><nav aria-label="Lesson 10 navigation"><a href="#lesson-09">Previous lesson</a> <a href="#lesson-11">Next: Window functions and running totals</a></nav></div>
+</section><section class="lesson" id="lesson-11" data-lesson="11" aria-labelledby="lesson-11-title">
+  <div class="lesson-heading"><span class="lesson-number">11</span><div><p class="eyebrow">Lesson 11 of 24 · Intermediate</p><h2 id="lesson-11-title">Window functions and running totals</h2></div></div>
+  <p class="lesson-goal">Compute per-row analytics without collapsing detail rows.</p>
+  <p>Window functions operate over a related set of rows while preserving each input row. PARTITION BY selects the group, ORDER BY defines sequence, and a frame specifies which rows contribute to frame-sensitive aggregates. Use a stable tie-breaker and an explicit ROWS frame when you intend a row-by-row running total.</p>
+  <div class="code-block"><div class="code-label"><span>window.sql</span>
+    <div><a href="labs/lesson-11/window.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy window.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="window.sql code"><code class="language-sql">SELECT course_id, id, title, minutes,
+  ROW_NUMBER() OVER (PARTITION BY course_id ORDER BY minutes DESC, id) AS duration_rank,
+  SUM(minutes) OVER (
+    PARTITION BY course_id ORDER BY id
+    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+  ) AS running_minutes
+FROM learning_tutorial_mysql.lessons
+ORDER BY course_id, id;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-11/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>ROW_NUMBER assigns one ordered position within each course.</li><li>The running sum uses lesson ID order and an explicit row frame.</li><li>The outer ORDER BY controls presentation independently of each window’s order.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run against the unchanged foundation lessons table.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Course 1 has running totals 30 and 70; course 2 has 45. Promises ranks ahead of Modules by duration.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A window ORDER BY does not guarantee the final result order. Specify the outer order as well.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Find the longest lesson per course without discarding the other selected fields during ranking.</p><details class="solution"><summary>Check your approach</summary><p>Wrap the window query in a CTE and filter duration_rank = 1 in the outer SELECT.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html">Window functions</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="11"> Mark lesson complete</label><nav aria-label="Lesson 11 navigation"><a href="#lesson-10">Previous lesson</a> <a href="#lesson-12">Next: Views and stable read models</a></nav></div>
+</section><section class="lesson" id="lesson-12" data-lesson="12" aria-labelledby="lesson-12-title">
+  <div class="lesson-heading"><span class="lesson-number">12</span><div><p class="eyebrow">Lesson 12 of 24 · Intermediate</p><h2 id="lesson-12-title">Views and stable read models</h2></div></div>
+  <p class="lesson-goal">Publish a query interface without copying its rows.</p>
+  <p>A view stores a query definition rather than a snapshot of its results. It can simplify a read model and limit which columns an application sees. View permissions and SQL SECURITY choices require care; a view is not automatically a permission boundary. Keep selected columns explicit so an unrelated table change does not silently expose new data.</p>
+  <div class="code-block"><div class="code-label"><span>view.sql</span>
+    <div><a href="labs/lesson-12/view.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy view.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="view.sql code"><code class="language-sql">USE learning_tutorial_mysql;
+CREATE OR REPLACE SQL SECURITY INVOKER VIEW adv_course_progress AS
+SELECT c.id, c.title, COUNT(l.id) AS total,
+       COALESCE(SUM(l.done), 0) AS completed
+FROM courses c LEFT JOIN lessons l ON l.course_id = c.id
+GROUP BY c.id, c.title;
+SELECT id, title, total, completed FROM adv_course_progress ORDER BY id;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-12/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The invoker security model uses the querying user’s permissions.</li><li>The view exposes a small summary contract.</li><li>The LEFT JOIN preserves courses with no lessons.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run after the foundation schema with permission to create a practice view.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The unchanged seed reports JavaScript total 2/completed 1, Java 1/0, and SCSS 0/0.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Views do not necessarily materialize or improve a slow query. Inspect the actual execution plan and underlying indexes.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add a separate view of pending lesson titles only.</p><details class="solution"><summary>Check your approach</summary><p>Create a view selecting explicit id, course_id, and title columns where done = FALSE; inspect its result after an update.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="12"> Mark lesson complete</label><nav aria-label="Lesson 12 navigation"><a href="#lesson-11">Previous lesson</a> <a href="#lesson-13">Next: Stored procedures and declared error contracts</a></nav></div>
+</section><section class="lesson" id="lesson-13" data-lesson="13" aria-labelledby="lesson-13-title">
+  <div class="lesson-heading"><span class="lesson-number">13</span><div><p class="eyebrow">Lesson 13 of 24 · Intermediate</p><h2 id="lesson-13-title">Stored procedures and declared error contracts</h2></div></div>
+  <p class="lesson-goal">Encapsulate a database-side operation with validated inputs.</p>
+  <p>A stored procedure can own a repeatable database operation and return results or output parameters. Declare local variables and handlers before executable statements. SIGNAL communicates an intentional application-level failure. DELIMITER is a mysql client directive for sending a body containing semicolons; it is not SQL sent through a normal driver statement.</p>
+  <div class="code-block"><div class="code-label"><span>procedure.sql</span>
+    <div><a href="labs/lesson-13/procedure.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy procedure.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="procedure.sql code"><code class="language-sql">USE learning_advanced_mysql;
+DELIMITER $$
+CREATE PROCEDURE adv_progress(IN p_done INT, IN p_total INT, OUT p_percent DECIMAL(6,2))
+BEGIN
+  IF p_total IS NULL OR p_done IS NULL OR p_total &lt;= 0 OR p_done &lt; 0 OR p_done &gt; p_total THEN
+    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Invalid counts&#x27;;
+  END IF;
+  SET p_percent = ROUND(p_done * 100.0 / p_total, 2);
+END$$
+DELIMITER ;
+CALL adv_progress(6, 24, @percent);
+SELECT @percent;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-13/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>IN values are arguments and OUT exposes the computed result.</li><li>The validation branch prevents invalid counts and division by zero.</li><li>The client switches its statement delimiter only while defining the procedure.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Create learning_advanced_mysql in lesson 09 first. Run this script once through the mysql client or an IDE that understands delimiter directives.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>@percent is 25.00. Calling with total zero raises Invalid counts.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A procedure does not automatically create a transaction, and an application should not assume procedure calls are always atomic.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Add an exception handler to a different transactional procedure and rethrow after rollback.</p><details class="solution"><summary>Check your approach</summary><p>Use DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END; before START TRANSACTION, and give that procedure clear transaction ownership.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="13"> Mark lesson complete</label><nav aria-label="Lesson 13 navigation"><a href="#lesson-12">Previous lesson</a> <a href="#lesson-14">Next: Triggers and audit records</a></nav></div>
+</section><section class="lesson" id="lesson-14" data-lesson="14" aria-labelledby="lesson-14-title">
+  <div class="lesson-heading"><span class="lesson-number">14</span><div><p class="eyebrow">Lesson 14 of 24 · Intermediate</p><h2 id="lesson-14-title">Triggers and audit records</h2></div></div>
+  <p class="lesson-goal">Keep a narrow database side effect visible and bounded.</p>
+  <p>A trigger runs as part of the statement that changes a table. It can record a small audit fact, but hidden cross-table behavior becomes difficult to operate when triggers do too much. OLD and NEW expose row values appropriate to the event. The audit write participates in the same transactional engine behavior as the original update.</p>
+  <div class="code-block"><div class="code-label"><span>trigger.sql</span>
+    <div><a href="labs/lesson-14/trigger.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy trigger.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="trigger.sql code"><code class="language-sql">USE learning_tutorial_mysql;
+CREATE TABLE adv_lesson_audit (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  lesson_id INT NOT NULL, old_done BOOLEAN NOT NULL, new_done BOOLEAN NOT NULL,
+  changed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+DELIMITER $$
+CREATE TRIGGER adv_lesson_changed AFTER UPDATE ON lessons FOR EACH ROW
+BEGIN
+  IF NOT (OLD.done &lt;=&gt; NEW.done) THEN
+    INSERT INTO adv_lesson_audit (lesson_id, old_done, new_done) VALUES (NEW.id, OLD.done, NEW.done);
+  END IF;
+END$$
+DELIMITER ;
+START TRANSACTION;
+UPDATE lessons SET done = NOT done WHERE id = 1;
+SELECT lesson_id, old_done, new_done FROM adv_lesson_audit ORDER BY id;
+ROLLBACK;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-14/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The null-safe equality expression decides whether the value actually changed.</li><li>Only a small before/after fact is written to the audit table.</li><li>The practice update and its audit row are rolled back together.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run once in the dedicated foundation practice database with trigger privileges. The DDL itself is not rolled back.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>One audit row is visible inside the transaction; rollback removes the data change and that audit row.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Do not trust client-supplied actor fields as a verified audit identity. Trigger-based auditing also needs an operational retention plan.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Compare this database audit with an application event written in the same transaction.</p><details class="solution"><summary>Check your approach</summary><p>Use an explicit outbox/audit insert in service code when the operation needs richer context such as authenticated actor ID.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="14"> Mark lesson complete</label><nav aria-label="Lesson 14 navigation"><a href="#lesson-13">Previous lesson</a> <a href="#lesson-15">Next: JSON columns and indexed generated values</a></nav></div>
+</section><section class="lesson" id="lesson-15" data-lesson="15" aria-labelledby="lesson-15-title">
+  <div class="lesson-heading"><span class="lesson-number">15</span><div><p class="eyebrow">Lesson 15 of 24 · Intermediate</p><h2 id="lesson-15-title">JSON columns and indexed generated values</h2></div></div>
+  <p class="lesson-goal">Keep flexible fields queryable without abandoning a data contract.</p>
+  <p>A JSON column stores structured data with database validation of its JSON syntax. Generated columns can expose selected scalar paths for ordinary indexing. Decide which fields deserve normal columns and constraints rather than treating JSON as a place for every property. Document missing-field and type behavior.</p>
+  <div class="code-block"><div class="code-label"><span>json.sql</span>
+    <div><a href="labs/lesson-15/json.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy json.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="json.sql code"><code class="language-sql">USE learning_advanced_mysql;
+CREATE TABLE adv_resources (
+  id INT PRIMARY KEY,
+  details JSON NOT NULL,
+  level VARCHAR(20) GENERATED ALWAYS AS (JSON_UNQUOTE(JSON_EXTRACT(details, &#x27;$.level&#x27;))) STORED,
+  INDEX idx_adv_level (level)
+) ENGINE=InnoDB;
+INSERT INTO adv_resources (id, details) VALUES
+  (1, JSON_OBJECT(&#x27;title&#x27;, &#x27;JSON queries&#x27;, &#x27;level&#x27;, &#x27;advanced&#x27;));
+SELECT id, level, JSON_UNQUOTE(JSON_EXTRACT(details, &#x27;$.title&#x27;)) AS title
+FROM adv_resources WHERE level = &#x27;advanced&#x27;;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-15/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>JSON_OBJECT constructs a valid JSON value without manual quote escaping.</li><li>The generated level column derives its value from a defined path.</li><li>The index supports the scalar filter instead of requiring a full JSON scan for that field.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run once after creating learning_advanced_mysql in lesson 09.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The row reports id 1, level advanced, and title JSON queries.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Valid JSON syntax does not guarantee an application-valid document. Validate required properties and expected types separately.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Insert a resource without level and inspect the generated value.</p><details class="solution"><summary>Check your approach</summary><p>A missing path yields SQL NULL through this expression. Add a constraint if the application requires the field.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="15"> Mark lesson complete</label><nav aria-label="Lesson 15 navigation"><a href="#lesson-14">Previous lesson</a> <a href="#lesson-16">Next: Composite indexes, covering plans, and EXPLAIN ANALYZE</a></nav></div>
+</section><section class="lesson" id="lesson-16" data-lesson="16" aria-labelledby="lesson-16-title">
+  <div class="lesson-heading"><span class="lesson-number">16</span><div><p class="eyebrow">Lesson 16 of 24 · Intermediate</p><h2 id="lesson-16-title">Composite indexes, covering plans, and EXPLAIN ANALYZE</h2></div></div>
+  <p class="lesson-goal">Evaluate the real access pattern and its execution cost.</p>
+  <p>A composite index orders values by its column sequence. Equality filters, range filters, and sort requirements affect whether that order is useful. A covering plan can read selected values from the index without a separate row lookup. EXPLAIN estimates; EXPLAIN ANALYZE executes the query and reports observed work, so use it deliberately on a safe workload.</p>
+  <div class="code-block"><div class="code-label"><span>plan.sql</span>
+    <div><a href="labs/lesson-16/plan.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy plan.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="plan.sql code"><code class="language-sql">USE learning_tutorial_mysql;
+CREATE INDEX adv_course_done_title ON lessons(course_id, done, title);
+EXPLAIN SELECT title FROM lessons WHERE course_id = 1 AND done = FALSE ORDER BY title;
+EXPLAIN ANALYZE SELECT title FROM lessons WHERE course_id = 1 AND done = FALSE ORDER BY title;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-16/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The leading equality fields narrow the index range.</li><li>title supports this projection and ordering.</li><li>Observed timing on a tiny table is not evidence of production-scale improvement.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run once against the practice table, then inspect chosen indexes, examined rows, and execution details. Repeating CREATE INDEX with the same name produces an error.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Both statements return plan information; the SELECT result would be Promises with the unchanged seed. Exact plan selection varies.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>An added index also increases write and storage cost. Do not retain duplicate indexes without checking their complete query coverage.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Compare a query filtering only done and explain why the leading-prefix choice changes.</p><details class="solution"><summary>Check your approach</summary><p>The index begins with course_id, so a done-only predicate does not select the same narrow leading range. Measure whether a separate index is justified.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="16"> Mark lesson complete</label><nav aria-label="Lesson 16 navigation"><a href="#lesson-15">Previous lesson</a> <a href="#lesson-17">Next: Isolation levels and locking reads</a></nav></div>
+</section><div class="stage-heading" id="stage-advanced"><p class="eyebrow">Advanced stage</p><h2>Advanced modules</h2></div><section class="lesson" id="lesson-17" data-lesson="17" aria-labelledby="lesson-17-title">
+  <div class="lesson-heading"><span class="lesson-number">17</span><div><p class="eyebrow">Lesson 17 of 24 · Advanced</p><h2 id="lesson-17-title">Isolation levels and locking reads</h2></div></div>
+  <p class="lesson-goal">Separate a consistent snapshot from a lock protecting a mutation.</p>
+  <p>A normal consistent read and SELECT ... FOR UPDATE serve different purposes. A locking read can protect a read-then-write workflow within an explicit transaction. Isolation level changes what concurrent work can observe, but long transactions retain resources and can block unrelated operations. Keep the critical section small and lock rows in a predictable order.</p>
+  <div class="code-block"><div class="code-label"><span>locking.sql</span>
+    <div><a href="labs/lesson-17/locking.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy locking.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="locking.sql code"><code class="language-sql">USE learning_tutorial_mysql;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+START TRANSACTION;
+SELECT id, title, done FROM lessons WHERE id = 1 FOR UPDATE;
+UPDATE lessons SET done = TRUE WHERE id = 1;
+SELECT id, done FROM lessons WHERE id = 1;
+ROLLBACK;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-17/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>SET TRANSACTION applies the isolation choice to the next transaction.</li><li>The primary-key locking read identifies a specific row to protect.</li><li>ROLLBACK restores the practice value and releases transaction locks.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run all statements in one practice connection. To observe blocking, hold the transaction before rollback and attempt a conflicting update in a second connection.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The current connection sees its update; a conflicting second writer waits until the transaction ends.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Locking more rows than intended can create a broad bottleneck. Verify predicates and supporting indexes.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Compare a normal SELECT in the second connection with a conflicting UPDATE.</p><details class="solution"><summary>Check your approach</summary><p>Under an appropriate MVCC isolation level, the normal read can see a committed version while the writer waits for the row lock.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html">InnoDB locking reads</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="17"> Mark lesson complete</label><nav aria-label="Lesson 17 navigation"><a href="#lesson-16">Previous lesson</a> <a href="#lesson-18">Next: Deadlocks, lock order, and transaction retries</a></nav></div>
+</section><section class="lesson" id="lesson-18" data-lesson="18" aria-labelledby="lesson-18-title">
+  <div class="lesson-heading"><span class="lesson-number">18</span><div><p class="eyebrow">Lesson 18 of 24 · Advanced</p><h2 id="lesson-18-title">Deadlocks, lock order, and transaction retries</h2></div></div>
+  <p class="lesson-goal">Expect an entire transaction to need a retry.</p>
+  <p>A deadlock occurs when transactions wait cyclically on resources held by each other. InnoDB can choose a victim and roll it back. The application must retry the complete transaction from a fresh boundary when its policy permits, with a bounded retry count and backoff. Consistent lock ordering reduces, but does not eliminate, deadlocks.</p>
+  <div class="code-block"><div class="code-label"><span>session-a.sql</span>
+    <div><a href="labs/lesson-18/session-a.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy session-a.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="session-a.sql code"><code class="language-sql">USE learning_tutorial_mysql;
+START TRANSACTION;
+UPDATE lessons SET minutes = minutes + 1 WHERE id = 1;
+-- Pause until session B has updated id 3.
+UPDATE lessons SET minutes = minutes + 1 WHERE id = 3;
+ROLLBACK;</code></pre></div><div class="code-block"><div class="code-label"><span>session-b.sql</span>
+    <div><a href="labs/lesson-18/session-b.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy session-b.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="session-b.sql code"><code class="language-sql">USE learning_tutorial_mysql;
+START TRANSACTION;
+UPDATE lessons SET minutes = minutes + 1 WHERE id = 3;
+-- Run this after session A is waiting for id 3.
+UPDATE lessons SET minutes = minutes + 1 WHERE id = 1;
+ROLLBACK;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-18/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Each session first locks a different row.</li><li>The second updates request the locks in opposite order.</li><li>A retry must reconstruct the entire business operation rather than only repeating the failed second statement.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use two dedicated practice connections. Interleave the marked steps as described, then ROLLBACK in both connections even after an error. Do not run the two scripts sequentially expecting a deadlock.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>With deadlock detection enabled and the intended interleaving, one transaction receives a deadlock error and the other can continue before rollback.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A lock timeout and a deadlock are distinct errors and may have different rollback scope. Handle the driver/server contract explicitly.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Change both sessions to lock IDs in ascending order.</p><details class="solution"><summary>Check your approach</summary><p>Have both operations acquire id 1 before id 3. One waits at the first lock rather than forming the demonstrated cycle.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="18"> Mark lesson complete</label><nav aria-label="Lesson 18 navigation"><a href="#lesson-17">Previous lesson</a> <a href="#lesson-19">Next: Prepared statements and safe dynamic choices</a></nav></div>
+</section><section class="lesson" id="lesson-19" data-lesson="19" aria-labelledby="lesson-19-title">
+  <div class="lesson-heading"><span class="lesson-number">19</span><div><p class="eyebrow">Lesson 19 of 24 · Advanced</p><h2 id="lesson-19-title">Prepared statements and safe dynamic choices</h2></div></div>
+  <p class="lesson-goal">Keep data values separate from SQL structure.</p>
+  <p>Prepared statements bind values without interpreting them as SQL syntax. The SQL client supports PREPARE and EXECUTE, while application drivers normally expose their own parameterized execution API. Placeholders cannot stand for a table name, column name, or sort keyword. Choose those structural options from a trusted allowlist.</p>
+  <div class="code-block"><div class="code-label"><span>prepared.sql</span>
+    <div><a href="labs/lesson-19/prepared.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy prepared.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="prepared.sql code"><code class="language-sql">USE learning_tutorial_mysql;
+PREPARE adv_lessons FROM &#x27;SELECT id, title FROM lessons WHERE course_id = ? ORDER BY id&#x27;;
+SET @course_id = 1;
+EXECUTE adv_lessons USING @course_id;
+SET @course_id = 2;
+EXECUTE adv_lessons USING @course_id;
+DEALLOCATE PREPARE adv_lessons;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-19/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The statement structure is prepared once.</li><li>Changing the bound variable changes data selection without rebuilding the SQL string.</li><li>Deallocation releases the session’s prepared statement resource.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run in one MySQL client session after the foundation seed.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Course 1 returns Modules and Promises; course 2 returns Collections.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Escaping and parameterization are different approaches. Prefer the driver’s parameter binding for values.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Design a sort option supporting only title and id.</p><details class="solution"><summary>Check your approach</summary><p>Map an accepted application option to one of two constant SQL fragments. Reject any other option instead of concatenating an arbitrary user string.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="19"> Mark lesson complete</label><nav aria-label="Lesson 19 navigation"><a href="#lesson-18">Previous lesson</a> <a href="#lesson-20">Next: Roles, least privilege, and account boundaries</a></nav></div>
+</section><section class="lesson" id="lesson-20" data-lesson="20" aria-labelledby="lesson-20-title">
+  <div class="lesson-heading"><span class="lesson-number">20</span><div><p class="eyebrow">Lesson 20 of 24 · Advanced</p><h2 id="lesson-20-title">Roles, least privilege, and account boundaries</h2></div></div>
+  <p class="lesson-goal">Grant only the permissions a workload needs.</p>
+  <p>A database role groups privileges that can be assigned to accounts. Separate read-only reporting, application writes, migrations, and administration. A schema-scoped SELECT role does not need global administrative powers. Account provisioning, default role activation, network restrictions, and TLS should be handled through your controlled operational process.</p>
+  <div class="code-block"><div class="code-label"><span>role.sql</span>
+    <div><a href="labs/lesson-20/role.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy role.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="role.sql code"><code class="language-sql">CREATE ROLE IF NOT EXISTS &#x27;study_reader&#x27;;
+GRANT SELECT ON learning_tutorial_mysql.* TO &#x27;study_reader&#x27;;
+SHOW GRANTS FOR &#x27;study_reader&#x27;;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-20/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The role itself is separate from a login account.</li><li>The grant is limited to the tutorial schema rather than every database.</li><li>SHOW GRANTS makes the resulting policy reviewable.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run only in a disposable practice server or an approved admin exercise with CREATE ROLE and GRANT privileges. Do not change an existing production account for this tutorial.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The displayed grants include SELECT on the practice schema for study_reader.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A broad ALL PRIVILEGES grant is not a normal setup shortcut for an application. Verify what each deployment identity actually needs.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Plan a separate migration role and explain why the normal application should not hold it.</p><details class="solution"><summary>Check your approach</summary><p>Give schema-changing privileges to a controlled migration identity, keep them out of runtime credentials, and test the runtime identity’s permitted operations.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="20"> Mark lesson complete</label><nav aria-label="Lesson 20 navigation"><a href="#lesson-19">Previous lesson</a> <a href="#lesson-21">Next: Backups, restoration drills, and recovery points</a></nav></div>
+</section><section class="lesson" id="lesson-21" data-lesson="21" aria-labelledby="lesson-21-title">
+  <div class="lesson-heading"><span class="lesson-number">21</span><div><p class="eyebrow">Lesson 21 of 24 · Advanced</p><h2 id="lesson-21-title">Backups, restoration drills, and recovery points</h2></div></div>
+  <p class="lesson-goal">Prove a backup by restoring it into an isolated database.</p>
+  <p>A backup is useful only if it can be restored within the required recovery objective. A consistent transactional dump is one option for an InnoDB practice database, but concurrent schema changes and nontransactional tables need different planning. Point-in-time recovery adds binary logs and verified coordinates to a base backup. A replica alone is not a backup.</p>
+  <div class="code-block"><div class="code-label"><span>Terminal</span>
+    <div><span class="code-language">shell</span><button class="copy-button js-only" type="button" aria-label="Copy Terminal">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Terminal code"><code class="language-shell">mysqldump -u YOUR_USER -p --single-transaction --no-tablespaces --set-gtid-purged=OFF learning_tutorial_mysql &gt; study-backup.sql
+mysql -u YOUR_USER -p -e &quot;CREATE DATABASE learning_restore_mysql CHARACTER SET utf8mb4&quot;
+mysql -u YOUR_USER -p learning_restore_mysql &lt; study-backup.sql
+mysql -u YOUR_USER -p learning_restore_mysql -e &quot;SELECT COUNT(*) FROM lessons&quot;</code></pre></div>
+
+  <h3>How the code works</h3><ol class="walkthrough"><li>The dump targets only the dedicated practice database and disables GTID_PURGED output for this same-server, separate-schema restore drill.</li><li>The restore uses a new separate database, not the source database.</li><li>A post-restore query verifies an actual usable data result.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Use the MySQL 8.4 client tools and an authorized practice account. Ensure learning_restore_mysql does not already contain valuable data. Run the commands from a scratch directory.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>The restored lesson count matches the source snapshot (three with the unchanged seed). Passwords are requested interactively.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>This logical same-server restore drill intentionally omits replication GTID history. A replica bootstrap or point-in-time recovery procedure needs its own GTID/binlog policy, consistent snapshot, privileges, version checks, encryption, and retention plan.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Record a checksum, restore duration, and expected row counts for the practice dump.</p><details class="solution"><summary>Check your approach</summary><p>Store evidence alongside the backup inventory, restore into a fresh isolated target, and compare selected invariants rather than only checking that a dump file exists.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html">mysqldump GTID options</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="21"> Mark lesson complete</label><nav aria-label="Lesson 21 navigation"><a href="#lesson-20">Previous lesson</a> <a href="#lesson-22">Next: Schema migrations and compatibility windows</a></nav></div>
+</section><section class="lesson" id="lesson-22" data-lesson="22" aria-labelledby="lesson-22-title">
+  <div class="lesson-heading"><span class="lesson-number">22</span><div><p class="eyebrow">Lesson 22 of 24 · Advanced</p><h2 id="lesson-22-title">Schema migrations and compatibility windows</h2></div></div>
+  <p class="lesson-goal">Expand a schema before making new fields mandatory.</p>
+  <p>A compatibility-safe migration usually adds a nullable field first, deploys code that understands old and new rows, backfills in bounded batches, and tightens constraints only after verification. MySQL DDL can implicitly commit and may wait on metadata locks. Choose supported online-DDL options from the exact operation and server version rather than assuming every ALTER is nonblocking.</p>
+  <div class="code-block"><div class="code-label"><span>migration.sql</span>
+    <div><a href="labs/lesson-22/migration.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy migration.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="migration.sql code"><code class="language-sql">USE learning_tutorial_mysql;
+ALTER TABLE lessons ADD COLUMN published_at DATETIME NULL;
+UPDATE lessons SET published_at = &#x27;2026-01-01 00:00:00&#x27;
+WHERE done = TRUE AND published_at IS NULL;
+SELECT id, done, published_at FROM lessons ORDER BY id;
+SELECT COUNT(*) AS unfinished_backfill FROM lessons WHERE done = TRUE AND published_at IS NULL;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-22/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The nullable addition keeps existing rows representable.</li><li>The conditional update is repeatable without overwriting already assigned values.</li><li>The final invariant check tells you whether the intended backfill is complete.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run the ALTER once against a practice copy. Run the backfill and verification queries after checking the business rule for the teaching timestamp.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>Completed practice lessons gain the chosen timestamp, and unfinished_backfill is zero.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>CREATE TABLE IF NOT EXISTS is not schema evolution. Use versioned migration files and do not rely on ROLLBACK to undo arbitrary DDL.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Plan a rollback that allows old application code to keep running.</p><details class="solution"><summary>Check your approach</summary><p>Keep the added nullable column during an application rollback, stop new writes if needed, and remove it only in a separately planned cleanup migration.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html">MySQL tutorial</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="22"> Mark lesson complete</label><nav aria-label="Lesson 22 navigation"><a href="#lesson-21">Previous lesson</a> <a href="#lesson-23">Next: Partitioning and pruning</a></nav></div>
+</section><section class="lesson" id="lesson-23" data-lesson="23" aria-labelledby="lesson-23-title">
+  <div class="lesson-heading"><span class="lesson-number">23</span><div><p class="eyebrow">Lesson 23 of 24 · Advanced</p><h2 id="lesson-23-title">Partitioning and pruning</h2></div></div>
+  <p class="lesson-goal">Partition for a measured data lifecycle or access requirement.</p>
+  <p>Partitioning divides a table into physical partitions under one logical name. Pruning can skip partitions when a predicate matches the partition key. It does not replace indexes or automatically make every query faster. MySQL imposes restrictions on partitioned tables, including how partition columns relate to unique keys; check those before choosing the design.</p>
+  <div class="code-block"><div class="code-label"><span>partition.sql</span>
+    <div><a href="labs/lesson-23/partition.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy partition.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="partition.sql code"><code class="language-sql">USE learning_advanced_mysql;
+CREATE TABLE adv_events (
+  id BIGINT NOT NULL,
+  logged_on DATE NOT NULL,
+  message VARCHAR(100) NOT NULL,
+  PRIMARY KEY (id, logged_on)
+) ENGINE=InnoDB
+PARTITION BY RANGE COLUMNS(logged_on) (
+  PARTITION p_before_2027 VALUES LESS THAN (&#x27;2027-01-01&#x27;),
+  PARTITION p_future VALUES LESS THAN (MAXVALUE)
+);
+INSERT INTO adv_events VALUES (1, &#x27;2026-06-01&#x27;, &#x27;Study event&#x27;);
+EXPLAIN SELECT id, message FROM adv_events WHERE logged_on &gt;= &#x27;2026-01-01&#x27; AND logged_on &lt; &#x27;2027-01-01&#x27;;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-23/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>The primary key includes logged_on, the partitioning column.</li><li>The boundary sends the 2026 example to the first partition.</li><li>The date predicate gives the optimizer information for partition pruning.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run once in the advanced practice database on MySQL 8.4+.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>EXPLAIN identifies the relevant partition for the bounded 2026 query; the stored row belongs to p_before_2027.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>Dropping a partition deletes its data. Retention operations require a tested backup and an explicit operational procedure.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Compare a query filtering only message and inspect its partition coverage.</p><details class="solution"><summary>Check your approach</summary><p>Without a usable logged_on condition, the optimizer generally cannot prune by the chosen partition key.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-columns-range.html">RANGE COLUMNS partitioning</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="23"> Mark lesson complete</label><nav aria-label="Lesson 23 navigation"><a href="#lesson-22">Previous lesson</a> <a href="#lesson-24">Next: Replication, lag, and production query monitoring</a></nav></div>
+</section><section class="lesson" id="lesson-24" data-lesson="24" aria-labelledby="lesson-24-title">
+  <div class="lesson-heading"><span class="lesson-number">24</span><div><p class="eyebrow">Lesson 24 of 24 · Advanced</p><h2 id="lesson-24-title">Replication, lag, and production query monitoring</h2></div></div>
+  <p class="lesson-goal">Read topology and workload evidence before operational changes.</p>
+  <p>Replication copies changes but can lag and can propagate mistakes. A read replica may not yet reflect a just-committed write, so read routing is a consistency decision. Use read-only monitoring first: inspect replication state, recent errors, workload summaries, and slow queries. Topology changes, failover, and log purging belong in a separate tested operational plan.</p>
+  <div class="code-block"><div class="code-label"><span>monitor.sql</span>
+    <div><a href="labs/lesson-24/monitor.sql">View source file</a><span class="code-language">sql</span><button class="copy-button js-only" type="button" aria-label="Copy monitor.sql">Copy</button></div></div>
+    <pre tabindex="0" aria-label="monitor.sql code"><code class="language-sql">SHOW REPLICA STATUS;
+SELECT CHANNEL_NAME, SERVICE_STATE, LAST_ERROR_NUMBER, LAST_ERROR_MESSAGE
+FROM performance_schema.replication_connection_status;
+SELECT DIGEST_TEXT, COUNT_STAR, SUM_TIMER_WAIT
+FROM performance_schema.events_statements_summary_by_digest
+WHERE DIGEST_TEXT IS NOT NULL
+ORDER BY SUM_TIMER_WAIT DESC LIMIT 5;</code></pre></div>
+  <p class="lab-download"><a href="labs/lesson-24/README.md">Open this lesson’s lab guide and source files</a></p>
+  <h3>How the code works</h3><ol class="walkthrough"><li>Replica status is meaningful only on a configured replica and may be empty on a standalone server.</li><li>The replication connection table reveals channel state and errors.</li><li>Statement digests aggregate similar SQL without requiring raw sensitive literals as the query identity.</li></ol>
+  <h3>Run it</h3><div class="code-block"><div class="code-label"><span>Run instructions</span>
+    <div><span class="code-language">shell / instructions</span><button class="copy-button js-only" type="button" aria-label="Copy Run instructions">Copy</button></div></div>
+    <pre tabindex="0" aria-label="Run instructions code"><code class="language-shell / instructions">Run with a read-only monitoring identity on an authorized practice server with the required Performance Schema visibility. No replication topology is configured by this script.</code></pre></div>
+  <div class="expected"><h3>Expected result</h3><pre>A standalone practice server may show no replication rows. Statement summaries depend on enabled instrumentation and observed workload.</pre></div>
+  <aside class="pitfall"><strong>Watch for this</strong><p>A zero lag indicator alone is not a complete correctness or failover guarantee. Verify channel health, errors, recovery objectives, and application behavior.</p></aside>
+  <div class="exercise"><p class="eyebrow">Your turn</p><h3>Make one change</h3><p>Write a read-after-write policy for a user who just completed a lesson.</p><details class="solution"><summary>Check your approach</summary><p>Route that confirmation read to a source that can satisfy the required consistency, or use a verified synchronization mechanism; do not assume an arbitrary replica has caught up.</p></details></div>
+  <div class="lesson-references"><h3>Read further</h3><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/replication-administration-status.html">Replication status</a></li></ul></div>
+  <div class="lesson-end"><label class="completion js-only"><input type="checkbox" data-complete="24"> Mark lesson complete</label><nav aria-label="Lesson 24 navigation"><a href="#lesson-23">Previous lesson</a> <a href="#next-steps">Continue learning</a></nav></div>
 </section>
-    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the final lesson. Follow that lesson’s environment and run instructions before starting the project. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/study.sql">study.sql</a></li></ul></section>
+    <section class="resource-section" id="project-files" aria-labelledby="project-title"><p class="eyebrow">Keep practicing</p><h2 id="project-title">Project source files</h2><p>These files match the foundation project. Follow its environment and run instructions before starting the project. Intermediate and advanced examples have separate <a href="labs/README.md">lesson lab guides and source files</a>. <a href="examples/README.md">Open the project run guide</a>.</p><ul class="file-list"><li><a href="examples/study.sql">study.sql</a></li></ul></section>
     <section class="resource-section" id="references" aria-labelledby="references-title"><h2 id="references-title">Official documentation</h2><p>Use these references for deeper API details. Framework and database examples were checked with Context7 during authoring; the JavaScript and Java language guides provide further reading.</p><ul><li><a href="https://dev.mysql.com/doc/refman/8.4/en/tutorial.html" rel="noreferrer">MySQL tutorial</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/select.html" rel="noreferrer">SELECT syntax</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-model.html" rel="noreferrer">InnoDB transactions</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/explain.html" rel="noreferrer">EXPLAIN</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html" rel="noreferrer">Repeatable inserts</a></li></ul></section>
-    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Learn prepared statements in the driver used by your application.</li><li>Study isolation levels, normalization, and schema migrations with realistic data.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
+    <section class="resource-section next-steps" id="next-steps" aria-labelledby="next-title"><p class="eyebrow">The next chapter</p><h2 id="next-title">Build on what you learned</h2><ul><li>Extend the foundation project with two advanced modules and define observable acceptance checks before coding.</li><li>Test failure, concurrency, and recovery behavior using the real runtime and storage system you plan to deploy.</li><li>Use the linked official references to deepen specialized topics and check compatibility before applying a new version.</li></ul><a class="button primary" href="../index.html#courses">Choose another tutorial</a></section>
     <footer class="site-footer"><span>Learning Fieldnotes</span><span>Read. Run. Change something. Repeat.</span><a href="../README.md">Repository guide</a></footer>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   </main>

@@ -1,0 +1,19 @@
+{
+  "openapi": "3.1.1",
+  "info": { "title": "Study API", "version": "1.0.0" },
+  "paths": {
+    "/v1/lessons": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "The lesson list",
+            "content": { "application/json": { "schema": {
+              "type": "array", "items": { "type": "object", "required": ["id", "title"],
+                "properties": { "id": { "type": "integer" }, "title": { "type": "string" } } }
+            } } }
+          }
+        }
+      }
+    }
+  }
+}

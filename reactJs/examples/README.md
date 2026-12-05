@@ -4,7 +4,7 @@ The parent owns the collection and draft input. A child renders one lesson and r
 
 ## Requirements
 
-Use Node.js 22.12+ and npm. Lessons 02–07 run inside the Vite React scaffold from lesson 01; replace src/App.jsx for each standalone example. The final project is supplied separately in examples/.
+Use Node.js 22.12+ and npm. Lessons 02–07 run inside the Vite React scaffold from lesson 01; replace src/App.jsx for each standalone example. The final project is supplied separately in examples/. Intermediate and advanced lessons may require additional dependencies, infrastructure, or configuration; each lab states its prerequisites.
 
 ## Run
 
